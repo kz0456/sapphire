@@ -1,0 +1,20 @@
+package dev.hcfopt.mixin;
+
+import dev.hcfopt.OslServerRace;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.integrated.IntegratedServer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Makes the singleplayer server wait for the old one to end, see {@link OslServerRace}.
+ */
+@Mixin(value = IntegratedServer.class, priority = 500)
+public abstract class OslIntegratedServerMixin {
+  @Inject(method = "startServer", at = @At("HEAD"), require = 0)
+  private void hcfopt$keepServer(CallbackInfoReturnable<Boolean> cir) {
+    OslServerRace.starting((MinecraftServer) (Object) this);
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "classpath": [
+    {
+      "path": "net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar",
+      "url": "https://libraries.minecraft.net/net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar",
+      "sha1": "803ff252fedbd395baffd43b37341dc4a150a554"
+    },
+    {
+      "path": "com/mojang/netty/1.8.8/netty-1.8.8.jar",
+      "url": "https://libraries.minecraft.net/com/mojang/netty/1.8.8/netty-1.8.8.jar",
+      "sha1": "0a796914d1c8a55b4da9f4a8856dd9623375d8bb"
+    },
+    {
+      "path": "com/mojang/realms/1.3.5/realms-1.3.5.jar",
+      "url": "https://libraries.minecraft.net/com/mojang/realms/1.3.5/realms-1.3.5.jar",
+      "sha1": "0807ae355ee63583becd7ea60e76aab1532bb42e"
+    },
+    {
+      "path": "java3d/vecmath/1.3.1/vecmath-1.3.1.jar",
+      "url": "https://libraries.minecraft.net/java3d/vecmath/1.3.1/vecmath-1.3.1.jar",
+      "sha1": "a0ae4f51da409fa0c20fa0ca59e6bbc9413ae71d"
+    },
+    {
+      "path": "net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+      "url": "https://libraries.minecraft.net/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+      "sha1": "42ccaf4761f0dfdfa805c9e340d99a755907e2dd"
+    },
+    {
+      "path": "com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar",
+      "url": "https://libraries.minecraft.net/com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar",
+      "sha1": "63d216a9311cca6be337c1e458e587f99d382b84"
+    },
+    {
+      "path": "net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+      "sha1": "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c"
+    },
+    {
+      "path": "com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar",
+      "url": "https://libraries.minecraft.net/com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar",
+      "sha1": "c73b5636faf089d9f00e8732a829577de25237ee"
+    },
+    {
+      "path": "com/paulscode/codecwav/20101023/codecwav-20101023.jar",
+      "url": "https://libraries.minecraft.net/com/paulscode/codecwav/20101023/codecwav-20101023.jar",
+      "sha1": "12f031cfe88fef5c1dd36c563c0a3a69bd7261da"
+    },
+    {
+      "path": "com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar",
+      "url": "https://libraries.minecraft.net/com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar",
+      "sha1": "5c5e304366f75f9eaa2e8cca546a1fb6109348b3"
+    },
+    {
+      "path": "com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar",
+      "url": "https://libraries.minecraft.net/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar",
+      "sha1": "73e80d0794c39665aec3f62eee88ca91676674ef"
+    },
+    {
+      "path": "com/paulscode/soundsystem/20120107/soundsystem-20120107.jar",
+      "url": "https://libraries.minecraft.net/com/paulscode/soundsystem/20120107/soundsystem-20120107.jar",
+      "sha1": "419c05fe9be71f792b2d76cfc9b67f1ed0fec7f6"
+    },
+    {
+      "path": "io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar",
+      "sha1": "0294104aaf1781d6a56a07d561e792c5d0c95f45"
+    },
+    {
+      "path": "com/google/guava/guava/17.0/guava-17.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/17.0/guava-17.0.jar",
+      "sha1": "9c6ef172e8de35fd8d4d8783e4821e57cdef7445"
+    },
+    {
+      "path": "org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar",
+      "sha1": "90a3822c38ec8c996e84c16a3477ef632cbc87a3"
+    },
+    {
+      "path": "commons-io/commons-io/2.4/commons-io-2.4.jar",
+      "url": "https://libraries.minecraft.net/commons-io/commons-io/2.4/commons-io-2.4.jar",
+      "sha1": "b1b6ea3b7e4aa4f492509a4952029cd8e48019ad"
+    },
+    {
+      "path": "commons-codec/commons-codec/1.9/commons-codec-1.9.jar",
+      "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.9/commons-codec-1.9.jar",
+      "sha1": "9ce04e34240f674bc72680f8b843b1457383161a"
+    },
+    {
+      "path": "net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar",
+      "url": "https://libraries.minecraft.net/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar",
+      "sha1": "39c7796b469a600f72380316f6b1f11db6c2c7c4"
+    },
+    {
+      "path": "net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar",
+      "url": "https://libraries.minecraft.net/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar",
+      "sha1": "e12fe1fda814bd348c1579329c86943d2cd3c6a6"
+    },
+    {
+      "path": "com/google/code/gson/gson/2.10/gson-2.10.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10/gson-2.10.jar",
+      "sha1": "dd9b193aef96e973d5a11ab13cd17430c2e4306b"
+    },
+    {
+      "path": "com/mojang/authlib/1.5.21/authlib-1.5.21.jar",
+      "url": "https://libraries.minecraft.net/com/mojang/authlib/1.5.21/authlib-1.5.21.jar",
+      "sha1": "aefba0d5b53fbcb70860bc8046ab95d5854c07a5"
+    },
+    {
+      "path": "org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar",
+      "url": "https://libraries.minecraft.net/org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar",
+      "sha1": "a698750c16740fd5b3871425f4cb3bbaa87f529d"
+    },
+    {
+      "path": "org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar",
+      "url": "https://libraries.minecraft.net/org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar",
+      "sha1": "18f4247ff4572a074444572cee34647c43e7c9c7"
+    },
+    {
+      "path": "commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar",
+      "url": "https://libraries.minecraft.net/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar",
+      "sha1": "f6f66e966c70a83ffbdb6f17a0919eaf7c8aca7f"
+    },
+    {
+      "path": "org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar",
+      "url": "https://libraries.minecraft.net/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar",
+      "sha1": "31fbbff1ddbf98f3aa7377c94d33b0447c646b6e"
+    },
+    {
+      "path": "org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar",
+      "sha1": "ea1b37f38c327596b216542bc636cfdc0b8036fa"
+    },
+    {
+      "path": "org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar",
+      "sha1": "3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb"
+    },
+    {
+      "path": "org/lwjgl/lwjgl/lwjgl/2.9.4+legacyfabric.15/lwjgl-2.9.4+legacyfabric.15.jar",
+      "url": "https://repo.legacyfabric.net/legacyfabric/org/lwjgl/lwjgl/lwjgl/2.9.4%2Blegacyfabric.15/lwjgl-2.9.4%2Blegacyfabric.15.jar",
+      "sha1": "4aa4a428a0af94c82d4cb700708733a9d448c8d7"
+    },
+    {
+      "path": "org/lwjgl/lwjgl/lwjgl_util/2.9.4+legacyfabric.15/lwjgl_util-2.9.4+legacyfabric.15.jar",
+      "url": "https://repo.legacyfabric.net/legacyfabric/org/lwjgl/lwjgl/lwjgl_util/2.9.4%2Blegacyfabric.15/lwjgl_util-2.9.4%2Blegacyfabric.15.jar",
+      "sha1": "9fb7110ce0567de6134365d4b42d1652f215b801"
+    },
+    {
+      "path": "tv/twitch/twitch/5.16/twitch-5.16.jar",
+      "url": "https://libraries.minecraft.net/tv/twitch/twitch/5.16/twitch-5.16.jar",
+      "sha1": "1f55f009c61637c10c0acfb8b5ffc600f30044b4"
+    },
+    {
+      "path": "org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.10.1/asm-9.10.1.jar",
+      "sha1": "ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236"
+    },
+    {
+      "path": "org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.10.1/asm-analysis-9.10.1.jar",
+      "sha1": "8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b"
+    },
+    {
+      "path": "org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.10.1/asm-commons-9.10.1.jar",
+      "sha1": "4229e4c55fd8e01c23f9fe9884075cc628aacc50"
+    },
+    {
+      "path": "org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar",
+      "sha1": "e244332a17564c1d1572449399a842de35881be2"
+    },
+    {
+      "path": "org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.10.1/asm-util-9.10.1.jar",
+      "sha1": "7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15"
+    },
+    {
+      "path": "net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar",
+      "url": "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.17.5%2Bmixin.0.8.7/sponge-mixin-0.17.5%2Bmixin.0.8.7.jar",
+      "sha1": "0cef8519a91129d0c21fa03bb9378f0e8ca810e5"
+    },
+    {
+      "path": "net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+      "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+      "sha1": "7c7f9831e9f27b303d5d08decb5f4258a9f03296"
+    },
+    {
+      "path": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+      "sha1": "d9e58ac9c7779ba3bf8142aff6c830617a7fe60f"
+    },
+    {
+      "path": "org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar",
+      "sha1": "5c04bfdd63ce9dceb2e284b81e96b6a70010ee10"
+    },
+    {
+      "path": "it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar",
+      "url": "https://repo.maven.apache.org/maven2/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar",
+      "sha1": "bb7ea75ecdb216654237830b3a96d87ad91f8cc5"
+    },
+    {
+      "path": "net/ornithemc/log4j-patch/1.0.0/log4j-patch-1.0.0.jar",
+      "url": "https://maven.ornithemc.net/releases/net/ornithemc/log4j-patch/1.0.0/log4j-patch-1.0.0.jar",
+      "sha1": "00bf01289838da1061d03a249cca149f3d98c0a0"
+    },
+    {
+      "path": "com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar",
+      "url": "https://libraries.minecraft.net/com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar",
+      "sha1": "3373d1e7bf00c8b99bed1ea4efb8c47344e4a887"
+    },
+    {
+      "path": "net/ornithemc/calamus-intermediary-gen2/1.7.10/calamus-intermediary-gen2-1.7.10-v2.jar",
+      "url": "https://maven.ornithemc.net/releases/net/ornithemc/calamus-intermediary-gen2/1.7.10/calamus-intermediary-gen2-1.7.10-v2.jar",
+      "sha1": "f7e36cb2ada998fb3294330c4475cca5b34e4348"
+    },
+    {
+      "path": "com/mojang/minecraft/1.7.10/minecraft-1.7.10-client.jar",
+      "url": "https://launcher.mojang.com/v1/objects/e80d9b3bf5085002218d4be59e668bac718abbc6/client.jar",
+      "sha1": "e80d9b3bf5085002218d4be59e668bac718abbc6"
+    }
+  ],
+  "natives": [
+    {
+      "path": "org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.15/lwjgl-platform-2.9.4+legacyfabric.15-natives-windows.jar",
+      "url": "https://repo.legacyfabric.net/legacyfabric/org/lwjgl/lwjgl/lwjgl-platform/2.9.4%2Blegacyfabric.15/lwjgl-platform-2.9.4%2Blegacyfabric.15-natives-windows.jar",
+      "sha1": "7837accdad72b380999ce2f0fa1cdd4a1f0f123d"
+    },
+    {
+      "path": "net/java/jinput/jinput-platform/2.0.5/jinput-platform-2.0.5-natives-windows.jar",
+      "url": "https://libraries.minecraft.net/net/java/jinput/jinput-platform/2.0.5/jinput-platform-2.0.5-natives-windows.jar",
+      "sha1": "385ee093e01f587f30ee1c8a2ee7d408fd732e16"
+    }
+  ],
+  "mods": [
+    {
+      "path": "ornithe-standard-libraries-0.23.1.jar",
+      "url": "https://cdn.modrinth.com/data/EHGtwpJv/versions/840EtTTj/ornithe-standard-libraries-0.23.1.jar",
+      "sha512": "85210284ba82c90cefe06f0325cc3cac0497faf341cc5494843e4e1e6b272c5346e909b68021555e188fdbb61f7a4316e4e133388b0947b363c06029d7811bea"
+    }
+  ],
+  "vulkan": [
+    {
+      "path": "pylon-0.2.2.jar",
+      "url": "https://cdn.modrinth.com/data/wx17t6U9/versions/DMvW1Jvx/pylon-0.2.2.jar",
+      "sha512": "aed778b68c861debfe6ed4a7aae320350c119fc40bebeac29f38a7f56d4454ca793455e476c23583eacb1444fee5ddbb7407c9abdfbd178a9c823042dc2d27c1"
+    },
+    {
+      "path": "fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/SKW1BTL3/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
+      "sha512": "7fb475c4a7e7bdf8d0aca4b5798a58a354c51443d5b1fbde3e8cf34dfbf7191ef4238b5f07d08ec9490ec180b371624523326c3ad45d4ed2b2be541de9407e5d"
+    }
+  ],
+  "assets": {
+    "id": "1.7.10",
+    "url": "https://launchermeta.mojang.com/v1/packages/1863782e33ce7b584fc45b037325a1964e095d3e/1.7.10.json",
+    "sha1": "1863782e33ce7b584fc45b037325a1964e095d3e"
+  }
+}

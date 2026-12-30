@@ -1,0 +1,81 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+    id 'ploceus' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+ploceus {
+    setGeneration(2)
+    disableLibraryUpgrades()
+}
+
+sourceSets.main.java.srcDirs('../../../shared/replay/java', '../../../shared/replaystate/java', '../../../shared/text/java')
+sourceSets.main.resources.srcDir('../../../shared/replay/resources')
+sourceSets.main.resources.srcDir('../../../licenses/mods')
+
+// Sapphire's own menu toolkit, only to compile the screens against. The sui mod holds it when the game runs.
+configurations { sapphireOnly }
+sourceSets {
+    sapphire {
+        java.srcDirs = ['../../../shared/sui/java', '../../../shared/replaystate/java', '../../../shared/text/java', '../sui-ornithe/src/main/java']
+        resources.srcDirs = []
+        compileClasspath = configurations.compileClasspath + configurations.sapphireOnly
+    }
+}
+sourceSets.main.compileClasspath += sourceSets.sapphire.output
+compileSapphireJava.options.compilerArgs += ['-proc:none', '-nowarn']
+
+repositories {
+    maven {
+        url = layout.projectDirectory.dir('local-maven')
+        metadataSources { artifact() }
+    }
+    mavenCentral()
+    maven { url = 'https://maven.ornithemc.net/releases' }
+    maven { url = 'https://maven.ornithemc.net/snapshots' }
+}
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.lwjgl.lwjgl' &&
+                details.requested.version == '2.9.4+legacyfabric.15') {
+            details.useVersion '2.9.3'
+            details.because 'Use the Maven Central LWJGL 2 build; the replay must not require legacy-lwjgl3'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings ploceus.mcpMappings('stable', project.minecraft_version, '22')
+    sapphireOnly("net.ornithemc.osl-gen2:core:0.12.0+mc14w27a-mc1.14.4") { transitive = false }
+    sapphireOnly("net.ornithemc.osl-gen2:resource-loader:0.9.0+mc1.8.2-pre5-mc1.12.2") { transitive = false }
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+// Made-up data to build the screens with: only in the jars of tests, which are built with -PreplayFake.
+jar {
+    if (!project.hasProperty('replayFake')) exclude 'dev/replay/engine/FakeEngine*', 'dev/replay/engine/fake/**'
+}
+
+java {
+    withSourcesJar()
+}

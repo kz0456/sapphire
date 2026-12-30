@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "replay",
+  "version": "${version}",
+  "name": "Clips",
+  "description": "Clip, edit and export fights.",
+  "authors": [
+    "Sapphire"
+  ],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.replay.engine.ReplayMod"
+    ]
+  },
+  "mixins": [
+    "replay.host.mixins.json",
+    "replay.record.mixins.json",
+    "replay.play.mixins.json",
+    "replay.render.mixins.json",
+    "replay.sound.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.7.10"
+  }
+}

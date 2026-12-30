@@ -1,0 +1,40 @@
+{
+  "required": false,
+  "package": "dev.customcolors.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixinextras": {"minVersion": "0.5.0"},
+  "client": [
+    "CcAuraParticleMixin",
+    "CcDripParticleMixin",
+    "CcFluidFogMixin",
+    "CcFontRendererMixin",
+    "CcItemAtlasMixin",
+    "CcItemModelMixin",
+    "CcItemStackMixin",
+    "CcItemStateMixin",
+    "CcLightmapMixin",
+    "CcLilyPadMixin",
+    "CcMinecraftMixin",
+    "CcOldLeafMixin",
+    "CcPackFileAccess",
+    "CcPotionCacheAccess",
+    "CcPotionHelperMixin",
+    "CcPotionMixin",
+    "CcRainParticleMixin",
+    "CcRedstoneWireMixin",
+    "CcRenderManagerMixin",
+    "CcRenderMixin",
+    "CcSpawnEggMixin",
+    "CcStemMixin",
+    "CcSwampBiomeMixin",
+    "CcTextureManagerMixin",
+    "CcWaterColorMixin",
+    "CcWorldProviderFogMixin",
+    "CcWorldSkyMixin",
+    "CcWornArmorMixin",
+    "CcXpOrbRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

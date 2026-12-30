@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sapphire:runtime-contract:2",
+  "title": "Sapphire Ornithe runtime contract",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "product",
+    "buildId",
+    "minecraftVersion",
+    "platform",
+    "arch",
+    "javaVersion",
+    "workingDirectory",
+    "mods",
+    "defaults",
+    "vanilla",
+    "java",
+    "classpath",
+    "files",
+    "directories",
+    "mainClass",
+    "jvmArguments",
+    "gameArguments",
+    "authorization"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "product": {
+      "const": "Sapphire"
+    },
+    "buildId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000\\r\\n]+$"
+    },
+    "workingDirectory": {
+      "const": "game"
+    },
+    "closeRequest": { "type": "boolean" },
+    "minecraftVersion": {
+      "enum": [
+        "1.7.10",
+        "1.8.9"
+      ]
+    },
+    "platform": {
+      "enum": [
+        "win32",
+        "darwin",
+        "linux"
+      ]
+    },
+    "arch": {
+      "enum": [
+        "x64",
+        "arm64"
+      ]
+    },
+    "javaVersion": { "const": 25 },
+    "mods": {
+      "type": "object",
+      "required": ["common", "vulkan"],
+      "properties": {
+        "common": { "$ref": "#/$defs/paths", "minItems": 1 },
+        "vulkan": { "$ref": "#/$defs/paths", "minItems": 1 }
+      }
+    },
+    "defaults": { "$ref": "#/$defs/paths" },
+    "vanilla": {
+      "type": "object",
+      "required": ["client", "assetIndex"],
+      "properties": {
+        "client": { "$ref": "#/$defs/download" },
+        "assetIndex": { "$ref": "#/$defs/download", "required": ["id"] }
+      }
+    },
+    "java": {
+      "$ref": "#/$defs/file"
+    },
+    "classpath": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "files": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "directories": {
+      "type": "object",
+      "required": [
+        "assets",
+        "natives"
+      ],
+      "properties": {
+        "assets": {
+          "$ref": "#/$defs/path"
+        },
+        "natives": {
+          "$ref": "#/$defs/path"
+        }
+      }
+    },
+    "mainClass": {
+      "const": "net.fabricmc.loader.impl.launch.knot.KnotClient"
+    },
+    "jvmArguments": {
+      "$ref": "#/$defs/arguments"
+    },
+    "gameArguments": {
+      "$ref": "#/$defs/arguments"
+    },
+    "authorization": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "const": "profile"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "paths": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+    "download": {
+      "type": "object",
+      "required": ["url", "sha1", "size"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "sha1": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*[\\\\:\\u0000-\\u001f<>|?*;])(?!.*[. ](?:/|$))[^/]+(?:/[^/]+)*$"
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "arguments": {
+      "type": "array",
+      "maxItems": 2048,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^\\u0000\\r\\n]+$"
+      }
+    }
+  },
+  "$comment": "The verifier also checks device aliases, actual platform/arch/version, real paths, hashes, JVM option restrictions, exact --gameDir and strict placeholders. local/microsoft/profile modes require exact launcher-owned profile flags; profile accepts the selected local or Microsoft session, while local and microsoft remain strict. required is the unsupported vendor contract. File preparation and sign-in do not bypass integrated build verification.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "platform": {
+            "const": "darwin"
+          }
+        },
+        "required": [
+          "platform"
+        ]
+      },
+      "then": {
+        "properties": {
+          "arch": {
+            "const": "arm64"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+release-verified/
+release-final/
+.cache/
+installer/

@@ -1,0 +1,92 @@
+# Waypoints and server rules. {small} is for buttons 46 to 54 wide
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+Waypoint | Waypoint | Waypoint | Waypoint | ウェイポイント | 웨이포인트 | 路径点
+Waypoint manager | Gestor de waypoints | Gestionnaire de waypoints | Menedżer waypointów | ウェイポイント管理 | 웨이포인트 관리 | 路径点管理
+All waypoints | Todos | Tous les waypoints | Wszystkie waypointy | すべて | 모든 웨이포인트 | 全部路径点
+Saved waypoints | Guardados | Waypoints enregistrés | Zapisane waypointy | 保存済み | 저장한 웨이포인트 | 已保存的路径点
+Quick waypoints | Rápidos | Waypoints rapides | Szybkie waypointy | クイック追加 | 빠른 웨이포인트 | 快速路径点
+Death waypoints | De muerte | Waypoints de mort | Miejsca śmierci | 死亡地点 | 사망 지점 | 死亡点
+Server waypoints | Del servidor | Waypoints du serveur | Waypointy serwera | サーバー | 서버 웨이포인트 | 服务器路径点
+New waypoint | Waypoint nuevo | Nouveau waypoint | Nowy waypoint | 新規作成 | 새 웨이포인트 | 新建路径点
+Create a waypoint | Crear un waypoint | Créer un waypoint | Utwórz waypoint | ウェイポイントを作成 | 웨이포인트 만들기 | 创建路径点
+Create waypoint | Crear waypoint | Créer un waypoint | Utwórz waypoint | ウェイポイントを作成 | 웨이포인트 만들기 | 创建路径点
+Edit waypoint | Editar waypoint | Modifier le waypoint | Edytuj waypoint | ウェイポイントを編集 | 웨이포인트 편집 | 编辑路径点
+Delete waypoint? | ¿Eliminar el waypoint? | Supprimer le waypoint~? | Usunąć waypoint? | ウェイポイントを削除しますか？ | 웨이포인트를 삭제할까요? | 删除路径点？
+ARGB / RGB hex | Color ARGB / RGB | Couleur ARGB / RGB | Kolor ARGB / RGB | 色 (ARGB / RGB) | 색 (ARGB / RGB) | 颜色 (ARGB / RGB)
+Appearance | Aspecto | Apparence | Wygląd | 見た目 | 모양 | 外观
+Use custom appearance | Usar aspecto propio | Personnaliser l'apparence | Użyj własnego wyglądu | 独自の見た目を使う | 별도 모양 사용 | 使用自定义外观
+Use default appearance | Usar aspecto general | Apparence par défaut | Użyj domyślnego wyglądu | 標準の見た目を使う | 기본 모양 사용 | 使用默认外观
+%s on | %s: sí | %s~: oui | %s: wł. | %s：オン | %s: 켜짐 | %s：开
+%s off | %s: no | %s~: non | %s: wył. | %s：オフ | %s: 꺼짐 | %s：关
+Beams | Haces de luz | Rayons | Promienie | 光の柱 | 광선 | 光柱
+Names | Nombres | Noms | Nazwy | 名前 | 이름 | 名称
+Distances | Distancias | Distances | Odległości | 距離 | 거리 | 距离
+Icons | Iconos | Icônes | Ikony | アイコン | 아이콘 | 图标
+Edit{small} | Editar | Éditer | Edytuj | 編集 | 편집 | 编辑
+Hide{small} | Ocultar | Cacher | Ukryj | 隠す | 숨김 | 隐藏
+Show{small} | Mostrar | Afficher | Pokaż | 表示 | 표시 | 显示
+Delete{small} | Borrar | Effacer | Usuń | 削除 | 삭제 | 删除
+Share{small} | Enviar | Partager | Wyślij | 共有 | 공유 | 分享
+
+# groups
+Groups | Grupos | Groupes | Grupy | グループ | 그룹 | 分组
+Waypoint groups | Grupos de waypoints | Groupes de waypoints | Grupy waypointów | ウェイポイントのグループ | 웨이포인트 그룹 | 路径点分组
+Waypoint group | Grupo de waypoints | Groupe de waypoints | Grupa waypointów | ウェイポイントのグループ | 웨이포인트 그룹 | 路径点分组
+New group | Grupo nuevo | Nouveau | Nowa grupa | 新規グループ | 새 그룹 | 新建分组
+Import | Importar | Importer | Importuj | 取り込む | 가져오기 | 导入
+No groups yet | Aún no hay grupos | Aucun groupe | Brak grup | グループはまだありません | 아직 그룹이 없습니다 | 还没有分组
+No group | Sin grupo | Aucun groupe | Bez grupy | グループなし | 그룹 없음 | 无分组
+Group unavailable | Grupo no disponible | Groupe indisponible | Grupa niedostępna | 使用できないグループ | 쓸 수 없는 그룹 | 分组不可用
+Create waypoint group | Crear grupo | Créer un groupe | Utwórz grupę | グループを作成 | 그룹 만들기 | 创建分组
+Edit waypoint group | Editar grupo | Modifier le groupe | Edytuj grupę | グループを編集 | 그룹 편집 | 编辑分组
+Delete waypoint group? | ¿Eliminar el grupo? | Supprimer le groupe~? | Usunąć grupę? | グループを削除しますか？ | 그룹을 삭제할까요? | 删除分组？
+Keep waypoints | Dejar waypoints | Garder les waypoints | Zachowaj waypointy | 地点は残す | 지점은 남기기 | 保留路径点
+Delete all | Eliminar todo | Tout supprimer | Usuń wszystko | すべて削除 | 모두 삭제 | 全部删除
+Delete group | Eliminar grupo | Supprimer le groupe | Usuń grupę | グループを削除 | 그룹 삭제 | 删除分组
+Import waypoint groups | Importar grupos de waypoints | Importer des groupes de waypoints | Importuj grupy waypointów | グループを取り込む | 웨이포인트 그룹 가져오기 | 导入路径点分组
+Share %s | Compartir %s | Partager %s | Udostępnij %s | %sを共有 | %s 공유 | 分享%s
+Save waypoint group | Guardar grupo de waypoints | Enregistrer le groupe de waypoints | Zapisz grupę waypointów | グループを保存 | 웨이포인트 그룹 저장 | 保存路径点分组
+Open waypoint group | Abrir grupo de waypoints | Ouvrir un groupe de waypoints | Otwórz grupę waypointów | グループを開く | 웨이포인트 그룹 열기 | 打开路径点分组
+Paste from clipboard | Pegar del portapapeles | Coller du presse-papiers | Wklej ze schowka | クリップボードから貼り付け | 클립보드에서 붙여넣기 | 从剪贴板粘贴
+Copy to clipboard | Copiar al portapapeles | Copier dans le presse-papiers | Kopiuj do schowka | クリップボードにコピー | 클립보드에 복사 | 复制到剪贴板
+Open file | Abrir archivo | Ouvrir un fichier | Otwórz plik | ファイルを開く | 파일 열기 | 打开文件
+Save file | Guardar archivo | Enregistrer un fichier | Zapisz plik | ファイルに保存 | 파일로 저장 | 保存文件
+Include waypoints: On | Incluir waypoints: sí | Inclure les waypoints~: oui | Dołącz waypointy: wł. | ウェイポイントを含める：オン | 웨이포인트 포함: 켜짐 | 包含路径点：开
+Include waypoints: Off | Incluir waypoints: no | Inclure les waypoints~: non | Dołącz waypointy: wył. | ウェイポイントを含める：オフ | 웨이포인트 포함: 꺼짐 | 包含路径点：关
+Copied group | Grupo copiado | Groupe copié | Skopiowano grupę | グループをコピーしました | 그룹을 복사했습니다 | 已复制分组
+Saved group | Grupo guardado | Groupe enregistré | Zapisano grupę | グループを保存しました | 그룹을 저장했습니다 | 已保存分组
+Imported waypoint data | Datos importados | Données importées | Zaimportowano dane | データを取り込みました | 데이터를 가져왔습니다 | 已导入数据
+No new groups or waypoints | No hay grupos ni waypoints nuevos | Aucun nouveau groupe ni waypoint | Brak nowych grup i waypointów | 新しいグループや地点はありません | 새 그룹이나 웨이포인트가 없습니다 | 没有新的分组或路径点
+Could not import waypoint groups | No se pudieron importar los grupos | Impossible d'importer les groupes | Nie udało się zaimportować grup | グループを取り込めませんでした | 그룹을 가져오지 못했습니다 | 无法导入分组
+Could not share waypoint group | No se pudo compartir el grupo | Impossible de partager le groupe | Nie udało się udostępnić grupy | グループを共有できませんでした | 그룹을 공유하지 못했습니다 | 无法分享分组
+
+# input errors
+Invalid values | Valores no válidos | Valeurs non valides | Nieprawidłowe wartości | 値が正しくありません | 잘못된 값입니다 | 数值无效
+Enter a name | Escribe un nombre | Saisissez un nom | Wpisz nazwę | 名前を入力してください | 이름을 입력하세요 | 请输入名称
+Use RRGGBB or AARRGGBB | Usa RRGGBB o AARRGGBB | Utilisez RRGGBB ou AARRGGBB | Użyj RRGGBB lub AARRGGBB | RRGGBBかAARRGGBBで入力してください | RRGGBB 또는 AARRGGBB로 입력하세요 | 请使用RRGGBB或AARRGGBB
+Waypoint group file is too large | El archivo es demasiado grande | Le fichier est trop volumineux | Plik jest za duży | ファイルが大きすぎます | 파일이 너무 큽니다 | 文件过大
+Enter a group name up to 64 characters | Escribe un nombre de hasta 64 caracteres | Saisissez un nom de 64 caractères maximum | Wpisz nazwę do 64 znaków | グループ名を64文字以内で入力してください | 그룹 이름을 64자 이내로 입력하세요 | 请输入不超过64个字符的分组名
+A group with that name already exists | Ya existe un grupo con ese nombre | Un groupe porte déjà ce nom | Grupa o tej nazwie już istnieje | 同じ名前のグループがあります | 같은 이름의 그룹이 있습니다 | 已存在同名分组
+The group is no longer available | El grupo ya no está disponible | Le groupe n'est plus disponible | Grupa nie jest już dostępna | このグループはもう使えません | 더 이상 쓸 수 없는 그룹입니다 | 该分组已不可用
+Invalid waypoint group data | Datos de grupo no válidos | Données de groupe non valides | Nieprawidłowe dane grupy | グループのデータが正しくありません | 잘못된 그룹 데이터입니다 | 分组数据无效
+
+# the command
+Usage: %s | Uso: %s | Utilisation~: %s | Użycie: %s | 使い方：%s | 사용법: %s | 用法：%s
+No local waypoints in this dimension. | No tienes waypoints en esta dimensión. | Aucun waypoint dans cette dimension. | Brak waypointów w tym wymiarze. | このディメンションにウェイポイントはありません。 | 이 차원에는 웨이포인트가 없습니다. | 此维度没有本地路径点。
+A waypoint name is required. | Falta el nombre del waypoint. | Il faut un nom de waypoint. | Podaj nazwę waypointu. | ウェイポイントの名前が必要です。 | 웨이포인트 이름이 필요합니다. | 需要路径点名称。
+Added waypoint %s | Waypoint añadido: %s | Waypoint ajouté~: %s | Dodano waypoint %s | ウェイポイント「%s」を追加しました | 웨이포인트 %s 추가됨 | 已添加路径点%s
+Removed %s | Eliminado: %s | Supprimé~: %s | Usunięto %s | %sを削除しました | %s 삭제됨 | 已删除%s
+Waypoint not found: %s | Waypoint no encontrado: %s | Waypoint introuvable~: %s | Nie znaleziono waypointu: %s | ウェイポイントが見つかりません：%s | 웨이포인트를 찾을 수 없습니다: %s | 找不到路径点：%s
+Shown: %s | Visible: %s | Affiché~: %s | Widoczny: %s | 表示：%s | 표시: %s | 显示：%s
+Hidden: %s | Oculto: %s | Masqué~: %s | Ukryty: %s | 非表示：%s | 숨김: %s | 隐藏：%s
+Unknown waypoint action: %s | Acción desconocida: %s | Action inconnue~: %s | Nieznana akcja: %s | 不明な操作：%s | 알 수 없는 동작: %s | 未知操作：%s
+Waypoint command failed: %s | El comando falló: %s | La commande a échoué~: %s | Polecenie nieudane: %s | コマンドに失敗しました：%s | 명령어 실패: %s | 命令执行失败：%s
+
+# server rules
+Macros are disabled | Las macros están desactivadas | Les macros sont désactivées | Makra są wyłączone | マクロは無効です | 매크로를 쓸 수 없습니다 | 宏已被禁用
+Only approved commands may be sent | Solo se permiten comandos aprobados | Seules les commandes approuvées sont permises | Dozwolone są tylko zatwierdzone polecenia | 許可されたコマンドだけ送信できます | 허용된 명령어만 보낼 수 있습니다 | 只能发送获准的命令
+This macro is restricted | Esta macro está restringida | Cette macro est restreinte | To makro jest zablokowane | このマクロは制限されています | 제한된 매크로입니다 | 该宏受到限制
+Could not apply Elevate's rules. | No se pudieron aplicar las reglas de Elevate. | Impossible d'appliquer les règles d'Elevate. | Nie udało się zastosować zasad Elevate. | Elevateのルールを適用できませんでした。 | Elevate의 규칙을 적용하지 못했습니다. | 无法应用Elevate的规则。
+Marker | Marcador | Repère | Znacznik | マーカー | 마커 | 标记
+No waypoint named %s | No hay ningún waypoint llamado %s | Aucun waypoint nommé %s | Nie ma waypointu o nazwie %s | %sというウェイポイントはありません | %s 웨이포인트가 없습니다 | 没有名为%s的路径点

@@ -1,0 +1,30 @@
+Sapphire Vulkan renderer
+Copyright (C) 2026 Ren Karuizawa
+Modifications copyright (C) 2026 luka
+Modifications copyright (C) 2026 the Sapphire contributors
+
+This is a modified version of Astatine by Ren Karuizawa (https://github.com/yeahhren/astatine), based on luka's fork of
+it (https://github.com/lukalul/luka-vulkan) and changed for Sapphire since December 2026. It is neither the official
+Astatine nor the official luka.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public
+License as published by the Free Software Foundation, version 3 of the License. The full text is in AGPL-3.0.md.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+Third-party code
+
+- Iris (https://github.com/IrisShaders/Iris), ported to Vulkan by Ren Karuizawa: net.irisshaders, kroppeb.stareval and
+  the Iris assets. GNU Lesser General Public License v3.0, see LGPL-3.0.txt and GPL-3.0.txt.
+- Ithaka Digraph by Odysseus Software GmbH: de.odysseus.ithaka. Apache License 2.0, see Apache-2.0.txt.
+- glsl-transformer (https://github.com/IrisShaders/glsl-transformer), bundled. GNU Affero General Public License v3.0.
+- ANTLR 4 runtime (https://github.com/antlr/antlr4), bundled, copyright (c) 2012-2022 The ANTLR Project. BSD 3-Clause
+  License, see BSD-3-Clause.txt.
+- JCPP (https://github.com/shevek/jcpp), bundled, copyright (c) Anarres. Apache License 2.0.
+- JOML (https://github.com/JOML-CI/JOML), bundled, copyright (c) 2015-2024 JOML. MIT License, see MIT.txt.
+- glslang (https://github.com/KhronosGroup/glslang), linked into the native library, copyright (c) The Khronos Group Inc.
+  and contributors. Several licences depending on the file, see the glslang folder.
+- Vulkan headers (https://github.com/KhronosGroup/Vulkan-Headers), copyright (c) The Khronos Group Inc. Apache License
+  2.0 or MIT License.

@@ -1,0 +1,37 @@
+{
+  "required": false,
+  "package": "dev.replay.mixin.record",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.7.11",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "client": [
+    "ActionBarMixin",
+    "BookReader",
+    "CameraMixin",
+    "ChannelReader",
+    "ChatMixin",
+    "CloseMixin",
+    "ColumnsReader",
+    "CompressionMixin",
+    "ContainerReader",
+    "CreativeReader",
+    "ControllerMixin",
+    "GameMixin",
+    "HitParticleMixin",
+    "KeyMixin",
+    "LoginMixin",
+    "OwnPlayerMixin",
+    "PacketMixin",
+    "SignReader",
+    "SoundMixin",
+    "SpawnReader",
+    "TabOverlayReader",
+    "WorldMixin",
+    "WorldReader"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

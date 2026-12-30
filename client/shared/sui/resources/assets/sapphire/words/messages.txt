@@ -1,0 +1,97 @@
+# Chat messages and notices
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+BetterHurtCam enabled | BetterHurtCam activado | BetterHurtCam activé | BetterHurtCam włączony | BetterHurtCam：オン | BetterHurtCam 켜짐 | BetterHurtCam已开启
+BetterHurtCam disabled | BetterHurtCam desactivado | BetterHurtCam désactivé | BetterHurtCam wyłączony | BetterHurtCam：オフ | BetterHurtCam 꺼짐 | BetterHurtCam已关闭
+This server does not allow that macro | Este servidor no permite esa macro | Ce serveur n'autorise pas cette macro | Ten serwer nie pozwala na to makro | このサーバーではそのマクロを使えません | 이 서버에서는 그 매크로를 쓸 수 없습니다 | 此服务器不允许使用该宏
+Chat macro blocked by cooldown | Macro bloqueada por el cooldown | Macro bloquée par le cooldown | Makro zablokowane przez cooldown | クールダウン中のためマクロを送れません | 쿨타임 때문에 매크로가 막혔습니다 | 宏正在冷却，未发送
+This server has switched Freelook off until you reconnect. | Este servidor desactivó Freelook hasta que te vuelvas a conectar. | Ce serveur a désactivé Freelook jusqu'à votre reconnexion. | Ten serwer wyłączył Freelook, dopóki nie połączysz się ponownie. | このサーバーでは再接続するまでフリールックが使えません。 | 이 서버에서는 다시 접속할 때까지 프리룩을 쓸 수 없습니다. | 此服务器已关闭自由视角，重新连接后恢复。
+Enchant glint: hidden | Brillo de encantamiento: oculto | Scintillement~: masqué | Poświata zaklęć: ukryta | エンチャントの光沢：非表示 | 마법 부여 반짝임: 숨김 | 附魔光效：隐藏
+Enchant glint: shown | Brillo de encantamiento: visible | Scintillement~: affiché | Poświata zaklęć: widoczna | エンチャントの光沢：表示 | 마법 부여 반짝임: 표시 | 附魔光效：显示
+Copied chat message | Mensaje copiado | Message copié | Skopiowano wiadomość | メッセージをコピーしました | 채팅 메시지를 복사했습니다 | 已复制聊天消息
+Reconnecting in %ds (%d/%d) | Reconexión en %d s (%d/%d) | Reconnexion dans %d s (%d/%d) | Ponowne łączenie za %d s (%d/%d) | %d秒後に再接続 (%d/%d) | %d초 후 재접속 (%d/%d) | %d秒后重新连接 (%d/%d)
+Esc cancels | Esc cancela | Échap annule | Esc anuluje | Escでキャンセル | Esc 취소 | Esc取消
+Gave up reconnecting | No se pudo reconectar | Reconnexion abandonnée | Nie udało się połączyć ponownie | 再接続をあきらめました | 재접속을 포기했습니다 | 已放弃重新连接
+
+# staff mode
+on | activado | activé | włączone | オン | 켜짐 | 开
+off | desactivado | désactivé | wyłączone | オフ | 꺼짐 | 关
+Staff nametags | Nombres de staff | Pseudos du staff | Nazwy dla administracji | スタッフ用ネームタグ | 스태프 이름표 | 管理员名字标签
+Staff nametags (server) | Nombres de staff (servidor) | Pseudos du staff (serveur) | Nazwy dla administracji (serwer) | スタッフ用ネームタグ（サーバー） | 스태프 이름표 (서버) | 管理员名字标签（服务器）
+Nametags (server) | Nombres (servidor) | Pseudos (serveur) | Nazwy graczy (serwer) | ネームタグ（サーバー） | 이름표 (서버) | 名字标签（服务器）
+(the server has not granted it, so nothing shows yet) | (el servidor no lo ha autorizado, aún no se ve nada) | (le serveur ne l'a pas autorisé, rien ne s'affiche encore) | (serwer na to nie zezwolił, więc nic nie widać) | （サーバーの許可がないため、まだ表示されません） | (서버가 허용하지 않아 아직 보이지 않습니다) | （服务器尚未授权，因此暂不显示）
+Staff nametags: the sticky-nametag switch is missing from this card, so nothing changed | Nombres de staff: falta el interruptor en esta tarjeta, no cambió nada | Pseudos du staff~: l'interrupteur manque sur cette carte, rien n'a changé | Nazwy dla administracji: na tej karcie brakuje przełącznika, nic nie zmieniono | スタッフ用ネームタグ：このカードに切り替えがないため、変更されませんでした | 스태프 이름표: 이 카드에 스위치가 없어 바뀐 것이 없습니다 | 管理员名字标签：此卡片缺少开关，未作更改
+
+# crosshair import
+Copied %d crosshair drawing. / Copied %d crosshair drawings. | Se copió %d dibujo de mira. / Se copiaron %d dibujos de mira. | %d dessin de viseur copié. / %d dessins de viseur copiés. | Skopiowano %d rysunek celownika. / Skopiowano %d rysunki celownika. / Skopiowano %d rysunków celownika. | クロスヘアの画像を%d個コピーしました。 | 십자선 그림 %d개를 복사했습니다. | 已复制%d个准星图案。
+Set a profile's shape to "Imported art" to use it. | Para usarlo, elige "Dibujo importado" como forma. | Pour l'utiliser, choisissez "Dessin importé" comme forme. | Aby go użyć, ustaw kształt "Importowany rysunek". | 使うには、形を「取り込んだ画像」にしてください。 | 쓰려면 모양을 "가져온 그림"으로 정하세요. | 将形状设为“导入的图案”即可使用。
+All matching art slots already have drawings. | Todos los espacios ya tienen dibujos. | Tous les emplacements ont déjà un dessin. | Wszystkie miejsca mają już rysunki. | 対応する枠にはすべて画像があります。 | 맞는 칸에 이미 모두 그림이 있습니다. | 所有对应位置都已有图案。
+
+# screenshots
+Screenshot taken | Captura guardada | Capture enregistrée | Zapisano zrzut ekranu | スクリーンショットを保存しました | 스크린샷을 저장했습니다 | 截图已保存
+View{chat} | Ver | Voir | Pokaż | 表示 | 보기 | 查看
+Browse{chat} | Carpeta | Dossier | Folder | フォルダー | 폴더 | 文件夹
+Clipboard{chat} | Copiar | Copier | Kopiuj | コピー | 복사 | 复制
+Share{chat} | Compartir | Partager | Udostępnij | 共有 | 공유 | 分享
+Remove{chat} | Eliminar | Supprimer | Usuń | 削除 | 삭제 | 删除
+Confirm{chat} | Confirmar | Confirmer | Potwierdź | 確認 | 확인 | 确认
+Open this picture | Abrir esta imagen | Ouvrir cette image | Otwórz ten obraz | この画像を開く | 이 이미지 열기 | 打开此图片
+Open %s | Abrir %s | Ouvrir %s | Otwórz %s | %sを開く | %s 열기 | 打开%s
+Put this picture on the clipboard | Copiar la imagen al portapapeles | Copier l'image dans le presse-papiers | Skopiuj obraz do schowka | 画像をクリップボードにコピー | 이미지를 클립보드에 복사 | 将图片复制到剪贴板
+Upload to Sapphire (anyone with the link can see it) and copy the link | Subir a Sapphire (cualquiera con el enlace puede verla) y copiar el enlace | Envoyer sur Sapphire (visible par toute personne ayant le lien) et copier le lien | Wyślij do Sapphire (zobaczy go każdy z linkiem) i skopiuj link | Sapphireにアップロードしてリンクをコピー（リンクを知っている人は誰でも見られます） | Sapphire에 올리고 링크 복사 (링크가 있으면 누구나 볼 수 있음) | 上传到Sapphire（任何有链接的人都能看到）并复制链接
+Delete this picture from disk | Eliminar la imagen del disco | Supprimer l'image du disque | Usuń obraz z dysku | 画像をディスクから削除 | 디스크에서 이미지 삭제 | 从磁盘删除此图片
+That screenshot is no longer tracked in this session. | Esa captura ya no está disponible en esta sesión. | Cette capture n'est plus suivie dans cette session. | Ten zrzut nie jest już dostępny w tej sesji. | そのスクリーンショットはもう操作できません。 | 이번 세션에서 더 이상 쓸 수 없는 스크린샷입니다. | 本次会话中已无法操作该截图。
+Unknown screenshot action. | Acción de captura desconocida. | Action de capture inconnue. | Nieznana akcja zrzutu. | 不明な操作です。 | 알 수 없는 스크린샷 작업입니다. | 未知的截图操作。
+Screenshot not found: %s | No se encontró la captura: %s | Capture introuvable~: %s | Nie znaleziono zrzutu: %s | スクリーンショットが見つかりません：%s | 스크린샷을 찾을 수 없습니다: %s | 找不到截图：%s
+Could not open %s: %s | No se pudo abrir %s: %s | Impossible d'ouvrir %s~: %s | Nie udało się otworzyć %s: %s | %sを開けませんでした：%s | %s 파일을 열지 못했습니다: %s | 无法打开%s：%s
+Could not open the screenshots folder: %s | No se pudo abrir la carpeta de capturas: %s | Impossible d'ouvrir le dossier des captures~: %s | Nie udało się otworzyć folderu zrzutów: %s | スクリーンショットのフォルダーを開けませんでした：%s | 스크린샷 폴더를 열지 못했습니다: %s | 无法打开截图文件夹：%s
+Copied %s to the clipboard. | %s se copió al portapapeles. | %s copié dans le presse-papiers. | Skopiowano %s do schowka. | %sをクリップボードにコピーしました。 | %s 파일을 클립보드에 복사했습니다. | 已将%s复制到剪贴板。
+Could not copy the picture: %s | No se pudo copiar la imagen: %s | Impossible de copier l'image~: %s | Nie udało się skopiować obrazu: %s | 画像をコピーできませんでした：%s | 이미지를 복사하지 못했습니다: %s | 无法复制图片：%s
+Could not copy the screenshot: %s | No se pudo copiar la captura: %s | Impossible de copier la capture~: %s | Nie udało się skopiować zrzutu: %s | スクリーンショットをコピーできませんでした：%s | 스크린샷을 복사하지 못했습니다: %s | 无法复制截图：%s
+Could not save the screenshot %s: %s | No se pudo guardar la captura %s: %s | Impossible d'enregistrer la capture %s~: %s | Nie udało się zapisać zrzutu %s: %s | スクリーンショット%sを保存できませんでした：%s | 스크린샷 %s 저장 실패: %s | 无法保存截图%s：%s
+Uploading %s to Sapphire... | Subiendo %s a Sapphire... | Envoi de %s vers Sapphire... | Wysyłam %s do Sapphire... | %sをSapphireにアップロード中... | %s 파일을 Sapphire에 올리는 중... | 正在将%s上传到Sapphire...
+Upload failed: %s | Error al subir: %s | Échec de l'envoi~: %s | Wysyłanie nieudane: %s | アップロードできませんでした：%s | 업로드하지 못했습니다: %s | 上传失败：%s
+Uploaded: | Subida: | Envoyée~: | Wysłano: | アップロード完了： | 업로드됨: | 已上传：
+(link copied) | (enlace copiado) | (lien copié) | (skopiowano link) | （リンクをコピーしました） | (링크 복사됨) | （链接已复制）
+Delete %s from disk? | ¿Eliminar %s del disco? | Supprimer %s du disque~? | Usunąć %s z dysku? | %sをディスクから削除しますか？ | %s 파일을 디스크에서 삭제할까요? | 从磁盘删除%s？
+Click within 10 seconds to delete it | Haz clic antes de 10 segundos para eliminarla | Cliquez dans les 10 secondes pour la supprimer | Kliknij w ciągu 10 sekund, aby usunąć | 削除するには10秒以内にクリックしてください | 삭제하려면 10초 안에 클릭하세요 | 10秒内点击即可删除
+%s was already gone. | %s ya no existía. | %s n'existait déjà plus. | Pliku %s już nie było. | %sはすでにありませんでした。 | %s 파일은 이미 없습니다. | %s已不存在。
+Deleted %s. | %s eliminada. | %s supprimée. | Usunięto %s. | %sを削除しました。 | %s 파일을 삭제했습니다. | 已删除%s。
+Could not delete %s. | No se pudo eliminar %s. | Impossible de supprimer %s. | Nie udało się usunąć %s. | %sを削除できませんでした。 | %s 파일을 삭제하지 못했습니다. | 无法删除%s。
+
+# FPS profiler and logs
+PROFILING %ds - press the key again to save | ANALIZANDO %d s - presiona la tecla otra vez para guardar | ANALYSE %d s - appuyez encore pour enregistrer | POMIAR %d s - naciśnij klawisz ponownie, aby zapisać | 計測中 %d秒 - もう一度キーを押すと保存 | 분석 중 %d초 - 키를 다시 누르면 저장 | 分析中 %d秒 - 再按一次按键保存
+Profiler ON - play normally, press the key again to stop and save the report. | Analizador activado: juega normalmente y presiona la tecla otra vez para guardar el informe. | Analyseur activé~: jouez normalement, puis appuyez encore sur la touche pour enregistrer le rapport. | Profiler włączony: graj normalnie i naciśnij klawisz ponownie, aby zapisać raport. | 計測を開始しました。普通にプレイし、もう一度キーを押すと停止してレポートを保存します。 | 분석을 시작했습니다. 평소처럼 플레이하고 키를 다시 누르면 보고서를 저장합니다. | 分析器已开启：正常游戏，再按一次按键即可停止并保存报告。
+Profiler saved: config/%s | Informe guardado: config/%s | Rapport enregistré~: config/%s | Zapisano raport: config/%s | レポートを保存しました：config/%s | 보고서 저장됨: config/%s | 报告已保存：config/%s
+Profiler could not write the report: %s | No se pudo guardar el informe: %s | Impossible d'écrire le rapport~: %s | Nie udało się zapisać raportu: %s | レポートを保存できませんでした：%s | 보고서를 저장하지 못했습니다: %s | 无法写入报告：%s
+the logs are too large to send (%d MB) | los registros son demasiado grandes para enviarlos (%d MB) | les journaux sont trop volumineux (%d Mo) | logi są za duże do wysłania (%d MB) | ログが大きすぎて送信できません（%d MB） | 로그가 너무 커서 보낼 수 없습니다 (%d MB) | 日志过大，无法发送（%d MB）
+the service answered %d | el servicio respondió %d | le service a répondu %d | usługa odpowiedziała %d | サービスの応答：%d | 서비스 응답: %d | 服务返回%d
+the service gave no report id | el servicio no dio un id de informe | le service n'a pas donné d'identifiant | usługa nie podała numeru raportu | レポートIDが返されませんでした | 서비스에서 보고서 번호를 주지 않았습니다 | 服务未返回报告编号
+
+# server rules and warnings
+Leave the current match? | ¿Salir de la partida? | Quitter la partie en cours~? | Opuścić bieżący mecz? | 今の試合から抜けますか？ | 진행 중인 경기에서 나갈까요? | 要离开当前对局吗？
+This server asks you to confirm before leaving. | Este servidor pide confirmar antes de salir. | Ce serveur demande une confirmation avant de quitter. | Ten serwer prosi o potwierdzenie przed wyjściem. | このサーバーでは、抜ける前に確認が必要です。 | 이 서버는 나가기 전에 확인을 요청합니다. | 此服务器要求离开前确认。
+The server's required settings could not be applied. Reconnect to try again. | No se pudieron aplicar los ajustes que pide el servidor. Vuelve a conectarte para reintentar. | Impossible d'appliquer les réglages exigés par le serveur. Reconnectez-vous pour réessayer. | Nie udało się zastosować ustawień wymaganych przez serwer. Połącz się ponownie, by spróbować jeszcze raz. | サーバーが求める設定を適用できませんでした。接続し直してください。 | 서버가 요구하는 설정을 적용하지 못했습니다. 다시 접속해 보세요. | 无法应用服务器要求的设置。请重新连接再试。
+The server requires shaders to be disabled. Turn shaders off and reconnect. | El servidor no permite shaders. Desactívalos y vuelve a conectarte. | Le serveur interdit les shaders. Désactivez-les et reconnectez-vous. | Serwer nie pozwala na shadery. Wyłącz je i połącz się ponownie. | このサーバーではシェーダーを使えません。オフにして接続し直してください。 | 서버에서 셰이더를 쓸 수 없습니다. 셰이더를 끄고 다시 접속하세요. | 服务器要求关闭光影。请关闭光影后重新连接。
+Staff mode detected - the Staff card is now in the mods menu (server tags are shown while it lasts). | Modo staff detectado: la tarjeta Staff está en el menú de mods (mientras dure se ven las etiquetas del servidor). | Mode staff détecté~: la carte Staff est dans le menu des mods (les étiquettes du serveur s'affichent pendant ce temps). | Wykryto tryb administracji: karta Staff jest teraz w menu modów (w tym czasie widać tagi serwera). | スタッフモードを検出しました。Modメニューにスタッフのカードが出ます（その間はサーバーのタグを表示）。 | 스태프 모드가 감지되었습니다. 이제 모드 메뉴에 스태프 카드가 있습니다 (그동안 서버 태그 표시). | 检测到管理员模式：模组菜单中已出现管理员卡片（期间显示服务器标签）。
+Staff mode ended - normal name tags are back. | Modo staff terminado: vuelven los nombres normales. | Mode staff terminé~: les pseudos normaux sont de retour. | Koniec trybu administracji: wróciły zwykłe nazwy. | スタッフモードが終わり、通常のネームタグに戻りました。 | 스태프 모드가 끝나 일반 이름표로 돌아왔습니다. | 管理员模式已结束，恢复普通名字标签。
+opens the configuration screen | abre la pantalla de configuración | ouvre l'écran de configuration | otwiera ekran ustawień | 設定画面を開きます | 설정 화면을 엽니다 | 打开设置界面
+Motion blur: §aon | Desenfoque de movimiento: §aactivado | Flou de mouvement~: §aactivé | Rozmycie ruchu: §awłączone | モーションブラー：§aオン | 모션 블러: §a켜짐 | 动态模糊：§a开
+Motion blur: §coff | Desenfoque de movimiento: §cdesactivado | Flou de mouvement~: §cdésactivé | Rozmycie ruchu: §cwyłączone | モーションブラー：§cオフ | 모션 블러: §c꺼짐 | 动态模糊：§c关
+
+# Discord status
+Watching a replay | Viendo una repetición | Regarde un replay | Ogląda powtórkę | リプレイを視聴中 | 리플레이 보는 중 | 正在看回放
+In the menus | En los menús | Dans les menus | W menu | メニュー画面 | 메뉴 화면 | 在菜单中
+Playing singleplayer | Un jugador | En solo | Gra solo | シングルプレイ中 | 싱글플레이 중 | 单人游戏中
+Playing multiplayer | Multijugador | En multijoueur | Gra na serwerze | マルチプレイ中 | 멀티플레이 중 | 多人游戏中
+Playing on %s | Jugando en %s | Joue sur %s | Gra na %s | %sでプレイ中 | %s에서 플레이 중 | 正在%s游玩
+Website | Sitio web | Site web | Strona | サイト | 웹사이트 | 官网
+
+# rest of the crosshair import
+Put a CROSSHAIR.json with drawings in the game’s config folder. | Pon un CROSSHAIR.json con dibujos en la carpeta config del juego. | Placez un CROSSHAIR.json avec des dessins dans le dossier config du jeu. | Umieść CROSSHAIR.json z rysunkami w folderze config gry. | 画像入りのCROSSHAIR.jsonをゲームのconfigフォルダーに入れてください。 | 그림이 든 CROSSHAIR.json을 게임의 config 폴더에 넣으세요. | 请将含图案的CROSSHAIR.json放入游戏的config文件夹。
+No drawn crosshairs were found in the config folders or the game folder. | No se encontraron miras dibujadas en las carpetas config ni en la del juego. | Aucun viseur dessiné dans les dossiers config ni dans celui du jeu. | Nie znaleziono rysowanych celowników w folderach config ani w folderze gry. | configフォルダーにもゲームのフォルダーにも、描いたクロスヘアが見つかりません。 | config 폴더나 게임 폴더에서 그린 십자선을 찾지 못했습니다. | 在config文件夹和游戏文件夹中均未找到绘制的准星。
+
+# screenshot errors
+the picture is larger than 8 MB | la imagen pesa más de 8 MB | l'image dépasse 8 Mo | obraz ma ponad 8 MB | 画像が8 MBを超えています | 이미지가 8 MB보다 큽니다 | 图片超过8 MB
+PowerShell could not copy the picture | PowerShell no pudo copiar la imagen | PowerShell n'a pas pu copier l'image | PowerShell nie skopiował obrazu | PowerShellで画像をコピーできませんでした | PowerShell이 이미지를 복사하지 못했습니다 | PowerShell无法复制图片
+PowerShell did not finish | PowerShell no terminó | PowerShell n'a pas terminé | PowerShell nie zakończył pracy | PowerShellが終了しませんでした | PowerShell이 끝나지 않았습니다 | PowerShell未完成

@@ -1,0 +1,37 @@
+{
+  "appId": "Sapphire.Launcher",
+  "productName": "Sapphire",
+  "extraMetadata": {
+    "name": "Sapphire"
+  },
+  "electronVersion": "45.2.1",
+  "npmRebuild": false,
+  "directories": {
+    "output": "installer"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "assets/sapphire.ico",
+    "executableName": "Sapphire"
+  },
+  "nsis": {
+    "oneClick": true,
+    "include": "installer.nsh",
+    "perMachine": false,
+    "runAfterFinish": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Sapphire",
+    "uninstallDisplayName": "Sapphire",
+    "artifactName": "sapphire-setup.exe",
+    "installerIcon": "assets/sapphire.ico",
+    "uninstallerIcon": "assets/sapphire.ico",
+    "deleteAppDataOnUninstall": false,
+    "differentialPackage": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "envoy",
+  "version": "${version}",
+  "name": "Envoy",
+  "description": "Server feature integration for Minecraft 1.8.9.",
+  "authors": [
+    "luka contributors",
+    "Sapphire"
+  ],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.envoy.Envoy"
+    ]
+  },
+  "mixins": [
+    "envoy.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.8.9"
+  },
+  "icon": "assets/envoy/icon.png"
+}

@@ -1,0 +1,11 @@
+**/gradle/wrapper/gradle-wrapper.jar
+/.gradle/
+/.tmp/
+/caches/
+/daemon/
+/kotlin-profile/
+/native/
+/notifications/
+logs/
+__pycache__/
+/out/

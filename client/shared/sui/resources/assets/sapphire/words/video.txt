@@ -1,0 +1,265 @@
+# Video settings and shaders. Buttons are 150 wide
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+Video Settings | Ajustes de vídeo | Options graphiques | Ustawienia graficzne | ビデオ設定 | 비디오 설정 | 视频设置
+Quality | Calidad | Qualité | Jakość | 品質 | 품질 | 画质
+Quality... | Calidad... | Qualité... | Jakość... | 品質... | 품질... | 画质...
+Quality Settings | Ajustes de calidad | Réglages de qualité | Ustawienia jakości | 品質の設定 | 품질 설정 | 画质设置
+Details | Detalles | Détails | Szczegóły | 詳細 | 세부 | 细节
+Details... | Detalles... | Détails... | Szczegóły... | 詳細... | 세부... | 细节...
+Detail Settings | Ajustes de detalles | Réglages des détails | Ustawienia szczegółów | 詳細の設定 | 세부 설정 | 细节设置
+Performance... | Rendimiento... | Performances... | Wydajność... | パフォーマンス... | 성능... | 性能...
+Performance Settings | Ajustes de rendimiento | Réglages de performances | Ustawienia wydajności | パフォーマンスの設定 | 성능 설정 | 性能设置
+Animations... | Animaciones... | Animations... | Animacje... | アニメーション... | 애니메이션... | 动画...
+Animation Settings | Ajustes de animaciones | Réglages des animations | Ustawienia animacji | アニメーションの設定 | 애니메이션 설정 | 动画设置
+Other... | Otros... | Autres... | Inne... | その他... | 기타... | 其他...
+Other Settings | Otros ajustes | Autres réglages | Inne ustawienia | その他の設定 | 기타 설정 | 其他设置
+Shaders... | Shaders... | Shaders... | Shadery... | シェーダー... | 셰이더... | 光影...
+All ON | Activar todo | Tout activer | Włącz wszystko | すべてオン | 모두 켜기 | 全部开启
+All OFF | Desactivar todo | Tout désactiver | Wyłącz wszystko | すべてオフ | 모두 끄기 | 全部关闭
+All on | Activar todo | Tout activer | Włącz wszystko | すべてオン | 모두 켜기 | 全部开启
+All off | Desactivar todo | Tout désactiver | Wyłącz wszystko | すべてオフ | 모두 끄기 | 全部关闭
+ON | SÍ | Oui | Wł. | オン | 켜짐 | 开
+OFF | NO | Non | Wył. | オフ | 꺼짐 | 关
+Done | Hecho | Terminé | Gotowe | 完了 | 완료 | 完成
+Reset video settings... | Restablecer gráficos... | Réinitialiser les graphismes... | Resetuj ustawienia grafiki... | ビデオ設定をリセット... | 비디오 설정 초기화... | 重置视频设置...
+Reset video settings? | ¿Restablecer los gráficos? | Réinitialiser les graphismes~? | Zresetować ustawienia grafiki? | ビデオ設定をリセットしますか？ | 비디오 설정을 초기화할까요? | 重置视频设置？
+Graphics, particles, render distance and frame rate go back to the optimal settings. | Los gráficos, las partículas, la distancia y los FPS vuelven a los valores óptimos. | Graphismes, particules, distance et FPS reviennent aux réglages optimaux. | Grafika, cząstki, zasięg i limit FPS wrócą do optymalnych wartości. | グラフィックス、パーティクル、描画距離、FPSが最適な設定に戻ります。 | 그래픽, 입자, 렌더 거리, 프레임이 최적 설정으로 돌아갑니다. | 图像品质、粒子、渲染距离和帧率将恢复为最佳设置。
+Unlimited | Sin límite | Illimité | Bez limitu | 無制限 | 무제한 | 无限制
+Vanilla | Vanilla | Vanilla | Vanilla | バニラ | 바닐라 | 原版
+Every frame | Cada fotograma | Chaque image | Co klatkę | 毎フレーム | 매 프레임 | 每帧
+%d chunk / %d chunks | %d chunk / %d chunks | %d chunk / %d chunks | %d chunk / %d chunki / %d chunków | %dチャンク | %d 청크 | %d区块
+%d block / %d blocks | %d bloque / %d bloques | %d bloc / %d blocs | %d blok / %d bloki / %d bloków | %dブロック | %d 블록 | %d格
+
+# names on the buttons
+Unfocused FPS limit | Reducir FPS en 2.º plano | FPS réduits en fond | Limit FPS w tle | 非アクティブ時のFPS制限 | 백그라운드 FPS 제한 | 后台限制FPS
+Break particles | Partículas de rotura | Particules de casse | Cząstki niszczenia | 破壊のパーティクル | 파괴 입자 | 破坏粒子
+Liquid fog | Niebla en líquidos | Brume des liquides | Mgła w cieczach | 液体中の霧 | 액체 속 안개 | 液体中的雾
+Advanced tooltips | Datos avanzados | Infobulles avancées | Dokładne podpowiedzi | 高度な情報表示 | 고급 툴팁 | 高级提示框
+Anisotropic filtering | Filtrado anisotrópico | Filtrage anisotrope | Filtr. anizotropowe | 異方性フィルタリング | 비등방성 필터링 | 各向异性过滤
+Better grass | Césped mejorado | Herbe améliorée | Lepsza trawa | 草ブロックを改善 | 향상된 잔디 | 更好的草方块
+Block alternatives | Bloques alternos | Blocs alternatifs | Alternatywne bloki | 代替ブロック | 대체 블록 | 替选方块
+Brightness | Brillo | Luminosité | Jasność | 明るさ | 밝기 | 亮度
+Clear glass | Vidrio transparente | Verre transparent | Przezroczyste szkło | 透明なガラス | 투명한 유리 | 透明玻璃
+Cloud height | Altura de nubes | Hauteur des nuages | Wysokość chmur | 雲の高さ | 구름 높이 | 云层高度
+Clouds | Nubes | Nuages | Chmury | 雲 | 구름 | 云
+Connected textures | Texturas conectadas | Textures connectées | Połączone tekstury | テクスチャの連結 | 연결된 텍스처 | 连接纹理
+Custom colours | Colores del paquete | Couleurs du pack | Kolory z paczki | パックの色 | 팩 색상 | 自定义颜色
+Custom items | Objetos del paquete | Objets du pack | Przedmioty z paczki | パックのアイテム | 팩 아이템 | 自定义物品
+Custom sky | Cielo del paquete | Ciel du pack | Niebo z paczki | パックの空 | 팩 하늘 | 自定义天空
+Distance fog | Niebla lejana | Brume au loin | Mgła w oddali | 遠くの霧 | 원거리 안개 | 远处的雾
+Dynamic FOV | FOV dinámico | Champ de vision dyn. | Dynamiczne pole widz. | 視野の自動変化 | 동적 시야 | 动态视野
+Fire animation | Animación de fuego | Animation du feu | Animacja ognia | 炎のアニメーション | 불 애니메이션 | 火焰动画
+Lava animation | Animación de lava | Animation de la lave | Animacja lawy | 溶岩のアニメーション | 용암 애니메이션 | 熔岩动画
+Portal animation | Animación de portal | Animation des portails | Animacja portalu | ポータルのアニメ | 포털 애니메이션 | 传送门动画
+Water animation | Animación de agua | Animation de l'eau | Animacja wody | 水のアニメーション | 물 애니메이션 | 水流动画
+Fog start | Inicio de niebla | Début de la brume | Początek mgły | 霧の始まり | 안개 시작 | 雾起点
+Fog end | Fin de niebla | Fin de la brume | Koniec mgły | 霧の終わり | 안개 끝 | 雾终点
+Fullscreen | Pantalla completa | Plein écran | Pełny ekran | フルスクリーン | 전체 화면 | 全屏
+FXAA | FXAA | FXAA | FXAA | FXAA | FXAA | FXAA
+GUI scale | Interfaz | Taille interface | Skala interfejsu | GUIの大きさ | GUI 비율 | 界面尺寸
+Graphics | Gráficos | Graphismes | Grafika | グラフィックス | 그래픽 | 图像品质
+HD fonts | Fuentes HD | Polices HD | Czcionki HD | HDフォント | HD 글꼴 | 高清字体
+HUD scale | Escala del HUD | Taille du HUD | Skala HUD | HUDの大きさ | HUD 비율 | HUD大小
+Held item names | Nombre del objeto | Nom de l'objet tenu | Nazwa przedmiotu | 持ち物の名前 | 손에 든 아이템 이름 | 手持物品名称
+Leaves | Hojas | Feuilles | Liście | 葉 | 나뭇잎 | 树叶
+Max FPS | FPS máximos | FPS max | Limit FPS | 最大FPS | 최대 FPS | 最大帧率
+Mipmap levels | Niveles de mipmap | Niveaux de mipmap | Poziomy mipmap | ミップマップレベル | 밉맵 레벨 | Mipmap级别
+Rain / snow | Lluvia / nieve | Pluie / neige | Deszcz / śnieg | 雨・雪 | 비/눈 | 雨/雪
+Random mobs | Mobs variados | Mobs variés | Różne wyglądy mobów | Mobの見た目を変える | 다양한 몹 모습 | 随机生物外观
+Render distance | Renderizado | Dist. d'affichage | Zasięg render. | 描画距離 | 렌더 거리 | 渲染距离
+Resolution | Resolución | Résolution | Rozdzielczość | 解像度 | 해상도 | 分辨率
+Sky / clouds drift | Avance del cielo | Défilement du ciel | Ruch nieba i chmur | 空と雲の動き | 하늘과 구름 움직임 | 天空和云移动
+Sky sharpness (%) | Nitidez del cielo (%) | Netteté du ciel (%) | Ostrość nieba (%) | 空の鮮明さ（%） | 하늘 선명도 (%) | 天空清晰度（%）
+Smooth lighting | Iluminación suave | Éclairage adouci | Gładkie oświetlenie | スムースライティング | 부드러운 조명 효과 | 平滑光照
+Stars | Estrellas | Étoiles | Gwiazdy | 星 | 별 | 星星
+Sun and moon | Sol y luna | Soleil et lune | Słońce i księżyc | 太陽と月 | 해와 달 | 太阳和月亮
+VSync | VSync | Synchro verticale | Synchronizacja pion. | 垂直同期 | 수직 동기화 | 垂直同步
+View bobbing | Balanceo | Mouvement de tête | Animacja chodzenia | 画面の揺れ | 화면 흔들림 | 视角摇晃
+Vignette | Viñeta | Vignettage | Winieta | 画面端の影 | 화면 가장자리 음영 | 暗角
+
+# particles
+Particle types | Tipos de partículas | Types de particules | Rodzaje cząstek | パーティクルの種類 | 입자 종류 | 粒子类型
+Angry villager | Aldeano enfadado | Villageois en colère | Zły osadnik | 怒った村人 | 화난 주민 | 愤怒的村民
+Happy villager | Aldeano feliz | Villageois content | Zadowolony osadnik | 喜ぶ村人 | 행복한 주민 | 高兴的村民
+Barrier | Barrera | Barrière | Bariera | バリア | 방벽 | 屏障
+Block Crack | Rotura de bloque | Casse de bloc | Niszczenie bloku | ブロックの破壊 | 블록 파괴 | 方块破碎
+Block crack | Rotura de bloque | Casse de bloc | Niszczenie bloku | ブロックの破壊 | 블록 파괴 | 方块破碎
+Block Dust | Polvo de bloque | Poussière de bloc | Pył z bloku | ブロックの粉 | 블록 가루 | 方块粉尘
+Block dust | Polvo de bloque | Poussière de bloc | Pył z bloku | ブロックの粉 | 블록 가루 | 方块粉尘
+Bubble | Burbuja | Bulle | Bąbelek | 泡 | 거품 | 气泡
+Water Bubble | Burbuja | Bulle | Bąbelek | 泡 | 거품 | 气泡
+Cloud | Nube | Nuage | Chmura | 煙の雲 | 구름 연기 | 云雾
+Crit | Golpe crítico | Coup critique | Cios krytyczny | クリティカル | 치명타 | 暴击
+Magic crit | Golpe encantado | Coup enchanté | Zaklęty cios | エンチャント攻撃 | 마법 치명타 | 魔法暴击
+Damage numbers | Corazones de daño | Cœurs de dégâts | Serca obrażeń | ダメージのハート | 피해 하트 | 伤害心形
+Depth suspend | Motas en el vacío | Poussière des profondeurs | Pył głębin | 深部のちり | 깊은 곳의 먼지 | 深处悬浮物
+Suspended Depth | Motas en el vacío | Poussière des profondeurs | Pył głębin | 深部のちり | 깊은 곳의 먼지 | 深处悬浮物
+Suspended | Motas en el agua | Poussière dans l'eau | Drobinki w wodzie | 水中のちり | 물속 먼지 | 水中悬浮物
+Drip Lava | Gota de lava | Goutte de lave | Kropla lawy | 溶岩のしずく | 용암 방울 | 熔岩滴
+Drip lava | Gota de lava | Goutte de lave | Kropla lawy | 溶岩のしずく | 용암 방울 | 熔岩滴
+Drip Water | Gota de agua | Goutte d'eau | Kropla wody | 水のしずく | 물방울 | 水滴
+Drip water | Gota de agua | Goutte d'eau | Kropla wody | 水のしずく | 물방울 | 水滴
+Enchantment Table | Mesa de encantamientos | Table d'enchantement | Stół do zaklęć | エンチャントテーブル | 마법 부여대 | 附魔台
+Enchantment table | Mesa de encantamientos | Table d'enchantement | Stół do zaklęć | エンチャントテーブル | 마법 부여대 | 附魔台
+Explosion | Explosión | Explosion | Wybuch | 爆発 | 폭발 | 爆炸
+Explosion Normal | Explosión | Explosion | Wybuch | 爆発 | 폭발 | 爆炸
+Explosion Large | Explosión grande | Grosse explosion | Duży wybuch | 大きな爆発 | 큰 폭발 | 大型爆炸
+Large explosion | Explosión grande | Grosse explosion | Duży wybuch | 大きな爆発 | 큰 폭발 | 大型爆炸
+Explosion Huge | Explosión enorme | Énorme explosion | Ogromny wybuch | 巨大な爆発 | 거대한 폭발 | 巨型爆炸
+Huge explosion | Explosión enorme | Énorme explosion | Ogromny wybuch | 巨大な爆発 | 거대한 폭발 | 巨型爆炸
+Firework spark | Chispa de cohete | Étincelle de fusée | Iskra fajerwerku | 花火の火花 | 폭죽 불꽃 | 烟花火花
+Fireworks Spark | Chispa de cohete | Étincelle de fusée | Iskra fajerwerku | 花火の火花 | 폭죽 불꽃 | 烟花火花
+Flame | Llama | Flamme | Płomień | 火 | 불꽃 | 火焰
+Footstep | Pisada | Trace de pas | Ślad stopy | 足あと | 발자국 | 脚印
+Heart | Corazón | Cœur | Serce | ハート | 하트 | 爱心
+Instant spell | Poción instantánea | Potion instantanée | Mikstura natychmiastowa | 即時ポーション | 즉시 포션 | 瞬间药水
+Spell Instant | Poción instantánea | Potion instantanée | Mikstura natychmiastowa | 即時ポーション | 즉시 포션 | 瞬间药水
+Item Crack | Rotura de objeto | Casse d'objet | Pękanie przedmiotu | アイテムの破片 | 아이템 파편 | 物品碎裂
+Item crack | Rotura de objeto | Casse d'objet | Pękanie przedmiotu | アイテムの破片 | 아이템 파편 | 物品碎裂
+Item Take | Objeto recogido | Objet ramassé | Podniesienie | アイテムを拾う | 아이템 줍기 | 拾取物品
+Large smoke | Humo grande | Grosse fumée | Duży dym | 大きな煙 | 큰 연기 | 大团烟雾
+Smoke Large | Humo grande | Grosse fumée | Duży dym | 大きな煙 | 큰 연기 | 大团烟雾
+Smoke | Humo | Fumée | Dym | 煙 | 연기 | 烟雾
+Smoke Normal | Humo | Fumée | Dym | 煙 | 연기 | 烟雾
+Mob Appearance | Guardián anciano | Grand gardien | Pradawny strażnik | エルダーガーディアン | 엘더 수호자 | 远古守卫者
+Mob spell | Efecto de poción | Effet de potion | Efekt mikstury | ポーション効果 | 포션 효과 | 药水效果
+Mob spell Ambient | Efecto de faro | Effet de balise | Efekt magicznej latarni | ビーコンの効果 | 신호기 효과 | 信标效果
+Mob spell ambient | Efecto de faro | Effet de balise | Efekt magicznej latarni | ビーコンの効果 | 신호기 효과 | 信标效果
+Note | Nota musical | Note de musique | Nuta | 音符 | 음표 | 音符
+Redstone | Redstone | Redstone | Redstone | レッドストーン | 레드스톤 | 红石
+Redstone dust | Polvo de redstone | Poudre de redstone | Czerwony proszek | レッドストーンの粉 | 레드스톤 가루 | 红石粉
+Slime | Slime | Slime | Szlam | スライム | 슬라임 | 史莱姆
+Snow Shovel | Nieve con pala | Neige pelletée | Odśnieżanie | 雪かき | 눈 치우기 | 铲雪
+Snow shovel | Nieve con pala | Neige pelletée | Odśnieżanie | 雪かき | 눈 치우기 | 铲雪
+Snowball | Bola de nieve | Boule de neige | Śnieżka | 雪玉 | 눈덩이 | 雪球
+Spell | Poción | Potion | Mikstura | ポーション | 포션 | 药水
+Spell Witch | Magia de bruja | Magie de sorcière | Magia wiedźmy | ウィッチの魔法 | 마녀의 마법 | 女巫魔法
+Witch magic | Magia de bruja | Magie de sorcière | Magia wiedźmy | ウィッチの魔法 | 마녀의 마법 | 女巫魔法
+Splash | Salpicadura | Éclaboussure | Plusk | 水しぶき | 물 튀김 | 水花
+Water Splash | Salpicadura | Éclaboussure | Plusk | 水しぶき | 물 튀김 | 水花
+Town Aura | Aura del micelio | Aura du mycélium | Aura grzybni | 菌糸の粒 | 균사체 입자 | 菌丝微粒
+Town aura | Aura del micelio | Aura du mycélium | Aura grzybni | 菌糸の粒 | 균사체 입자 | 菌丝微粒
+Void particles | Partículas del vacío | Particules du vide | Cząstki próżni | 奈落のパーティクル | 공허 입자 | 虚空粒子
+Wake | Estela en el agua | Sillage | Ślad na wodzie | 水面の跡 | 물살 | 水面尾迹
+Water Wake | Estela en el agua | Sillage | Ślad na wodzie | 水面の跡 | 물살 | 水面尾迹
+Water Drop | Gota de lluvia | Goutte de pluie | Kropla deszczu | 雨粒 | 빗방울 | 雨滴
+
+# explanations under the mouse
+Alternate mob skins from the resource pack | Aspectos alternativos de los mobs del paquete de recursos | Autres apparences de mobs fournies par le pack de ressources | Dodatkowe wyglądy mobów z paczki zasobów | リソースパックにある別のMobの見た目を使います | 리소스 팩에 있는 다른 몹 모습을 사용 | 使用资源包中的其他生物外观
+Antialiasing: smooths jagged edges. Costs a little FPS and slightly softens text | Antialiasing: suaviza los bordes dentados. Cuesta algunos FPS y suaviza un poco el texto | Anticrénelage~: lisse les bords dentelés. Coûte quelques FPS et adoucit un peu le texte | Antyaliasing: wygładza poszarpane krawędzie. Kosztuje trochę FPS i lekko zmiękcza tekst | アンチエイリアス：ギザギザを滑らかにします。FPSが少し下がり、文字も少しぼけます | 안티에일리어싱: 거친 가장자리를 부드럽게 합니다. FPS가 조금 줄고 글자가 약간 흐려집니다 | 抗锯齿：平滑锯齿边缘。会略微降低帧率，文字也会稍微变模糊
+Arrows in the air are not drawn. They still hit; you only stop seeing them coming | No se dibujan las flechas en el aire. Siguen dando en el blanco, pero no las verás venir | Les flèches en vol ne sont pas affichées. Elles touchent toujours, mais vous ne les voyez plus venir | Lecące strzały nie są rysowane. Nadal trafiają, tylko ich nie widać | 飛んでいる矢を描画しません。当たり判定は残りますが、飛んでくる矢は見えなくなります | 날아가는 화살을 그리지 않습니다. 여전히 맞지만 날아오는 것이 보이지 않습니다 | 不显示空中的箭。箭仍会命中，只是你看不到它飞来
+Arrows lying in blocks are not drawn. Bow fights leave many of them around | No se dibujan las flechas clavadas en los bloques. Los combates con arco dejan muchas | Les flèches plantées dans les blocs ne sont pas affichées. Les combats à l'arc en laissent beaucoup | Strzały wbite w bloki nie są rysowane. Po walkach na łuki zostaje ich dużo | ブロックに刺さった矢を描画しません。弓の戦闘では大量に残ります | 블록에 박힌 화살을 그리지 않습니다. 활 싸움 뒤에는 많이 남습니다 | 不显示插在方块上的箭。弓箭战斗后会留下很多
+Arrows stuck in players and mobs are not drawn. Lots of them on one player cost FPS in fights | No se dibujan las flechas clavadas en jugadores y mobs. Muchas en un jugador cuestan FPS en combate | Les flèches plantées dans les joueurs et mobs ne sont pas affichées. En grand nombre, elles coûtent des FPS en combat | Strzały wbite w graczy i moby nie są rysowane. Gdy jest ich dużo, kosztują FPS w walce | プレイヤーやMobに刺さった矢を描画しません。大量に刺さると戦闘中のFPSが下がります | 플레이어와 몹에 박힌 화살을 그리지 않습니다. 많이 박히면 전투 중 FPS가 줄어듭니다 | 不显示插在玩家和生物身上的箭。数量多时会降低战斗中的帧率
+Asks Windows to favour the game over ordinary background programs. Removes nearly all stutter over 4 ms in a crowd. Voice chat and recording keep working | Pide a Windows que dé prioridad al juego sobre los programas en segundo plano. Quita casi todos los tirones de más de 4 ms con mucha gente. El chat de voz y la grabación siguen funcionando | Demande à Windows de favoriser le jeu par rapport aux programmes en arrière-plan. Supprime presque toutes les saccades de plus de 4 ms dans la foule. Chat vocal et enregistrement restent actifs | Prosi Windows, by dawał grze pierwszeństwo przed programami w tle. Usuwa prawie wszystkie przycięcia ponad 4 ms w tłumie. Rozmowy głosowe i nagrywanie działają dalej | Windowsに、裏で動く通常のプログラムよりゲームを優先させます。混雑時の4 msを超えるカクつきがほぼなくなります。ボイスチャットや録画はそのまま使えます | Windows가 일반 백그라운드 프로그램보다 게임을 우선하게 합니다. 사람이 많을 때 4 ms가 넘는 끊김이 거의 사라집니다. 음성 채팅과 녹화는 그대로 작동합니다 | 让Windows优先运行游戏而非普通后台程序。人多时几乎可消除所有超过4 ms的卡顿。语音聊天和录制不受影响
+Does not draw tall grass, ferns, flowers, dead bushes, vines or mushrooms. Fewer things to draw, and it is easier to see players and items. Leaves stay (they follow Graphics in Video Settings) | No dibuja hierba alta, helechos, flores, arbustos secos, enredaderas ni champiñones. Hay menos que dibujar y se ven mejor los jugadores y objetos. Las hojas se quedan (dependen de Gráficos) | N'affiche ni hautes herbes, fougères, fleurs, arbustes morts, lianes ou champignons. Moins à afficher, et joueurs et objets se voient mieux. Les feuilles restent (elles suivent Graphismes) | Nie rysuje wysokiej trawy, paproci, kwiatów, suchych krzewów, pnączy ani grzybów. Mniej do rysowania, a graczy i przedmioty łatwiej dostrzec. Liście zostają (zależą od opcji Grafika) | 草、シダ、花、枯れ木、ツタ、キノコを描画しません。描画が軽くなり、プレイヤーやアイテムも見やすくなります。葉は残ります（グラフィックスの設定に従います） | 키 큰 풀, 고사리, 꽃, 마른 덤불, 덩굴, 버섯을 그리지 않습니다. 그릴 것이 줄고 플레이어와 아이템이 더 잘 보입니다. 나뭇잎은 남습니다 (그래픽 설정을 따름) | 不显示高草、蕨、花、枯灌木、藤蔓和蘑菇。需要绘制的内容更少，也更容易看清玩家和物品。树叶会保留（由“图像品质”决定）
+Drips, torch and fire flames, void and portal particles appear a tenth as often: the game checks 100 spots around you each tick instead of 1,000 | Goteos, llamas, partículas del vacío y de portales aparecen diez veces menos: el juego revisa 100 puntos a tu alrededor por tick en vez de 1000 | Gouttes, flammes, particules du vide et des portails apparaissent dix fois moins~: le jeu vérifie 100 points autour de vous par tick au lieu de 1~000 | Krople, płomienie, cząstki próżni i portali pojawiają się dziesięć razy rzadziej: gra sprawdza wokół ciebie 100 miejsc na tick zamiast 1000 | しずく、松明や炎、奈落やポータルのパーティクルが10分の1になります。1ティックに調べる周囲の場所が1,000から100に減ります | 물방울, 횃불과 불꽃, 공허와 포털 입자가 10분의 1로 줄어듭니다. 게임이 틱마다 주변 1,000곳 대신 100곳만 확인합니다 | 水滴、火把和火焰、虚空和传送门粒子的出现频率降为十分之一：游戏每刻检查你周围100个位置，而不是1,000个
+Dropped items and experience orbs farther than this (in blocks) are not drawn. Lower is faster when loot piles up. The default of 64 uses the game's full range. | Los objetos y orbes de experiencia más lejanos (en bloques) no se dibujan. Un valor menor va mejor con mucho botín. El valor 64 usa todo el alcance del juego. | Les objets et orbes d'expérience au-delà de cette distance (en blocs) ne sont pas affichés. Plus bas, c'est plus fluide quand le butin s'accumule. 64 correspond à la portée normale du jeu. | Przedmioty i kule doświadczenia dalej niż ta odległość (w blokach) nie są rysowane. Mniej znaczy szybciej, gdy łup się piętrzy. Domyślne 64 to pełny zasięg gry. | これより遠い（ブロック単位）落ちたアイテムと経験値オーブを描画しません。アイテムが大量にあるときは低いほど軽くなります。初期値の64はゲーム本来の範囲です。 | 이보다 먼(블록 단위) 떨어진 아이템과 경험치 구슬을 그리지 않습니다. 아이템이 쌓여 있을 때 낮을수록 빠릅니다. 기본값 64는 게임의 전체 범위입니다. | 超过此距离（格）的掉落物和经验球不会显示。掉落物很多时，数值越低越流畅。默认64为游戏的完整范围。
+Exclusive fullscreen. Borderless is in the General tab of the Sapphire menu | Pantalla completa exclusiva. La opción sin bordes está en la pestaña General del menú de Sapphire | Plein écran exclusif. Le mode sans bordure est dans l'onglet Général du menu Sapphire | Wyłączny pełny ekran. Tryb bez ramki jest w zakładce Ogólne menu Sapphire | 専用フルスクリーンです。ボーダーレスはSapphireメニューの「一般」タブにあります | 전용 전체 화면입니다. 테두리 없는 화면은 Sapphire 메뉴의 일반 탭에 있습니다 | 独占全屏。无边框模式在Sapphire菜单的“常规”标签页中
+Fancy adds transparent leaves, entity shadows and the vignette | Detallado añade hojas transparentes, sombras de entidades y la viñeta | Détaillés ajoute les feuilles transparentes, les ombres des entités et le vignettage | Dokładna dodaje przezroczyste liście, cienie istot i winietę | 「描画優先」にすると、透ける葉、エンティティの影、画面端の影が付きます | "화려하게"는 투명한 나뭇잎, 개체 그림자, 화면 가장자리 음영을 추가합니다 | “高品质”会增加透明树叶、实体阴影和暗角
+For recording at 480 FPS or more. More of your frames reach the recording, for a slightly lower frame rate | Para grabar a 480 FPS o más. Llegan más fotogramas a la grabación a cambio de algo menos de FPS | Pour enregistrer à 480 FPS ou plus. Davantage d'images arrivent dans l'enregistrement, pour un peu moins de FPS | Do nagrywania w 480 FPS i więcej. Więcej klatek trafia do nagrania kosztem nieco niższych FPS | 480 FPS以上で録画する人向けです。録画に届くフレームが増える代わりに、FPSが少し下がります | 480 FPS 이상으로 녹화할 때 씁니다. 녹화에 담기는 프레임이 늘고 FPS는 조금 줄어듭니다 | 适合以480 FPS以上录制。更多帧会进入录像，但帧率会略微降低
+Frame rate cap from 30 to 2,000 FPS, or unlimited | Límite de FPS de 30 a 2000, o sin límite | Limite de 30 à 2~000 FPS, ou illimité | Limit od 30 do 2000 FPS albo bez limitu | FPSの上限を30～2,000、または無制限にします | 프레임 제한을 30-2,000 FPS 또는 무제한으로 설정 | 帧率上限为30至2,000 FPS，或无限制
+Frame rate cap on the title screen and other menus outside a world. Off: your own Max Framerate (Unlimited: the screen refresh rate) | Límite de FPS en el menú principal y otros menús fuera de un mundo. Normal: tus FPS máximos (sin límite: la frecuencia de la pantalla) | Limite de FPS du menu principal et des menus hors d'un monde. Normale~: vos FPS max (illimité~: la fréquence de l'écran) | Limit FPS w menu głównym i innych menu poza światem. Bez zmian: twój limit FPS (bez limitu: odświeżanie ekranu) | タイトル画面などワールド外のメニューのFPS上限。「通常」：自分の最大FPS（無制限なら画面のリフレッシュレート） | 타이틀 화면 등 세계 밖 메뉴의 FPS 제한입니다. 기본: 내 최대 FPS (무제한이면 화면 주사율) | 标题画面和世界外其他菜单的帧率上限。默认：使用你的最大帧率（无限制时为屏幕刷新率）
+Frame rate cap while a chest, furnace, crafting table or your inventory is open. Off: the normal limit | Límite de FPS con un cofre, horno, mesa de trabajo o el inventario abierto. Normal: el límite normal | Limite de FPS quand un coffre, un four, un établi ou l'inventaire est ouvert. Normale~: la limite normale | Limit FPS przy otwartej skrzyni, piecu, stole rzemieślniczym lub ekwipunku. Bez zmian: zwykły limit | チェスト、かまど、作業台、インベントリを開いている間のFPS上限。「通常」：いつもの上限 | 상자, 화로, 작업대, 인벤토리를 연 동안의 FPS 제한입니다. 기본: 평소 제한 | 打开箱子、熔炉、工作台或物品栏时的帧率上限。默认：使用正常上限
+Frame rate cap while the HUD editor is open. Off: the normal limit | Límite de FPS con el editor de HUD abierto. Normal: el límite normal | Limite de FPS quand l'éditeur de HUD est ouvert. Normale~: la limite normale | Limit FPS przy otwartym edytorze HUD. Bez zmian: zwykły limit | HUD編集中のFPS上限。「通常」：いつもの上限 | HUD 편집기를 연 동안의 FPS 제한입니다. 기본: 평소 제한 | 打开HUD编辑器时的帧率上限。默认：使用正常上限
+Frame rate cap while the pause menu is open. Off: the normal limit | Límite de FPS con el menú de pausa abierto. Normal: el límite normal | Limite de FPS quand le menu de pause est ouvert. Normale~: la limite normale | Limit FPS przy otwartym menu pauzy. Bez zmian: zwykły limit | ポーズメニュー中のFPS上限。「通常」：いつもの上限 | 일시정지 메뉴를 연 동안의 FPS 제한입니다. 기본: 평소 제한 | 打开暂停菜单时的帧率上限。默认：使用正常上限
+Fullscreen: the monitor switches to this resolution. Borderless: the game is drawn at this resolution and stretched over the screen, so it looks the same. Native is your monitor's own | Pantalla completa: el monitor cambia a esta resolución. Sin bordes: el juego se dibuja a esta resolución y se estira, así que se ve igual. Nativa es la de tu monitor | Plein écran~: le moniteur passe à cette résolution. Sans bordure~: le jeu est rendu à cette résolution puis étiré, l'aspect est le même. Native est celle de votre moniteur | Pełny ekran: monitor przełącza się na tę rozdzielczość. Bez ramki: gra jest rysowana w tej rozdzielczości i rozciągana, więc wygląda tak samo. Natywna to rozdzielczość monitora | フルスクリーン：モニターがこの解像度に切り替わります。ボーダーレス：この解像度で描画して画面全体に引き伸ばすので、見た目は同じです。「モニターと同じ」はモニター本来の解像度です | 전체 화면: 모니터가 이 해상도로 바뀝니다. 테두리 없음: 게임을 이 해상도로 그린 뒤 화면에 맞게 늘려 똑같이 보입니다. 모니터 해상도는 모니터 고유의 값입니다 | 全屏：显示器切换到此分辨率。无边框：以此分辨率绘制并拉伸到全屏，看起来相同。原生为显示器自身的分辨率
+Glass is not drawn, frame included, so you see straight through it. Regular: normal glass and panes. All: stained glass too | El vidrio no se dibuja, ni siquiera el marco, así que ves a través. Normal: vidrio y paneles normales. Todo: también el vidrio tintado | Le verre n'est pas affiché, cadre compris~: on voit au travers. Normal~: verre et vitres simples. Tout~: aussi le verre teinté | Szkło nie jest rysowane, razem z ramką, więc widać wszystko za nim. Zwykłe: zwykłe szkło i szyby. Wszystko: także barwione szkło | ガラスを枠ごと描画しないので、向こう側がそのまま見えます。通常：普通のガラスと板ガラス。すべて：色付きガラスも含みます | 유리를 테두리까지 그리지 않아 그대로 비쳐 보입니다. 일반: 보통 유리와 유리판. 전체: 색유리도 포함 | 不绘制玻璃（包括边框），可以直接看穿。普通：普通玻璃和玻璃板。全部：也包括染色玻璃
+Glass, bookshelves and other blocks join up where the resource pack supports it | El vidrio, las estanterías y otros bloques se unen si el paquete de recursos lo permite | Verre, bibliothèques et autres blocs se raccordent si le pack de ressources le permet | Szkło, biblioteczki i inne bloki łączą się, jeśli paczka zasobów to obsługuje | リソースパックが対応していれば、ガラスや本棚などがつながって見えます | 리소스 팩이 지원하면 유리, 책장 등의 블록이 이어져 보입니다 | 在资源包支持时，玻璃、书架等方块会连成一片
+High resolution font from the resource pack | Fuente en alta resolución del paquete de recursos | Police haute résolution du pack de ressources | Czcionka wysokiej rozdzielczości z paczki zasobów | リソースパックの高解像度フォント | 리소스 팩의 고해상도 글꼴 | 使用资源包的高清字体
+How far away chests, portals, spawners and other block entities are still drawn, in blocks. Lower is faster | Hasta qué distancia (en bloques) se dibujan cofres, portales, generadores y similares. Menos es más rápido | Distance (en blocs) d'affichage des coffres, portails, générateurs, etc. Plus bas, c'est plus rapide | Jak daleko (w blokach) rysowane są skrzynie, portale, spawnery i podobne bloki. Mniej znaczy szybciej | チェスト、ポータル、スポナーなどを描画する距離（ブロック）です。低いほど軽くなります | 상자, 포털, 스포너 등을 그리는 거리입니다 (블록). 낮을수록 빠릅니다 | 箱子、传送门、刷怪笼等方块的显示距离（格）。越低越流畅
+How far away distance fog begins, as a percent of your render distance. Vanilla is 75 | Dónde empieza la niebla, en porcentaje de tu distancia de renderizado. En vanilla es 75 | Début de la brume, en pourcentage de la distance d'affichage. 75 en vanilla | Gdzie zaczyna się mgła, w procentach zasięgu renderowania. W vanilli 75 | 霧が始まる距離（描画距離に対する%）です。バニラは75です | 안개가 시작되는 거리입니다 (렌더 거리의 %). 바닐라는 75입니다 | 雾开始的距离，占渲染距离的百分比。原版为75
+Where distance fog becomes solid. Higher pushes it past your render distance. Vanilla is 100 | Dónde la niebla se vuelve opaca. Un valor alto la aleja más allá de tu distancia. En vanilla es 100 | Là où la brume devient opaque. Plus haut, elle passe au-delà de la distance d'affichage. 100 en vanilla | Gdzie mgła staje się nieprzejrzysta. Wyższa wartość odsuwa ją poza zasięg renderowania. W vanilli 100 | 霧が完全に濃くなる距離です。高くすると描画距離の外まで遠ざかります。バニラは100です | 안개가 완전히 짙어지는 거리입니다. 높이면 렌더 거리 밖으로 밀려납니다. 바닐라는 100입니다 | 雾变得完全不透明的距离。数值越高越会推到渲染距离之外。原版为100
+How high the clouds sit. Vanilla is 128 | A qué altura están las nubes. En vanilla es 128 | Altitude des nuages. 128 en vanilla | Na jakiej wysokości są chmury. W vanilli 128 | 雲の高さです。バニラは128です | 구름이 떠 있는 높이입니다. 바닐라는 128입니다 | 云层的高度。原版为128
+How many chunks you can see. The biggest setting for FPS. Servers can limit it | Cuántos chunks puedes ver. Es lo que más afecta a los FPS. Los servidores pueden limitarlo | Nombre de chunks visibles. Le réglage qui pèse le plus sur les FPS. Les serveurs peuvent le limiter | Ile chunków widzisz. Najmocniej wpływa na FPS. Serwery mogą to ograniczać | 見えるチャンクの数です。FPSへの影響が最も大きい設定です。サーバー側で制限されることもあります | 볼 수 있는 청크 수입니다. FPS에 가장 큰 영향을 줍니다. 서버가 제한할 수 있습니다 | 能看到的区块数量。对帧率影响最大。服务器可能会限制它
+Items and worn armour change their look where the resource pack supports it | Los objetos y la armadura puesta cambian de aspecto si el paquete de recursos lo permite | Les objets et l'armure portée changent d'apparence si le pack de ressources le permet | Przedmioty i założona zbroja zmieniają wygląd, jeśli paczka zasobów to obsługuje | リソースパックが対応していれば、アイテムや着ている防具の見た目が変わります | 리소스 팩이 지원하면 아이템과 입은 갑옷의 모습이 바뀝니다 | 资源包支持时，物品和穿戴的盔甲会显示不同的外观
+Item tooltips also show the item id and durability (F3+H) | Los objetos también muestran su id y durabilidad (F3+H) | Les infobulles montrent aussi l'identifiant et la durabilité (F3+H) | Podpowiedzi pokazują też id i trwałość przedmiotu (F3+H) | アイテムの説明にIDと耐久値も表示します（F3+H） | 아이템 툴팁에 아이디와 내구도도 표시합니다 (F3+H) | 物品提示框中同时显示物品ID和耐久度（F3+H）
+Keep terrain from chunks the server already sent within this many chunks of you. 0 turns the cache off | Conserva el terreno que el servidor ya envió dentro de esta distancia en chunks. 0 lo desactiva | Garde le terrain déjà envoyé par le serveur dans ce rayon de chunks. 0 désactive ce cache | Zachowuje teren już przysłany przez serwer w tym promieniu chunków. 0 wyłącza pamięć | サーバーから届いた地形を、この範囲のチャンクだけ保持します。0で無効になります | 서버가 이미 보낸 지형을 이 청크 범위까지 보관합니다. 0이면 끕니다 | 保留服务器已发送的、此区块范围内的地形。0为关闭
+Keeps ground textures sharp at shallow angles. Needs Mipmap levels above 0 | Mantiene nítidas las texturas del suelo vistas de lado. Requiere niveles de mipmap mayores que 0 | Garde les textures du sol nettes vues de biais. Nécessite des niveaux de mipmap supérieurs à 0 | Utrzymuje ostrość tekstur ziemi pod małym kątem. Wymaga poziomów mipmap powyżej 0 | 斜めから見た地面のテクスチャをくっきり保ちます。ミップマップレベルが1以上必要です | 비스듬히 본 땅 텍스처를 선명하게 유지합니다. 밉맵 레벨이 0보다 커야 합니다 | 使斜视角度下的地面纹理保持清晰。需要Mipmap级别大于0
+Lower rates save work by reusing HUD frames. Set to 250 to redraw every frame. Direction always follows the camera. | Un valor bajo ahorra trabajo reutilizando el HUD. Con 250 se redibuja en cada fotograma. La dirección siempre sigue a la cámara. | Plus bas, le HUD est réutilisé et le jeu travaille moins. À 250, il est redessiné à chaque image. La direction suit toujours la caméra. | Niższa wartość oszczędza pracę, używając HUD ponownie. 250 rysuje go w każdej klatce. Kierunek zawsze podąża za kamerą. | 低いほどHUDを使い回して負荷を減らします。250で毎フレーム描き直します。方角は常にカメラに追従します。 | 낮을수록 HUD를 재사용해 부담을 줄입니다. 250이면 매 프레임 다시 그립니다. 방향은 항상 카메라를 따라갑니다. | 数值较低时会重复使用HUD画面以减少负担。设为250则每帧重绘。方向始终跟随镜头。
+Lowers the frame rate while the game window is in the background so it stops using your GPU | Baja los FPS cuando la ventana del juego está en segundo plano para no cargar la tarjeta gráfica | Réduit les FPS quand la fenêtre du jeu est en arrière-plan pour libérer la carte graphique | Obniża FPS, gdy okno gry jest w tle, by nie obciążać karty graficznej | ゲームが裏にある間はFPSを下げて、GPUの負荷を減らします | 게임 창이 백그라운드에 있을 때 FPS를 낮춰 그래픽 카드를 쉬게 합니다 | 游戏窗口在后台时降低帧率，减少显卡占用
+Matches the monitor refresh rate. Stops tearing but adds input delay | Iguala la frecuencia del monitor. Evita el desgarro de imagen, pero añade retardo | S'aligne sur la fréquence de l'écran. Supprime le déchirement mais ajoute de la latence | Dopasowuje się do odświeżania monitora. Usuwa rozrywanie obrazu, ale dodaje opóźnienie | モニターのリフレッシュレートに合わせます。画面のずれはなくなりますが、操作の遅延が増えます | 모니터 주사율에 맞춥니다. 화면 찢어짐은 없어지지만 입력 지연이 늘어납니다 | 与显示器刷新率同步。可消除画面撕裂，但会增加输入延迟
+Names above players and mobs are drawn only within this many blocks. Lower is faster in crowds. 64 (default): no extra limit, names show as far as vanilla draws them | Los nombres sobre jugadores y mobs solo se dibujan hasta esta distancia (en bloques). Menos es más rápido con mucha gente. 64 (predeterminado): sin límite extra, como en vanilla | Les pseudos ne s'affichent qu'à moins de ce nombre de blocs. Plus bas, c'est plus fluide dans la foule. 64 (par défaut)~: aucune limite en plus, comme en vanilla | Nazwy graczy i mobów są rysowane tylko w tej odległości (w blokach). Mniej znaczy szybciej w tłumie. 64 (domyślnie): bez dodatkowego limitu, jak w vanilli | プレイヤーやMobの名前をこのブロック数以内だけ描画します。混雑時は低いほど軽くなります。64（初期値）：追加の制限なしで、バニラと同じです | 플레이어와 몹 위의 이름을 이 블록 거리 안에서만 그립니다. 붐빌 때는 낮을수록 빠릅니다. 64(기본값): 추가 제한 없이 바닐라와 같습니다 | 只显示此格数以内的玩家和生物名字。人多时越低越流畅。64（默认）：不额外限制，与原版相同
+Off is fastest | "No" es lo más rápido | «~Non~» est le plus rapide | Wył. działa najszybciej | オフが最も軽くなります | 끄면 가장 빠릅니다 | 关闭时最流畅
+Off is fastest. Their shape follows Graphics | "No" es lo más rápido. Su forma depende de Gráficos | «~Non~» est le plus rapide. Leur forme suit Graphismes | Wył. działa najszybciej. Ich kształt zależy od opcji Grafika | オフが最も軽くなります。形はグラフィックスの設定に従います | 끄면 가장 빠릅니다. 모양은 그래픽 설정을 따릅니다 | 关闭时最流畅。形状由“图像品质”决定
+Off: particles fly through blocks instead of bouncing off and landing on them, which saves time when there are many. Applies to new particles | No: las partículas atraviesan los bloques en vez de rebotar y caer sobre ellos, lo que ayuda cuando hay muchas. Se aplica a las partículas nuevas | Non~: les particules traversent les blocs au lieu de rebondir dessus, ce qui aide quand il y en a beaucoup. S'applique aux nouvelles particules | Wył.: cząstki przelatują przez bloki zamiast się odbijać i na nich lądować, co pomaga, gdy jest ich dużo. Dotyczy nowych cząstek | オフ：パーティクルがブロックで跳ね返らず通り抜けるので、大量にあるとき軽くなります。新しく出るパーティクルに適用されます | 꺼짐: 입자가 블록에 튕기거나 떨어지지 않고 통과해 입자가 많을 때 빨라집니다. 새 입자부터 적용됩니다 | 关：粒子会穿过方块，而不是反弹或落在上面，粒子很多时更流畅。对新粒子生效
+Players and mobs farther than this (in blocks) are drawn without armour, held items and capes. Their bodies stay. Lower is faster in crowds. 128 (default): no limit, armour shows as far as players are drawn | Los jugadores y mobs más lejanos (en bloques) se dibujan sin armadura, objetos ni capa. Sus cuerpos se siguen viendo. Menos es más rápido con mucha gente. 128 (predeterminado): sin límite | Au-delà de cette distance (en blocs), joueurs et mobs s'affichent sans armure, objet tenu ni cape. Leur corps reste visible. Plus bas, c'est plus fluide dans la foule. 128 (par défaut)~: aucune limite | Gracze i moby dalej niż ta odległość (w blokach) są rysowani bez zbroi, przedmiotów i peleryn. Ich ciała zostają. Mniej znaczy szybciej w tłumie. 128 (domyślnie): bez limitu | これより遠い（ブロック）プレイヤーとMobは、防具、持ち物、マントなしで描画します。体は残ります。混雑時は低いほど軽くなります。128（初期値）：制限なし | 이보다 먼(블록) 플레이어와 몹은 갑옷, 손에 든 아이템, 망토 없이 그립니다. 몸은 그대로 보입니다. 붐빌 때는 낮을수록 빠릅니다. 128(기본값): 제한 없음 | 超过此距离（格）的玩家和生物不显示护甲、手持物品和披风，身体仍会显示。人多时越低越流畅。128（默认）：无限制
+Players, mobs and dropped items completely behind solid blocks are not drawn, which saves a lot when a base or wall hides a crowd or loot. Names still show through walls as usual | No se dibujan los jugadores, mobs y objetos tapados por completo por bloques sólidos. Ahorra mucho cuando una base o pared oculta gente o botín. Los nombres se siguen viendo a través de las paredes | Les joueurs, mobs et objets entièrement cachés derrière des blocs ne sont pas affichés. Très utile quand une base ou un mur cache une foule ou du butin. Les pseudos se voient toujours à travers les murs | Gracze, moby i przedmioty całkowicie zasłonięte blokami nie są rysowani. Dużo daje, gdy baza lub ściana zasłania tłum albo łup. Nazwy nadal widać przez ściany | ブロックに完全に隠れたプレイヤー、Mob、アイテムを描画しません。拠点や壁の向こうに人やアイテムが多いとき大きく軽くなります。名前は今までどおり壁越しに見えます | 단단한 블록에 완전히 가려진 플레이어, 몹, 떨어진 아이템을 그리지 않습니다. 기지나 벽 뒤에 사람이나 아이템이 많을 때 크게 빨라집니다. 이름은 평소처럼 벽 너머로 보입니다 | 不绘制完全被实心方块挡住的玩家、生物和掉落物。当基地或墙壁后面有很多人或物品时效果明显。名字仍会照常透过墙壁显示
+Random rotated block variants from resource packs | Variantes giradas al azar de los bloques del paquete de recursos | Variantes de blocs tournées au hasard, fournies par les packs de ressources | Losowo obrócone warianty bloków z paczek zasobów | リソースパックのブロックをランダムな向きで表示します | 리소스 팩의 블록 변형을 무작위로 돌려 표시합니다 | 使用资源包中随机旋转的方块变体
+Sets the render distance for entities other than players. The default is 48 blocks. Set it to 256 to use the game's full range. | Distancia a la que se dibujan las entidades que no son jugadores. Por defecto son 48 bloques. Con 256 se usa todo el alcance del juego. | Distance d'affichage des entités autres que les joueurs. 48 blocs par défaut. À 256, c'est toute la portée du jeu. | Zasięg rysowania istot innych niż gracze. Domyślnie 48 bloków. 256 to pełny zasięg gry. | プレイヤー以外のエンティティの描画距離です。初期値は48ブロックです。256でゲーム本来の範囲になります。 | 플레이어를 뺀 개체의 표시 거리입니다. 기본값은 48블록이고, 256이면 게임의 전체 범위를 씁니다. | 除玩家外的实体的显示距离。默认为48格，设为256则使用游戏的完整范围。
+Sharpens only the custom sky of your resource pack. 0 is the pack's own picture | Da nitidez solo al cielo del paquete de recursos. 0 es la imagen original | Accentue seulement le ciel du pack de ressources. 0 garde l'image d'origine | Wyostrza tylko niebo z paczki zasobów. 0 to oryginalny obraz | リソースパックの空だけをくっきりさせます。0で元の画像のままです | 리소스 팩의 하늘만 선명하게 합니다. 0이면 팩의 원본 그림입니다 | 仅锐化资源包的自定义天空。0为原图
+Size of menus and the hotbar | Tamaño de los menús y la barra rápida | Taille des menus et de la barre d'accès | Rozmiar menu i paska szybkiego wyboru | メニューとホットバーの大きさ | 메뉴와 핫바의 크기 | 菜单和快捷栏的大小
+Size of the HUD boxes before their own scale. Auto: the same at every GUI scale, doubled above GUI scale 4. Fixed: never doubled. GUI scale: follows GUI scale | Tamaño del HUD antes de su propia escala. Automático: igual con cualquier interfaz, el doble por encima de 4. Fijo: nunca se dobla. Interfaz: sigue su tamaño | Taille du HUD avant son échelle propre. Auto~: identique quelle que soit l'interface, doublée au-delà de 4. Fixe~: jamais doublée. Taille interface~: suit l'interface | Rozmiar HUD przed jego własną skalą. Auto: taki sam przy każdej skali interfejsu, podwojony powyżej 4. Stały: nigdy nie podwajany. Skala interfejsu: podąża za interfejsem | 各HUDの拡大率をかける前の大きさです。自動：GUIの大きさに関係なく同じで、4より大きいと2倍。固定：2倍にしません。GUIの大きさ：GUIに合わせます | HUD 상자의 기본 크기입니다. 자동: GUI 비율과 상관없이 같고 4를 넘으면 두 배. 고정: 두 배로 커지지 않음. GUI 비율: GUI 비율을 따름 | HUD在自身缩放之前的大小。自动：不随界面尺寸变化，界面尺寸大于4时加倍。固定：从不加倍。界面尺寸：跟随界面尺寸
+Skies from the resource pack | Cielos del paquete de recursos | Ciels du pack de ressources | Niebo z paczki zasobów | リソースパックの空を使います | 리소스 팩의 하늘을 사용 | 使用资源包的天空
+Smooths distant textures. 0 is sharpest and fastest | Suaviza las texturas lejanas. 0 es lo más nítido y rápido | Lisse les textures lointaines. 0 est le plus net et le plus rapide | Wygładza odległe tekstury. 0 jest najostrzejsze i najszybsze | 遠くのテクスチャを滑らかにします。0が最もくっきりして軽くなります | 먼 텍스처를 부드럽게 합니다. 0이 가장 선명하고 빠릅니다 | 平滑远处的纹理。0最清晰也最流畅
+Soft shadows in block corners. Off is fastest | Sombras suaves en las esquinas de los bloques. "No" es lo más rápido | Ombres douces dans les coins des blocs. «~Non~» est le plus rapide | Miękkie cienie w rogach bloków. Wył. działa najszybciej | ブロックの角に柔らかい影を付けます。オフが最も軽くなります | 블록 모서리에 부드러운 그림자를 넣습니다. 끄면 가장 빠릅니다 | 在方块角落显示柔和阴影。关闭时最流畅
+Solid or see-through leaves, separate from Graphics. Fast is much quicker in forests | Hojas opacas o transparentes, aparte de Gráficos. Rápido va mucho mejor en los bosques | Feuilles opaques ou transparentes, indépendamment de Graphismes. Rapides est bien plus fluide en forêt | Pełne lub przezroczyste liście, niezależnie od opcji Grafika. Szybka działa znacznie lepiej w lasach | 葉を透かすかどうかを、グラフィックスとは別に設定できます。森では「処理優先」がかなり軽くなります | 불투명하거나 비치는 나뭇잎을 그래픽과 별도로 정합니다. 숲에서는 "빠르게"가 훨씬 빠릅니다 | 树叶不透明或透明，与“图像品质”分开设置。在森林中“流畅”会快很多
+Spreads the work of loading new chunks over more frames. Higher keeps FPS steadier when you join a server, teleport or fly fast, but chunks appear a little slower. Block changes near you are never delayed | Reparte la carga de chunks nuevos en más fotogramas. Más alto da FPS más estables al entrar en un servidor, teletransportarte o volar rápido, pero los chunks tardan un poco más. Los cambios de bloques cercanos nunca se retrasan | Répartit le chargement des nouveaux chunks sur plus d'images. Plus haut, les FPS sont plus stables en rejoignant un serveur, en se téléportant ou en volant vite, mais les chunks apparaissent un peu plus tard. Les blocs modifiés près de vous ne sont jamais retardés | Rozkłada ładowanie nowych chunków na więcej klatek. Wyższa wartość daje stabilniejsze FPS przy wejściu na serwer, teleportacji i szybkim locie, ale chunki pojawiają się nieco wolniej. Zmiany bloków obok ciebie nigdy nie są opóźniane | 新しいチャンクの読み込みを複数のフレームに分けます。高いほど、サーバー参加時、テレポート時、高速飛行時のFPSが安定しますが、チャンクの表示は少し遅くなります。近くのブロックの変化は遅れません | 새 청크를 불러오는 작업을 여러 프레임에 나눕니다. 높을수록 서버 접속, 순간이동, 빠른 비행 때 FPS가 안정되지만 청크가 조금 늦게 나타납니다. 가까운 블록의 변화는 늦어지지 않습니다 | 将加载新区块的工作分摊到更多帧。数值越高，进服、传送或高速飞行时帧率越稳定，但区块出现会稍慢。你附近的方块变化不会延迟
+The camera sways as you walk | La cámara se balancea al caminar | La caméra se balance quand vous marchez | Kamera kołysze się podczas chodzenia | 歩くとカメラが揺れます | 걸을 때 카메라가 흔들립니다 | 行走时镜头会摇晃
+The dark edges of the screen on Fancy graphics | Los bordes oscuros de la pantalla con gráficos detallados | Les bords sombres de l'écran en graphismes détaillés | Ciemne krawędzie ekranu przy dokładnej grafice | 「描画優先」のときに出る画面端の暗い影です | 그래픽이 "화려하게"일 때 화면 가장자리의 어두운 부분 | “高品质”图像下屏幕边缘的暗影
+The enchantment shine on other players, mobs and dropped items is drawn only within this many blocks. Worth up to 20% in a crowd. Your own hand and inventory always keep it. 0 removes it. 64 (default): no limit, as far as players are drawn | El brillo de encantamiento de otros jugadores, mobs y objetos solo se dibuja hasta esta distancia (en bloques). Da hasta un 20~% más con mucha gente. Tu mano e inventario siempre lo conservan. 0 lo quita. 64 (predeterminado): sin límite | Le scintillement des autres joueurs, mobs et objets ne s'affiche qu'à moins de ce nombre de blocs. Jusqu'à 20~% de gain dans la foule. Votre main et votre inventaire le gardent toujours. 0 le supprime. 64 (par défaut)~: aucune limite | Poświata zaklęć na innych graczach, mobach i przedmiotach jest rysowana tylko w tej odległości (w blokach). W tłumie daje do 20%. Twoja ręka i ekwipunek zawsze ją zachowują. 0 ją usuwa. 64 (domyślnie): bez limitu | 他のプレイヤー、Mob、落ちたアイテムのエンチャントの光沢を、このブロック数以内だけ描画します。混雑時は最大20%軽くなります。自分の手とインベントリには常に付きます。0で消えます。64（初期値）：制限なし | 다른 플레이어, 몹, 떨어진 아이템의 마법 부여 반짝임을 이 블록 거리 안에서만 그립니다. 붐빌 때 최대 20%까지 빨라집니다. 내 손과 인벤토리에는 항상 보입니다. 0이면 없앱니다. 64(기본값): 제한 없음 | 只在此格数以内显示其他玩家、生物和掉落物的附魔光效。人多时最多可提升20%。自己的手和物品栏始终保留。0为关闭。64（默认）：无限制
+The frame rate the game drops to in the background while Limit FPS when unfocused is on. It never raises your own limit. Default 30 | Los FPS a los que baja el juego en segundo plano cuando el límite está activado. Nunca sube tu propio límite. Por defecto, 30 | Les FPS du jeu en arrière-plan quand la limite est activée. Ne dépasse jamais votre propre limite. 30 par défaut | Do ilu FPS gra zwalnia w tle, gdy limit jest włączony. Nigdy nie podnosi twojego limitu. Domyślnie 30 | 非アクティブ時のFPS制限がオンのとき、裏でのFPSです。自分の上限より高くはなりません。初期値は30です | 백그라운드 FPS 제한이 켜져 있을 때 낮아지는 FPS입니다. 내 제한보다 높아지지는 않습니다. 기본값 30 | 开启“后台限制FPS”时游戏在后台的帧率。不会超过你自己的上限。默认30
+The item name above the hotbar when you switch | El nombre del objeto sobre la barra rápida al cambiar | Le nom de l'objet au-dessus de la barre d'accès quand vous changez | Nazwa przedmiotu nad paskiem po zmianie | 持ち替えたときにホットバーの上に出るアイテム名 | 아이템을 바꿀 때 핫바 위에 나오는 이름 | 切换物品时在快捷栏上方显示的名称
+The round shadow under players, mobs and items. Off saves a little in crowds | La sombra redonda bajo jugadores, mobs y objetos. Quitarla ayuda un poco con mucha gente | L'ombre ronde sous les joueurs, mobs et objets. La retirer aide un peu dans la foule | Okrągły cień pod graczami, mobami i przedmiotami. Wyłączenie trochę pomaga w tłumie | プレイヤー、Mob、アイテムの足元の丸い影です。オフにすると混雑時に少し軽くなります | 플레이어, 몹, 아이템 아래의 둥근 그림자입니다. 끄면 붐빌 때 조금 빨라집니다 | 玩家、生物和物品脚下的圆形阴影。人多时关闭会稍微流畅一些
+The sides of grass blocks are fully green, like the top. Same speed | Los lados del césped son totalmente verdes, como arriba. No afecta a los FPS | Les côtés des blocs d'herbe sont tout verts, comme le dessus. Aucun effet sur les FPS | Boki bloków trawy są całe zielone, jak góra. Nie wpływa na FPS | 草ブロックの側面も上面と同じ緑にします。軽さは変わりません | 잔디 블록 옆면도 윗면처럼 모두 초록색으로 합니다. 속도는 같습니다 | 草方块的侧面与顶面一样全为绿色。不影响帧率
+The view widens when you sprint, fly or have Speed, and narrows with Slowness or a drawn bow. Off keeps your FOV fixed and overrides FOV Changer | La vista se abre al correr, volar o con velocidad, y se cierra con lentitud o al tensar el arco. "No" deja fijo el campo de visión y anula ese mod | La vue s'élargit en courant, en volant ou avec Vitesse, et se resserre avec Lenteur ou l'arc bandé. «~Non~» garde le champ de vision fixe et ignore le mod Champ de vision | Widok rozszerza się przy sprincie, locie i Szybkości, a zwęża przy Spowolnieniu i napiętym łuku. Wył. utrzymuje stałe pole widzenia i pomija mod Pole widzenia | ダッシュ、飛行、移動速度上昇で視野が広がり、移動速度低下や弓を引いたときに狭まります。オフにすると視野が固定され、「視野の調整」より優先されます | 달리거나 날거나 신속 효과가 있으면 시야가 넓어지고, 구속 효과가 있거나 활을 당기면 좁아집니다. 끄면 시야가 고정되고 시야 조절 모드보다 우선합니다 | 疾跑、飞行或有速度效果时视野变宽，缓慢或拉弓时变窄。关闭后视野固定，并优先于“视野调整”
+Turn off to skip this effect | Desactívalo para quitar este efecto | Désactivez pour retirer cet effet | Wyłącz, aby pominąć ten efekt | オフにするとこの効果を描画しません | 끄면 이 효과를 그리지 않습니다 | 关闭后不显示此效果
+Turn off to stop this particle from appearing | Desactívalo para que no aparezca esta partícula | Désactivez pour ne plus voir cette particule | Wyłącz, aby ta cząstka się nie pojawiała | オフにするとこのパーティクルが出なくなります | 끄면 이 입자가 나타나지 않습니다 | 关闭后不再出现此粒子
+Vanilla gamma. The Fullbright mod goes further | El gamma normal del juego. El mod Fullbright va más allá | Le gamma normal du jeu. Le mod Fullbright va plus loin | Zwykła jasność gry. Mod Fullbright daje więcej | ゲーム標準の明るさです。「フルブライト」ならさらに明るくできます | 게임 기본 밝기입니다. 풀브라이트 모드는 더 밝아집니다 | 原版亮度。“常亮”模组可以更亮
+Water, grass, foliage and lightmap colours from the resource pack | Colores de agua, césped, hojas y luz del paquete de recursos | Couleurs de l'eau, de l'herbe, du feuillage et de la lumière du pack de ressources | Kolory wody, trawy, liści i światła z paczki zasobów | 水、草、葉、光の色をリソースパックのものにします | 물, 잔디, 나뭇잎, 빛의 색을 리소스 팩 것으로 바꿉니다 | 使用资源包中水、草、树叶和光照的颜色
+
+# shaders
+Shaders | Shaders | Shaders | Shadery | シェーダー | 셰이더 | 光影
+Shader settings | Ajustes del shader | Réglages du shader | Ustawienia shadera | シェーダーの設定 | 셰이더 설정 | 光影设置
+Shader settings... | Ajustes del shader... | Réglages du shader... | Ustawienia shadera... | シェーダーの設定... | 셰이더 설정... | 光影设置...
+Open shader pack folder | Abrir carpeta de shaders | Dossier des shaders | Otwórz folder shaderów | シェーダーのフォルダーを開く | 셰이더 폴더 열기 | 打开光影包文件夹
+(on) | (activo) | (actif) | (włączony) | （使用中） | (사용 중) | （使用中）
+true | sí | oui | tak | はい | 예 | 是
+Shaders off. | Shaders desactivados. | Shaders désactivés. | Shadery wyłączone. | シェーダーをオフにしました。 | 셰이더를 껐습니다. | 光影已关闭。
+Shaders are off. | Los shaders están desactivados. | Les shaders sont désactivés. | Shadery są wyłączone. | シェーダーはオフです。 | 셰이더가 꺼져 있습니다. | 光影未开启。
+Loading %s... | Cargando %s... | Chargement de %s... | Wczytuję %s... | %sを読み込み中... | %s 불러오는 중... | 正在加载%s...
+Using %s | En uso: %s | Actif~: %s | W użyciu: %s | 使用中：%s | 사용 중: %s | 正在使用：%s
+Could not open the folder: %s | No se pudo abrir la carpeta: %s | Impossible d'ouvrir le dossier~: %s | Nie udało się otworzyć folderu: %s | フォルダーを開けませんでした：%s | 폴더를 열지 못했습니다: %s | 无法打开文件夹：%s
+Shader packs are unavailable. Check game files in the launcher. | Los shaders no están disponibles. Revisa los archivos del juego en el launcher. | Shaders indisponibles. Vérifiez les fichiers du jeu dans le launcher. | Shadery są niedostępne. Sprawdź pliki gry w launcherze. | シェーダーを使用できません。ランチャーでゲームファイルを確認してください。 | 셰이더를 쓸 수 없습니다. 런처에서 게임 파일을 확인하세요. | 光影包不可用。请在启动器中检查游戏文件。
+No shader packs yet: put a pack (.zip or folder) in the shader pack folder. | Aún no hay shaders: pon uno (.zip o carpeta) en la carpeta de shaders. | Aucun shader~: placez un pack (.zip ou dossier) dans le dossier des shaders. | Brak shaderów: włóż paczkę (.zip lub folder) do folderu shaderów. | シェーダーがありません。パック（.zipかフォルダー）をシェーダーのフォルダーに入れてください。 | 셰이더가 없습니다. 팩(.zip 또는 폴더)을 셰이더 폴더에 넣으세요. | 还没有光影包：请将光影包（.zip或文件夹）放入光影包文件夹。
+This shader pack has no settings, or it is still loading. | Este shader no tiene ajustes o aún se está cargando. | Ce shader n'a pas de réglages, ou il charge encore. | Ten shader nie ma ustawień albo jeszcze się wczytuje. | このシェーダーには設定がないか、まだ読み込み中です。 | 이 셰이더에는 설정이 없거나 아직 불러오는 중입니다. | 此光影包没有设置，或仍在加载。
+Apply (%d) | Aplicar (%d) | Appliquer (%d) | Zastosuj (%d) | 適用（%d） | 적용 (%d) | 应用（%d）
+: %s | : %s | ~: %s | : %s | : %s | : %s | : %s
+
+# shorter names for the buttons
+Smooth lighting{button} | | | Gładkie światło | | |
+Clear glass{button} | | | Czyste szkło | | |
+Instant spell{button} | | | Natychm. mikstura | | |
+Spell Instant{button} | | | Natychm. mikstura | | |
+Above normal priority{button} | Prioridad alta | Priorité élevée | Wysoki priorytet | | |
+High FPS recording{button} | Grabar con muchos FPS | Capture à FPS élevés | Wysokie FPS nagrań | | |
+Block entity distance{button} | Distancia de cofres | Distance des coffres | Zasięg skrzyń itp. | | |
+Dropped item distance{button} | Distancia de objetos | Distance des objets | Zasięg przedmiotów | | |
+Lazy chunk loading{button} | Carga gradual | Chunks progressifs | Chunki stopniowo | | |
+Preloaded chunks{button} | | | Zapas chunków | | |
+Entity culling{button} | | Élagage des entités | Pomijaj zasłonięte | | |
+HUD scale{button} | | Taille HUD | | | |
+Depth suspend{button} | | Poussière profonde | | | |
+Suspended Depth{button} | | Poussière profonde | | | |
+Container FPS{button} | FPS contenedores | FPS conteneurs | FPS pojemników | | |
+HUD editor FPS{button} | FPS editor de HUD | FPS éditeur HUD | FPS edytora HUD | | |
+Main menu FPS{button} | FPS menú principal | FPS menu principal | FPS menu gł. | | |
+Pause menu FPS{button} | FPS menú de pausa | FPS menu pause | | | |
+HUD refresh rate{button} | | Mise à jour du HUD | | | |
+Hide stuck arrows{button} | Sin flechas clavadas | Sans flèches plantées | | | |
+Hide arrows in the ground{button} | Sin flechas en el suelo | Sans flèches au sol | | | |
+Hide arrows in flight{button} | | Sans flèches en vol | | | |
+Fewer ambient effects{button} | Menos ambientación | Moins d'ambiance | | | |
+Particle collisions{button} | | Chocs des particules | | | |
+
+# frame rate cap turned off
+Off{Main menu FPS} | Normal | Normale | Bez zmian | 通常 | 기본 | 默认
+Off{Pause menu FPS} | Normal | Normale | Bez zmian | 通常 | 기본 | 默认
+Off{Container FPS} | Normal | Normale | Bez zmian | 通常 | 기본 | 默认
+Off{HUD editor FPS} | Normal | Normale | Bez zmian | 通常 | 기본 | 默认
+
+# frame rate cap at the refresh rate
+Refresh rate{Main menu FPS} | Pantalla | Écran | Ekran | 画面 | 화면 | 屏幕
+Refresh rate{Pause menu FPS} | Pantalla | Écran | Ekran | 画面 | 화면 | 屏幕
+Refresh rate{Container FPS} | Pantalla | Écran | Ekran | 画面 | 화면 | 屏幕
+Refresh rate{HUD editor FPS} | Pantalla | Écran | Ekran | 画面 | 화면 | 屏幕

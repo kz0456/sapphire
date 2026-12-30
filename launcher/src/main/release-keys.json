@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "keys": [
+    {
+      "keyId": "97f94515a7febe2c",
+      "role": "active",
+      "algorithm": "ed25519",
+      "publicKey": "vy8aX2/RNKUQu0/Ufn89C6dL1Ki6B5MkoHxft1EZ69g="
+    },
+    {
+      "keyId": "627b4102dcd4ad41",
+      "role": "spare",
+      "algorithm": "ed25519",
+      "publicKey": "uGhTrLaVgp+l6Gtmgop8Imjj/+krZ/TgIYLs4aunM4o="
+    }
+  ]
+}

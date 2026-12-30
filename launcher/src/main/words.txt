@@ -1,0 +1,361 @@
+# Launcher translations
+# English | es | fr | pl | ja | ko | zh   (~ is a non-breaking space)
+
+# header, start and messages
+Home | Inicio | Accueil | Start | ホーム | 홈 | 主页
+Settings | Ajustes | Réglages | Ustawienia | 設定 | 설정 | 设置
+About | Acerca de | À propos | O programie | 情報 | 정보 | 关于
+Sapphire home | Inicio de Sapphire | Accueil de Sapphire | Strona główna Sapphire | Sapphireのホーム | Sapphire 홈 | Sapphire主页
+Main navigation | Navegación principal | Navigation principale | Główna nawigacja | メインナビゲーション | 주 메뉴 | 主导航
+Sign in | Iniciar sesión | Se connecter | Zaloguj się | サインイン | 로그인 | 登录
+Minimize | Minimizar | Réduire | Minimalizuj | 最小化 | 최소화 | 最小化
+Close | Cerrar | Fermer | Zamknij | 閉じる | 닫기 | 关闭
+Loading… | Cargando… | Chargement… | Wczytywanie… | 読み込み中… | 불러오는 중… | 加载中…
+Update ready. | Actualización lista. | Mise à jour prête. | Aktualizacja gotowa. | アップデートの準備ができました。 | 업데이트가 준비되었습니다. | 更新已就绪。
+Click to restart | Haz clic para reiniciar | Cliquer pour redémarrer | Kliknij, by uruchomić ponownie | クリックして再起動 | 눌러서 다시 시작 | 点击重启
+Dismiss message | Cerrar mensaje | Masquer le message | Zamknij wiadomość | メッセージを閉じる | 메시지 닫기 | 关闭消息
+Open Sapphire from the desktop launcher. | Abre Sapphire desde el launcher de escritorio. | Ouvrez Sapphire depuis le launcher de bureau. | Otwórz Sapphire z launchera na pulpicie. | デスクトップのランチャーからSapphireを開いてください。 | 바탕 화면의 런처에서 Sapphire를 여세요. | 请从桌面启动器打开Sapphire。
+Sapphire could not start | Sapphire no pudo iniciarse | Sapphire n’a pas pu démarrer | Nie udało się uruchomić Sapphire | Sapphireを起動できませんでした | Sapphire를 시작하지 못했습니다 | Sapphire无法启动
+Show launcher | Mostrar launcher | Afficher le launcher | Pokaż launcher | ランチャーを表示 | 런처 열기 | 显示启动器
+Quit launcher | Salir del launcher | Quitter le launcher | Zakończ launcher | ランチャーを終了 | 런처 종료 | 退出启动器
+
+# launch button
+Launch | Jugar | Lancer | Graj | 起動 | 플레이 | 启动
+Playing | Jugando | En jeu | W grze | プレイ中 | 게임 중 | 游戏中
+Closing | Cerrando | Fermeture | Zamykanie | 終了中 | 종료 중 | 正在关闭
+Checking files | Verificando archivos | Vérification | Sprawdzanie plików | ファイルを確認中 | 파일 검사 중 | 正在检查文件
+Signing in | Iniciando sesión | Connexion | Logowanie | サインイン中 | 로그인 중 | 正在登录
+Starting | Iniciando | Démarrage | Uruchamianie | 起動中 | 시작하는 중 | 正在启动
+Optimizing | Optimizando | Optimisation | Optymalizacja | 最適化中 | 최적화 중 | 正在优化
+Optimizing %s% | Optimizando %s~% | Optimisation %s~% | Optymalizacja %s% | 最適化中 %s% | 최적화 중 %s% | 正在优化 %s%
+Downloading | Descargando | Téléchargement | Pobieranie | ダウンロード中 | 다운로드 중 | 正在下载
+Downloading %s% | Descargando %s~% | Téléchargement %s~% | Pobieranie %s% | ダウンロード中 %s% | 다운로드 중 %s% | 正在下载 %s%
+Sign in to play | Inicia sesión | Se connecter | Zaloguj się, by grać | サインインしてプレイ | 로그인하고 플레이 | 登录后开始游戏
+Fix settings to play | Corrige los ajustes | Corriger les réglages | Popraw ustawienia | 設定を修正 | 설정을 고쳐 주세요 | 请先修复设置
+Retry download | Reintentar descarga | Réessayer | Pobierz ponownie | もう一度ダウンロード | 다시 다운로드 | 重新下载
+Download | Descargar | Télécharger | Pobierz | ダウンロード | 다운로드 | 下载
+Not available yet | Aún no disponible | Pas encore disponible | Jeszcze niedostępne | まだ利用できません | 아직 사용할 수 없음 | 暂不可用
+Choose a client folder | Elegir carpeta | Choisir un dossier | Wybierz folder | フォルダーを選択 | 폴더 선택 | 选择客户端文件夹
+Could not start | No se pudo iniciar | Échec du lancement | Nie uruchomiono | 起動できませんでした | 시작하지 못함 | 启动失败
+Check files to play | Verificar archivos | Vérifier les fichiers | Sprawdź pliki | ファイルを確認 | 파일 검사 | 检查文件
+Not ready to launch | Aún no está listo | Pas encore prêt | Jeszcze niegotowe | まだ起動できません | 아직 준비되지 않음 | 尚未就绪
+Wait for it to finish or cancel. | Espera a que termine o cancela. | Attendez la fin ou annulez. | Poczekaj, aż się skończy, lub anuluj. | 完了まで待つか、キャンセルしてください。 | 끝날 때까지 기다리거나 취소하세요. | 请等待完成，或取消。
+The game starts when the download finishes. | El juego se abrirá al terminar la descarga. | Le jeu se lancera à la fin du téléchargement. | Gra uruchomi się po pobraniu. | ダウンロードが終わるとゲームが起動します。 | 다운로드가 끝나면 게임이 시작됩니다. | 下载完成后将自动启动游戏。
+Game files are missing or changed. | Faltan archivos del juego o han cambiado. | Des fichiers du jeu manquent ou ont changé. | Brakuje plików gry lub zostały zmienione. | ゲームファイルが足りないか、変更されています。 | 게임 파일이 없거나 변경되었습니다. | 游戏文件缺失或已被更改。
+Your sign-in needs renewing. | Tienes que volver a iniciar sesión. | Vous devez vous reconnecter. | Zaloguj się ponownie. | もう一度サインインしてください。 | 다시 로그인해야 합니다. | 需要重新登录。
+Windows could not open the game. | Windows no pudo abrir el juego. | Windows n’a pas pu ouvrir le jeu. | System Windows nie mógł otworzyć gry. | Windowsがゲームを開けませんでした。 | Windows에서 게임을 열지 못했습니다. | Windows无法打开游戏。
+The game closed unexpectedly. | El juego se cerró de forma inesperada. | Le jeu s’est fermé de façon inattendue. | Gra nieoczekiwanie się zamknęła. | ゲームが予期せず終了しました。 | 게임이 예기치 않게 종료되었습니다. | 游戏意外关闭。
+Close the game? | ¿Cerrar el juego? | Fermer le jeu~? | Zamknąć grę? | ゲームを終了しますか？ | 게임을 종료할까요? | 关闭游戏？
+Close game | Cerrar juego | Fermer le jeu | Zamknij grę | ゲームを終了 | 게임 종료 | 关闭游戏
+Keep playing | Seguir jugando | Continuer à jouer | Graj dalej | プレイを続ける | 계속 플레이 | 继续游戏
+Check files | Verificar archivos | Vérifier les fichiers | Sprawdź pliki | ファイルを確認 | 파일 검사 | 检查文件
+Manage accounts | Gestionar cuentas | Gérer les comptes | Zarządzaj kontami | アカウント管理 | 계정 관리 | 管理账号
+Minecraft version | Versión de Minecraft | Version de Minecraft | Wersja Minecrafta | Minecraftのバージョン | Minecraft 버전 | Minecraft版本
+Client | Cliente | Client | Klient | クライアント | 클라이언트 | 客户端
+
+# first start
+Getting started | Primeros pasos | Premiers pas | Pierwsze kroki | はじめに | 시작하기 | 快速开始
+Done | Hecho | Fait | Gotowe | 完了 | 완료 | 完成
+Next | Siguiente | À faire | Teraz | 次はここ | 다음 | 下一步
+Optional | Opcional | Facultatif | Opcjonalne | 任意 | 선택 | 可选
+Account | Cuenta | Compte | Konto | アカウント | 계정 | 账号
+Version | Versión | Version | Wersja | バージョン | 버전 | 版本
+Play | Jugar | Jouer | Gra | プレイ | 플레이 | 开始游戏
+Microsoft account | Cuenta de Microsoft | Compte Microsoft | Konto Microsoft | Microsoftアカウント | Microsoft 계정 | Microsoft账号
+Waiting for Microsoft sign-in | Esperando el inicio de sesión de Microsoft | En attente de la connexion Microsoft | Oczekiwanie na logowanie Microsoft | Microsoftのサインインを待っています | Microsoft 로그인을 기다리는 중 | 正在等待Microsoft登录
+Sign-in did not finish | No se completó el inicio de sesión | La connexion n’a pas abouti | Logowanie nie zostało ukończone | サインインが完了しませんでした | 로그인이 완료되지 않았습니다 | 登录未完成
+Opens a Microsoft window | Abre una ventana de Microsoft | Ouvre une fenêtre Microsoft | Otwiera okno Microsoft | Microsoftのウィンドウが開きます | Microsoft 창이 열립니다 | 将打开Microsoft窗口
+Sign in with Microsoft | Entrar con Microsoft | Connexion Microsoft | Zaloguj przez Microsoft | Microsoftでサインイン | Microsoft로 로그인 | 使用Microsoft登录
+Use a code | Usar un código | Utiliser un code | Użyj kodu | コードを使う | 코드 사용 | 使用代码
+Details | Detalles | Détails | Szczegóły | 詳細 | 자세히 | 详情
+Cancel | Cancelar | Annuler | Anuluj | キャンセル | 취소 | 取消
+Switch above for %s | Cambia arriba a la %s | Passez à la %s ci-dessus | Wyżej możesz wybrać %s | 上で%sに切り替えられます | 위에서 %s 버전으로 바꿀 수 있습니다 | 可在上方切换到%s
+Downloading game files | Descargando archivos del juego | Téléchargement des fichiers du jeu | Pobieranie plików gry | ゲームファイルをダウンロード中 | 게임 파일 다운로드 중 | 正在下载游戏文件
+No game files yet | Aún no hay archivos del juego | Aucun fichier du jeu pour l’instant | Brak plików gry | ゲームファイルがまだありません | 아직 게임 파일이 없습니다 | 尚无游戏文件
+Game files need a check | Hay que verificar los archivos | Les fichiers doivent être vérifiés | Pliki gry wymagają sprawdzenia | ゲームファイルの確認が必要です | 게임 파일을 검사해야 합니다 | 需要检查游戏文件
+Game started | Juego iniciado | Jeu lancé | Gra uruchomiona | ゲームを起動しました | 게임이 시작되었습니다 | 游戏已启动
+Press Launch | Pulsa Jugar | Cliquez sur Lancer | Naciśnij Graj | 「起動」を押す | 플레이를 누르세요 | 点击“启动”
+Everything is ready | Todo listo | Tout est prêt | Wszystko gotowe | 準備完了です | 준비가 끝났습니다 | 一切就绪
+Once the files are checked | Cuando se verifiquen los archivos | Une fois les fichiers vérifiés | Po sprawdzeniu plików | ファイルの確認が終わったら | 파일 검사가 끝나면 | 文件检查完成后
+Once you are signed in | Cuando inicies sesión | Une fois connecté | Po zalogowaniu | サインインしたら | 로그인한 다음 | 登录后
+
+# home, the row at the bottom
+Client installation | Instalación del cliente | Installation du client | Instalacja klienta | クライアント | 클라이언트 설치 | 客户端安装
+Custom folder | Carpeta propia | Dossier personnalisé | Własny folder | 選択したフォルダー | 직접 고른 폴더 | 自定义文件夹
+Included client | Cliente incluido | Client inclus | Dołączony klient | 付属のクライアント | 포함된 클라이언트 | 内置客户端
+Installed | Instalado | Installé | Zainstalowano | インストール済み | 설치됨 | 已安装
+Not installed | Sin instalar | Non installé | Nie zainstalowano | 未インストール | 설치되지 않음 | 未安装
+No folder | Sin carpeta | Aucun dossier | Brak folderu | フォルダーなし | 폴더 없음 | 无文件夹
+Change folder | Cambiar carpeta | Changer de dossier | Zmień folder | フォルダーを変更 | 폴더 변경 | 更改文件夹
+Choose folder | Elegir carpeta | Choisir un dossier | Wybierz folder | フォルダーを選択 | 폴더 선택 | 选择文件夹
+Signed out | Sin sesión | Non connecté | Nie zalogowano | 未サインイン | 로그아웃됨 | 未登录
+Game | Juego | Jeu | Gra | ゲーム | 게임 | 游戏
+%s MiB memory | %s MiB de memoria | %s Mio de mémoire | %s MiB pamięci | メモリ %s MiB | 메모리 %s MiB | %s MiB内存
+Game settings | Ajustes del juego | Réglages du jeu | Ustawienia gry | ゲーム設定 | 게임 설정 | 游戏设置
+
+# what's new
+What’s new | Novedades | Nouveautés | Co nowego | 更新情報 | 새 소식 | 更新内容
+View full changelog | Ver todos los cambios | Voir tous les changements | Pełna lista zmian | すべての変更を見る | 전체 변경 사항 | 查看完整更新日志
+Changelog | Cambios | Changements | Lista zmian | 変更履歴 | 변경 사항 | 更新日志
+Search changes | Buscar cambios | Rechercher | Szukaj zmian | 変更を検索 | 변경 사항 검색 | 搜索更新
+Close changelog | Cerrar los cambios | Fermer les changements | Zamknij listę zmian | 変更履歴を閉じる | 변경 사항 닫기 | 关闭更新日志
+Releases | Versiones | Versions | Wydania | リリース | 버전 목록 | 版本
+Release notes | Notas de la versión | Notes de version | Informacje o wydaniu | リリースノート | 버전 정보 | 版本说明
+No changes found | No se encontraron cambios | Aucun changement trouvé | Nie znaleziono zmian | 変更が見つかりません | 변경 사항을 찾지 못했습니다 | 未找到更新
+
+# launcher update
+Downloading the launcher update | Descargando la actualización del launcher | Téléchargement de la mise à jour | Pobieranie aktualizacji launchera | ランチャーのアップデートをダウンロード中 | 런처 업데이트 다운로드 중 | 正在下载启动器更新
+Installing Sapphire %s | Instalando Sapphire %s | Installation de Sapphire %s | Instalowanie Sapphire %s | Sapphire %sをインストール中 | Sapphire %s 설치 중 | 正在安装Sapphire %s
+Couldn’t download the update | No se pudo descargar la actualización | Impossible de télécharger la mise à jour | Nie udało się pobrać aktualizacji | アップデートをダウンロードできませんでした | 업데이트를 다운로드하지 못했습니다 | 无法下载更新
+Couldn’t install the update | No se pudo instalar la actualización | Impossible d’installer la mise à jour | Nie udało się zainstalować aktualizacji | アップデートをインストールできませんでした | 업데이트를 설치하지 못했습니다 | 无法安装更新
+Launcher update ready | Actualización del launcher lista | Mise à jour du launcher prête | Aktualizacja launchera gotowa | ランチャーのアップデートの準備完了 | 런처 업데이트 준비 완료 | 启动器更新已就绪
+Launcher update available | Actualización del launcher disponible | Mise à jour du launcher disponible | Dostępna aktualizacja launchera | ランチャーのアップデートがあります | 런처 업데이트가 있습니다 | 启动器有可用更新
+Restart Sapphire to install version %s. Choose Later to check your game files now. | Reinicia Sapphire para instalar la versión %s. Elige Más tarde para verificar ahora los archivos del juego. | Redémarrez Sapphire pour installer la version %s. Choisissez Plus tard pour vérifier les fichiers du jeu maintenant. | Uruchom Sapphire ponownie, by zainstalować wersję %s. Wybierz Później, by teraz sprawdzić pliki gry. | Sapphireを再起動すると、バージョン%sがインストールされます。「後で」を選ぶと、先にゲームファイルを確認します。 | Sapphire를 다시 시작하면 %s 버전이 설치됩니다. 나중에를 누르면 지금 게임 파일을 검사합니다. | 重启Sapphire以安装版本%s。选择“稍后”可先检查游戏文件。
+Sapphire will restart after installing version %s. Choose Later to check your game files now. | Sapphire se reiniciará tras instalar la versión %s. Elige Más tarde para verificar ahora los archivos del juego. | Sapphire redémarrera après l’installation de la version %s. Choisissez Plus tard pour vérifier les fichiers du jeu maintenant. | Po zainstalowaniu wersji %s Sapphire uruchomi się ponownie. Wybierz Później, by teraz sprawdzić pliki gry. | バージョン%sのインストール後、Sapphireが再起動します。「後で」を選ぶと、先にゲームファイルを確認します。 | %s 버전을 설치한 뒤 Sapphire가 다시 시작됩니다. 나중에를 누르면 지금 게임 파일을 검사합니다. | 安装版本%s后，Sapphire将重启。选择“稍后”可先检查游戏文件。
+Check your connection and try again, or choose Later to continue with version %s. | Revisa tu conexión y vuelve a intentarlo, o elige Más tarde para seguir con la versión %s. | Vérifiez votre connexion et réessayez, ou choisissez Plus tard pour continuer avec la version %s. | Sprawdź połączenie i spróbuj ponownie albo wybierz Później, by zostać przy wersji %s. | 接続を確認してもう一度試すか、「後で」を選んでバージョン%sのまま続けてください。 | 인터넷 연결을 확인하고 다시 시도하거나, 나중에를 눌러 %s 버전을 계속 사용하세요. | 请检查网络连接后重试，或选择“稍后”继续使用版本%s。
+Close any other Sapphire windows and try again, or choose Later to continue with version %s. | Cierra las demás ventanas de Sapphire y vuelve a intentarlo, o elige Más tarde para seguir con la versión %s. | Fermez les autres fenêtres Sapphire et réessayez, ou choisissez Plus tard pour continuer avec la version %s. | Zamknij inne okna Sapphire i spróbuj ponownie albo wybierz Później, by zostać przy wersji %s. | ほかのSapphireのウィンドウを閉じてもう一度試すか、「後で」を選んでバージョン%sのまま続けてください。 | 다른 Sapphire 창을 닫고 다시 시도하거나, 나중에를 눌러 %s 버전을 계속 사용하세요. | 请关闭其他Sapphire窗口后重试，或选择“稍后”继续使用版本%s。
+The launcher will restart automatically. | El launcher se reiniciará solo. | Le launcher redémarrera automatiquement. | Launcher uruchomi się ponownie sam. | ランチャーは自動的に再起動します。 | 런처가 자동으로 다시 시작됩니다. | 启动器将自动重启。
+Version %s | Versión %s | Version %s | Wersja %s | バージョン %s | 버전 %s | 版本 %s
+Later | Más tarde | Plus tard | Później | 後で | 나중에 | 稍后
+Try again | Reintentar | Réessayer | Spróbuj ponownie | もう一度試す | 다시 시도 | 重试
+Restart and install | Reiniciar e instalar | Redémarrer et installer | Uruchom ponownie i zainstaluj | 再起動してインストール | 다시 시작하고 설치 | 重启并安装
+Download and install | Descargar e instalar | Télécharger et installer | Pobierz i zainstaluj | ダウンロードしてインストール | 다운로드하고 설치 | 下载并安装
+
+# sign-in with a code
+Sign in with a code | Entrar con un código | Connexion par code | Zaloguj się kodem | コードでサインイン | 코드로 로그인 | 使用代码登录
+On your phone or computer, go to %s and enter this code. | En tu móvil u ordenador, abre %s e introduce este código. | Sur votre téléphone ou votre ordinateur, ouvrez %s et saisissez ce code. | Na telefonie lub komputerze wejdź na %s i wpisz ten kod. | スマホかパソコンで%sを開き、このコードを入力してください。 | 휴대폰이나 컴퓨터에서 %s 페이지를 열고 이 코드를 입력하세요. | 在手机或电脑上打开%s并输入此代码。
+Getting a code… | Obteniendo un código… | Obtention du code… | Pobieranie kodu… | コードを取得中… | 코드를 받는 중… | 正在获取代码…
+Code expires in %s | El código caduca en %s | Le code expire dans %s | Kod wygaśnie za %s | コードの有効期限：あと%s | 코드 만료까지 %s | 代码将在%s后过期
+Code expired | Código caducado | Code expiré | Kod wygasł | コードの期限切れ | 코드 만료됨 | 代码已过期
+Time left to enter the code | Tiempo restante para introducir el código | Temps restant pour saisir le code | Pozostały czas na wpisanie kodu | コード入力の残り時間 | 코드 입력까지 남은 시간 | 输入代码的剩余时间
+QR code for %s | Código QR de %s | QR code de %s | Kod QR do %s | %sのQRコード | %s QR 코드 | %s的二维码
+Or scan to open the page | O escanea para abrirla | Ou scannez ce code | Lub zeskanuj, by otworzyć stronę | スキャンしても開けます | 또는 스캔해서 열기 | 或扫码打开页面
+Code copied | Código copiado | Code copié | Skopiowano kod | コードをコピーしました | 코드 복사됨 | 代码已复制
+Copy code and open | Copiar código y abrir | Copier le code et ouvrir | Skopiuj kod i otwórz | コードをコピーして開く | 코드 복사 후 열기 | 复制代码并打开
+
+# optimizing
+Recommended | Recomendado | Recommandé | Zalecane | おすすめ | 추천 | 推荐
+Optimize Sapphire for your PC | Optimizar Sapphire para tu PC | Optimiser Sapphire pour votre PC | Zoptymalizuj Sapphire dla swojego PC | SapphireをこのPCに最適化 | 내 PC에 맞게 Sapphire 최적화 | 为你的电脑优化Sapphire
+Sapphire runs every effect, item and menu once in the background and saves the result, so nothing stutters the first time it shows up in a match. It takes about a minute. | Sapphire carga cada efecto, objeto y menú una vez en segundo plano y guarda el resultado, así nada da tirones la primera vez que aparece en una partida. Tarda cerca de un minuto. | Sapphire charge une fois chaque effet, objet et menu en arrière-plan et enregistre le résultat, pour éviter les saccades la première fois qu’ils apparaissent en partie. Cela prend environ une minute. | Sapphire raz uruchamia w tle każdy efekt, przedmiot i menu i zapisuje wynik, dzięki czemu nic nie przycina, gdy pierwszy raz pojawi się w meczu. Zajmuje to około minuty. | すべてのエフェクト、アイテム、メニューを裏で一度動かして結果を保存します。試合中に初めて表示されるときも、カクつきません。1分ほどかかります。 | 모든 효과, 아이템, 메뉴를 백그라운드에서 한 번씩 실행하고 결과를 저장해, 게임 중 처음 나타날 때도 끊기지 않습니다. 1분 정도 걸립니다. | Sapphire会在后台把所有效果、物品和菜单运行一遍并保存结果，这样它们在对局中首次出现时不会卡顿。大约需要一分钟。
+Optimize now | Optimizar ahora | Optimiser maintenant | Optymalizuj teraz | 今すぐ最適化 | 지금 최적화 | 立即优化
+Optimize for your PC | Optimizar para tu PC | Optimiser pour votre PC | Optymalizacja dla PC | このPCに最適化 | 내 PC에 맞게 최적화 | 为你的电脑优化
+About Optimize for your PC | Acerca de Optimizar para tu PC | À propos d’Optimiser pour votre PC | Informacje o optymalizacji dla PC | 「このPCに最適化」について | PC 최적화 정보 | 关于“为你的电脑优化”
+Runs every effect, item and menu once in the background, about a minute, and saves the result, so nothing stutters the first time it shows up in a match. | Carga cada efecto, objeto y menú una vez en segundo plano, cerca de un minuto, y guarda el resultado, así nada da tirones la primera vez que aparece en una partida. | Charge une fois chaque effet, objet et menu en arrière-plan, environ une minute, et enregistre le résultat, pour éviter les saccades la première fois qu’ils apparaissent en partie. | Raz uruchamia w tle każdy efekt, przedmiot i menu (około minuty) i zapisuje wynik, dzięki czemu nic nie przycina, gdy pierwszy raz pojawi się w meczu. | すべてのエフェクト、アイテム、メニューを裏で一度動かし（約1分）、結果を保存します。試合中に初めて表示されるときも、カクつきません。 | 모든 효과, 아이템, 메뉴를 백그라운드에서 한 번씩 실행하고(약 1분) 결과를 저장해, 게임 중 처음 나타날 때도 끊기지 않습니다. | 在后台把所有效果、物品和菜单运行一遍（约一分钟）并保存结果，这样它们在对局中首次出现时不会卡顿。
+Optimizing. | Optimizando. | Optimisation en cours. | Trwa optymalizacja. | 最適化しています。 | 최적화하는 중입니다. | 正在优化。
+Optimizing %s%. | Optimizando: %s~%. | Optimisation~: %s~%. | Optymalizacja: %s%. | 最適化中 %s%。 | 최적화 중 %s%. | 正在优化 %s%。
+Optimized. | Optimizado. | Optimisé. | Zoptymalizowano. | 最適化済みです。 | 최적화되었습니다. | 已优化。
+Optimization is out of date. | La optimización está desactualizada. | L’optimisation n’est plus à jour. | Optymalizacja jest nieaktualna. | 最適化が古くなっています。 | 다시 최적화해야 합니다. | 优化已过期。
+Not optimized yet. | Aún sin optimizar. | Pas encore optimisé. | Jeszcze nie zoptymalizowano. | まだ最適化していません。 | 아직 최적화하지 않았습니다. | 尚未优化。
+Optimize | Optimizar | Optimiser | Optymalizuj | 最適化 | 최적화 | 优化
+Optimize again | Volver a optimizar | Optimiser à nouveau | Optymalizuj ponownie | もう一度最適化 | 다시 최적화 | 重新优化
+
+# settings
+Settings sections | Secciones de ajustes | Sections des réglages | Sekcje ustawień | 設定の項目 | 설정 항목 | 设置分类
+Launcher | Launcher | Launcher | Launcher | ランチャー | 런처 | 启动器
+Accounts | Cuentas | Comptes | Konta | アカウント | 계정 | 账号
+Reset | Restablecer | Réinitialiser | Resetowanie | リセット | 초기화 | 重置
+Show advanced | Mostrar avanzados | Réglages avancés | Zaawansowane | 詳細設定を表示 | 고급 설정 표시 | 显示高级设置
+Reset launcher settings | Restablecer los ajustes del launcher | Réinitialiser les réglages du launcher | Zresetuj ustawienia launchera | ランチャーの設定をリセット | 런처 설정 초기화 | 重置启动器设置
+Returns every preference to its default and clears the selected client folders, but keeps your game files. | Devuelve todos los ajustes a sus valores iniciales y olvida las carpetas elegidas, pero conserva los archivos del juego. | Rétablit tous les réglages par défaut et oublie les dossiers choisis, mais conserve les fichiers du jeu. | Przywraca wszystkie ustawienia domyślne i czyści wybrane foldery klienta, ale zostawia pliki gry. | すべての設定を初期値に戻し、選んだフォルダーの指定も消します。ゲームファイルは残ります。 | 모든 설정을 기본값으로 되돌리고 선택한 클라이언트 폴더를 해제합니다. 게임 파일은 유지됩니다. | 将所有设置恢复为默认值并清除已选的客户端文件夹，但会保留游戏文件。
+Reset settings | Restablecer ajustes | Réinitialiser | Zresetuj ustawienia | 設定をリセット | 설정 초기화 | 重置设置
+Restore defaults | Restaurar valores | Rétablir | Przywróć domyślne | 初期値に戻す | 기본값으로 되돌리기 | 恢复默认
+
+# settings, game
+Game version | Versión del juego | Version du jeu | Wersja gry | ゲームのバージョン | 게임 버전 | 游戏版本
+Each version keeps its own settings and worlds. | Cada versión guarda sus propios ajustes y mundos. | Chaque version garde ses propres réglages et mondes. | Każda wersja ma własne ustawienia i światy. | 設定とワールドはバージョンごとに分かれています。 | 버전마다 설정과 세계가 따로 저장됩니다. | 每个版本都有各自的设置和世界。
+Memory allocation | Memoria asignada | Mémoire allouée | Przydział pamięci | メモリの割り当て | 메모리 할당 | 内存分配
+Maximum memory available to the game. | Memoria máxima que puede usar el juego. | Mémoire maximale utilisable par le jeu. | Maksymalna pamięć dostępna dla gry. | ゲームが使えるメモリの上限です。 | 게임이 사용할 수 있는 최대 메모리입니다. | 游戏可用的最大内存。
+Memory in MiB | Memoria en MiB | Mémoire en Mio | Pamięć w MiB | メモリ（MiB） | 메모리 (MiB) | 内存（MiB）
+MiB | MiB | Mio | MiB | MiB | MiB | MiB
+Preallocate memory | Reservar memoria | Préallouer la mémoire | Rezerwuj pamięć | メモリを先に確保 | 메모리 미리 할당 | 预分配内存
+Preallocate | Reservar | Préallouer | Rezerwuj | 先に確保 | 미리 할당 | 预分配
+Reserve the full amount when the game starts. | Reserva toda la memoria al abrir el juego. | Réserve toute la mémoire au lancement du jeu. | Rezerwuje całość przy starcie gry. | ゲームの起動時に全量を確保します。 | 게임을 시작할 때 전체 용량을 확보합니다. | 游戏启动时预留全部内存。
+Resolution | Resolución | Résolution | Rozdzielczość | 解像度 | 해상도 | 分辨率
+Game window size in pixels. | Tamaño de la ventana del juego en píxeles. | Taille de la fenêtre du jeu en pixels. | Rozmiar okna gry w pikselach. | ゲームウィンドウの大きさ（ピクセル）です。 | 게임 창 크기(픽셀)입니다. | 游戏窗口大小（像素）。
+Window width | Ancho de la ventana | Largeur de la fenêtre | Szerokość okna | ウィンドウの幅 | 창 너비 | 窗口宽度
+Window height | Alto de la ventana | Hauteur de la fenêtre | Wysokość okna | ウィンドウの高さ | 창 높이 | 窗口高度
+Fullscreen | Pantalla completa | Plein écran | Pełny ekran | 全画面 | 전체 화면 | 全屏
+Ignores the resolution above. | Ignora la resolución de arriba. | Ignore la résolution ci-dessus. | Pomija rozdzielczość powyżej. | 上の解像度は使われません。 | 위의 해상도는 적용되지 않습니다. | 忽略上方的分辨率。
+Game folder | Carpeta del juego | Dossier du jeu | Folder gry | ゲームフォルダー | 게임 폴더 | 游戏文件夹
+Sapphire keeps game settings in its own folder. | Sapphire guarda los ajustes del juego en su propia carpeta. | Les réglages du jeu ont leur propre dossier. | Sapphire trzyma ustawienia gry we własnym folderze. | ゲーム設定は専用フォルダーに保存されます。 | Sapphire는 게임 설정을 전용 폴더에 저장합니다. | Sapphire将游戏设置保存在自己的文件夹中。
+
+# settings, launcher
+Language | Idioma | Langue | Język | 言語 | 언어 | 语言
+For the launcher and the game. | Para el launcher y el juego. | Pour le launcher et le jeu. | Dla launchera i gry. | ランチャーとゲームに使います。 | 런처와 게임에 함께 적용됩니다. | 用于启动器和游戏。
+System (%s) | Sistema (%s) | Système (%s) | Systemowy (%s) | システム（%s） | 시스템 (%s) | 跟随系统（%s）
+Client folder | Carpeta del cliente | Dossier du client | Folder klienta | クライアントのフォルダー | 클라이언트 폴더 | 客户端文件夹
+For Minecraft %s. | Para Minecraft %s. | Pour Minecraft %s. | Dla Minecrafta %s. | Minecraft %s用です。 | Minecraft %s용입니다. | 用于Minecraft %s。
+No folder selected | Ninguna carpeta elegida | Aucun dossier choisi | Nie wybrano folderu | フォルダー未選択 | 선택한 폴더 없음 | 未选择文件夹
+Use included client | Usar el cliente incluido | Utiliser le client inclus | Użyj dołączonego klienta | 付属のクライアントを使う | 포함된 클라이언트 사용 | 使用内置客户端
+Use downloaded client | Usar el cliente descargado | Utiliser le client téléchargé | Użyj pobranego klienta | ダウンロードしたクライアントを使う | 다운로드한 클라이언트 사용 | 使用已下载的客户端
+Theme | Tema | Thème | Motyw | テーマ | 테마 | 主题
+System follows Windows. | Sistema sigue a Windows. | Système suit Windows. | Systemowy podąża za Windows. | 「システム」はWindowsに合わせます。 | 시스템은 Windows 설정을 따릅니다. | “系统”跟随Windows设置。
+Dark | Oscuro | Sombre | Ciemny | ダーク | 어둡게 | 深色
+Light | Claro | Clair | Jasny | ライト | 밝게 | 浅色
+System | Sistema | Système | Systemowy | システム | 시스템 | 系统
+Launch action | Al abrir el juego | Au lancement du jeu | Po uruchomieniu gry | ゲーム起動時 | 게임 시작 시 | 启动游戏时
+What happens to the launcher when the client starts. | Qué hace el launcher cuando se abre el juego. | Ce que fait le launcher quand le jeu se lance. | Co robi launcher, gdy gra się uruchamia. | ゲームが起動したときのランチャーの動作です。 | 게임이 시작될 때 런처의 동작입니다. | 游戏启动时启动器的行为。
+Keep open | Dejar abierto | Garder ouvert | Zostaw otwarty | 開いたまま | 열어 두기 | 保持打开
+Hide launcher | Ocultar | Masquer | Ukryj | 隠す | 숨기기 | 隐藏启动器
+Close action | Al cerrar | À la fermeture | Po zamknięciu | 閉じるとき | 닫을 때 | 关闭时
+What happens when you close the launcher. | Qué ocurre al cerrar el launcher. | Ce qui se passe quand vous fermez le launcher. | Co się dzieje po zamknięciu launchera. | ランチャーを閉じたときの動作です。 | 런처를 닫을 때의 동작입니다. | 关闭启动器时的行为。
+Close launcher | Cerrar | Fermer | Zamknij | 終了する | 종료 | 退出启动器
+Header layout | Posición del menú | Position du menu | Położenie menu | メニューの位置 | 메뉴 위치 | 导航位置
+Position of the main navigation. | Dónde va el menú de arriba. | Emplacement du menu en haut. | Miejsce menu na górze okna. | 上部のメニューを置く場所です。 | 위쪽 메뉴를 놓을 위치입니다. | 顶部导航的位置。
+Centered | Centro | Centré | Na środku | 中央 | 가운데 | 居中
+Left aligned | Izquierda | À gauche | Po lewej | 左 | 왼쪽 | 靠左
+Launcher folder | Carpeta del launcher | Dossier du launcher | Folder launchera | ランチャーのフォルダー | 런처 폴더 | 启动器文件夹
+Launcher settings and data. | Ajustes y datos del launcher. | Réglages et données du launcher. | Ustawienia i dane launchera. | ランチャーの設定とデータです。 | 런처 설정과 데이터입니다. | 启动器的设置和数据。
+Game data | Datos del juego | Données du jeu | Dane gry | ゲームデータ | 게임 데이터 | 游戏数据
+Includes worlds, settings and cache for both versions. | Incluye mundos, ajustes y caché de ambas versiones. | Mondes, réglages et cache des deux versions. | Światy, ustawienia i pamięć podręczna obu wersji. | 両バージョンのワールド、設定、キャッシュを含みます。 | 두 버전의 세계, 설정, 캐시가 포함됩니다. | 包括两个版本的世界、设置和缓存。
+Deleting… | Eliminando… | Suppression… | Usuwanie… | 削除中… | 삭제 중… | 正在删除…
+Delete game files | Eliminar archivos | Supprimer les fichiers | Usuń pliki gry | ゲームファイルを削除 | 게임 파일 삭제 | 删除游戏文件
+Delete Sapphire’s game files for both versions? | ¿Eliminar los archivos de Sapphire de ambas versiones? | Supprimer les fichiers de Sapphire des deux versions~? | Usunąć pliki gry Sapphire dla obu wersji? | 両バージョンのSapphireのゲームファイルを削除しますか？ | 두 버전의 Sapphire 게임 파일을 삭제할까요? | 删除两个版本的Sapphire游戏文件？
+This permanently deletes Sapphire’s downloaded game files, cache, worlds, and game settings. | Se eliminarán para siempre los archivos descargados, la caché, los mundos y los ajustes del juego de Sapphire. | Les fichiers téléchargés, le cache, les mondes et les réglages du jeu de Sapphire seront supprimés définitivement. | Pobrane pliki gry Sapphire, pamięć podręczna, światy i ustawienia gry zostaną trwale usunięte. | ダウンロードしたゲームファイル、キャッシュ、ワールド、ゲーム設定が完全に削除されます。 | 다운로드한 게임 파일, 캐시, 세계, 게임 설정이 영구적으로 삭제됩니다. | 这将永久删除Sapphire已下载的游戏文件、缓存、世界和游戏设置。
+Game files deleted. | Archivos del juego eliminados. | Fichiers du jeu supprimés. | Usunięto pliki gry. | ゲームファイルを削除しました。 | 게임 파일을 삭제했습니다. | 游戏文件已删除。
+Some game files could not be deleted. | No se pudieron eliminar algunos archivos del juego. | Certains fichiers du jeu n’ont pas pu être supprimés. | Nie udało się usunąć niektórych plików gry. | 一部のゲームファイルを削除できませんでした。 | 일부 게임 파일을 삭제하지 못했습니다. | 部分游戏文件无法删除。
+Choose Sapphire client folder for Minecraft %s | Elige la carpeta del cliente Sapphire para Minecraft %s | Choisir le dossier du client Sapphire pour Minecraft %s | Wybierz folder klienta Sapphire dla Minecrafta %s | Minecraft %s用のSapphireクライアントのフォルダーを選択 | Minecraft %s용 Sapphire 클라이언트 폴더 선택 | 选择Minecraft %s的Sapphire客户端文件夹
+
+# settings, accounts
+Used when you launch. | Se usa al abrir el juego. | Utilisé au lancement du jeu. | Używane przy uruchamianiu gry. | ゲームの起動時に使います。 | 게임을 시작할 때 사용합니다. | 启动游戏时使用。
+Choose an account | Elige una cuenta | Choisir un compte | Wybierz konto | アカウントを選択 | 계정 선택 | 选择账号
+Refresh session | Renovar sesión | Actualiser la session | Odśwież sesję | セッションを更新 | 세션 새로고침 | 刷新会话
+Sign out | Cerrar sesión | Se déconnecter | Wyloguj się | サインアウト | 로그아웃 | 退出登录
+Microsoft sign-in opens in its own window. With a code, you sign in at microsoft.com/link on any device. | El inicio de sesión de Microsoft se abre en su propia ventana. Con un código, inicias sesión en microsoft.com/link desde cualquier dispositivo. | La connexion Microsoft s’ouvre dans sa propre fenêtre. Avec un code, vous vous connectez sur microsoft.com/link depuis n’importe quel appareil. | Logowanie Microsoft otwiera się w osobnym oknie. Kodem zalogujesz się na microsoft.com/link z dowolnego urządzenia. | Microsoftのサインインは専用のウィンドウで開きます。コードを使うと、どの端末からでもmicrosoft.com/linkでサインインできます。 | Microsoft 로그인은 별도의 창에서 열립니다. 코드를 사용하면 어떤 기기에서든 microsoft.com/link에서 로그인할 수 있습니다. | Microsoft登录会在单独的窗口中打开。使用代码时，可在任意设备上通过microsoft.com/link登录。
+
+# about
+About Sapphire | Acerca de Sapphire | À propos de Sapphire | O Sapphire | Sapphireについて | Sapphire 정보 | 关于Sapphire
+Not approved by or associated with Mojang or Microsoft. | No está aprobado por Mojang ni Microsoft ni asociado con ellos. | Ni approuvé par Mojang ou Microsoft, ni associé à eux. | Nie jest zatwierdzony przez Mojang ani Microsoft ani z nimi powiązany. | MojangおよびMicrosoftの承認を受けておらず、両社とは関係ありません。 | Mojang이나 Microsoft의 승인을 받지 않았으며 두 회사와 관련이 없습니다. | 未经Mojang或Microsoft批准，也与其无关联。
+Run independently in Tennessee, United States. | Proyecto independiente de Tennessee, Estados Unidos. | Projet indépendant basé au Tennessee, aux États-Unis. | Niezależny projekt z Tennessee w Stanach Zjednoczonych. | アメリカ・テネシー州で独立して運営しています。 | 미국 테네시주에서 독립적으로 운영합니다. | 在美国田纳西州独立运营。
+Copied | Copiado | Copié | Skopiowano | コピーしました | 복사됨 | 已复制
+Copy client ID | Copiar ID del cliente | Copier l’ID du client | Kopiuj ID klienta | クライアントIDをコピー | 클라이언트 ID 복사 | 复制客户端ID
+
+# client files
+Checking client files… | Verificando los archivos del cliente… | Vérification des fichiers du client… | Sprawdzanie plików klienta… | クライアントのファイルを確認中… | 클라이언트 파일 검사 중… | 正在检查客户端文件…
+Choose a client folder for Minecraft %s. | Elige una carpeta del cliente para Minecraft %s. | Choisissez un dossier du client pour Minecraft %s. | Wybierz folder klienta dla Minecrafta %s. | Minecraft %s用のフォルダーを選んでください。 | Minecraft %s용 클라이언트 폴더를 선택하세요. | 请为Minecraft %s选择客户端文件夹。
+The selected client folder could not be found. Choose another folder. | No se encontró la carpeta elegida. Elige otra. | Le dossier choisi est introuvable. Choisissez-en un autre. | Nie znaleziono wybranego folderu. Wybierz inny. | 選んだフォルダーが見つかりません。別のフォルダーを選んでください。 | 선택한 폴더를 찾을 수 없습니다. 다른 폴더를 선택하세요. | 找不到所选的客户端文件夹。请选择其他文件夹。
+This client is not ready to launch. | Este cliente aún no se puede abrir. | Ce client ne peut pas encore être lancé. | Tego klienta nie można jeszcze uruchomić. | このクライアントはまだ起動できません。 | 이 클라이언트는 아직 실행할 수 없습니다. | 此客户端尚无法启动。
+Sign in to launch. | Inicia sesión para jugar. | Connectez-vous pour jouer. | Zaloguj się, by zagrać. | サインインすると起動できます。 | 플레이하려면 로그인하세요. | 登录后即可启动。
+Client files checked. | Archivos del cliente verificados. | Fichiers du client vérifiés. | Pliki klienta sprawdzone. | クライアントのファイルを確認しました。 | 클라이언트 파일을 확인했습니다. | 客户端文件检查完毕。
+Starting client… | Abriendo el juego… | Lancement du jeu… | Uruchamianie gry… | ゲームを起動中… | 게임을 시작하는 중… | 正在启动游戏…
+Client process is running. | El juego está abierto. | Le jeu est en cours. | Gra jest uruchomiona. | ゲームを実行中です。 | 게임이 실행 중입니다. | 游戏正在运行。
+Closing client… | Cerrando el juego… | Fermeture du jeu… | Zamykanie gry… | ゲームを終了中… | 게임을 종료하는 중… | 正在关闭游戏…
+Client closed. | Juego cerrado. | Jeu fermé. | Gra zamknięta. | ゲームを終了しました。 | 게임을 종료했습니다. | 游戏已关闭。
+Client process exited. | El juego se ha cerrado. | Le jeu s’est fermé. | Gra się zamknęła. | ゲームが終了しました。 | 게임이 종료되었습니다. | 游戏已退出。
+Downloading %s of %s MB. | Descargando %s de %s MB. | Téléchargement~: %s sur %s~Mo. | Pobieranie: %s z %s MB. | ダウンロード中：%s／%s MB | 다운로드 중: %s/%s MB | 正在下载：%s/%s MB
+Download cancelled. | Descarga cancelada. | Téléchargement annulé. | Anulowano pobieranie. | ダウンロードをキャンセルしました。 | 다운로드를 취소했습니다. | 下载已取消。
+Could not download the game files. Check your connection. | No se pudieron descargar los archivos del juego. Revisa tu conexión. | Impossible de télécharger les fichiers du jeu. Vérifiez votre connexion. | Nie udało się pobrać plików gry. Sprawdź połączenie. | ゲームファイルをダウンロードできませんでした。接続を確認してください。 | 게임 파일을 다운로드하지 못했습니다. 인터넷 연결을 확인하세요. | 无法下载游戏文件。请检查网络连接。
+A downloaded file was damaged. Try again. | Un archivo descargado estaba dañado. Vuelve a intentarlo. | Un fichier téléchargé était endommagé. Réessayez. | Pobrany plik był uszkodzony. Spróbuj ponownie. | ダウンロードしたファイルが壊れていました。もう一度お試しください。 | 다운로드한 파일이 손상되었습니다. 다시 시도하세요. | 下载的文件已损坏。请重试。
+The game files are not available right now. | Los archivos del juego no están disponibles ahora mismo. | Les fichiers du jeu sont indisponibles pour le moment. | Pliki gry są teraz niedostępne. | 現在、ゲームファイルを利用できません。 | 지금은 게임 파일을 받을 수 없습니다. | 游戏文件暂时不可用。
+Minecraft %s is not available yet. | Minecraft %s aún no está disponible. | Minecraft %s n’est pas encore disponible. | Minecraft %s nie jest jeszcze dostępny. | Minecraft %sはまだ利用できません。 | Minecraft %s 버전은 아직 사용할 수 없습니다. | Minecraft %s暂不可用。
+Check files before you play. | Verifica los archivos antes de jugar. | Vérifiez les fichiers avant de jouer. | Sprawdź pliki przed grą. | プレイする前にファイルを確認してください。 | 플레이하기 전에 파일을 검사하세요. | 开始游戏前请先检查文件。
+Ready to play. | Listo para jugar. | Prêt à jouer. | Można grać. | プレイできます。 | 플레이할 수 있습니다. | 可以开始游戏了。
+Select a checked Sapphire runtime. | Elige una carpeta de Sapphire verificada. | Choisissez un dossier Sapphire vérifié. | Wybierz sprawdzony folder Sapphire. | 確認済みのSapphireのフォルダーを選んでください。 | 검사를 마친 Sapphire 폴더를 선택하세요. | 请选择已通过检查的Sapphire文件夹。
+Choose a Sapphire client folder. | Elige una carpeta del cliente Sapphire. | Choisissez un dossier du client Sapphire. | Wybierz folder klienta Sapphire. | Sapphireクライアントのフォルダーを選んでください。 | Sapphire 클라이언트 폴더를 선택하세요. | 请选择Sapphire客户端文件夹。
+The selected Sapphire runtime folder is missing. | No se encuentra la carpeta de Sapphire elegida. | Le dossier Sapphire choisi est introuvable. | Brakuje wybranego folderu Sapphire. | 選んだSapphireのフォルダーがありません。 | 선택한 Sapphire 폴더가 없습니다. | 所选的Sapphire文件夹不存在。
+Missing runtime file: %s. | Falta un archivo: %s. | Fichier manquant~: %s. | Brakuje pliku: %s. | ファイルがありません：%s | 없는 파일: %s | 缺少文件：%s
+Missing runtime directory: %s. | Falta una carpeta: %s. | Dossier manquant~: %s. | Brakuje folderu: %s. | フォルダーがありません：%s | 없는 폴더: %s | 缺少文件夹：%s
+SHA256 mismatch: %s. Restore the runtime from its trusted build. | Archivo modificado: %s. Verifica los archivos. | Fichier modifié~: %s. Vérifiez les fichiers. | Zmieniony plik: %s. Sprawdź pliki. | 変更されたファイル：%s。ファイルを確認してください。 | 변경된 파일: %s. 파일을 검사하세요. | 文件已被更改：%s。请检查文件。
+This folder contains Minecraft %s. Choose a folder for %s. | Esta carpeta es de Minecraft %s. Elige una para la %s. | Ce dossier contient Minecraft %s. Choisissez-en un pour la %s. | Ten folder zawiera Minecrafta %s. Wybierz folder dla wersji %s. | このフォルダーはMinecraft %s用です。%s用のフォルダーを選んでください。 | 이 폴더는 Minecraft %s용입니다. %s용 폴더를 선택하세요. | 此文件夹是Minecraft %s的。请选择%s的文件夹。
+This runtime requires an unsupported sign-in method. Choose a Sapphire client. | Este cliente usa un inicio de sesión no compatible. Elige un cliente Sapphire. | Ce client utilise une connexion non prise en charge. Choisissez un client Sapphire. | Ten klient wymaga nieobsługiwanego logowania. Wybierz klienta Sapphire. | このクライアントのサインイン方法には対応していません。Sapphireのクライアントを選んでください。 | 이 클라이언트는 지원되지 않는 로그인 방식을 사용합니다. Sapphire 클라이언트를 선택하세요. | 此客户端使用不受支持的登录方式。请选择Sapphire客户端。
+This client uses Forge. Install the current Sapphire game files. | Este cliente usa Forge. Instala los archivos actuales de Sapphire. | Ce client utilise Forge. Installez les fichiers actuels de Sapphire. | Ten klient używa Forge. Zainstaluj aktualne pliki Sapphire. | このクライアントはForgeを使っています。最新のSapphireのファイルをインストールしてください。 | 이 클라이언트는 Forge를 사용합니다. 최신 Sapphire 게임 파일을 설치하세요. | 此客户端使用Forge。请安装当前的Sapphire游戏文件。
+This folder is not a working Sapphire client. | Esta carpeta no contiene un cliente Sapphire que funcione. | Ce dossier ne contient pas un client Sapphire valide. | Ten folder nie zawiera działającego klienta Sapphire. | このフォルダーのSapphireクライアントは使えません。 | 이 폴더에는 작동하는 Sapphire 클라이언트가 없습니다. | 此文件夹中没有可用的Sapphire客户端。
+Game files changed. Check files before launching. | Los archivos del juego han cambiado. Verifícalos antes de jugar. | Les fichiers du jeu ont changé. Vérifiez-les avant de jouer. | Pliki gry się zmieniły. Sprawdź je przed uruchomieniem. | ゲームファイルが変わりました。起動する前にファイルを確認してください。 | 게임 파일이 변경되었습니다. 플레이하기 전에 파일을 검사하세요. | 游戏文件已更改。启动前请先检查文件。
+Game files changed. Check files before optimizing. | Los archivos del juego han cambiado. Verifícalos antes de optimizar. | Les fichiers du jeu ont changé. Vérifiez-les avant d’optimiser. | Pliki gry się zmieniły. Sprawdź je przed optymalizacją. | ゲームファイルが変わりました。最適化する前にファイルを確認してください。 | 게임 파일이 변경되었습니다. 최적화하기 전에 파일을 검사하세요. | 游戏文件已更改。优化前请先检查文件。
+Could not start Java. Check the selected runtime. | No se pudo iniciar Java. Verifica los archivos. | Impossible de démarrer Java. Vérifiez les fichiers. | Nie udało się uruchomić Javy. Sprawdź pliki. | Javaを起動できませんでした。ファイルを確認してください。 | Java를 시작하지 못했습니다. 파일을 검사하세요. | 无法启动Java。请检查文件。
+Java stopped (%s). | Java se detuvo (%s). | Java s’est arrêté (%s). | Java przestała działać (%s). | Javaが停止しました（%s）。 | Java가 중지되었습니다 (%s). | Java已停止（%s）。
+Java exited with code %s. | Java se cerró con el código %s. | Java s’est fermé avec le code %s. | Java zakończyła działanie z kodem %s. | Javaがコード%sで終了しました。 | Java가 코드 %s(으)로 종료되었습니다. | Java已退出，代码%s。
+
+# blocked actions
+Settings are locked while Java is active. | No puedes cambiar los ajustes con el juego abierto. | Les réglages sont verrouillés tant que le jeu est ouvert. | Ustawień nie można zmieniać, gdy gra działa. | ゲームの実行中は設定を変更できません。 | 게임이 실행 중일 때는 설정을 바꿀 수 없습니다. | 游戏运行时无法更改设置。
+Settings are locked while the game is being optimized. | No puedes cambiar los ajustes mientras se optimiza el juego. | Les réglages sont verrouillés pendant l’optimisation. | Ustawień nie można zmieniać podczas optymalizacji. | 最適化中は設定を変更できません。 | 최적화하는 동안에는 설정을 바꿀 수 없습니다. | 优化期间无法更改设置。
+Wait for the game files to finish deleting. | Espera a que se eliminen los archivos del juego. | Attendez la fin de la suppression des fichiers du jeu. | Poczekaj, aż pliki gry zostaną usunięte. | ゲームファイルの削除が終わるまで待ってください。 | 게임 파일 삭제가 끝날 때까지 기다리세요. | 请等待游戏文件删除完成。
+Wait for optimizing to finish, or cancel it. | Espera a que termine la optimización o cancélala. | Attendez la fin de l’optimisation ou annulez-la. | Poczekaj na koniec optymalizacji lub ją anuluj. | 最適化が終わるまで待つか、キャンセルしてください。 | 최적화가 끝날 때까지 기다리거나 취소하세요. | 请等待优化完成，或取消优化。
+A Sapphire process is already active. | Sapphire ya está abierto. | Sapphire est déjà ouvert. | Sapphire jest już uruchomiony. | Sapphireはすでに起動しています。 | Sapphire가 이미 실행 중입니다. | Sapphire已在运行。
+Resolve the settings error before launching. | Corrige el error de los ajustes antes de jugar. | Corrigez l’erreur des réglages avant de jouer. | Przed uruchomieniem usuń błąd ustawień. | 起動する前に設定のエラーを直してください。 | 플레이하기 전에 설정 오류를 해결하세요. | 启动前请先解决设置错误。
+Wait for Java to exit before checking another runtime. | Cierra el juego antes de verificar otros archivos. | Fermez le jeu avant de vérifier d’autres fichiers. | Zamknij grę, zanim sprawdzisz inne pliki. | ほかのファイルを確認する前にゲームを終了してください。 | 다른 파일을 검사하기 전에 게임을 종료하세요. | 检查其他文件前请先关闭游戏。
+Close Minecraft before deleting the game files. | Cierra Minecraft antes de eliminar los archivos del juego. | Fermez Minecraft avant de supprimer les fichiers du jeu. | Zamknij Minecrafta, zanim usuniesz pliki gry. | ゲームファイルを削除する前にMinecraftを終了してください。 | 게임 파일을 삭제하기 전에 Minecraft를 종료하세요. | 删除游戏文件前请先关闭Minecraft。
+Open Minecraft before trying to close it. | Minecraft no está abierto. | Minecraft n’est pas ouvert. | Minecraft nie jest uruchomiony. | Minecraftは起動していません。 | Minecraft가 실행 중이 아닙니다. | Minecraft未在运行。
+Wait for Minecraft to start, then try again. | Espera a que se abra Minecraft y vuelve a intentarlo. | Attendez que Minecraft démarre, puis réessayez. | Poczekaj, aż Minecraft się uruchomi, i spróbuj ponownie. | Minecraftの起動を待ってから、もう一度お試しください。 | Minecraft가 시작된 뒤 다시 시도하세요. | 请等Minecraft启动后再试。
+Wait for the Minecraft window, then try again. | Espera a que aparezca la ventana de Minecraft y vuelve a intentarlo. | Attendez la fenêtre de Minecraft, puis réessayez. | Poczekaj na okno Minecrafta i spróbuj ponownie. | Minecraftのウィンドウが出てから、もう一度お試しください。 | Minecraft 창이 뜬 뒤 다시 시도하세요. | 请等Minecraft窗口出现后再试。
+Minecraft is still closing. Check the game window. | Minecraft aún se está cerrando. Mira la ventana del juego. | Minecraft se ferme encore. Regardez la fenêtre du jeu. | Minecraft wciąż się zamyka. Sprawdź okno gry. | Minecraftはまだ終了中です。ゲームのウィンドウを確認してください。 | Minecraft가 아직 종료 중입니다. 게임 창을 확인하세요. | Minecraft仍在关闭。请查看游戏窗口。
+Could not confirm that Minecraft closed. | No se pudo confirmar que Minecraft se cerrara. | Impossible de confirmer la fermeture de Minecraft. | Nie udało się potwierdzić zamknięcia Minecrafta. | Minecraftが終了したか確認できませんでした。 | Minecraft가 종료되었는지 확인하지 못했습니다. | 无法确认Minecraft是否已关闭。
+Could not send the Minecraft close request. | No se pudo cerrar Minecraft. | Impossible de fermer Minecraft. | Nie udało się zamknąć Minecrafta. | Minecraftを終了できませんでした。 | Minecraft를 종료하지 못했습니다. | 无法关闭Minecraft。
+Could not close the Minecraft process. | No se pudo cerrar Minecraft. | Impossible de fermer Minecraft. | Nie udało się zamknąć Minecrafta. | Minecraftを終了できませんでした。 | Minecraft를 종료하지 못했습니다. | 无法关闭Minecraft。
+Windows could not send the Minecraft close request. | Windows no pudo cerrar Minecraft. | Windows n’a pas pu fermer Minecraft. | System Windows nie mógł zamknąć Minecrafta. | WindowsがMinecraftを終了できませんでした。 | Windows에서 Minecraft를 종료하지 못했습니다. | Windows无法关闭Minecraft。
+Windows could not match the running Minecraft instance. | Windows no encontró el Minecraft abierto. | Windows n’a pas trouvé le Minecraft ouvert. | System Windows nie znalazł uruchomionego Minecrafta. | Windowsが実行中のMinecraftを見つけられませんでした。 | Windows에서 실행 중인 Minecraft를 찾지 못했습니다. | Windows找不到正在运行的Minecraft。
+This version has no included client. | Esta versión no incluye un cliente. | Cette version n’a pas de client inclus. | Ta wersja nie ma dołączonego klienta. | このバージョンには付属のクライアントがありません。 | 이 버전에는 포함된 클라이언트가 없습니다. | 此版本没有内置客户端。
+Cannot read Sapphire settings: %s | No se pueden leer los ajustes de Sapphire: %s | Impossible de lire les réglages de Sapphire~: %s | Nie można odczytać ustawień Sapphire: %s | Sapphireの設定を読み込めません：%s | Sapphire 설정을 읽을 수 없습니다: %s | 无法读取Sapphire设置：%s
+Ram must be between %s and %s. | La memoria debe estar entre %s y %s. | La mémoire doit être comprise entre %s et %s. | Pamięć musi mieścić się między %s a %s. | メモリは%s～%sの範囲で指定してください。 | 메모리는 %s~%s 사이여야 합니다. | 内存必须介于%s和%s之间。
+Width must be between %s and %s. | El ancho debe estar entre %s y %s. | La largeur doit être comprise entre %s et %s. | Szerokość musi mieścić się między %s a %s. | 幅は%s～%sの範囲で指定してください。 | 너비는 %s~%s 사이여야 합니다. | 宽度必须介于%s和%s之间。
+Height must be between %s and %s. | El alto debe estar entre %s y %s. | La hauteur doit être comprise entre %s et %s. | Wysokość musi mieścić się między %s a %s. | 高さは%s～%sの範囲で指定してください。 | 높이는 %s~%s 사이여야 합니다. | 高度必须介于%s和%s之间。
+
+# optimizing errors
+Could not optimize the game. | No se pudo optimizar el juego. | Impossible d’optimiser le jeu. | Nie udało się zoptymalizować gry. | ゲームを最適化できませんでした。 | 게임을 최적화하지 못했습니다. | 无法优化游戏。
+Close Minecraft before optimizing. | Cierra Minecraft antes de optimizar. | Fermez Minecraft avant d’optimiser. | Zamknij Minecrafta przed optymalizacją. | 最適化する前にMinecraftを終了してください。 | 최적화하기 전에 Minecraft를 종료하세요. | 优化前请先关闭Minecraft。
+Close the game before optimizing. | Cierra el juego antes de optimizar. | Fermez le jeu avant d’optimiser. | Zamknij grę przed optymalizacją. | 最適化する前にゲームを終了してください。 | 최적화하기 전에 게임을 종료하세요. | 优化前请先关闭游戏。
+Optimizing took too long. | La optimización tardó demasiado. | L’optimisation a pris trop de temps. | Optymalizacja trwała zbyt długo. | 最適化に時間がかかりすぎました。 | 최적화가 너무 오래 걸렸습니다. | 优化耗时过长。
+The game is already being optimized. | El juego ya se está optimizando. | Le jeu est déjà en cours d’optimisation. | Gra jest już optymalizowana. | すでに最適化中です。 | 이미 최적화하는 중입니다. | 游戏正在优化中。
+Resolve the settings error before optimizing. | Corrige el error de los ajustes antes de optimizar. | Corrigez l’erreur des réglages avant d’optimiser. | Przed optymalizacją usuń błąd ustawień. | 最適化する前に設定のエラーを直してください。 | 최적화하기 전에 설정 오류를 해결하세요. | 优化前请先解决设置错误。
+Optimizing needs Vulkan and checked game files. | Para optimizar hacen falta Vulkan y los archivos verificados. | L’optimisation nécessite Vulkan et des fichiers vérifiés. | Optymalizacja wymaga Vulkana i sprawdzonych plików gry. | 最適化にはVulkanと確認済みのゲームファイルが必要です。 | 최적화하려면 Vulkan과 검사를 마친 게임 파일이 필요합니다. | 优化需要Vulkan和已检查的游戏文件。
+
+# sapphire:// links
+Review your launch settings, then select Launch. | Revisa los ajustes y pulsa Jugar. | Vérifiez vos réglages, puis cliquez sur Lancer. | Sprawdź ustawienia i naciśnij Graj. | 設定を確認してから「起動」を押してください。 | 설정을 확인한 뒤 플레이를 누르세요. | 请检查设置，然后点击“启动”。
+Server links are not supported. | Los enlaces a servidores no son compatibles. | Les liens vers des serveurs ne sont pas pris en charge. | Linki do serwerów nie są obsługiwane. | サーバーのリンクには対応していません。 | 서버 링크는 지원되지 않습니다. | 不支持服务器链接。
+Unsupported Sapphire link. | Enlace de Sapphire no compatible. | Lien Sapphire non pris en charge. | Nieobsługiwany link Sapphire. | 対応していないSapphireのリンクです。 | 지원되지 않는 Sapphire 링크입니다. | 不支持的Sapphire链接。
+Unknown Sapphire link action. | Enlace de Sapphire desconocido. | Lien Sapphire inconnu. | Nieznany link Sapphire. | 不明なSapphireのリンクです。 | 알 수 없는 Sapphire 링크입니다. | 未知的Sapphire链接。
+Unknown launcher page. | Página del launcher desconocida. | Page du launcher inconnue. | Nieznana strona launchera. | 不明なページです。 | 알 수 없는 런처 페이지입니다. | 未知的启动器页面。
+Unsupported Minecraft version. | Versión de Minecraft no compatible. | Version de Minecraft non prise en charge. | Nieobsługiwana wersja Minecrafta. | 対応していないMinecraftのバージョンです。 | 지원되지 않는 Minecraft 버전입니다. | 不支持的Minecraft版本。
+Unsupported launch option: %s. | Opción de inicio no compatible: %s. | Option de lancement non prise en charge~: %s. | Nieobsługiwana opcja uruchamiania: %s. | 対応していない起動オプション：%s | 지원되지 않는 실행 옵션: %s | 不支持的启动选项：%s
+
+# accounts and sign-in
+Loading accounts… | Cargando cuentas… | Chargement des comptes… | Wczytywanie kont… | アカウントを読み込み中… | 계정을 불러오는 중… | 正在加载账号…
+Loading accounts. | Cargando cuentas. | Chargement des comptes. | Wczytywanie kont. | アカウントを読み込んでいます。 | 계정을 불러오는 중입니다. | 正在加载账号。
+Sign in with Microsoft to play. | Inicia sesión con Microsoft para jugar. | Connectez-vous avec Microsoft pour jouer. | Zaloguj się przez Microsoft, by grać. | プレイするにはMicrosoftでサインインしてください。 | 플레이하려면 Microsoft로 로그인하세요. | 使用Microsoft登录后即可游戏。
+Account selected. | Cuenta elegida. | Compte sélectionné. | Wybrano konto. | アカウントを選びました。 | 계정을 선택했습니다. | 已选择账号。
+Signed out of Sapphire. Browser sign-in and Microsoft app consent are managed by Microsoft. | Has cerrado sesión en Sapphire. Microsoft gestiona la sesión del navegador y los permisos de la app. | Déconnecté de Sapphire. La session du navigateur et les autorisations sont gérées par Microsoft. | Wylogowano z Sapphire. Sesją w przeglądarce i zgodami aplikacji zarządza Microsoft. | Sapphireからサインアウトしました。ブラウザーのサインインとアプリの許可はMicrosoftが管理しています。 | Sapphire에서 로그아웃했습니다. 브라우저 로그인과 앱 권한은 Microsoft에서 관리합니다. | 已退出Sapphire。浏览器登录和应用授权由Microsoft管理。
+Refreshing the Microsoft account and checking Minecraft ownership. | Renovando la cuenta de Microsoft y comprobando que tienes Minecraft. | Actualisation du compte Microsoft et vérification de Minecraft. | Odświeżanie konta Microsoft i sprawdzanie, czy masz Minecrafta. | Microsoftアカウントを更新し、Minecraftを持っているか確認しています。 | Microsoft 계정을 새로고침하고 Minecraft 소유 여부를 확인하는 중입니다. | 正在刷新Microsoft账号并检查是否拥有Minecraft。
+Getting a sign-in code from Microsoft. | Obteniendo un código de Microsoft. | Obtention d’un code auprès de Microsoft. | Pobieranie kodu logowania od Microsoft. | Microsoftからコードを取得しています。 | Microsoft에서 로그인 코드를 받는 중입니다. | 正在从Microsoft获取登录代码。
+Finish Microsoft sign-in in the sign-in window, or cancel here. | Termina de iniciar sesión en la ventana de Microsoft o cancela aquí. | Terminez la connexion dans la fenêtre Microsoft ou annulez ici. | Dokończ logowanie w oknie Microsoft lub anuluj tutaj. | Microsoftのウィンドウでサインインを済ませるか、ここでキャンセルしてください。 | Microsoft 창에서 로그인을 마치거나 여기에서 취소하세요. | 请在登录窗口中完成Microsoft登录，或在此取消。
+Enter the code at microsoft.com/link, or cancel here. | Introduce el código en microsoft.com/link o cancela aquí. | Saisissez le code sur microsoft.com/link ou annulez ici. | Wpisz kod na microsoft.com/link lub anuluj tutaj. | microsoft.com/linkでコードを入力するか、ここでキャンセルしてください。 | microsoft.com/link에서 코드를 입력하거나 여기에서 취소하세요. | 请在microsoft.com/link输入代码，或在此取消。
+Microsoft session refreshed and Minecraft ownership/profile checks completed. | Sesión de Microsoft renovada. | Session Microsoft actualisée. | Odświeżono sesję Microsoft. | Microsoftのセッションを更新しました。 | Microsoft 세션을 새로고침했습니다. | Microsoft会话已刷新。
+Microsoft sign-in and Minecraft: Java Edition ownership/profile checks completed. | Has iniciado sesión con Microsoft. | Connexion Microsoft réussie. | Zalogowano przez Microsoft. | Microsoftでサインインしました。 | Microsoft로 로그인했습니다. | 已使用Microsoft登录。
+Microsoft sign-in needs Sapphire’s public application client ID. | A Sapphire le falta su ID de aplicación de Microsoft. | L’ID d’application Microsoft de Sapphire est manquant. | Brakuje ID aplikacji Microsoft dla Sapphire. | SapphireのMicrosoftアプリIDがありません。 | Sapphire의 Microsoft 앱 ID가 없습니다. | 缺少Sapphire的Microsoft应用ID。
+Sapphire’s Microsoft application client ID is invalid. | El ID de aplicación de Microsoft de Sapphire no es válido. | L’ID d’application Microsoft de Sapphire n’est pas valide. | ID aplikacji Microsoft dla Sapphire jest nieprawidłowe. | SapphireのMicrosoftアプリIDが正しくありません。 | Sapphire의 Microsoft 앱 ID가 올바르지 않습니다. | Sapphire的Microsoft应用ID无效。
+Secure account storage is unavailable. Enable the operating system key store, then restart Sapphire. | No se pueden guardar cuentas de forma segura. Activa el almacén de claves del sistema y reinicia Sapphire. | Impossible de stocker les comptes en toute sécurité. Activez le magasin de clés du système, puis redémarrez Sapphire. | Bezpieczne przechowywanie kont jest niedostępne. Włącz magazyn kluczy systemu i uruchom Sapphire ponownie. | アカウントを安全に保存できません。OSのキーストアを有効にして、Sapphireを再起動してください。 | 계정을 안전하게 저장할 수 없습니다. 운영 체제의 키 저장소를 켠 뒤 Sapphire를 다시 시작하세요. | 无法安全存储账号。请启用系统密钥存储，然后重启Sapphire。
+Could not read or save Sapphire accounts. Check the launcher data folder and operating system key store. | No se pudieron leer o guardar las cuentas de Sapphire. Revisa la carpeta de datos del launcher y el almacén de claves del sistema. | Impossible de lire ou d’enregistrer les comptes Sapphire. Vérifiez le dossier du launcher et le magasin de clés du système. | Nie udało się odczytać lub zapisać kont Sapphire. Sprawdź folder danych launchera i magazyn kluczy systemu. | Sapphireのアカウントを読み書きできませんでした。ランチャーのデータフォルダーとOSのキーストアを確認してください。 | Sapphire 계정을 읽거나 저장하지 못했습니다. 런처 데이터 폴더와 운영 체제의 키 저장소를 확인하세요. | 无法读取或保存Sapphire账号。请检查启动器数据文件夹和系统密钥存储。
+Sapphire account data is invalid. Restore it from a trusted backup or remove the affected Sapphire account files. | Los datos de cuentas de Sapphire no son válidos. Restáuralos desde una copia de seguridad o elimina esos archivos. | Les données de comptes Sapphire ne sont pas valides. Restaurez-les depuis une sauvegarde ou supprimez ces fichiers. | Dane kont Sapphire są nieprawidłowe. Przywróć je z kopii zapasowej lub usuń te pliki. | Sapphireのアカウントデータが壊れています。バックアップから戻すか、該当のファイルを削除してください。 | Sapphire 계정 데이터가 올바르지 않습니다. 백업에서 복원하거나 해당 파일을 삭제하세요. | Sapphire账号数据无效。请从可信备份恢复，或删除受影响的账号文件。
+Microsoft sign-in canceled. | Inicio de sesión de Microsoft cancelado. | Connexion Microsoft annulée. | Anulowano logowanie Microsoft. | Microsoftのサインインをキャンセルしました。 | Microsoft 로그인을 취소했습니다. | 已取消Microsoft登录。
+Microsoft sign-in expired. Try signing in again. | El inicio de sesión de Microsoft caducó. Vuelve a intentarlo. | La connexion Microsoft a expiré. Réessayez. | Logowanie Microsoft wygasło. Zaloguj się ponownie. | Microsoftのサインインの期限が切れました。もう一度お試しください。 | Microsoft 로그인이 만료되었습니다. 다시 로그인하세요. | Microsoft登录已过期。请重新登录。
+Microsoft sign-in was declined. Try again when you are ready. | Se rechazó el inicio de sesión de Microsoft. Vuelve a intentarlo cuando quieras. | La connexion Microsoft a été refusée. Réessayez quand vous voulez. | Logowanie Microsoft zostało odrzucone. Spróbuj ponownie, kiedy zechcesz. | Microsoftのサインインが拒否されました。準備ができたらもう一度お試しください。 | Microsoft 로그인이 거부되었습니다. 준비되면 다시 시도하세요. | Microsoft登录被拒绝。准备好后请重试。
+Microsoft rejected Sapphire’s application registration. Check its client ID, desktop redirect URI and Xbox permissions. | Microsoft rechazó el registro de la aplicación Sapphire. Revisa su ID, la URI de redirección y los permisos de Xbox. | Microsoft a refusé l’enregistrement de l’application Sapphire. Vérifiez son ID, l’URI de redirection et les autorisations Xbox. | Microsoft odrzucił rejestrację aplikacji Sapphire. Sprawdź jej ID, adres przekierowania i uprawnienia Xbox. | MicrosoftがSapphireのアプリ登録を拒否しました。ID、リダイレクトURI、Xboxの権限を確認してください。 | Microsoft가 Sapphire 앱 등록을 거부했습니다. 앱 ID, 리디렉션 URI, Xbox 권한을 확인하세요. | Microsoft拒绝了Sapphire的应用注册。请检查其应用ID、重定向URI和Xbox权限。
+Could not open the Microsoft sign-in window. Try again. | No se pudo abrir la ventana de Microsoft. Vuelve a intentarlo. | Impossible d’ouvrir la fenêtre Microsoft. Réessayez. | Nie udało się otworzyć okna Microsoft. Spróbuj ponownie. | Microsoftのウィンドウを開けませんでした。もう一度お試しください。 | Microsoft 로그인 창을 열지 못했습니다. 다시 시도하세요. | 无法打开Microsoft登录窗口。请重试。
+Could not start the local Microsoft sign-in callback. Try again. | No se pudo preparar el inicio de sesión de Microsoft. Vuelve a intentarlo. | Impossible de préparer la connexion Microsoft. Réessayez. | Nie udało się przygotować logowania Microsoft. Spróbuj ponownie. | Microsoftのサインインを準備できませんでした。もう一度お試しください。 | Microsoft 로그인을 준비하지 못했습니다. 다시 시도하세요. | 无法准备Microsoft登录。请重试。
+Could not reach Microsoft, Xbox or Minecraft services. Check your connection and try again. | No se pudo conectar con Microsoft, Xbox o Minecraft. Revisa tu conexión y vuelve a intentarlo. | Impossible de joindre Microsoft, Xbox ou Minecraft. Vérifiez votre connexion et réessayez. | Nie udało się połączyć z Microsoft, Xbox lub Minecraft. Sprawdź połączenie i spróbuj ponownie. | Microsoft、Xbox、Minecraftのサービスに接続できませんでした。接続を確認して、もう一度お試しください。 | Microsoft, Xbox 또는 Minecraft 서비스에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요. | 无法连接Microsoft、Xbox或Minecraft服务。请检查网络连接后重试。
+The account service did not respond in time. Try again. | El servicio de cuentas tardó demasiado en responder. Vuelve a intentarlo. | Le service de comptes n’a pas répondu à temps. Réessayez. | Usługa kont nie odpowiedziała na czas. Spróbuj ponownie. | アカウントサービスからの応答がありませんでした。もう一度お試しください。 | 계정 서비스가 제때 응답하지 않았습니다. 다시 시도하세요. | 账号服务未及时响应。请重试。
+The account service is rate limiting requests. Wait before trying again. | Demasiados intentos. Espera un poco antes de volver a intentarlo. | Trop de tentatives. Patientez avant de réessayer. | Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie. | 試行回数が多すぎます。しばらく待ってからもう一度お試しください。 | 요청이 너무 많습니다. 잠시 후 다시 시도하세요. | 请求过于频繁。请稍后再试。
+The account service is unavailable. Try again later. | El servicio de cuentas no está disponible. Vuelve a intentarlo más tarde. | Le service de comptes est indisponible. Réessayez plus tard. | Usługa kont jest niedostępna. Spróbuj później. | アカウントサービスを利用できません。後でもう一度お試しください。 | 계정 서비스를 사용할 수 없습니다. 나중에 다시 시도하세요. | 账号服务不可用。请稍后再试。
+The account service returned an invalid response. Try again later. | El servicio de cuentas dio una respuesta no válida. Vuelve a intentarlo más tarde. | Le service de comptes a envoyé une réponse non valide. Réessayez plus tard. | Usługa kont zwróciła nieprawidłową odpowiedź. Spróbuj później. | アカウントサービスから正しい応答がありませんでした。後でもう一度お試しください。 | 계정 서비스가 잘못된 응답을 보냈습니다. 나중에 다시 시도하세요. | 账号服务返回了无效响应。请稍后再试。
+The saved Microsoft session has expired or was revoked. Sign in again. | La sesión guardada de Microsoft caducó o fue revocada. Vuelve a iniciar sesión. | La session Microsoft enregistrée a expiré ou a été révoquée. Reconnectez-vous. | Zapisana sesja Microsoft wygasła lub została cofnięta. Zaloguj się ponownie. | 保存されたMicrosoftのセッションが切れたか、無効になりました。もう一度サインインしてください。 | 저장된 Microsoft 세션이 만료되었거나 취소되었습니다. 다시 로그인하세요. | 已保存的Microsoft会话已过期或被撤销。请重新登录。
+The account service rejected sign-in. Check your Microsoft account and try again. | El servicio de cuentas rechazó el inicio de sesión. Revisa tu cuenta de Microsoft y vuelve a intentarlo. | Le service de comptes a refusé la connexion. Vérifiez votre compte Microsoft et réessayez. | Usługa kont odrzuciła logowanie. Sprawdź konto Microsoft i spróbuj ponownie. | サインインが拒否されました。Microsoftアカウントを確認して、もう一度お試しください。 | 계정 서비스가 로그인을 거부했습니다. Microsoft 계정을 확인하고 다시 시도하세요. | 账号服务拒绝了登录。请检查你的Microsoft账号后重试。
+This Microsoft account needs an Xbox profile. Set it up at xbox.com, then sign in again. | Esta cuenta de Microsoft necesita un perfil de Xbox. Créalo en xbox.com y vuelve a iniciar sesión. | Ce compte Microsoft a besoin d’un profil Xbox. Créez-le sur xbox.com, puis reconnectez-vous. | To konto Microsoft wymaga profilu Xbox. Utwórz go na xbox.com i zaloguj się ponownie. | このMicrosoftアカウントにはXboxプロフィールが必要です。xbox.comで作成してから、もう一度サインインしてください。 | 이 Microsoft 계정에는 Xbox 프로필이 필요합니다. xbox.com에서 만든 뒤 다시 로그인하세요. | 此Microsoft账号需要Xbox个人资料。请在xbox.com创建，然后重新登录。
+Xbox services are unavailable for this account’s country or region. | Los servicios de Xbox no están disponibles en el país o región de esta cuenta. | Les services Xbox ne sont pas disponibles dans le pays ou la région de ce compte. | Usługi Xbox nie są dostępne w kraju lub regionie tego konta. | このアカウントの国や地域ではXboxのサービスを利用できません。 | 이 계정의 국가 또는 지역에서는 Xbox 서비스를 사용할 수 없습니다. | 此账号所在的国家或地区无法使用Xbox服务。
+This Microsoft account requires a family setup. Ask your parent or guardian to review your Microsoft family settings. | Esta cuenta de Microsoft necesita un grupo familiar. Pide a tu madre, padre o tutor que revise los ajustes familiares de Microsoft. | Ce compte Microsoft doit faire partie d’un groupe familial. Demandez à un parent ou tuteur de vérifier les réglages famille de Microsoft. | To konto Microsoft wymaga grupy rodzinnej. Poproś rodzica lub opiekuna o sprawdzenie ustawień rodzinnych Microsoft. | このMicrosoftアカウントにはファミリーの設定が必要です。保護者にMicrosoftのファミリー設定を確認してもらってください。 | 이 Microsoft 계정은 가족 설정이 필요합니다. 보호자에게 Microsoft 가족 설정을 확인해 달라고 하세요. | 此Microsoft账号需要设置家庭组。请让家长或监护人检查Microsoft家庭设置。
+This Microsoft account requires proof of age. Review your account at account.microsoft.com. | Esta cuenta de Microsoft necesita verificar la edad. Revísala en account.microsoft.com. | Ce compte Microsoft nécessite une preuve d’âge. Vérifiez-le sur account.microsoft.com. | To konto Microsoft wymaga potwierdzenia wieku. Sprawdź je na account.microsoft.com. | このMicrosoftアカウントには年齢の確認が必要です。account.microsoft.comで確認してください。 | 이 Microsoft 계정은 나이 확인이 필요합니다. account.microsoft.com에서 확인하세요. | 此Microsoft账号需要验证年龄。请在account.microsoft.com查看你的账号。
+Xbox has restricted this account’s playtime. Review your Microsoft family settings. | Xbox limitó el tiempo de juego de esta cuenta. Revisa los ajustes familiares de Microsoft. | Xbox a limité le temps de jeu de ce compte. Vérifiez les réglages famille de Microsoft. | Xbox ograniczył czas gry na tym koncie. Sprawdź ustawienia rodzinne Microsoft. | Xboxがこのアカウントのプレイ時間を制限しています。Microsoftのファミリー設定を確認してください。 | Xbox에서 이 계정의 게임 시간을 제한했습니다. Microsoft 가족 설정을 확인하세요. | Xbox限制了此账号的游戏时间。请检查Microsoft家庭设置。
+Xbox has suspended this account. Review the account’s enforcement status. | Xbox suspendió esta cuenta. Revisa su estado en Xbox. | Xbox a suspendu ce compte. Vérifiez son statut sur Xbox. | Xbox zawiesił to konto. Sprawdź jego status na Xbox. | Xboxがこのアカウントを停止しています。Xboxでアカウントの状態を確認してください。 | Xbox에서 이 계정을 정지했습니다. Xbox에서 계정 상태를 확인하세요. | Xbox已封禁此账号。请在Xbox查看账号状态。
+This account’s guardian has not allowed online play. Review Microsoft family permissions. | El tutor de esta cuenta no ha permitido el juego en línea. Revisa los permisos familiares de Microsoft. | Le tuteur de ce compte n’a pas autorisé le jeu en ligne. Vérifiez les autorisations famille de Microsoft. | Opiekun tego konta nie zezwolił na grę online. Sprawdź uprawnienia rodzinne Microsoft. | 保護者がオンラインプレイを許可していません。Microsoftのファミリーの許可を確認してください。 | 이 계정의 보호자가 온라인 플레이를 허용하지 않았습니다. Microsoft 가족 권한을 확인하세요. | 此账号的监护人未允许在线游戏。请检查Microsoft家庭权限。
+This Microsoft account must accept the Xbox terms. Sign in at xbox.com. | Esta cuenta de Microsoft debe aceptar las condiciones de Xbox. Inicia sesión en xbox.com. | Ce compte Microsoft doit accepter les conditions de Xbox. Connectez-vous sur xbox.com. | To konto Microsoft musi zaakceptować warunki Xbox. Zaloguj się na xbox.com. | このMicrosoftアカウントでXboxの規約に同意する必要があります。xbox.comでサインインしてください。 | 이 Microsoft 계정은 Xbox 약관에 동의해야 합니다. xbox.com에서 로그인하세요. | 此Microsoft账号需要接受Xbox条款。请在xbox.com登录。
+Minecraft services rejected Sapphire’s application or account access. | Los servicios de Minecraft rechazaron el acceso de Sapphire o de la cuenta. | Les services Minecraft ont refusé l’accès de Sapphire ou du compte. | Usługi Minecraft odrzuciły dostęp Sapphire lub konta. | MinecraftのサービスがSapphireまたはアカウントのアクセスを拒否しました。 | Minecraft 서비스가 Sapphire 또는 계정의 접근을 거부했습니다. | Minecraft服务拒绝了Sapphire或此账号的访问。
+This account has no Minecraft: Java Edition entitlement. Check your purchase or Game Pass subscription. | Esta cuenta no tiene Minecraft: Java Edition. Revisa tu compra o tu suscripción a Game Pass. | Ce compte ne possède pas Minecraft~: Java Edition. Vérifiez votre achat ou votre abonnement Game Pass. | To konto nie ma Minecraft: Java Edition. Sprawdź zakup lub subskrypcję Game Pass. | このアカウントはMinecraft: Java Editionを持っていません。購入状況かGame Passの加入を確認してください。 | 이 계정에는 Minecraft: Java Edition이 없습니다. 구매 내역이나 Game Pass 구독을 확인하세요. | 此账号未拥有Minecraft: Java Edition。请检查购买记录或Game Pass订阅。
+This account has no Minecraft: Java Edition profile. Create or review it at minecraft.net. | Esta cuenta no tiene un perfil de Minecraft: Java Edition. Créalo o revísalo en minecraft.net. | Ce compte n’a pas de profil Minecraft~: Java Edition. Créez-le ou vérifiez-le sur minecraft.net. | To konto nie ma profilu Minecraft: Java Edition. Utwórz go lub sprawdź na minecraft.net. | このアカウントにはMinecraft: Java Editionのプロフィールがありません。minecraft.netで作成または確認してください。 | 이 계정에는 Minecraft: Java Edition 프로필이 없습니다. minecraft.net에서 만들거나 확인하세요. | 此账号没有Minecraft: Java Edition个人资料。请在minecraft.net创建或查看。
+The refreshed Minecraft profile differs from the saved account. Sign in again. | El perfil de Minecraft no coincide con la cuenta guardada. Vuelve a iniciar sesión. | Le profil Minecraft ne correspond plus au compte enregistré. Reconnectez-vous. | Profil Minecraft różni się od zapisanego konta. Zaloguj się ponownie. | Minecraftのプロフィールが保存されたアカウントと違います。もう一度サインインしてください。 | Minecraft 프로필이 저장된 계정과 다릅니다. 다시 로그인하세요. | Minecraft个人资料与已保存的账号不符。请重新登录。
+Sign out of an account before adding another. Sapphire keeps up to 32. | Cierra la sesión de una cuenta antes de añadir otra. Sapphire guarda hasta 32. | Déconnectez un compte avant d’en ajouter un autre. Sapphire en garde 32 au maximum. | Wyloguj jedno konto, zanim dodasz kolejne. Sapphire przechowuje do 32. | 別のアカウントを追加する前に、1つサインアウトしてください。保存できるのは32個までです。 | 다른 계정을 추가하기 전에 하나를 로그아웃하세요. 최대 32개까지 저장됩니다. | 添加新账号前请先退出一个账号。Sapphire最多保存32个。
+Sign in before continuing. | Inicia sesión para continuar. | Connectez-vous pour continuer. | Zaloguj się, by kontynuować. | 続けるにはサインインしてください。 | 계속하려면 로그인하세요. | 请先登录再继续。
+This client needs a Microsoft account. | Este cliente necesita una cuenta de Microsoft. | Ce client nécessite un compte Microsoft. | Ten klient wymaga konta Microsoft. | このクライアントにはMicrosoftアカウントが必要です。 | 이 클라이언트에는 Microsoft 계정이 필요합니다. | 此客户端需要Microsoft账号。
+Wait for the current account operation, or cancel sign-in. | Espera a que termine la operación actual o cancela el inicio de sesión. | Attendez la fin de l’opération en cours ou annulez la connexion. | Poczekaj na koniec bieżącej operacji lub anuluj logowanie. | 現在の処理が終わるまで待つか、サインインをキャンセルしてください。 | 진행 중인 계정 작업이 끝날 때까지 기다리거나 로그인을 취소하세요. | 请等待当前账号操作完成，或取消登录。
+Accounts are locked while Java is active. | No puedes cambiar de cuenta con el juego abierto. | Les comptes sont verrouillés tant que le jeu est ouvert. | Kont nie można zmieniać, gdy gra działa. | ゲームの実行中はアカウントを変更できません。 | 게임이 실행 중일 때는 계정을 바꿀 수 없습니다. | 游戏运行时无法更改账号。
+The account operation failed. Try again. | La operación con la cuenta falló. Vuelve a intentarlo. | L’opération sur le compte a échoué. Réessayez. | Operacja na koncie nie powiodła się. Spróbuj ponownie. | アカウントの処理に失敗しました。もう一度お試しください。 | 계정 작업에 실패했습니다. 다시 시도하세요. | 账号操作失败。请重试。
+
+# changelog
+Add the first public release | Primera versión pública | Première version publique | Pierwsze publiczne wydanie | 最初の公開リリース | 첫 공개 릴리스 | 首个公开版本

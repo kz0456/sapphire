@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "dev.fastpacks.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": ["MinecraftMixin", "FileResourcePackMixin", "ResourcePackRepositoryMixin", "ResourcePackEntryMixin", "ResourcePackScreenMixin", "GuiSlotMixin", "PackEntryDrawMixin", "PackEntryNameMixin", "BufferAccess"],
+  "injectors": { "defaultRequire": 1 }
+}

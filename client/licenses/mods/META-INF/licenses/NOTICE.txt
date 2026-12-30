@@ -1,0 +1,42 @@
+Sapphire
+Copyright (C) 2026 the Sapphire contributors
+Copyright (C) 2026 the luka contributors
+
+This mod is part of Sapphire, a modified version of luka (https://github.com/lukalul/luka-client), changed since
+December 2026. It is not the official luka and is not endorsed by its authors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. The full text is in GPL-3.0.txt.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Additional terms kept from luka, under section 7 of the GNU General Public License version 3:
+
+1. Separately distributed game and mods. You may convey this program together with, or have it load or link against,
+   Minecraft, its mod loaders, and mods that are distributed separately under their own licences (including Argentum,
+   Argentum Extras and Cera), without those separate works having to be licensed under this License. The source code
+   of this program must still be made available as this License requires.
+
+2. Names and logos (section 7(e)). This License grants no right to use the name "luka", the luka logo, or the luka.wtf
+   domain, except to describe truthfully where a work came from.
+
+3. Modified versions (section 7(c)). A modified version that you make available to others must use a different name and
+   logo, and must state that it is a modified version and is not the official luka.
+
+Sapphire is not affiliated with Mojang Studios, Microsoft or any Minecraft server network.
+"Minecraft" is a trademark of Mojang AB.
+
+Third-party parts and credits
+
+- Envoy is based on Artemis by Natsu91 / CrystallicDev: https://github.com/CrystallicDev/Artemis
+- Envoy speaks the protocol of Apollo by Lunar Client (MIT): https://github.com/LunarClient/Apollo
+- The 1.7 animations are based on Old Animations by awruff (Unlicense).
+- The hurt camera is based on BetterHurtCam by uku (MIT, see BetterHurtCam-MIT.txt).
+- The smoothing between ticks is adapted from framejob by Z1xus (MIT, see framejob-MIT.txt).
+- Custom Sky is adapted from legacy-custom-sky by oery and MCPatcher (MIT, see customsky-MIT.txt).
+- HitFix is based on HitFix by rnoincognito: https://github.com/Incognitolol/HitFix-Mod
+- The resource pack browser takes its idea from FastPacks and McPacks. No code of theirs is included.
+- Protocol Buffers for Java by Google is bundled unchanged with Envoy (BSD-3-Clause, see protobuf-BSD-3-Clause.txt).
+- The fonts keep their own licences, which are beside this file in the mods that use them.

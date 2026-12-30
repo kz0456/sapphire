@@ -1,0 +1,3 @@
+package dev.replay.api;
+
+public enum SoundGroup { PLAYERS, HOSTILE, NEUTRAL, BLOCKS, WEATHER, AMBIENT, MUSIC, RECORDS, INTERFACE, MICROPHONE }

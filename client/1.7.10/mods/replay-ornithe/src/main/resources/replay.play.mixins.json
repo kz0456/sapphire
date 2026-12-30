@@ -1,0 +1,47 @@
+{
+  "required": false,
+  "package": "dev.replay.mixin.play",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.7.11",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "client": [
+    "ArrowAccessor",
+    "BookAccessor",
+    "ChanceMixin",
+    "ChatAccessor",
+    "ContainerAccessor",
+    "CreativeAccessor",
+    "CreativeListAccessor",
+    "EffectRendererAccessor",
+    "EntityAccessor",
+    "EntityMixin",
+    "EntityRendererAccessor",
+    "EntityRendererMixin",
+    "GameAccessor",
+    "GameSettingsMixin",
+    "GuiIngameAccessor",
+    "GuiNewChatMixin",
+    "ItemRandomAccessor",
+    "ItemRendererAccessor",
+    "LivingAccessor",
+    "LoadingScreenMixin",
+    "MinecraftMixin",
+    "NetHandlerAccessor",
+    "OtherPlayerAccessor",
+    "OwnPlayerMixin",
+    "PlayerAccessor",
+    "PlayerControllerMixin",
+    "RenderGlobalAccessor",
+    "SignAccessor",
+    "SpriteAccessor",
+    "TextureMapAccessor",
+    "WorldClientAccessor",
+    "WorldClientMixin",
+    "WorldMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

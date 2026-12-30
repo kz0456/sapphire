@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "package": "dev.bakeplus.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "TileEntityEndPortalRendererMixin",
+    "TileEntityBeaconRendererMixin",
+    "TileEntityEnchantmentTableRendererMixin",
+    "TileEntityMobSpawnerRendererMixin",
+    "ItemRendererMixin",
+    "TessellatorAccessor",
+    "TessellatorDrawMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

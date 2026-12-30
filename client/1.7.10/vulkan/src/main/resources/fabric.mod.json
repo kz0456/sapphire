@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "astatine",
+  "version": "${version}",
+  "name": "Sapphire Vulkan renderer",
+  "description": "Vulkan renderer for Minecraft 1.7.10.",
+  "authors": [
+    "Ren Karuizawa",
+    "luka",
+    "Sapphire"
+  ],
+  "license": "AGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "yt.ren.astatine.Astatine"
+    ]
+  },
+  "mixins": [
+    "astatine.mixins.json",
+    "astatine-compat.mixins.json",
+    "astatine-async.mixins.json",
+    "astatine-shaderpack.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-language-kotlin": "*",
+    "pylon": ">=0.2.2",
+    "minecraft": "1.7.10",
+    "java": ">=25"
+  },
+  "icon": "assets/astatine/icon.png"
+}

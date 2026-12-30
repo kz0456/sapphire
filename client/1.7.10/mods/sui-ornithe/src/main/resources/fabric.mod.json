@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "sui",
+  "version": "${version}",
+  "name": "Sapphire",
+  "description": "Sapphire menus and HUD.",
+  "authors": [
+    "luka contributors",
+    "Sapphire"
+  ],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.sui.Sui"
+    ]
+  },
+  "mixins": [
+    "sui.mixins.json",
+    "sui-skins.mixins.json"
+  ],
+  "depends": {
+    "astatine": "*",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.7.10"
+  },
+  "icon": "assets/sui/icon.png"
+}

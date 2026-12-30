@@ -1,0 +1,333 @@
+# Mod menu, wardrobe and HUD editor
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+# tabs and groups
+Mods | Mods | Mods | Mody | Mod | 모드 | 模组
+Settings | Ajustes | Réglages | Ustawienia | 設定 | 설정 | 设置
+Wardrobe | Vestuario | Vestiaire | Szafa | 着せ替え | 옷장 | 装扮
+Clips | Clips | Clips | Klipy | クリップ | 클립 | 片段
+Popular | Popular | Populaire | Popularne | 人気 | 인기 | 热门
+HUD | HUD | HUD | HUD | HUD | HUD | HUD
+Visual | Visual | Visuel | Wygląd | 見た目 | 그래픽 | 视觉
+Combat | Combate | Combat | Walka | 戦闘 | 전투 | 战斗
+Movement | Movimiento | Mouvement | Ruch | 移動 | 이동 | 移动
+Utility | Utilidad | Outils | Narzędzia | 便利 | 편의 | 实用
+Other | Otros | Autres | Inne | その他 | 기타 | 其他
+A-Z | A-Z | A-Z | A-Z | 名前順 | 가나다순 | A-Z
+All | Todo | Tout | Wszystko | すべて | 전체 | 全部
+Edit HUD | Editar HUD | Modifier le HUD | Edytuj HUD | HUD編集 | HUD 편집 | 编辑HUD
+Search settings | Buscar ajustes | Rechercher | Szukaj ustawień | 設定を検索 | 설정 검색 | 搜索设置
+Search profiles | Buscar perfiles | Chercher un profil | Szukaj profili | プロファイルを検索 | 프로필 검색 | 搜索配置
+Search all mods | Buscar mods | Chercher un mod | Szukaj modów | Modを検索 | 모드 검색 | 搜索模组
+Search %s | Buscar en %s | Chercher~: %s | Szukaj: %s | %sから検索 | %s 검색 | 在%s中搜索
+Manage profiles | Gestionar perfiles | Gérer les profils | Zarządzaj profilami | プロファイル管理 | 프로필 관리 | 管理配置
+Nothing in this group | No hay nada en este grupo | Rien dans ce groupe | Ta grupa jest pusta | このグループには何もありません | 이 그룹은 비어 있습니다 | 此分组为空
+No mods match "%s" | Ningún mod coincide con "%s" | Aucun mod ne correspond à «~%s~» | Brak modów pasujących do "%s" | 「%s」に一致するModはありません | "%s"에 맞는 모드가 없습니다 | 没有匹配“%s”的模组
+No settings match "%s" | Ningún ajuste coincide con "%s" | Aucun réglage ne correspond à «~%s~» | Brak ustawień pasujących do "%s" | 「%s」に一致する設定はありません | "%s"에 맞는 설정이 없습니다 | 没有匹配“%s”的设置
+Disabled by the server | Desactivado por el servidor | Désactivé par le serveur | Wyłączone przez serwer | サーバーにより無効 | 서버에서 비활성화함 | 已被服务器禁用
+New | Nuevo | Nouveau | Nowe | NEW | 신규 | 新
+
+# cards
+Default{profile} | Principal | Par défaut | Domyślny | デフォルト | 기본 | 默认
+Armor status | Estado de la armadura | État de l'armure | Stan zbroi | 防具の状態 | 갑옷 상태 | 护甲状态
+BetterHurtCam | BetterHurtCam | BetterHurtCam | BetterHurtCam | BetterHurtCam | BetterHurtCam | BetterHurtCam
+Block Overlay | Contorno de bloques | Contour des blocs | Obrys bloków | ブロックの枠 | 블록 테두리 | 方块高亮
+Boss bar | Barra del jefe | Barre de boss | Pasek bossa | ボスバー | 보스 바 | Boss血条
+Chat | Chat | Tchat | Czat | チャット | 채팅 | 聊天
+Chat Macros | Macros de chat | Macros de tchat | Makra czatu | チャットマクロ | 채팅 매크로 | 聊天宏
+Color Grading | Corrección de color | Étalonnage | Korekcja kolorów | 色調補正 | 색 보정 | 色彩调整
+Combat 1.7 Feel | Combate estilo 1.7 | Combat façon 1.7 | Walka jak w 1.7 | 1.7風の戦闘 | 1.7 전투 감각 | 1.7战斗手感
+Combo | Combo | Combo | Combo | コンボ | 콤보 | 连击
+Cooldowns | Cooldowns | Cooldowns | Cooldowny | クールダウン | 쿨타임 | 冷却
+Coordinates | Coordenadas | Coordonnées | Koordynaty | 座標 | 좌표 | 坐标
+Crosshair | Mira | Viseur | Celownik | クロスヘア | 십자선 | 准星
+DamageTint | Tinte de daño | Teinte de dégâts | Kolor obrażeń | ダメージの色 | 피격 색상 | 受伤变色
+Direction | Dirección | Direction | Kierunek | 方角 | 방향 | 方向
+Duel info | Datos del duelo | Infos de duel | Info o pojedynku | デュエル情報 | 듀얼 정보 | 决斗信息
+FOVChanger | Campo de visión | Champ de vision | Pole widzenia | 視野の調整 | 시야 조절 | 视野调整
+FPS Profiler | Analizador de FPS | Analyseur de FPS | Profiler FPS | FPSプロファイラー | FPS 분석기 | FPS分析器
+Freelook | Freelook | Freelook | Freelook | フリールック | 프리룩 | 自由视角
+Fullbright | Fullbright | Fullbright | Fullbright | フルブライト | 풀브라이트 | 常亮
+HitFix | HitFix | HitFix | HitFix | HitFix | HitFix | HitFix
+Hitboxes | Hitboxes | Hitbox | Hitboxy | ヒットボックス | 히트박스 | 碰撞箱
+Keybinds | Teclas | Touches | Klawisze | キー割り当て | 단축키 | 按键绑定
+Keystrokes | Keystrokes | Keystrokes | Keystrokes | キー表示 | 키스트로크 | 按键显示
+Media player | Reproductor | Lecteur multimédia | Odtwarzacz | メディアプレーヤー | 미디어 플레이어 | 媒体播放器
+Menu Blur | Desenfoque de menús | Flou des menus | Rozmycie menu | メニューのぼかし | 메뉴 흐림 | 菜单模糊
+Motion Blur | Desenfoque de mov. | Flou de mouvement | Rozmycie ruchu | モーションブラー | 모션 블러 | 动态模糊
+Nametags | Nombres | Pseudos | Nazwy graczy | ネームタグ | 이름표 | 名字标签
+Nick Hider | Ocultar nombre | Masquer le pseudo | Ukrywanie nicku | 名前を隠す | 닉네임 숨기기 | 隐藏昵称
+No Glint | Sin brillo | Sans scintillement | Bez poświaty | 光沢を非表示 | 반짝임 제거 | 关闭附魔光效
+Old Animations | Animaciones clásicas | Anciennes animations | Stare animacje | 旧アニメーション | 옛날 애니메이션 | 旧版动画
+Overlay Tweaks | Efectos en pantalla | Effets à l'écran | Nakładki ekranu | 画面効果の調整 | 화면 효과 조정 | 屏幕效果调整
+Particle Multiplier | Multiplicar partículas | Multiplier les particules | Mnożnik cząstek | パーティクル倍率 | 입자 배수 | 粒子倍增
+Pearl cooldown | Cooldown de perla | Cooldown de perle | Cooldown perły | パールのクールダウン | 진주 쿨타임 | 珍珠冷却
+Potion counter | Contador de pociones | Compteur de potions | Licznik mikstur | ポーション数 | 포션 개수 | 药水数量
+Potion status | Efectos de pociones | Effets de potion | Efekty mikstur | ポーション効果 | 포션 효과 | 药水效果
+Reach | Reach | Reach | Reach | リーチ | 리치 | 攻击距离
+Render Tweaks | Ajustes de renderizado | Réglages du rendu | Opcje renderowania | 描画の調整 | 렌더링 조정 | 渲染调整
+Resource packs | Paquetes de recursos | Packs de ressources | Paczki zasobów | リソースパック | 리소스 팩 | 资源包
+Saturation | Saturación | Saturation | Nasycenie | 隠し満腹度 | 포만감 | 饱和度
+Scoreboard | Marcador | Scoreboard | Scoreboard | スコアボード | 스코어보드 | 计分板
+Screenshot Message Enhancer | Mensaje de captura | Message de capture | Wiadomość o zrzucie | スクショ通知の強化 | 스크린샷 메시지 | 截图消息增强
+SoundTweaks | Ajustes de sonido | Réglages du son | Opcje dźwięku | サウンド調整 | 소리 조정 | 声音调整
+Tab List | Lista de jugadores | Liste des joueurs | Lista graczy | プレイヤーリスト | 플레이어 목록 | 玩家列表
+Team HUD | HUD de equipo | HUD d'équipe | HUD drużyny | チームHUD | 팀 HUD | 队伍HUD
+Team View | Vista de equipo | Vue d'équipe | Widok drużyny | チームメイト表示 | 팀원 표시 | 队友标记
+Time Changer | Cambiar la hora | Changer l'heure | Zmiana pory dnia | 時刻の変更 | 시간 변경 | 时间调整
+Toggle sprint | Toggle sprint | Toggle sprint | Toggle sprint | ダッシュ切り替え | 토글 스프린트 | 强制疾跑
+Toggle sneak | Toggle sneak | Toggle sneak | Toggle sneak | スニーク切り替え | 토글 스니크 | 强制潜行
+Always sprint | Correr siempre | Toujours courir | Zawsze sprint | 常にダッシュ | 항상 달리기 | 始终疾跑
+Waypoints | Waypoints | Waypoints | Waypointy | ウェイポイント | 웨이포인트 | 路径点
+Zoom | Zoom | Zoom | Zoom | ズーム | 줌 | 缩放
+Hide Blocks | Ocultar bloques | Masquer des blocs | Ukrywanie bloków | ブロックを隠す | 블록 숨기기 | 隐藏方块
+Staff Mode | Modo staff | Mode staff | Tryb administracji | スタッフモード | 스태프 모드 | 管理模式
+Auto Reconnect | Reconexión automática | Reconnexion auto | Automatyczny powrót | 自動再接続 | 자동 재접속 | 自动重连
+Confirm Disconnect | Confirmar al salir | Confirmer la sortie | Potwierdzaj wyjście | 切断の確認 | 나가기 확인 | 退出确认
+Raw mouse input | Entrada directa del ratón | Entrée brute de la souris | Bezpośredni odczyt myszy | マウスの直接入力 | 마우스 직접 입력 | 原始鼠标输入
+Hotbar scrolling | Rueda y barra rápida | Molette et barre d'accès | Kółko i pasek szybkiego wyboru | ホイールとホットバー | 핫바 휠 전환 | 滚轮与快捷栏
+Show enchantment and potion levels as numbers | Niveles de encantamientos y pociones en cifras | Niveaux d'enchantement et de potion en chiffres | Poziomy zaklęć i mikstur cyframi | エンチャントとポーションのレベルを数字で表示 | 마법 부여와 포션 레벨을 숫자로 표시 | 用数字显示附魔和药水等级
+Auto center inventory | Centrar siempre el inventario | Garder l'inventaire au centre | Zawsze wyśrodkowany ekwipunek | インベントリを常に中央に | 인벤토리 항상 가운데 | 物品栏始终居中
+Crash Patch | Recuperación de fallos | Reprise après plantage | Ochrona przed awarią | クラッシュからの復帰 | 충돌 복구 | 崩溃恢复
+Discord Status | Estado en Discord | Statut Discord | Status na Discordzie | Discordステータス | Discord 상태 | Discord状态
+
+# what a card is about
+Frames per second | Fotogramas por segundo | Images par seconde | Klatki na sekundę | 1秒あたりのフレーム数 | 초당 프레임 수 | 每秒帧数
+Clicks per second | Clics por segundo | Clics par seconde | Kliknięcia na sekundę | 1秒あたりのクリック数 | 초당 클릭 수 | 每秒点击数
+Keys and mouse buttons | Teclas y botones del ratón | Touches et boutons de souris | Klawisze i przyciski myszy | キーとマウスボタン | 키와 마우스 버튼 | 键盘和鼠标按键
+Latency to the server | Latencia con el servidor | Latence avec le serveur | Opóźnienie do serwera | サーバーとの遅延 | 서버와의 지연 시간 | 与服务器的延迟
+Position, facing and biome | Posición, orientación y bioma | Position, orientation et biome | Pozycja, kierunek i biom | 位置、向き、バイオーム | 위치, 방향, 생물군계 | 位置、朝向和生物群系
+Compass and heading | Brújula y rumbo | Boussole et cap | Kompas i kierunek | コンパスと方位 | 나침반과 방위 | 指南针和方位
+Remaining durability | Durabilidad restante | Durabilité restante | Pozostała trwałość | 残りの耐久値 | 남은 내구도 | 剩余耐久
+Active effects and timers | Efectos activos y su tiempo | Effets actifs et durée | Aktywne efekty i czas | 発動中の効果と残り時間 | 적용 중인 효과와 시간 | 当前效果和剩余时间
+Potions left in inventory | Pociones que quedan en el inventario | Potions restantes dans l'inventaire | Mikstury w ekwipunku | 残りのポーション数 | 인벤토리에 남은 포션 | 物品栏中剩余的药水
+Sidebar position and style | Posición y estilo del panel lateral | Position et style du panneau latéral | Pozycja i styl panelu bocznego | サイドバーの位置とスタイル | 사이드바 위치와 스타일 | 侧边栏的位置和样式
+Show, hide or move it | Mostrarla, ocultarla o moverla | L'afficher, la masquer, la déplacer | Pokaż, ukryj lub przesuń | 表示、非表示、移動 | 표시, 숨기기, 이동 | 显示、隐藏或移动
+Server and item cooldowns | Del servidor y de los objetos | Du serveur et des objets | Serwera i przedmiotów | サーバーとアイテムの待ち時間 | 서버와 아이템 쿨타임 | 服务器和物品的冷却
+Time until the next pearl | Tiempo hasta la próxima perla | Temps avant la prochaine perle | Czas do następnej perły | 次のパールまでの時間 | 다음 진주까지 남은 시간 | 距离下一颗珍珠的时间
+Active resource packs | Paquetes de recursos activos | Packs de ressources actifs | Aktywne paczki zasobów | 使用中のリソースパック | 사용 중인 리소스 팩 | 已启用的资源包
+Hidden hunger value | Valor oculto del hambre | Valeur cachée de la faim | Ukryta wartość głodu | 見えない満腹度の値 | 숨겨진 배고픔 수치 | 隐藏的饥饿数值
+Teammates near you | Compañeros cerca de ti | Coéquipiers proches | Drużyna w pobliżu | 近くのチームメイト | 근처의 팀원 | 附近的队友
+Player list with ping | Lista de jugadores con ping | Liste des joueurs avec ping | Lista graczy z pingiem | Pingつきプレイヤーリスト | 핑이 나오는 플레이어 목록 | 显示延迟的玩家列表
+Song playing on your PC | Canción que suena en tu PC | Musique en cours sur le PC | Utwór grający na komputerze | PCで再生中の曲 | PC에서 재생 중인 노래 | 电脑正在播放的歌曲
+Shape, size and color | Forma, tamaño y color | Forme, taille et couleur | Kształt, rozmiar i kolor | 形、大きさ、色 | 모양, 크기, 색 | 形状、大小和颜色
+Color, width and fill | Color, grosor y relleno | Couleur, épaisseur et remplissage | Kolor, grubość i wypełnienie | 色、太さ、塗りつぶし | 색, 굵기, 채우기 | 颜色、粗细和填充
+Size, shadow and own tag | Tamaño, sombra y tu nombre | Taille, ombre et votre pseudo | Rozmiar, cień i własna nazwa | 大きさ、影、自分の名前 | 크기, 그림자, 내 이름표 | 大小、阴影和自己的名字
+Hide the enchantment shimmer | Oculta el brillo de encantamiento | Masque l'éclat des enchantements | Ukrywa poświatę zaklęć | エンチャントの光沢を消す | 마법 부여 반짝임 숨기기 | 隐藏附魔光效
+More or fewer hit particles | Más o menos partículas al golpear | Plus ou moins de particules de coup | Więcej lub mniej cząstek ciosów | 攻撃時のパーティクルを増減 | 타격 입자를 늘리거나 줄이기 | 增减攻击粒子
+Limit speed and bow zoom | Limita el zoom de velocidad y arco | Limite le zoom de vitesse et d'arc | Ogranicza zoom szybkości i łuku | 速度や弓による視野変化を抑える | 속도와 활의 시야 변화 제한 | 限制速度和拉弓的视野变化
+Time of day and moon | Hora del día y luna | Heure du jour et lune | Pora dnia i księżyc | 時刻と月 | 시간대와 달 | 时间和月相
+See in the dark | Ver en la oscuridad | Voir dans le noir | Widzenie w ciemności | 暗い場所でも見える | 어두운 곳에서도 보기 | 黑暗中也能看清
+Saturation, gamma and more | Saturación, gamma y más | Saturation, gamma, etc. | Nasycenie, gamma i więcej | 彩度、ガンマなど | 채도, 감마 등 | 饱和度、伽马等
+Zoom while holding the key | Zoom al mantener la tecla | Zoom tant que la touche est maintenue | Zoom przy trzymaniu klawisza | キーを押している間ズーム | 키를 누르는 동안 확대 | 按住按键时放大
+Older swing and block animations | Animaciones antiguas de golpe y bloqueo | Anciennes animations de coup et de parade | Dawne animacje ciosu i bloku | 昔の攻撃と防御の動き | 예전 휘두르기와 막기 동작 | 旧版挥动和格挡动画
+Low fire, overlays and more | Fuego bajo, efectos y más | Feu bas, effets, etc. | Niski ogień, nakładki i więcej | 低い炎、画面効果など | 낮은 불, 화면 효과 등 | 降低火焰、覆盖效果等
+What the world draws | Qué se dibuja en el mundo | Ce que le monde affiche | Co rysuje świat | ワールドに描画するもの | 세계에 그려지는 것 | 世界中显示的内容
+Leave chosen blocks out | No dibuja los bloques elegidos | N'affiche pas les blocs choisis | Pomija wybrane bloki | 選んだブロックを描画しない | 고른 블록을 그리지 않음 | 不显示所选方块
+Blur behind menus | Desenfoque detrás de los menús | Flou derrière les menus | Rozmycie za menu | メニューの背景をぼかす | 메뉴 뒤 배경 흐림 | 菜单背景模糊
+Levels as numbers | Niveles en cifras | Niveaux en chiffres | Poziomy cyframi | レベルを数字で表示 | 레벨을 숫자로 | 用数字显示等级
+Remove the delay after a miss | Quita la espera tras fallar un golpe | Supprime le délai après un coup raté | Usuwa opóźnienie po pudle | 空振り後の待ち時間をなくす | 빗나간 뒤의 지연 제거 | 去除挥空后的延迟
+Entity outlines | Contornos de las entidades | Contours des entités | Obrysy istot | エンティティの枠線 | 개체 윤곽선 | 实体轮廓
+Color of players and mobs when hit | Color de jugadores y mobs al recibir daño | Couleur des joueurs et mobs touchés | Kolor trafionych graczy i mobów | 攻撃を受けたプレイヤーとMobの色 | 맞은 플레이어와 몹의 색 | 玩家和生物受击时的颜色
+Camera shake on damage | Sacudida de cámara al recibir daño | Secousse de caméra quand on est touché | Drżenie kamery po obrażeniach | ダメージを受けたときの画面の揺れ | 피해를 입을 때 화면 흔들림 | 受伤时的镜头抖动
+Distance of your last hit | Distancia de tu último golpe | Distance de votre dernier coup | Odległość ostatniego ciosu | 直前の攻撃の距離 | 마지막 타격의 거리 | 上一次攻击的距离
+Hits in a row | Golpes seguidos | Coups d'affilée | Ciosy z rzędu | 連続ヒット数 | 연속 타격 수 | 连续命中次数
+Hits, crits and pots in a duel | Golpes, críticos y pociones en un duelo | Coups, critiques et potions en duel | Ciosy, krytyki i mikstury w pojedynku | デュエルの攻撃、クリティカル、ポーション | 듀얼의 타격, 치명타, 포션 | 决斗中的命中、暴击和药水
+Hits land sooner | Los golpes llegan antes | Les coups portent plus tôt | Ciosy trafiają szybciej | 攻撃が早く届く | 타격이 더 빨리 적용됨 | 攻击更快生效
+Hits and pearls apply sooner | Los golpes y perlas llegan antes | Coups et perles plus rapides | Ciosy i perły działają szybciej | 攻撃とパールが早く届く | 타격과 진주가 더 빨리 적용됨 | 攻击和珍珠更快生效
+Staff tools while moderating | Herramientas de staff al moderar | Outils du staff pour modérer | Narzędzia do moderowania | モデレーション用のスタッフツール | 관리할 때 쓰는 스태프 도구 | 管理时使用的工具
+Sprint without holding the key | Correr sin mantener presionada la tecla | Courir sans maintenir la touche | Sprint bez trzymania klawisza | キーを押し続けずにダッシュ | 키를 누르고 있지 않아도 달리기 | 无需按住按键即可疾跑
+Sprint whenever you move | Correr siempre que te muevas | Courir dès que vous bougez | Sprint przy każdym ruchu | 移動中は常にダッシュ | 움직일 때마다 달리기 | 移动时始终疾跑
+Sneak without holding | Agacharse sin mantener la tecla | S'accroupir sans maintenir | Skradanie bez trzymania | 押し続けずにスニーク | 누르고 있지 않아도 웅크리기 | 无需按住即可潜行
+Look around while moving | Mirar alrededor al moverte | Regarder autour en bougeant | Rozglądanie się w ruchu | 移動しながら周りを見る | 움직이면서 주위 둘러보기 | 移动时环顾四周
+Background, height and filters | Fondo, altura y filtros | Fond, hauteur et filtres | Tło, wysokość i filtry | 背景、高さ、フィルター | 배경, 높이, 필터 | 背景、高度和过滤
+Messages on a key | Mensajes con una tecla | Messages sur une touche | Wiadomości pod klawiszem | キーひとつでメッセージ送信 | 키 하나로 메시지 보내기 | 一键发送消息
+Hide your name on screen | Oculta tu nombre en pantalla | Masque votre pseudo à l'écran | Ukrywa twój nick na ekranie | 画面上の自分の名前を隠す | 화면에서 내 이름 숨기기 | 在屏幕上隐藏你的名字
+Where frame time goes | En qué se va el tiempo de cada fotograma | Où passe le temps de chaque image | Na co idzie czas klatki | フレーム時間の内訳 | 프레임 시간이 쓰이는 곳 | 帧时间花在哪里
+Exact mouse movement | Movimiento exacto del ratón | Mouvement exact de la souris | Dokładny ruch myszy | 正確なマウス操作 | 정확한 마우스 움직임 | 精确的鼠标移动
+Scroll speed and hotbar wheel | Velocidad de la rueda y barra rápida | Vitesse de la molette et barre d'accès | Szybkość kółka i pasek | スクロール速度とホットバー | 스크롤 속도와 핫바 휠 | 滚动速度和快捷栏滚轮
+Volume per sound | Volumen de cada sonido | Volume de chaque son | Głośność każdego dźwięku | 音ごとの音量 | 소리별 음량 | 分别调节各种音量
+Rejoin after a kick | Volver a entrar tras una expulsión | Revenir après une expulsion | Powrót po wyrzuceniu | キックされた後に再参加 | 강퇴된 뒤 다시 접속 | 被踢出后重新加入
+Ask before leaving | Preguntar antes de salir | Demander avant de quitter | Pyta przed wyjściem | 退出前に確認 | 나가기 전에 확인 | 离开前询问
+Inventory stays centred | El inventario queda centrado | L'inventaire reste au centre | Ekwipunek zostaje na środku | インベントリが中央に固定 | 인벤토리가 가운데 유지됨 | 物品栏保持居中
+Quick actions in chat | Acciones rápidas en el chat | Actions rapides dans le tchat | Szybkie akcje na czacie | チャットから素早く操作 | 채팅에서 빠른 작업 | 聊天中的快捷操作
+Recover from crashes | Recuperarse de los fallos | Reprendre après un plantage | Powrót po awarii | クラッシュから復帰 | 충돌에서 복구 | 从崩溃中恢复
+Extra mod shortcuts | Teclas extra de los mods | Raccourcis des mods | Dodatkowe skróty modów | Modの追加ショートカット | 모드 추가 단축키 | 更多模组快捷键
+Clip, edit and export fights | Graba, edita y exporta combates | Capturer, monter et exporter vos combats | Nagrywaj, edytuj i eksportuj walki | 戦闘を保存、編集、書き出し | 전투를 저장, 편집, 내보내기 | 剪辑、编辑并导出战斗
+Saved locations and distances | Lugares guardados y distancias | Lieux enregistrés et distances | Zapisane miejsca i odległości | 保存した場所と距離 | 저장한 위치와 거리 | 已保存的位置和距离
+Blur when you move | Desenfoque al moverte | Flou quand vous bougez | Rozmycie przy ruchu | 動いたときのぼかし | 움직일 때 흐림 | 移动时的模糊
+Faster chunk building | Chunks más rápidos | Chunks construits plus vite | Szybsze tworzenie chunków | チャンク構築の高速化 | 더 빠른 청크 렌더링 | 更快构建区块
+Resource pack colors and fonts | Colores y fuentes del paquete | Couleurs et polices du pack | Kolory i czcionki z paczki | リソースパックの色とフォント | 리소스 팩의 색과 글꼴 | 资源包的颜色和字体
+Resource pack skies | Cielos del paquete | Ciels du pack | Niebo z paczki zasobów | リソースパックの空 | 리소스 팩의 하늘 | 资源包的天空
+Server feature bridge | Funciones de los servidores | Fonctions des serveurs | Funkcje serwerów | サーバー機能との連携 | 서버 기능 연동 | 服务器功能支持
+Faster resource pack loading | Carga más rápida de paquetes | Packs chargés plus vite | Szybsze ładowanie paczek | リソースパックの高速読み込み | 더 빠른 리소스 팩 로딩 | 更快加载资源包
+Performance for busy servers | Rendimiento en servidores llenos | Fluidité sur les serveurs remplis | Wydajność na pełnych serwerach | 混雑サーバーでの性能 | 붐비는 서버에서의 성능 | 拥挤服务器的性能
+Vulkan renderer | Motor gráfico Vulkan | Moteur de rendu Vulkan | Renderer Vulkan | Vulkanレンダラー | Vulkan 렌더러 | Vulkan渲染器
+
+# a mod's page
+Enabled | Activado | Activé | Włączone | 有効 | 사용 | 启用
+Reset | Restablecer | Réinitialiser | Resetuj | リセット | 초기화 | 重置
+Confirm | Confirmar | Confirmer | Potwierdź | 確認 | 확인 | 确认
+Cancel | Cancelar | Annuler | Anuluj | キャンセル | 취소 | 取消
+Save | Guardar | Enregistrer | Zapisz | 保存 | 저장 | 保存
+Delete | Eliminar | Supprimer | Usuń | 削除 | 삭제 | 删除
+Delete? | ¿Eliminar? | Supprimer~? | Usunąć? | 削除しますか？ | 삭제할까요? | 删除？
+Rename | Renombrar | Renommer | Zmień nazwę | 名前を変更 | 이름 변경 | 重命名
+Create | Crear | Créer | Utwórz | 作成 | 만들기 | 创建
+Use | Usar | Utiliser | Użyj | 使う | 사용 | 使用
+Active | Activo | Actif | Aktywny | 使用中 | 사용 중 | 使用中
+In use | En uso | Actif | W użyciu | 使用中 | 사용 중 | 使用中
+Reset to default | Restablecer | Par défaut | Przywróć domyślne | 初期設定に戻す | 기본값으로 | 恢复默认
+Preview | Vista previa | Aperçu | Podgląd | プレビュー | 미리 보기 | 预览
+Preview (mod is off) | Vista previa (mod desactivado) | Aperçu (mod désactivé) | Podgląd (mod wyłączony) | プレビュー（Modはオフ） | 미리 보기 (모드 꺼짐) | 预览（模组已关闭）
+Nothing to set here | Aquí no hay nada que ajustar | Rien à régler ici | Tu nie ma nic do ustawienia | ここに設定はありません | 설정할 항목이 없습니다 | 这里没有可设置的内容
+No keys to set here | Aquí no hay teclas que asignar | Aucune touche à régler ici | Tu nie ma klawiszy do ustawienia | ここに設定できるキーはありません | 설정할 키가 없습니다 | 这里没有可设置的按键
+Press a key | Presiona una tecla | Appuyez sur une touche | Naciśnij klawisz | キーを押してください | 키를 누르세요 | 请按一个键
+Not set | Sin asignar | Non défini | Nie ustawiono | 未設定 | 설정 안 됨 | 未设置
+None | Ninguno | Aucun | Brak | なし | 없음 | 无
+Also used by %s | También la usa %s | Aussi utilisée par %s | Używa go też %s | %sでも使用中 | %s에서도 사용 중 | %s也在使用
+Turn on %s first | Primero activa %s | Activez d'abord %s | Najpierw włącz: %s | 先に「%s」をオンにしてください | 먼저 %s 설정을 켜세요 | 请先开启“%s”
+Turn off %s first | Primero desactiva %s | Désactivez d'abord %s | Najpierw wyłącz: %s | 先に「%s」をオフにしてください | 먼저 %s 설정을 끄세요 | 请先关闭“%s”
+Set %s first | Primero ajusta %s | Réglez d'abord %s | Najpierw ustaw: %s | 先に「%s」を設定してください | 먼저 %s 값을 설정하세요 | 请先设置“%s”
+Only for %s: %s | Solo con %s: %s | Seulement avec %s~: %s | Tylko gdy %s: %s | 「%s」が「%s」のときのみ | %s: %s일 때만 | 仅当“%s”为“%s”时
+%s: %s | %s: %s | %s~: %s | %s: %s | %s：%s | %s: %s | %s：%s
+Advanced | Avanzado | Avancé | Zaawansowane | 詳細設定 | 고급 | 高级
+Anchor | Anclaje | Ancrage | Punkt zaczepienia | 固定位置 | 기준 위치 | 锚点
+Scale | Escala | Échelle | Skala | 拡大率 | 크기 비율 | 缩放比例
+Before | Antes | Avant | Przed | 変更前 | 전 | 调整前
+After | Después | Après | Po | 変更後 | 후 | 调整后
+Looks | Estilos | Styles | Style | プリセット | 스타일 | 风格
+Default{look} | Normal | Normal | Normalny | 標準 | 기본 | 默认
+Vivid{look} | Vivo | Vif | Żywy | 鮮やか | 선명하게 | 鲜艳
+Bright{look} | Claro | Clair | Jasny | 明るい | 밝게 | 明亮
+Soft{look} | Suave | Doux | Miękki | ソフト | 부드럽게 | 柔和
+Warm{look} | Cálido | Chaud | Ciepły | 暖色 | 따뜻하게 | 暖色
+Cold{look} | Frío | Froid | Zimny | 寒色 | 차갑게 | 冷色
+Retro{look} | Retro | Rétro | Retro | レトロ | 레트로 | 复古
+Mono{look} | B/N | N&B | Cz.-b. | 白黒 | 흑백 | 黑白
+In game | En el juego | En jeu | W grze | ゲーム中 | 게임 중 | 游戏中
+
+# settings page, profiles and presets
+Presets | Preajustes | Préréglages | Gotowe style | プリセット | 프리셋 | 预设
+Style | Estilo | Style | Styl | スタイル | 스타일 | 样式
+Video | Vídeo | Vidéo | Obraz | ビデオ | 비디오 | 视频
+Performance | Rendimiento | Performances | Wydajność | パフォーマンス | 성능 | 性能
+General | General | Général | Ogólne | 一般 | 일반 | 常规
+Controls | Controles | Contrôles | Sterowanie | 操作 | 조작 | 控制
+Use this look on every HUD module | Usar este estilo en todo el HUD | Utiliser ce style sur tout le HUD | Użyj tego stylu w całym HUD | このスタイルをHUD全体に使う | 이 스타일을 모든 HUD에 적용 | 将此样式用于整个HUD
+Save current look as preset | Guardar el estilo actual | Enregistrer le style actuel | Zapisz obecny styl | 今のスタイルをプリセットに保存 | 현재 스타일을 프리셋으로 저장 | 将当前样式存为预设
+Dark | Oscuro | Sombre | Ciemny | ダーク | 어두운 스타일 | 深色
+Light | Claro | Clair | Jasny | ライト | 밝은 스타일 | 浅色
+Profiles | Perfiles | Profils | Profile | プロファイル | 프로필 | 配置
+The layout and settings you start with | El diseño y los ajustes iniciales | La disposition et les réglages de départ | Początkowy układ i ustawienia | 最初の配置と設定 | 처음 시작할 때의 배치와 설정 | 初始布局和设置
+A saved layout and settings | Un diseño y ajustes guardados | Une disposition et des réglages enregistrés | Zapisany układ i ustawienia | 保存した配置と設定 | 저장한 배치와 설정 | 已保存的布局和设置
+New profile | Perfil nuevo | Nouveau profil | Nowy profil | 新しいプロファイル | 새 프로필 | 新建配置
+Saves a copy of your current layout and settings | Guarda una copia del diseño y los ajustes actuales | Enregistre une copie de la disposition et des réglages actuels | Zapisuje kopię obecnego układu i ustawień | 今の配置と設定のコピーを保存 | 현재 배치와 설정의 사본을 저장 | 保存当前布局和设置的副本
+Rename profile | Renombrar perfil | Renommer le profil | Zmień nazwę profilu | プロファイル名を変更 | 프로필 이름 변경 | 重命名配置
+Rename preset | Renombrar preajuste | Renommer le préréglage | Zmień nazwę stylu | プリセット名を変更 | 프리셋 이름 변경 | 重命名预设
+Save preset | Guardar preajuste | Enregistrer le préréglage | Zapisz styl | プリセットを保存 | 프리셋 저장 | 保存预设
+Name | Nombre | Nom | Nazwa | 名前 | 이름 | 名称
+Enter saves, Esc cancels | Enter guarda, Esc cancela | Entrée enregistre, Échap annule | Enter zapisuje, Esc anuluje | Enterで保存、Escでキャンセル | Enter 저장, Esc 취소 | 回车保存，Esc取消
+Use 3 to 40 letters, numbers, spaces, - or _ | Usa de 3 a 40 letras, números, espacios, - o _ | De 3 à 40 lettres, chiffres, espaces, - ou _ | Od 3 do 40 liter, cyfr, spacji, - lub _ | 英数字、スペース、-、_で3～40文字 | 영문, 숫자, 공백, -, _로 3-40자 | 3到40个字母、数字、空格、-或_
+That name is taken | Ese nombre ya está en uso | Ce nom est déjà pris | Ta nazwa jest zajęta | その名前は使われています | 이미 사용 중인 이름입니다 | 该名称已被使用
+Windows does not allow that name | Windows no permite ese nombre | Windows n'autorise pas ce nom | Windows nie pozwala na tę nazwę | Windowsでは使えない名前です | Windows에서 쓸 수 없는 이름입니다 | Windows不允许使用该名称
+Could not save preset | No se pudo guardar el preajuste | Impossible d'enregistrer le préréglage | Nie udało się zapisać stylu | プリセットを保存できませんでした | 프리셋을 저장하지 못했습니다 | 无法保存预设
+Could not save profile | No se pudo guardar el perfil | Impossible d'enregistrer le profil | Nie udało się zapisać profilu | プロファイルを保存できませんでした | 프로필을 저장하지 못했습니다 | 无法保存配置
+
+# colour picker
+Colors | Colores | Couleurs | Kolory | 色 | 색 | 颜色
+Recent | Recientes | Récentes | Ostatnie | 最近の色 | 최근 | 最近使用
+Opacity | Opacidad | Opacité | Krycie | 不透明度 | 불투명도 | 不透明度
+Type a color | Escribir un color | Code couleur | Wpisz kolor | 色を入力 | 색 직접 입력 | 输入颜色
+
+# wardrobe
+Skin | Skin | Skin | Skin | スキン | 스킨 | 皮肤
+Cape | Capa | Cape | Peleryna | マント | 망토 | 披风
+You're in-game | Estás en una partida | Vous êtes en jeu | Jesteś w grze | ゲーム中です | 게임 중입니다 | 你正在游戏中
+Change your skin and cape from the main menu. | Cambia tu skin y tu capa desde el menú principal. | Changez de skin et de cape depuis le menu principal. | Skin i pelerynę zmienisz w menu głównym. | スキンとマントはメインメニューで変更できます。 | 스킨과 망토는 메인 메뉴에서 바꿀 수 있습니다. | 请在主菜单中更换皮肤和披风。
+Username, link or file | Usuario, enlace o archivo | Pseudo, lien ou fichier | Nick, link lub plik | 名前、リンク、ファイル | 닉네임, 링크, 파일 | 用户名、链接或文件
+Add a skin | Añadir una skin | Ajouter un skin | Dodaj skin | スキンを追加 | 스킨 추가 | 添加皮肤
+Apply | Aplicar | Appliquer | Zastosuj | 適用 | 적용 | 应用
+Applied | Aplicado | Appliqué | Zastosowano | 適用しました | 적용됨 | 已应用
+Use wide arms | Usar brazos anchos | Bras larges | Szerokie ramiona | 太い腕にする | 넓은 팔 사용 | 使用粗手臂
+Use slim arms | Usar brazos finos | Bras fins | Wąskie ramiona | 細い腕にする | 얇은 팔 사용 | 使用细手臂
+Favorite | Favorito | Favori | Ulubione | お気に入り | 즐겨찾기 | 收藏
+Unfavorite | Quitar de favoritos | Retirer des favoris | Usuń z ulubionych | お気に入り解除 | 즐겨찾기 해제 | 取消收藏
+No cape | Sin capa | Sans cape | Bez peleryny | マントなし | 망토 없음 | 无披风
+no cape | sin capa | sans cape | bez peleryny | マントなし | 망토 없음 | 无披风
+%s cape | capa %s | cape %s | peleryna %s | %sのマント | %s 망토 | %s披风
+Wearing | En uso | Porté | Na sobie | 着用中 | 착용 중 | 穿戴中
+Wearing %s | Puesto: %s | Tenue~: %s | Na sobie: %s | 着用中：%s | 착용 중: %s | 当前穿戴：%s
+Trying on %s | Probando: %s | Essai~: %s | Przymierzasz: %s | 試着中：%s | 입어 보는 중: %s | 正在试穿：%s
+Your saved skins show up here. | Tus skins guardadas aparecen aquí. | Vos skins enregistrés s'affichent ici. | Tu pojawią się zapisane skiny. | 保存したスキンがここに表示されます。 | 저장한 스킨이 여기에 표시됩니다. | 已保存的皮肤会显示在这里。
+Capes your Minecraft account owns show up here. | Las capas de tu cuenta de Minecraft aparecen aquí. | Les capes de votre compte Minecraft s'affichent ici. | Tu pojawią się peleryny z twojego konta Minecraft. | Minecraftアカウントのマントがここに表示されます。 | Minecraft 계정의 망토가 여기에 표시됩니다. | 你的Minecraft账号拥有的披风会显示在这里。
+Name this skin | Nombre de la skin | Nom du skin | Nazwa skina | スキンの名前 | 스킨 이름 | 为皮肤命名
+My skin | Mi skin | Mon skin | Mój skin | 自分のスキン | 내 스킨 | 我的皮肤
+New skin | Skin nueva | Nouveau skin | Nowy skin | 新しいスキン | 새 스킨 | 新皮肤
+Changing your skin... | Cambiando tu skin... | Changement du skin... | Zmieniam skin... | スキンを変更中... | 스킨을 바꾸는 중... | 正在更换皮肤...
+Skin changed | Skin cambiada | Skin changé | Skin zmieniony | スキンを変更しました | 스킨을 바꿨습니다 | 皮肤已更换
+Cape changed | Capa cambiada | Cape changée | Peleryna zmieniona | マントを変更しました | 망토를 바꿨습니다 | 披风已更换
+Cape taken off | Capa quitada | Cape retirée | Peleryna zdjęta | マントを外しました | 망토를 벗었습니다 | 已取下披风
+Added %s! | %s: añadida | %s~: ajouté | Dodano: %s | %sを追加しました | %s 추가됨 | 已添加%s
+You already had that skin saved! | Ya tenías guardada esa skin | Ce skin est déjà enregistré | Ten skin jest już zapisany | そのスキンは保存済みです | 이미 저장한 스킨입니다 | 你已经保存过该皮肤
+Invalid skin file type: use .png or .jpg to upload a skin | Archivo no válido: usa .png o .jpg | Fichier non valide~: utilisez .png ou .jpg | Zły typ pliku: użyj .png lub .jpg | ファイル形式が無効です。.pngか.jpgを使ってください | 잘못된 파일 형식입니다. .png나 .jpg를 쓰세요 | 文件类型无效：请使用.png或.jpg
+Couldn't add that skin: type a player name, an image link or a file path | No se pudo añadir: escribe un jugador, un enlace o la ruta de un archivo | Ajout impossible~: saisissez un pseudo, un lien d'image ou un fichier | Nie dodano: wpisz nick gracza, link do obrazu lub ścieżkę pliku | 追加できません。プレイヤー名、画像リンク、ファイルのパスを入力してください | 추가할 수 없습니다. 플레이어 이름, 이미지 링크, 파일 경로를 입력하세요 | 无法添加：请输入玩家名、图片链接或文件路径
+Couldn't add that skin: %s | No se pudo añadir la skin: %s | Impossible d'ajouter le skin~: %s | Nie udało się dodać skina: %s | スキンを追加できませんでした：%s | 스킨을 추가하지 못했습니다: %s | 无法添加皮肤：%s
+Couldn't change your cape: %s | No se pudo cambiar la capa: %s | Impossible de changer la cape~: %s | Nie udało się zmienić peleryny: %s | マントを変更できませんでした：%s | 망토를 바꾸지 못했습니다: %s | 无法更换披风：%s
+Your skin is still being changed, please wait a moment. | Tu skin aún se está cambiando, espera un momento. | Le skin est en cours de changement, un instant. | Skin jeszcze się zmienia, poczekaj chwilę. | スキンを変更中です。少し待ってください。 | 아직 스킨을 바꾸는 중입니다. 잠시 기다려 주세요. | 皮肤仍在更换，请稍候。
+Your cape is still being changed, please wait a moment. | Tu capa aún se está cambiando, espera un momento. | La cape est en cours de changement, un instant. | Peleryna jeszcze się zmienia, poczekaj chwilę. | マントを変更中です。少し待ってください。 | 아직 망토를 바꾸는 중입니다. 잠시 기다려 주세요. | 披风仍在更换，请稍候。
+Unexpected error: %s | Error inesperado: %s | Erreur inattendue~: %s | Nieoczekiwany błąd: %s | 予期しないエラー：%s | 예기치 않은 오류: %s | 意外错误：%s
+No player is called %s | No hay ningún jugador llamado %s | Aucun joueur ne s'appelle %s | Nie ma gracza o nicku %s | %sというプレイヤーはいません | %s 플레이어가 없습니다 | 没有名为%s的玩家
+%s uses the default skin | %s usa la skin predeterminada | %s utilise le skin par défaut | %s ma domyślny skin | %sはデフォルトのスキンです | %s 플레이어는 기본 스킨을 씁니다 | %s使用的是默认皮肤
+Mojang did not return the new skin | Mojang no devolvió la skin nueva | Mojang n'a pas renvoyé le nouveau skin | Mojang nie zwrócił nowego skina | Mojangから新しいスキンが返されませんでした | Mojang에서 새 스킨을 보내지 않았습니다 | Mojang未返回新皮肤
+Invalid skin URL. Please provide a direct link to the skin's image. | Enlace no válido. Usa un enlace directo a la imagen de la skin. | Lien non valide. Donnez un lien direct vers l'image du skin. | Zły link. Podaj bezpośredni link do obrazu skina. | リンクが無効です。スキン画像への直接リンクを入力してください。 | 잘못된 링크입니다. 스킨 이미지의 직접 링크를 입력하세요. | 链接无效。请提供皮肤图片的直接链接。
+Your sign-in has expired. Sign in again in the Sapphire launcher. | Tu sesión caducó. Inicia sesión de nuevo en el launcher de Sapphire. | Votre session a expiré. Reconnectez-vous dans le launcher Sapphire. | Logowanie wygasło. Zaloguj się ponownie w launcherze Sapphire. | サインインの期限が切れました。Sapphireランチャーで再度サインインしてください。 | 로그인이 만료되었습니다. Sapphire 런처에서 다시 로그인하세요. | 登录已过期。请在Sapphire启动器中重新登录。
+Rate limited by Mojang. Please try again later. | Mojang limita los cambios. Inténtalo más tarde. | Limite de Mojang atteinte. Réessayez plus tard. | Mojang ogranicza liczbę zmian. Spróbuj później. | Mojangの回数制限に達しました。後でもう一度お試しください。 | Mojang의 횟수 제한에 걸렸습니다. 나중에 다시 시도하세요. | 已达到Mojang的次数限制，请稍后再试。
+Non-200 status code %s received from server | El servidor respondió con el código %s | Le serveur a répondu avec le code %s | Serwer odpowiedział kodem %s | サーバーの応答コード：%s | 서버 응답 코드: %s | 服务器返回状态码%s
+That file is too large to be a skin | Ese archivo es demasiado grande para una skin | Ce fichier est trop gros pour un skin | Ten plik jest za duży na skin | スキンとしては大きすぎるファイルです | 스킨으로 쓰기에는 파일이 너무 큽니다 | 该文件过大，不能用作皮肤
+
+# HUD editor
+Undo | Deshacer | Annuler | Cofnij | 元に戻す | 실행 취소 | 撤销
+Redo | Rehacer | Rétablir | Ponów | やり直す | 다시 실행 | 重做
+Drag | Arrastrar | Glisser | Przeciągnij | ドラッグ | 드래그 | 拖动
+Move a widget | Mover un elemento | Déplacer un élément | Przesuń element | 要素を動かす | 요소 이동 | 移动元素
+Scroll | Rueda | Molette | Kółko | ホイール | 휠 | 滚轮
+Resize it | Cambiar su tamaño | Le redimensionner | Zmień rozmiar | 大きさを変える | 크기 조절 | 调整大小
+Eye | Ojo | Œil | Oko | 目のアイコン | 눈 아이콘 | 眼睛图标
+Hide it | Ocultarlo | Le masquer | Ukryj | 隠す | 숨기기 | 隐藏
+Turn it off | Desactivarlo | Le désactiver | Wyłącz | オフにする | 끄기 | 关闭
+Undo / redo | Deshacer / rehacer | Annuler / rétablir | Cofnij / ponów | 元に戻す / やり直す | 실행 취소 / 다시 실행 | 撤销 / 重做
+Close | Cerrar | Fermer | Zamknij | 閉じる | 닫기 | 关闭
+Hidden | Oculto | Masqué | Ukryte | 非表示 | 숨김 | 隐藏
+
+# title screen, pause menu and accounts
+Choose a background | Elegir un fondo | Choisir un fond | Wybierz tło | 背景を選択 | 배경 선택 | 选择背景
+Pictures, GIFs and videos | Imágenes, GIF y vídeos | Images, GIF et vidéos | Obrazy, GIF-y i filmy | 画像、GIF、動画 | 사진, GIF, 영상 | 图片、GIF和视频
+Loading background | Cargando el fondo | Chargement du fond | Wczytuję tło | 背景を読み込み中 | 배경 불러오는 중 | 正在加载背景
+Can't open that file | No se puede abrir ese archivo | Impossible d'ouvrir ce fichier | Nie można otworzyć tego pliku | そのファイルを開けません | 그 파일을 열 수 없습니다 | 无法打开该文件
+The file picker didn't open | No se abrió el selector de archivos | Le sélecteur de fichiers ne s'est pas ouvert | Okno wyboru pliku się nie otworzyło | ファイル選択画面を開けませんでした | 파일 선택 창이 열리지 않았습니다 | 文件选择窗口未能打开
+Videos need ffmpeg | Los vídeos necesitan ffmpeg | Les vidéos nécessitent ffmpeg | Filmy wymagają ffmpeg | 動画にはffmpegが必要です | 영상에는 ffmpeg가 필요합니다 | 视频需要ffmpeg
+Videos need ffmpeg, a free program (%s). Download it once? | Los vídeos necesitan ffmpeg, un programa gratuito (%s). ¿Descargarlo? Solo hace falta una vez. | Les vidéos nécessitent ffmpeg, un logiciel gratuit (%s). Le télécharger une fois pour toutes~? | Filmy wymagają darmowego programu ffmpeg (%s). Pobrać go? Wystarczy raz. | 動画には無料ソフトのffmpeg（%s）が必要です。ダウンロードしますか？（1回だけ） | 영상에는 무료 프로그램 ffmpeg(%s)가 필요합니다. 한 번만 내려받을까요? | 视频需要免费程序ffmpeg（%s）。要下载吗？只需一次。
+ffmpeg could not be downloaded | No se pudo descargar ffmpeg | Échec du téléchargement de ffmpeg | Nie udało się pobrać ffmpeg | ffmpegをダウンロードできませんでした | ffmpeg를 내려받지 못했습니다 | ffmpeg下载失败
+Mods & HUD | Mods y HUD | Mods et HUD | Mody i HUD | ModとHUD | 모드와 HUD | 模组与HUD
+Multiplayer | Multijugador | Multijoueur | Tryb wieloosobowy | マルチプレイ | 멀티플레이 | 多人游戏
+Add account | Añadir cuenta | Ajouter un compte | Dodaj konto | アカウントを追加 | 계정 추가 | 添加账号
+Add account (link) | Añadir cuenta (enlace) | Ajouter un compte (lien) | Dodaj konto (link) | アカウントを追加（リンク） | 계정 추가 (링크) | 添加账号（链接）
+Sign in with Microsoft | Inicia sesión con Microsoft | Connexion avec Microsoft | Zaloguj się przez Microsoft | Microsoftでサインイン | Microsoft로 로그인 | 使用Microsoft登录
+Go to %s and enter: | Entra en %s y escribe: | Allez sur %s et saisissez~: | Wejdź na %s i wpisz: | %sを開いて入力： | %s에서 입력하세요: | 打开%s并输入：
+Code expires in %s | El código caduca en %s | Le code expire dans %s | Kod wygaśnie za %s | コードの有効期限：%s | 코드 만료까지 %s | 验证码将在%s后过期
+The code expired | El código caducó | Le code a expiré | Kod wygasł | コードの期限が切れました | 코드가 만료되었습니다 | 验证码已过期
+Copy and open | Copiar y abrir | Copier et ouvrir | Kopiuj i otwórz | コピーして開く | 복사하고 열기 | 复制并打开
+Copied, opening... | Copiado, abriendo... | Copié, ouverture... | Skopiowano, otwieram... | コピーしました。開いています... | 복사됨, 여는 중... | 已复制，正在打开...
+Or scan with your phone | O escanea con el teléfono | Ou scannez avec le téléphone | Lub zeskanuj telefonem | またはスマホで読み取り | 또는 휴대폰으로 스캔 | 或用手机扫码
+Launcher disconnected | Launcher desconectado | Launcher déconnecté | Launcher rozłączony | ランチャーとの接続が切れました | 런처 연결이 끊겼습니다 | 启动器已断开连接
+Waiting for sign-in... | Esperando el inicio de sesión... | En attente de connexion... | Czekam na logowanie... | サインイン待ち... | 로그인 대기 중... | 等待登录...
+Canceled | Cancelado | Annulé | Anulowano | キャンセルしました | 취소됨 | 已取消
+Sign in again | Inicia sesión de nuevo | Reconnectez-vous | Zaloguj się ponownie | もう一度サインインしてください | 다시 로그인하세요 | 请重新登录
+Sign-in declined | Inicio de sesión rechazado | Connexion refusée | Odmowa logowania | サインインが拒否されました | 로그인이 거부되었습니다 | 登录被拒绝
+Account limit reached | Límite de cuentas alcanzado | Nombre maximal de comptes atteint | Osiągnięto limit kont | アカウント数の上限です | 계정 수 한도에 도달했습니다 | 账号数量已达上限
+Sign-in failed | Error al iniciar sesión | Échec de la connexion | Logowanie nieudane | サインインできませんでした | 로그인하지 못했습니다 | 登录失败
+Could not switch accounts | No se pudo cambiar de cuenta | Impossible de changer de compte | Nie udało się zmienić konta | アカウントを切り替えられませんでした | 계정을 바꾸지 못했습니다 | 无法切换账号
+Return to the main menu | Vuelve al menú principal | Revenez au menu principal | Wróć do menu głównego | メインメニューに戻ってください | 메인 메뉴로 돌아가세요 | 请返回主菜单
+Switching account... | Cambiando de cuenta... | Changement de compte... | Zmieniam konto... | アカウントを切り替え中... | 계정을 바꾸는 중... | 正在切换账号...
+Getting a code... | Obteniendo un código... | Obtention d'un code... | Pobieram kod... | コードを取得中... | 코드를 받는 중... | 正在获取验证码...

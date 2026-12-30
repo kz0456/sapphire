@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.sapphire.warmup.mixin",
+  "plugin": "dev.sapphire.warmup.mixin.WarmupPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": ["WarmupServerMixin"],
+  "client": ["WarmupMinecraftMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

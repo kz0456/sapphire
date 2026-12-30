@@ -1,0 +1,118 @@
+# HUD, in Minecraft's font: use straight quotes and "..."
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+FPS | FPS | FPS | FPS | FPS | FPS | FPS
+CPS | CPS | CPS | CPS | CPS | CPS | CPS
+blocks | bloques | blocs | bloku | ブロック | 블록 | 格
+No{value} | Sin | Aucun | Brak | 0 | 0 | 0
+Ping: {value} {label} | Ping: {value} {label} | Ping~: {value} {label} | Ping: {value} {label} | Ping: {value} {label} | 핑: {value} {label} | 延迟: {value} {label}
+Pearl: ready | Perla: lista | Perle~: prête | Perła: gotowa | パール: 使用可 | 진주: 준비됨 | 珍珠: 就绪
+Pearl: %ss | Perla: %s s | Perle~: %s s | Perła: %s s | パール: %s秒 | 진주: %s초 | 珍珠: %s秒
+%d soup / %d soups | %d sopa / %d sopas | %d soupe / %d soupes | %d zupa / %d zupy / %d zup | スープ%d個 | 수프 %d개 | %d碗汤
+%d pot / %d pots | %d poción / %d pociones | %d potion / %d potions | %d mikstura / %d mikstury / %d mikstur | ポーション%d個 | 포션 %d개 | %d瓶药水
+0 pots | 0 pociones | 0 potion | 0 mikstur | ポーション0個 | 포션 0개 | 0瓶药水
+%d speed | %d velocidad | %d vitesse | %d szybkości | 俊敏%d個 | 신속 %d개 | %d瓶迅捷
+%d fire res | %d ignífugas | %d anti-feu | %d ognioodp. | 耐火%d個 | 화염 저항 %d개 | %d瓶抗火
+Ender Dragon | Dragón del Fin | Ender Dragon | Smok Kresu | エンダードラゴン | 엔더 드래곤 | 末影龙
+Default{pack} | Predeterminado | Par défaut | Domyślna | デフォルト | 기본 | 默认
+Sample track | Canción de ejemplo | Titre d'exemple | Przykładowy utwór | サンプル曲 | 예시 노래 | 示例歌曲
+Sample artist | Artista de ejemplo | Artiste d'exemple | Przykładowy wykonawca | サンプルアーティスト | 예시 가수 | 示例歌手
+
+# duel info
+vs | vs | vs | vs | 対 | vs | 对战
+# the two mouse buttons on Keystrokes, 27 units wide
+LMB | Izq. | LMB | LPM | 左 | 좌클 | 左键
+RMB | Der. | RMB | PPM | 右 | 우클 | 右键
+L{click} | I | G | L | 左 | 좌 | 左
+R{click} | D | D | P | 右 | 우 | 右
+Blocked | Bloqueados | Parés | Zablokowane | 防御 | 막음 | 格挡
+%s hearts | %s corazones | %s cœurs | %s serca | ハート%s | 하트 %s | %s颗心
+
+# toggle sprint and sneak
+[Sprinting (Toggled)] | [Corriendo (alternado)] | [Course (basculée)] | [Sprint (przełączony)] | [ダッシュ (切り替え)] | [달리기 (토글)] | [疾跑 (切换)]
+[Sprinting (Always)] | [Corriendo (siempre)] | [Course (toujours)] | [Sprint (zawsze)] | [ダッシュ (常時)] | [달리기 (항상)] | [疾跑 (始终)]
+[Sprinting (Key Held)] | [Corriendo (tecla)] | [Course (touche)] | [Sprint (klawisz)] | [ダッシュ (長押し)] | [달리기 (키 누름)] | [疾跑 (按住)]
+[Sprinting (Vanilla)] | [Corriendo (vanilla)] | [Course (vanilla)] | [Sprint (vanilla)] | [ダッシュ (バニラ)] | [달리기 (바닐라)] | [疾跑 (原版)]
+[Sneaking (Toggled)] | [Agachado (alternado)] | [Accroupi (basculé)] | [Skradanie (przełączone)] | [スニーク (切り替え)] | [웅크리기 (토글)] | [潜行 (切换)]
+[Sneaking (Key Held)] | [Agachado (tecla)] | [Accroupi (touche)] | [Skradanie (klawisz)] | [スニーク (長押し)] | [웅크리기 (키 누름)] | [潜行 (按住)]
+[Sneaking (Container)] | [Agachado (contenedor)] | [Accroupi (conteneur)] | [Skradanie (pojemnik)] | [スニーク (コンテナ)] | [웅크리기 (상자)] | [潜行 (容器)]
+[Toggle sneak] | [Toggle sneak] | [Toggle sneak] | [Toggle sneak] | [スニーク切り替え] | [토글 스니크] | [强制潜行]
+[Flying{boost}] | [Volando{boost}] | [En vol{boost}] | [Lot{boost}] | [飛行中{boost}] | [비행 중{boost}] | [飞行{boost}]
+[Descending] | [Descendiendo] | [Descente] | [Opadanie] | [下降中] | [하강 중] | [下降]
+[Riding] | [Montando] | [Sur une monture] | [Jazda] | [騎乗中] | [탑승 중] | [骑乘]
+[Dismounting] | [Desmontando] | [Descente de monture] | [Zsiadanie] | [降車中] | [내리는 중] | [下马]
+(%sx boost) | (x%s) | (x%s) | (x%s) | (%s倍) | (%s배) | (%s倍)
+
+# compass letters
+N{compass} | N | N | N | 北 | 북 | 北
+NE{compass} | NE | NE | NE | 北東 | 북동 | 东北
+E{compass} | E | E | E | 東 | 동 | 东
+SE{compass} | SE | SE | SE | 南東 | 남동 | 东南
+S{compass} | S | S | S | 南 | 남 | 南
+SW{compass} | SO | SO | SW | 南西 | 남서 | 西南
+W{compass} | O | O | W | 西 | 서 | 西
+NW{compass} | NO | NO | NW | 北西 | 북서 | 西北
+
+# biomes
+Biome: | Bioma: | Biome~: | Biom: | バイオーム: | 생물군계: | 生物群系:
+Ocean | Océano | Océan | Ocean | 海洋 | 바다 | 海洋
+River | Río | Rivière | Rzeka | 河川 | 강 | 河流
+Deep Ocean | Océano profundo | Océan profond | Głęboki ocean | 深海 | 깊은 바다 | 深海
+Plains | Llanura | Plaines | Równiny | 平原 | 평원 | 平原
+Desert | Desierto | Désert | Pustynia | 砂漠 | 사막 | 沙漠
+Beach | Playa | Plage | Plaża | 砂浜 | 해변 | 沙滩
+Desert Hills | Colinas de desierto | Collines de désert | Pustynne wzgórza | 砂漠の丘陵 | 사막 언덕 | 沙漠丘陵
+Desert Lakes | Lagos del desierto | Lacs de désert | Pustynne jeziora | 砂漠の湖 | 사막 호수 | 沙漠湖泊
+Mountains | Montañas | Montagnes | Góry | 山岳 | 산 | 山地
+Forest | Bosque | Forêt | Lasy | 森林 | 숲 | 森林
+Wooded Hills | Colinas frondosas | Collines boisées | Zalesione wzgórza | 森のある丘陵 | 나무 언덕 | 繁茂的丘陵
+Wooded Mountains | Montañas frondosas | Montagnes boisées | Zalesione góry | 森のある山 | 나무 산 | 繁茂的山地
+Gravelly Mountains | Montañas pedregosas | Montagnes graveleuses | Żwirowe góry | 砂利の山 | 자갈 산 | 沙砾山地
+Taiga | Taiga | Taïga | Tajga | タイガ | 타이가 | 针叶林
+Taiga Hills | Colinas de taiga | Collines de taïga | Tajgowe wzgórza | タイガの丘陵 | 타이가 언덕 | 针叶林丘陵
+Taiga Mountains | Montañas de taiga | Montagnes de taïga | Góry tajgi | タイガの山 | 타이가 산 | 针叶林山地
+Giant Tree Taiga | Taiga con árboles gigantes | Taïga à grands arbres | Tajga wielkich drzew | 巨木のタイガ | 거대 나무 타이가 | 巨型针叶林
+Giant Tree Taiga Hills | Colinas de taiga con árboles gigantes | Collines de taïga à grands arbres | Tajgowe wzgórza wielkich drzew | 巨木のタイガの丘陵 | 거대 나무 언덕 | 巨型针叶林丘陵
+Giant Spruce Taiga | Taiga con abetos gigantes | Taïga à grands sapins | Tajga wielkich świerków | トウヒの巨木のタイガ | 거대 가문비나무 타이가 | 巨型云杉针叶林
+Giant Spruce Taiga Hills | Colinas de taiga con abetos gigantes | Collines de taïga à grands sapins | Tajgowe wzgórza wielkich świerków | トウヒの巨木の丘陵 | 거대 가문비나무 언덕 | 巨型云杉丘陵
+Swamp | Pantano | Marais | Bagna | 沼地 | 늪 | 沼泽
+Swamp Hills | Colinas de pantano | Collines de marais | Bagniste wzgórza | 沼地の丘陵 | 늪 언덕 | 沼泽丘陵
+Nether Wastes | Desiertos del Nether | Terres désolées du Nether | Netherowe pustkowia | ネザーの荒地 | 네더 황무지 | 下界荒地
+The End | El Fin | L'End | Kres | ジ・エンド | 엔드 | 末地
+Frozen Ocean | Océano helado | Océan gelé | Zamarznięty ocean | 凍った海 | 얼어붙은 바다 | 冻洋
+Frozen River | Río helado | Rivière gelée | Zamarznięta rzeka | 凍った川 | 얼어붙은 강 | 冻河
+Snowy Tundra | Tundra nevada | Toundra enneigée | Zaśnieżona tundra | 雪のツンドラ | 눈 덮인 툰드라 | 雪原
+Snowy Mountains | Montañas nevadas | Montagnes enneigées | Zaśnieżone góry | 雪山 | 눈 덮인 산 | 雪山
+Snowy Beach | Playa nevada | Plage enneigée | Zaśnieżona plaża | 雪の砂浜 | 눈 덮인 해변 | 积雪沙滩
+Snowy Taiga | Taiga nevada | Taïga enneigée | Zaśnieżona tajga | 雪のタイガ | 눈 덮인 타이가 | 积雪针叶林
+Snowy Taiga Hills | Colinas de taiga nevada | Collines de taïga enneigée | Wzgórza zaśnieżonej tajgi | 雪のタイガの丘陵 | 눈 덮인 타이가 언덕 | 积雪针叶林丘陵
+Snowy Taiga Mountains | Montañas de taiga nevada | Montagnes de taïga enneigée | Zaśnieżone góry tajgi | 雪のタイガの山 | 눈 덮인 타이가 산 | 积雪针叶林山地
+Ice Spikes | Picos de hielo | Stalagmites de glace | Lodowe kolce | 氷樹 | 역고드름 | 冰刺平原
+Mushroom Fields | Campo de champiñones | Champs de champignons | Pola grzybowe | キノコ島 | 버섯 들판 | 蘑菇岛
+Mushroom Field Shore | Costa de campo de champiñones | Rive de champ de champignons | Wybrzeże grzybowych pól | キノコ島の海岸 | 버섯 해안 | 蘑菇岛岸
+Mountain Edge | Borde de montaña | Bord de montagne | Skraj góry | 山麓 | 산 가장자리 | 山地边缘
+Stone Shore | Costa rocosa | Côte rocheuse | Kamienne wybrzeże | 石の海岸 | 돌 해안 | 石岸
+Modified Gravelly Mountains | Montañas pedregosas+ | Montagnes graveleuses+ | Żwirowe góry+ | 砂利の山+ | 자갈 산+ | 沙砾山地+
+Jungle | Jungla | Jungle | Dżungla | ジャングル | 정글 | 丛林
+Jungle Hills | Colinas de jungla | Collines de jungle | Dżunglowe wzgórza | ジャングルの丘陵 | 정글 언덕 | 丛林丘陵
+Jungle Edge | Borde de jungla | Orée de la jungle | Skraj dżungli | ジャングルの端 | 정글 가장자리 | 丛林边缘
+Modified Jungle | Jungla (variante) | Jungle modifiée | Zmodyfikowana dżungla | 変異したジャングル | 변형된 정글 | 丛林变种
+Modified Jungle Edge | Borde de jungla (variante) | Orée de la jungle modifiée | Skraj zmodyfikowanej dżungli | 変異したジャングルの端 | 변형된 정글 가장자리 | 丛林边缘变种
+Birch Forest | Abedular | Forêt de bouleaux | Las brzozowy | シラカバの森 | 자작나무 숲 | 桦木森林
+Birch Forest Hills | Colinas de abedular | Collines de bouleaux | Wzgórza brzozowego lasu | シラカバの丘陵 | 자작나무 언덕 | 桦木森林丘陵
+Tall Birch Forest | Abedular alto | Forêt de grands bouleaux | Las wysokich brzóz | 巨大シラカバの森 | 키 큰 자작나무 숲 | 高大桦木森林
+Tall Birch Hills | Colinas de abedular alto | Collines de grands bouleaux | Wzgórza wysokich brzóz | 巨大シラカバの丘陵 | 키 큰 자작나무 언덕 | 高大桦木丘陵
+Dark Forest | Bosque oscuro | Forêt sombre | Gęsty las | 暗い森 | 어두운 숲 | 黑森林
+Dark Forest Hills | Colinas de bosque oscuro | Collines de forêt sombre | Wzgórza dębowej puszczy | 暗い森の丘陵 | 어두운 숲 언덕 | 黑森林丘陵
+Savanna | Sabana | Savane | Sawanna | サバンナ | 사바나 | 热带草原
+Savanna Plateau | Meseta de sabana | Plateau de savane | Płaskowyż sawanny | サバンナの高原 | 사바나 고원 | 热带高原
+Shattered Savanna | Sabana abrupta | Savane accidentée | Rozbita sawanna | 荒廃したサバンナ | 부서진 사바나 | 破碎的热带草原
+Shattered Savanna Plateau | Meseta de sabana abrupta | Plateau de savane accidentée | Płaskowyż rozbitej sawanny | 荒廃したサバンナの高原 | 부서진 사바나 고원 | 破碎的热带高原
+Badlands | Tierras baldías | Badlands | Badlandy | 荒野 | 악지 | 恶地
+Wooded Badlands Plateau | Meseta de baldías frondosa | Plateau de badlands boisées | Zalesiony płaskowyż badlandów | 森のある荒野の高原 | 나무 악지 고원 | 繁茂的恶地高原
+Badlands Plateau | Meseta de baldías | Plateau de badlands | Płaskowyż badlandów | 荒野の高原 | 악지 고원 | 恶地高原
+Eroded Badlands | Tierras baldías erosionadas | Badlands érodées | Zerodowane badlandy | 侵食された荒野 | 침식된 악지 | 风蚀恶地
+Modified Wooded Badlands Plateau | Meseta de baldías frondosa (variante) | Plateau de badlands boisées modifiées | Zmodyfikowany zalesiony płaskowyż badlandów | 変異した森の荒野 | 변형된 나무 악지 고원 | 繁茂的恶地高原变种
+Modified Badlands Plateau | Meseta de baldías (variante) | Plateau de badlands modifiées | Zmodyfikowany płaskowyż badlandów | 変異した荒野の高原 | 변형된 악지 고원 | 恶地高原变种
+Sunflower Plains | Llanura de girasoles | Plaines de tournesols | Słonecznikowe równiny | ヒマワリ平原 | 해바라기 평원 | 向日葵平原
+Flower Forest | Bosque florecido | Forêt fleurie | Kwiecisty las | 花の森 | 꽃 숲 | 繁花森林

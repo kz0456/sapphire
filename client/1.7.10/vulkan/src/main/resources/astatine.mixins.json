@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "yt.ren.astatine.mixin",
+  "mixinPriority": 900,
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "yt.ren.astatine.compat.AstatineMixinPlugin",
+  "client": [
+    "client.FramePacingMixin",
+    "client.PresentPacingMixin",
+    "client.HeadlessDisplayMixin",
+    "client.ClientPlayerInteractionManagerMixin",
+    "client.MinecraftScreenshotMixin",
+    "client.ScreenshotMixin",
+    "client.TextRendererMixin",
+    "client.TextureManagerMixin",
+    "geometry.TesselatorMixin",
+    "model.ModelPartMixin",
+    "state.GLContextMixin",
+    "state.GLXMixin",
+    "target.RenderTargetMixin",
+    "terrain.BlockCtmMixin",
+    "terrain.BlockRendererCtmMixin",
+    "terrain.MovingBlockRendererMixin",
+    "terrain.WorldRendererMixin",
+    "texture.CustomResourcePackAccessor",
+    "texture.TextureAtlasCtmMixin",
+    "texture.TextureAtlasSpriteCtmMixin",
+    "texture.UnopenedPackAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

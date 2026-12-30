@@ -1,0 +1,582 @@
+# Clips
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+# library
+Recordings | Grabaciones | Enregistrements | Nagrania | 録画 | 녹화 | 录像
+Recording{clips} | Grabación | Enregistrement | Nagranie | 録画 | 녹화 | 录像
+Clip | Clip | Clip | Klip | クリップ | 클립 | 片段
+Whole match | Partida completa | Partie complète | Cały mecz | 試合全体 | 전체 경기 | 整场对局
+Favorites | Favoritos | Favoris | Ulubione | お気に入り | 즐겨찾기 | 收藏
+Combos | Combos | Combos | Combo | コンボ | 콤보 | 连击
+Kills | Bajas | Kills | Zabójstwa | キル | 킬 | 击杀
+Beds | Camas | Lits | Łóżka | ベッド | 침대 | 拆床
+Manual | Manuales | Manuels | Ręczne | 手動 | 직접 저장 | 手动
+Full | Completas | Complets | Całe | 全体 | 전체 경기 | 整场
+Fav. | Fav. | Fav. | Ulub. | お気に入り | 즐겨찾기 | 收藏
+Search | Buscar | Rechercher | Szukaj | 検索 | 검색 | 搜索
+Rejoin | Volver a entrar | Rejoindre | Wróć | 再参加 | 다시 접속 | 重新加入
+Rejoin %s | Volver a %s | Rejoindre %s | Wróć na %s | %sに再参加 | %s 다시 접속 | 重新加入%s
+Join %s again | Volver a entrar en %s | Rejoindre %s à nouveau | Dołącz ponownie do %s | %sにもう一度参加 | %s에 다시 접속 | 再次加入%s
+Open the editor with your last project | Abrir el editor con tu último proyecto | Ouvrir l'éditeur avec le dernier projet | Otwórz edytor z ostatnim projektem | 前回のプロジェクトでエディターを開く | 마지막 프로젝트로 편집기 열기 | 用上次的项目打开编辑器
+List | Lista | Liste | Lista | リスト | 목록 | 列表
+Grid | Cuadrícula | Grille | Siatka | グリッド | 격자 | 网格
+Newest | Recientes | Récents | Najnowsze | 新しい順 | 최신순 | 最新
+Longest | Más largos | Plus longs | Najdłuższe | 長い順 | 긴 순 | 最长
+Largest | Más pesados | Plus lourds | Największe | 大きい順 | 용량순 | 最大
+All servers | Todos los servidores | Tous les serveurs | Wszystkie serwery | すべてのサーバー | 모든 서버 | 所有服务器
+%d item / %d items | %d elemento / %d elementos | %d élément / %d éléments | %d element / %d elementy / %d elementów | %d件 | %d개 | %d项
+Wait for the export, or cancel it | Espera a que termine la exportación o cancélala | Attendez la fin de l'export ou annulez-le | Poczekaj na eksport albo go anuluj | 書き出しが終わるまで待つか、キャンセルしてください | 내보내기가 끝날 때까지 기다리거나 취소하세요 | 请等待导出完成或取消导出
+Play | Reproducir | Lire | Odtwórz | 再生 | 재생 | 播放
+Edit | Editar | Modifier | Edytuj | 編集 | 편집 | 编辑
+Export for Discord: under 20 MB | Exportar para Discord: menos de 20 MB | Exporter pour Discord~: moins de 20 Mo | Eksport na Discorda: poniżej 20 MB | Discord用に書き出し：20 MB未満 | Discord용 내보내기: 20 MB 미만 | 为Discord导出：小于20 MB
+Export for Discord | Exportar para Discord | Exporter pour Discord | Eksport na Discorda | Discord用に書き出し | Discord용 내보내기 | 为Discord导出
+More | Más | Plus | Więcej | その他 | 더 보기 | 更多
+Remove from favorites | Quitar de favoritos | Retirer des favoris | Usuń z ulubionych | お気に入りから外す | 즐겨찾기에서 빼기 | 从收藏中移除
+Add to favorites | Añadir a favoritos | Ajouter aux favoris | Dodaj do ulubionych | お気に入りに追加 | 즐겨찾기에 추가 | 添加到收藏
+Select, Ctrl+click also works | Seleccionar, también con Ctrl+clic | Sélectionner, ou Ctrl+clic | Zaznacz, działa też Ctrl+klik | 選択（Ctrl＋クリックでも可） | 선택, Ctrl+클릭도 가능 | 选择，也可Ctrl+点击
+Reading your clips | Leyendo tus clips | Lecture de vos clips | Wczytuję klipy | クリップを読み込み中 | 클립을 읽는 중 | 正在读取片段
+No clips yet | Aún no hay clips | Aucun clip | Brak klipów | クリップはまだありません | 아직 클립이 없습니다 | 还没有片段
+Turn Clips on, and one key saves the last seconds of a fight. | Activa Clips y una tecla guardará los últimos segundos de un combate. | Activez Clips~: une touche enregistre les dernières secondes d'un combat. | Włącz Klipy, a jeden klawisz zapisze ostatnie sekundy walki. | クリップをオンにすると、キーひとつで戦闘の最後の数秒を保存できます。 | 클립을 켜면 키 하나로 전투의 마지막 몇 초를 저장합니다. | 开启片段功能后，按一个键即可保存战斗的最后几秒。
+Set a clip key on the Clips card. | Asigna una tecla en la tarjeta Clips. | Choisissez une touche sur la carte Clips. | Ustaw klawisz na karcie Klipy. | クリップのカードで保存キーを設定してください。 | 클립 카드에서 저장 키를 정하세요. | 请在片段卡片上设置按键。
+Set a clip key on the Clips card, or press %s to record a whole match. | Asigna una tecla en la tarjeta Clips o presiona %s para grabar una partida entera. | Choisissez une touche sur la carte Clips, ou appuyez sur %s pour enregistrer une partie entière. | Ustaw klawisz na karcie Klipy albo naciśnij %s, by nagrać cały mecz. | クリップのカードで保存キーを設定するか、%sで試合全体を録画できます。 | 클립 카드에서 저장 키를 정하거나 %s 키로 경기 전체를 녹화하세요. | 在片段卡片上设置按键，或按%s录制整场对局。
+Press %s in a fight to save its last %d seconds. | Presiona %s en un combate para guardar los últimos %d segundos. | Appuyez sur %s en combat pour enregistrer les %d dernières secondes. | Naciśnij %s w walce, aby zapisać ostatnie sekundy (%d). | 戦闘中に%sを押すと、直前の%d秒を保存します。 | 전투 중에 %s 키를 누르면 마지막 %d초를 저장합니다. | 战斗中按%s可保存最后%d秒。
+Press %s in a fight to save its last %d seconds, or %s to record a whole match. | Presiona %s en un combate para guardar los últimos %d segundos, o %s para grabar una partida entera. | Appuyez sur %s en combat pour enregistrer les %d dernières secondes, ou sur %s pour toute la partie. | Naciśnij %s w walce, aby zapisać ostatnie sekundy (%d), albo %s, by nagrać cały mecz. | 戦闘中に%sを押すと直前の%d秒を保存し、%sで試合全体を録画します。 | 전투 중에 %s 키를 누르면 마지막 %d초를 저장하고, %s 키로 경기 전체를 녹화합니다. | 战斗中按%s可保存最后%d秒，按%s可录制整场对局。
+Turn on Clips | Activar Clips | Activer Clips | Włącz Klipy | クリップをオンにする | 클립 켜기 | 开启片段
+Clips are on | Clips está activado | Clips est activé | Klipy są włączone | クリップはオンです | 클립이 켜져 있습니다 | 片段已开启
+No favorites yet | Aún no hay favoritos | Aucun favori | Brak ulubionych | お気に入りはまだありません | 아직 즐겨찾기가 없습니다 | 还没有收藏
+Star a clip or recording to keep it here. | Marca un clip o una grabación con la estrella para tenerlo aquí. | Ajoutez une étoile à un clip ou un enregistrement pour le garder ici. | Oznacz klip lub nagranie gwiazdką, aby trafiło tutaj. | クリップや録画に星を付けると、ここに表示されます。 | 클립이나 녹화에 별표를 하면 여기에 모입니다. | 给片段或录像加上星标，就会显示在这里。
+Nothing matches | Sin resultados | Aucun résultat | Brak wyników | 一致するものはありません | 결과가 없습니다 | 没有匹配的内容
+Show everything | Mostrar todo | Tout afficher | Pokaż wszystko | すべて表示 | 모두 보기 | 显示全部
+%d selected | Seleccionados: %d | Sélection~: %d | Zaznaczono: %d | %d件を選択中 | %d개 선택됨 | 已选择%d项
+Clear the selection | Quitar la selección | Annuler la sélection | Wyczyść zaznaczenie | 選択を解除 | 선택 해제 | 清除选择
+Add to timeline | Añadir a la línea de tiempo | Ajouter au montage | Dodaj na oś czasu | タイムラインに追加 | 타임라인에 추가 | 添加到时间轴
+Add to the end of the timeline | Añadir al final de la línea de tiempo | Ajouter à la fin du montage | Dodaj na koniec osi czasu | タイムラインの最後に追加 | 타임라인 끝에 추가 | 添加到时间轴末尾
+Repair | Reparar | Réparer | Napraw | 修復 | 복구 | 修复
+Repairing %s | Reparando %s | Réparation de %s | Naprawiam %s | %sを修復中 | %s 복구 중 | 正在修复%s
+Not repaired: %s | No se reparó: %s | Non réparé~: %s | Nie naprawiono: %s | 修復できませんでした：%s | 복구하지 못했습니다: %s | 未能修复：%s
+Repaired, the old file is kept as .bak | Reparado; el archivo anterior queda como .bak | Réparé, l'ancien fichier est gardé en .bak | Naprawiono, stary plik zachowano jako .bak | 修復しました。元のファイルは.bakとして残ります | 복구했습니다. 이전 파일은 .bak으로 남습니다 | 已修复，原文件保留为.bak
+Unselect | Quitar selección | Désélectionner | Odznacz | 選択解除 | 선택 해제 | 取消选择
+Select | Seleccionar | Sélectionner | Zaznacz | 選択 | 선택 | 选择
+Select all | Seleccionar todo | Tout sélectionner | Zaznacz wszystko | すべて選択 | 모두 선택 | 全选
+Delete "%s"? | ¿Eliminar "%s"? | Supprimer «~%s~»~? | Usunąć "%s"? | 「%s」を削除しますか？ | "%s"을(를) 삭제할까요? | 删除“%s”？
+Delete %d item? / Delete %d items? | ¿Eliminar %d elemento? / ¿Eliminar %d elementos? | Supprimer %d élément~? / Supprimer %d éléments~? | Usunąć %d element? / Usunąć %d elementy? / Usunąć %d elementów? | %d件を削除しますか？ | %d개를 삭제할까요? | 删除%d项？
+It goes to the recycle bin. | Irá a la papelera. | Il ira dans la corbeille. | Trafi do kosza. | ごみ箱に移動します。 | 휴지통으로 이동합니다. | 将移到回收站。
+They go to the recycle bin. | Irán a la papelera. | Ils iront dans la corbeille. | Trafią do kosza. | ごみ箱に移動します。 | 휴지통으로 이동합니다. | 将移到回收站。
+%s and %d more | %s y %d más | %s et %d de plus | %s i jeszcze %d | %s、ほか%d件 | %s 외 %d개 | %s及另外%d个
+Used in %s: it will be missing there. | Se usa en %s: allí faltará. | Utilisé dans %s~: il y manquera. | Używany w: %s. Tam go zabraknie. | %sで使用中です。削除するとそこから消えます。 | %s에서 사용 중입니다. 거기서는 빠지게 됩니다. | %s正在使用它，删除后那里会缺失。
+Used in %s: missing there afterwards. | Se usa en %s: allí faltará. | Utilisé dans %s~: il y manquera. | Używany w: %s. Tam go zabraknie. | %sで使用中です。削除するとそこから消えます。 | %s에서 사용 중입니다. 거기서는 빠지게 됩니다. | %s正在使用它，删除后那里会缺失。
+Deleted | Eliminado | Supprimé | Usunięto | 削除しました | 삭제됨 | 已删除
+%d item deleted / %d items deleted | %d elemento eliminado / %d elementos eliminados | %d élément supprimé / %d éléments supprimés | Usunięto %d element / Usunięto %d elementy / Usunięto %d elementów | %d件を削除しました | %d개 삭제됨 | 已删除%d项
+Not deleted: %s | No se eliminó: %s | Non supprimé~: %s | Nie usunięto: %s | 削除できませんでした：%s | 삭제하지 못했습니다: %s | 未能删除：%s
+Not renamed: %s | No se renombró: %s | Non renommé~: %s | Nie zmieniono nazwy: %s | 名前を変更できませんでした：%s | 이름을 바꾸지 못했습니다: %s | 未能重命名：%s
+Not copied: %s | No se copió: %s | Non copié~: %s | Nie skopiowano: %s | コピーできませんでした：%s | 복사하지 못했습니다: %s | 未能复制：%s
+Delete it for good? | ¿Eliminarlo para siempre? | Supprimer définitivement~? | Usunąć na zawsze? | 完全に削除しますか？ | 완전히 삭제할까요? | 永久删除？
+Delete %d item for good? / Delete %d items for good? | ¿Eliminar %d elemento para siempre? / ¿Eliminar %d elementos para siempre? | Supprimer définitivement %d élément~? / Supprimer définitivement %d éléments~? | Usunąć na zawsze %d element? / Usunąć na zawsze %d elementy? / Usunąć na zawsze %d elementów? | %d件を完全に削除しますか？ | %d개를 완전히 삭제할까요? | 永久删除%d项？
+The recycle bin cannot take this file. You will not get it back. | Este archivo no cabe en la papelera. No podrás recuperarlo. | La corbeille ne peut pas prendre ce fichier. Il sera perdu. | Kosz nie przyjmie tego pliku. Nie da się go odzyskać. | このファイルはごみ箱に入りません。元に戻せなくなります。 | 이 파일은 휴지통에 넣을 수 없습니다. 되돌릴 수 없습니다. | 回收站无法容纳此文件，删除后无法恢复。
+The recycle bin cannot take these files. You will not get them back. | Estos archivos no caben en la papelera. No podrás recuperarlos. | La corbeille ne peut pas prendre ces fichiers. Ils seront perdus. | Kosz nie przyjmie tych plików. Nie da się ich odzyskać. | これらのファイルはごみ箱に入りません。元に戻せなくなります。 | 이 파일들은 휴지통에 넣을 수 없습니다. 되돌릴 수 없습니다. | 回收站无法容纳这些文件，删除后无法恢复。
+Keep | Conservar | Garder | Zachowaj | 残す | 남기기 | 保留
+Delete for good | Eliminar para siempre | Supprimer | Usuń na zawsze | 完全に削除 | 완전히 삭제 | 永久删除
+
+# leaving the game to watch or edit
+this world | este mundo | ce monde | ten świat | このワールド | 이 세계 | 此世界
+Leave %s to edit? | ¿Salir de %s para editar? | Quitter %s pour le montage~? | Opuścić %s, by edytować? | %sを出て編集しますか？ | %s에서 나가 편집할까요? | 离开%s进行编辑？
+Leave %s to play? | ¿Salir de %s para verlo? | Quitter %s pour la lecture~? | Opuścić %s, by odtworzyć? | %sを出て再生しますか？ | %s에서 나가 재생할까요? | 离开%s进行播放？
+Leave %s to export? | ¿Salir de %s para exportar? | Quitter %s pour l'export~? | Opuścić %s, by eksportować? | %sを出て書き出しますか？ | %s에서 나가 내보낼까요? | 离开%s进行导出？
+Replays run in the game itself, so the world has to be closed first. It is saved. | Las repeticiones usan el propio juego, así que hay que cerrar el mundo. Se guarda. | Les replays tournent dans le jeu lui-même, il faut donc fermer le monde. Il est enregistré. | Powtórki działają w samej grze, więc trzeba zamknąć świat. Zostanie zapisany. | リプレイはゲーム内で動くため、先にワールドを閉じる必要があります。ワールドは保存されます。 | 리플레이는 게임 안에서 재생되므로 먼저 세계를 닫아야 합니다. 세계는 저장됩니다. | 回放在游戏内运行，因此需要先关闭世界。世界会被保存。
+Replays run in the game itself, so you have to leave the server first. Clips keeps a button to join it again. | Las repeticiones usan el propio juego, así que hay que salir del servidor. Clips te deja un botón para volver. | Les replays tournent dans le jeu lui-même, il faut donc quitter le serveur. Clips garde un bouton pour y revenir. | Powtórki działają w samej grze, więc trzeba opuścić serwer. W Klipach zostanie przycisk powrotu. | リプレイはゲーム内で動くため、先にサーバーから退出する必要があります。再参加用のボタンが残ります。 | 리플레이는 게임 안에서 재생되므로 먼저 서버에서 나가야 합니다. 다시 접속하는 버튼은 클립 화면에 남습니다. | 回放在游戏内运行，因此需要先离开服务器。片段界面会保留重新加入的按钮。
+Stay | Quedarme | Rester | Zostań | 残る | 머무르기 | 留下
+Leave | Salir | Quitter | Wyjdź | 退出 | 나가기 | 离开
+
+# player
+This cannot be played | No se puede reproducir | Lecture impossible | Nie można odtworzyć | 再生できません | 재생할 수 없습니다 | 无法播放
+Open it in the editor | Abrir en el editor | Ouvrir dans l'éditeur | Otwórz w edytorze | エディターで開く | 편집기에서 열기 | 在编辑器中打开
+1 second back | 1 segundo atrás | 1 seconde en arrière | 1 sekunda wstecz | 1秒戻る | 1초 뒤로 | 后退1秒
+1 second on | 1 segundo adelante | 1 seconde en avant | 1 sekunda naprzód | 1秒進む | 1초 앞으로 | 前进1秒
+Pause | Pausa | Pause | Pauza | 一時停止 | 일시정지 | 暂停
+Previous highlight | Momento anterior | Temps fort précédent | Poprzedni moment | 前のハイライト | 이전 하이라이트 | 上一个高光
+Next highlight | Momento siguiente | Temps fort suivant | Następny moment | 次のハイライト | 다음 하이라이트 | 下一个高光
+Sound on | Activar sonido | Activer le son | Włącz dźwięk | 音をオンにする | 소리 켜기 | 开启声音
+Mute | Silenciar | Couper le son | Wycisz | ミュート | 음소거 | 静音
+Muted | Silenciado | Muet | Wyciszone | ミュート中 | 음소거됨 | 已静音
+
+# editor
+Untitled | Sin título | Sans titre | Bez nazwy | 無題 | 제목 없음 | 未命名
+The project could not be made | No se pudo crear el proyecto | Impossible de créer le projet | Nie udało się utworzyć projektu | プロジェクトを作成できませんでした | 프로젝트를 만들지 못했습니다 | 无法创建项目
+The project was damaged. This is its last good copy | El proyecto estaba dañado. Esta es la última copia buena | Le projet était endommagé. Voici sa dernière bonne copie | Projekt był uszkodzony. To jego ostatnia dobra kopia | プロジェクトが壊れていたため、最後の正常なコピーを開きました | 프로젝트가 손상되어 마지막 정상 사본을 열었습니다 | 项目已损坏，这是最后一份完好的副本
+The replay could not be loaded | No se pudo cargar la repetición | Impossible de charger le replay | Nie udało się wczytać powtórki | リプレイを読み込めませんでした | 리플레이를 불러오지 못했습니다 | 无法加载回放
+The preview stopped | La vista previa se detuvo | L'aperçu s'est arrêté | Podgląd się zatrzymał | プレビューが停止しました | 미리 보기가 멈췄습니다 | 预览已停止
+"%s" could not be opened | No se pudo abrir "%s" | Impossible d'ouvrir «~%s~» | Nie udało się otworzyć "%s" | 「%s」を開けませんでした | "%s" 파일을 열지 못했습니다 | 无法打开“%s”
+The file of this clip is gone | Falta el archivo de este clip | Le fichier de ce clip a disparu | Brakuje pliku tego klipu | このクリップのファイルが見つかりません | 이 클립의 파일이 없습니다 | 此片段的文件已丢失
+%d clip has no file any more / %d clips have no file any more | Falta el archivo de %d clip / Faltan los archivos de %d clips | %d clip n'a plus de fichier / %d clips n'ont plus de fichier | %d klip nie ma już pliku / %d klipy nie mają już pliku / %d klipów nie ma już pliku | %d個のクリップのファイルがありません | 클립 %d개의 파일이 없습니다 | %d个片段的文件已丢失
+Find file | Buscar archivo | Trouver le fichier | Znajdź plik | ファイルを探す | 파일 찾기 | 查找文件
+Look again | Buscar otra vez | Rechercher encore | Szukaj ponownie | もう一度探す | 다시 찾기 | 重新查找
+The clip uses this file now | El clip ahora usa este archivo | Le clip utilise maintenant ce fichier | Klip używa teraz tego pliku | クリップはこのファイルを使うようになりました | 클립이 이제 이 파일을 사용합니다 | 片段现在使用此文件
+Loading the replay | Cargando la repetición | Chargement du replay | Wczytuję powtórkę | リプレイを読み込み中 | 리플레이 불러오는 중 | 正在加载回放
+Finding this moment | Buscando este momento | Recherche de ce moment | Szukam tego momentu | この場面を探しています | 이 순간을 찾는 중 | 正在定位此时刻
+Nothing on the timeline | La línea de tiempo está vacía | Le montage est vide | Oś czasu jest pusta | タイムラインは空です | 타임라인이 비어 있습니다 | 时间轴为空
+Add a clip or recording from the library. | Añade un clip o una grabación de la biblioteca. | Ajoutez un clip ou un enregistrement de la bibliothèque. | Dodaj klip lub nagranie z biblioteki. | ライブラリからクリップか録画を追加してください。 | 라이브러리에서 클립이나 녹화를 추가하세요. | 请从媒体库添加片段或录像。
+Library | Biblioteca | Bibliothèque | Biblioteka | ライブラリ | 라이브러리 | 媒体库
+Open library | Abrir biblioteca | Ouvrir la bibliothèque | Otwórz bibliotekę | ライブラリを開く | 라이브러리 열기 | 打开媒体库
+Open the library | Abrir la biblioteca | Ouvrir la bibliothèque | Otwórz bibliotekę | ライブラリを開く | 라이브러리 열기 | 打开媒体库
+Close the library | Cerrar la biblioteca | Fermer la bibliothèque | Zamknij bibliotekę | ライブラリを閉じる | 라이브러리 닫기 | 关闭媒体库
+Open the inspector | Abrir el panel de ajustes | Ouvrir le panneau de réglages | Otwórz panel ustawień | 設定パネルを開く | 설정 패널 열기 | 打开属性面板
+Close the inspector | Cerrar el panel de ajustes | Fermer le panneau de réglages | Zamknij panel ustawień | 設定パネルを閉じる | 설정 패널 닫기 | 关闭属性面板
+New project | Proyecto nuevo | Nouveau projet | Nowy projekt | 新しいプロジェクト | 새 프로젝트 | 新建项目
+Projects | Proyectos | Projets | Projekty | プロジェクト | 프로젝트 | 项目
+Try again | Reintentar | Réessayer | Spróbuj ponownie | もう一度試す | 다시 시도 | 重试
+Back to the library | Volver a la biblioteca | Retour à la bibliothèque | Wróć do biblioteki | ライブラリに戻る | 라이브러리로 돌아가기 | 返回媒体库
+Not saved | Sin guardar | Non enregistré | Nie zapisano | 未保存 | 저장 안 됨 | 未保存
+Saving | Guardando | Enregistrement | Zapisuję | 保存中 | 저장 중 | 正在保存
+Saved | Guardado | Enregistré | Zapisano | 保存済み | 저장됨 | 已保存
+Export | Exportar | Exporter | Eksportuj | 書き出し | 내보내기 | 导出
+Video settings and export | Ajustes de vídeo y exportación | Réglages vidéo et export | Ustawienia wideo i eksport | 動画の設定と書き出し | 영상 설정과 내보내기 | 视频设置与导出
+Shortcuts | Atajos | Raccourcis | Skróty | ショートカット | 단축키 | 快捷键
+Duplicate | Duplicar | Dupliquer | Duplikuj | 複製 | 복제 | 创建副本
+You are in the copy now | Ahora estás en la copia | Vous êtes maintenant dans la copie | Jesteś teraz w kopii | コピーを開いています | 지금 사본이 열려 있습니다 | 现在位于副本中
+Rename project | Renombrar proyecto | Renommer le projet | Zmień nazwę projektu | プロジェクト名を変更 | 프로젝트 이름 변경 | 重命名项目
+Only the project goes. Your clips and recordings stay. | Solo se elimina el proyecto. Tus clips y grabaciones se quedan. | Seul le projet est supprimé. Vos clips et enregistrements restent. | Znika tylko projekt. Klipy i nagrania zostają. | 削除されるのはプロジェクトだけです。クリップと録画は残ります。 | 프로젝트만 삭제됩니다. 클립과 녹화는 남습니다. | 只删除项目，你的片段和录像会保留。
+Split at the playhead. The blade is on | Dividir en el cabezal. La cuchilla está activa | Couper à la tête de lecture. Le mode lame est actif | Podziel przy głowicy. Ostrze jest włączone | 再生位置で分割。カッターはオンです | 재생 위치에서 나누기. 칼날이 켜져 있습니다 | 在播放头处分割。刀片已开启
+Split at the playhead | Dividir en el cabezal | Couper à la tête de lecture | Podziel przy głowicy | 再生位置で分割 | 재생 위치에서 나누기 | 在播放头处分割
+Delete what is selected | Eliminar la selección | Supprimer la sélection | Usuń zaznaczone | 選択したものを削除 | 선택한 항목 삭제 | 删除所选内容
+Title | Título | Titre | Napis | タイトル | 자막 | 标题
+Add a title | Añadir un título | Ajouter un titre | Dodaj napis | タイトルを追加 | 자막 추가 | 添加标题
+Add a camera key here | Añadir aquí un punto de cámara | Ajouter ici un point de caméra | Dodaj tu punkt kamery | ここにカメラキーを追加 | 여기에 카메라 키 추가 | 在此添加镜头关键帧
+Snapping is on, Shift holds it off | El imán está activo, Shift lo suspende | Le magnétisme est actif, Maj le suspend | Przyciąganie włączone, Shift je wstrzymuje | スナップはオンです。Shiftで一時的に解除 | 스냅이 켜져 있습니다. Shift를 누르면 잠시 꺼집니다 | 吸附已开启，按住Shift可暂时关闭
+Snapping is off | El imán está desactivado | Le magnétisme est désactivé | Przyciąganie wyłączone | スナップはオフです | 스냅이 꺼져 있습니다 | 吸附已关闭
+One tick back | Un tick atrás | Un tick en arrière | Jeden tick wstecz | 1ティック戻る | 한 틱 뒤로 | 后退1刻
+One tick on | Un tick adelante | Un tick en avant | Jeden tick naprzód | 1ティック進む | 한 틱 앞으로 | 前进1刻
+Speed of the preview, J and L change it too | Velocidad de la vista previa, también con J y L | Vitesse de l'aperçu, aussi avec J et L | Szybkość podglądu, także klawiszami J i L | プレビューの速さ。JとLでも変更できます | 미리 보기 속도, J와 L로도 바꿀 수 있습니다 | 预览速度，也可用J和L调节
+Zoom in | Acercar | Zoom avant | Przybliż | 拡大 | 확대 | 放大
+Zoom out | Alejar | Zoom arrière | Oddal | 縮小 | 축소 | 缩小
+Zoom out. \ shows everything | Alejar. Con \ se ve todo | Zoom arrière. \ affiche tout | Oddal. \ pokazuje wszystko | 縮小。\で全体を表示 | 축소. \를 누르면 전체 보기 | 缩小。按\显示全部
+What the picture shows | Qué se ve en la imagen | Ce que montre l'image | Co widać na obrazie | 映像に表示するもの | 화면에 보일 것 | 画面显示的内容
+Guide lines, not in the video | Líneas guía, no salen en el vídeo | Lignes repères, absentes de la vidéo | Linie pomocnicze, nie ma ich w filmie | ガイド線（動画には入りません） | 안내선, 영상에는 나오지 않음 | 参考线，不会出现在视频中
+End the free camera | Salir de la cámara libre | Quitter la caméra libre | Zakończ wolną kamerę | フリーカメラを終了 | 자유 카메라 끝내기 | 退出自由镜头
+Free camera | Cámara libre | Caméra libre | Wolna kamera | フリーカメラ | 자유 카메라 | 自由镜头
+Mute the preview | Silenciar la vista previa | Couper le son de l'aperçu | Wycisz podgląd | プレビューをミュート | 미리 보기 음소거 | 将预览静音
+Stop at the end | Parar al final | S'arrêter à la fin | Zatrzymaj na końcu | 最後で止める | 끝에서 멈추기 | 播完停止
+Play it again and again | Reproducir en bucle | Lire en boucle | Odtwarzaj w pętli | 繰り返し再生 | 반복 재생 | 循环播放
+Hand | Mano | Main | Ręka | 手 | 손 | 手部
+Name tags | Nombres | Pseudos | Nazwy graczy | ネームタグ | 이름표 | 名字标签
+Open menus | Menús abiertos | Menus ouverts | Otwarte menu | 開いたメニュー | 열린 메뉴 | 打开的菜单
+Open the clips folder | Abrir la carpeta de clips | Ouvrir le dossier des clips | Otwórz folder klipów | クリップのフォルダーを開く | 클립 폴더 열기 | 打开片段文件夹
+Could not open the folder | No se pudo abrir la carpeta | Impossible d'ouvrir le dossier | Nie udało się otworzyć folderu | フォルダーを開けませんでした | 폴더를 열지 못했습니다 | 无法打开文件夹
+Windows refused | Windows lo rechazó | Refusé par Windows | Windows odmówił | Windowsに拒否されました | Windows에서 거부했습니다 | 被Windows拒绝
+Timeline cleared | Línea de tiempo vaciada | Montage vidé | Wyczyszczono oś czasu | タイムラインを空にしました | 타임라인을 비웠습니다 | 已清空时间轴
+There is already a cut here | Aquí ya hay un corte | Il y a déjà une coupe ici | Tu już jest cięcie | ここはすでに分割されています | 이미 나눠진 곳입니다 | 此处已有分割点
+Add a clip first | Añade primero un clip | Ajoutez d'abord un clip | Najpierw dodaj klip | 先にクリップを追加してください | 먼저 클립을 추가하세요 | 请先添加片段
+Wait for the preview, then add the key | Espera la vista previa y añade el punto | Attendez l'aperçu, puis ajoutez le point | Poczekaj na podgląd i dodaj punkt | プレビューを待ってからキーを追加してください | 미리 보기를 기다린 뒤 키를 추가하세요 | 等预览加载后再添加关键帧
+Wait for the preview first | Espera primero la vista previa | Attendez d'abord l'aperçu | Najpierw poczekaj na podgląd | プレビューの準備をお待ちください | 먼저 미리 보기를 기다리세요 | 请先等待预览
+The player's own view is back from here on. Fly first (F) to set a view | Desde aquí vuelve la vista del jugador. Vuela primero (F) para fijar una vista | La vue du joueur revient à partir d'ici. Volez d'abord (F) pour choisir une vue | Od tego miejsca wraca widok gracza. Najpierw poleć (F), by ustawić widok | ここからプレイヤーの視点に戻ります。視点を決めるには先に飛んでください（F） | 여기부터 플레이어 시점으로 돌아갑니다. 시점을 정하려면 먼저 비행하세요 (F) | 从此处起恢复玩家视角。要设置视角请先飞行（F）
+No menu was open in these clips | No hay menús abiertos en estos clips | Aucun menu ouvert dans ces clips | W tych klipach nie ma otwartych menu | これらのクリップに開いたメニューはありません | 이 클립에는 열린 메뉴가 없습니다 | 这些片段中没有打开过菜单
+Removed %s with an open menu | Se quitaron %s con menús abiertos | Retiré~: %s avec un menu ouvert | Usunięto %s z otwartym menu | メニューを開いていた%sを取り除きました | 메뉴가 열린 %s 구간을 뺐습니다 | 已移除打开菜单的%s
+
+# timeline
+Timeline | Línea de tiempo | Timeline | Oś czasu | タイムライン | 타임라인 | 时间轴
+Drag a clip here from the library | Arrastra aquí un clip de la biblioteca | Glissez ici un clip de la bibliothèque | Przeciągnij tu klip z biblioteki | ライブラリからクリップをここにドラッグ | 라이브러리에서 클립을 여기로 끌어오세요 | 从媒体库将片段拖到这里
+%s. Drag to move it | %s. Arrastra para moverlo | %s. Glissez pour déplacer | %s. Przeciągnij, aby przesunąć | %s。ドラッグで移動 | %s. 끌어서 옮기기 | %s。拖动可移动
+Drag to trim | Arrastra para recortar | Glissez pour raccourcir | Przeciągnij, aby przyciąć | ドラッグで長さを調整 | 끌어서 자르기 | 拖动以修剪
+Blend, %s. The preview cuts here, the video blends | Fundido, %s. La vista previa corta aquí, el vídeo funde | Fondu, %s. L'aperçu coupe ici, la vidéo fait le fondu | Przenikanie, %s. Podgląd tu tnie, w filmie jest przejście | ブレンド、%s。プレビューでは切り替わり、動画では重なります | 겹치기, %s. 미리 보기는 끊기지만 영상에서는 이어집니다 | 过渡，%s。预览在此直接切换，视频中会过渡
+Player's view from %s | Vista del jugador desde %s | Vue du joueur à partir de %s | Widok gracza od %s | %sからプレイヤー視点 | %s부터 플레이어 시점 | 从%s起为玩家视角
+Camera key at %s | Punto de cámara en %s | Point de caméra à %s | Punkt kamery: %s | %sのカメラキー | %s의 카메라 키 | %s处的镜头关键帧
+The video starts here | El vídeo empieza aquí | La vidéo commence ici | Film zaczyna się tutaj | 動画はここから始まります | 영상이 여기서 시작됩니다 | 视频从这里开始
+The video ends here | El vídeo termina aquí | La vidéo se termine ici | Film kończy się tutaj | 動画はここで終わります | 영상이 여기서 끝납니다 | 视频到这里结束
+Video starts here | El vídeo empieza aquí | Début de la vidéo ici | Początek filmu | ここを動画の始まりに | 영상 시작 지점 | 视频从此开始
+Video ends here | El vídeo termina aquí | Fin de la vidéo ici | Koniec filmu | ここを動画の終わりに | 영상 끝 지점 | 视频到此结束
+Split here | Dividir aquí | Couper ici | Podziel tutaj | ここで分割 | 여기서 나누기 | 在此分割
+Paste | Pegar | Coller | Wklej | 貼り付け | 붙여넣기 | 粘贴
+Copy | Copiar | Copier | Kopiuj | コピー | 복사 | 复制
+Edit text | Editar texto | Modifier le texte | Edytuj tekst | 文字を編集 | 글자 편집 | 编辑文字
+Go to key | Ir al punto | Aller au point | Przejdź do punktu | キーへ移動 | 키로 이동 | 转到关键帧
+Add title here | Añadir título aquí | Ajouter un titre ici | Dodaj tu napis | ここにタイトルを追加 | 여기에 자막 추가 | 在此添加标题
+Add camera key at playhead | Añadir punto de cámara en el cabezal | Point de caméra à la tête de lecture | Dodaj punkt kamery przy głowicy | 再生位置にカメラキーを追加 | 재생 위치에 카메라 키 추가 | 在播放头处添加关键帧
+Cut out menus | Quitar los menús | Retirer les menus | Wytnij menu | メニュー部分を取り除く | 메뉴 구간 빼기 | 剪掉菜单部分
+Delete %d clip / Delete %d clips | Eliminar %d clip / Eliminar %d clips | Supprimer %d clip / Supprimer %d clips | Usuń %d klip / Usuń %d klipy / Usuń %d klipów | クリップ%d個を削除 | 클립 %d개 삭제 | 删除%d个片段
+clip %d of %d | clip %d de %d | clip %d sur %d | klip %d z %d | クリップ%d／%d | 클립 %d/%d | 片段%d/%d
+Drag to resize | Arrastra para cambiar el tamaño | Glissez pour redimensionner | Przeciągnij, aby zmienić rozmiar | ドラッグで大きさを変更 | 끌어서 크기 조절 | 拖动以调整大小
+WASD to fly, mouse to look, scroll for speed | WASD para volar, ratón para mirar, rueda para la velocidad | WASD pour voler, souris pour regarder, molette pour la vitesse | WASD: lot, mysz: patrzenie, kółko: szybkość | WASDで飛行、マウスで視点、ホイールで速さ | WASD 비행, 마우스 시점, 휠 속도 | WASD飞行，鼠标转动视角，滚轮调速
+Click the preview to keep flying | Haz clic en la vista previa para seguir volando | Cliquez sur l'aperçu pour continuer à voler | Kliknij podgląd, by lecieć dalej | プレビューをクリックすると飛行を続けます | 미리 보기를 클릭하면 계속 비행합니다 | 点击预览可继续飞行
+I adds a key, Q E tilt, Z X zoom, R levels, Esc frees the mouse | I añade un punto, Q E inclinan, Z X zoom, R nivela, Esc libera el ratón | I ajoute un point, Q E inclinent, Z X zoom, R remet droit, Échap libère la souris | I dodaje punkt, Q E przechyla, Z X zoom, R wyrównuje, Esc uwalnia mysz | Iでキー追加、Q Eで傾き、Z Xでズーム、Rで水平、Escでマウス解放 | I 키 추가, Q E 기울이기, Z X 줌, R 수평, Esc 마우스 풀기 | I添加关键帧，Q E倾斜，Z X缩放，R回正，Esc释放鼠标
+F or Esc ends the free camera | F o Esc salen de la cámara libre | F ou Échap quitte la caméra libre | F lub Esc kończy wolną kamerę | FかEscでフリーカメラを終了 | F 또는 Esc로 자유 카메라 끝내기 | 按F或Esc退出自由镜头
+%s blocks/s | %s bloques/s | %s blocs/s | %s bloków/s | %sブロック/秒 | %s블록/초 | %s格/秒
+Drag sideways to change it | Arrastra hacia los lados para cambiarlo | Glissez sur le côté pour modifier | Przeciągnij w bok, aby zmienić | 左右にドラッグして変更 | 좌우로 끌어서 변경 | 左右拖动以更改
+Missing file | Archivo no encontrado | Fichier manquant | Brak pliku | ファイルなし | 파일 없음 | 文件缺失
+File missing | Falta el archivo | Fichier manquant | Brak pliku | ファイルなし | 파일 없음 | 文件缺失
+
+# inspector
+Player's view | Vista del jugador | Vue du joueur | Widok gracza | プレイヤー視点 | 플레이어 시점 | 玩家视角
+Camera key | Punto de cámara | Point de caméra | Punkt kamery | カメラキー | 카메라 키 | 镜头关键帧
+Nothing selected | Nada seleccionado | Rien de sélectionné | Nic nie zaznaczono | 選択なし | 선택한 항목 없음 | 未选择内容
+Close this panel | Cerrar este panel | Fermer ce panneau | Zamknij ten panel | このパネルを閉じる | 이 패널 닫기 | 关闭此面板
+Select a clip, a title or a camera key on the timeline to change it here. | Selecciona un clip, un título o un punto de cámara en la línea de tiempo para cambiarlo aquí. | Sélectionnez un clip, un titre ou un point de caméra dans le montage pour le modifier ici. | Zaznacz klip, napis lub punkt kamery na osi czasu, aby go tu zmienić. | タイムラインでクリップ、タイトル、カメラキーを選ぶと、ここで変更できます。 | 타임라인에서 클립, 자막, 카메라 키를 선택하면 여기서 바꿀 수 있습니다. | 在时间轴上选择片段、标题或镜头关键帧，即可在此修改。
+Resource pack | Paquete de recursos | Pack de ressources | Paczka zasobów | リソースパック | 리소스 팩 | 资源包
+Your current packs | Tus paquetes actuales | Vos packs actuels | Twoje obecne paczki | 現在のパック | 현재 사용 중인 팩 | 你当前的资源包
+Minecraft default | Predeterminado de Minecraft | Par défaut de Minecraft | Domyślna Minecrafta | Minecraftの標準 | Minecraft 기본 | Minecraft 默认
+Mixed | Varios | Différents | Różne | 複数 | 여러 가지 | 多种
+Use for all clips | Usar en todos los clips | Utiliser pour tous les clips | Użyj dla wszystkich klipów | すべてのクリップに使う | 모든 클립에 사용 | 用于所有片段
+Add a pack on top | Añadir un paquete encima | Ajouter un pack par-dessus | Dodaj paczkę na wierzch | 上にパックを重ねる | 위에 팩 추가 | 在上层添加资源包
+No packs found | No hay paquetes | Aucun pack trouvé | Nie znaleziono paczek | パックが見つかりません | 팩이 없습니다 | 未找到资源包
+Search packs | Buscar paquetes | Rechercher un pack | Szukaj paczek | パックを検索 | 팩 검색 | 搜索资源包
+Loading resource pack | Cargando paquete de recursos | Chargement du pack | Wczytywanie paczki zasobów | リソースパックを読み込み中 | 리소스 팩 불러오는 중 | 正在加载资源包
+Not found, using your current packs | No encontrado, se usan tus paquetes actuales | Introuvable, vos packs actuels sont utilisés | Nie znaleziono, używane są obecne paczki | 見つからないため、現在のパックを使用中 | 찾을 수 없어 현재 팩을 사용합니다 | 未找到，正在使用你当前的资源包
+Not found | No encontrado | Introuvable | Nie znaleziono | 見つかりません | 찾을 수 없음 | 未找到
+Remove | Quitar | Retirer | Usuń | 外す | 제거 | 移除
+A resource pack is missing | Falta un paquete de recursos | Il manque un pack de ressources | Brakuje paczki zasobów | リソースパックがありません | 리소스 팩이 없습니다 | 缺少资源包
+A resource pack could not be loaded | No se pudo cargar un paquete de recursos | Impossible de charger un pack de ressources | Nie udało się wczytać paczki zasobów | リソースパックを読み込めませんでした | 리소스 팩을 불러오지 못했습니다 | 无法加载资源包
+%s long | Duración: %s | Durée~: %s | Długość: %s | 長さ：%s | 길이: %s | 时长：%s
+%s long, %s on the timeline | Duración: %s, %s en la línea de tiempo | Durée~: %s, %s dans le montage | Długość: %s, na osi czasu %s | 長さ：%s、タイムライン上では%s | 길이: %s, 타임라인에서 %s | 时长：%s，在时间轴上为%s
+Speed{clips} | Velocidad | Vitesse | Szybkość | 速さ | 속도 | 速度
+.25x | 0,25x | 0,25x | 0,25x | 0.25x | 0.25x | 0.25x
+.5x | 0,5x | 0,5x | 0,5x | 0.5x | 0.5x | 0.5x
+0.5s | 0,5~s | 0,5~s | 0,5~s | 0.5秒 | 0.5초 | 0.5秒
+1s | 1~s | 1~s | 1~s | 1秒 | 1초 | 1秒
+2s | 2~s | 2~s | 2~s | 2秒 | 2초 | 2秒
+Fade in | Fundido de entrada | Fondu d'entrée | Rozjaśnienie | フェードイン | 페이드 인 | 淡入
+Fade out | Fundido de salida | Fondu de sortie | Ściemnienie | フェードアウト | 페이드 아웃 | 淡出
+Blend into the next clip | Fundir con el clip siguiente | Fondu avec le clip suivant | Przenikaj w następny klip | 次のクリップと重ねる | 다음 클립과 겹치기 | 过渡到下一个片段
+The preview cuts here. The video blends the two clips | La vista previa corta aquí. El vídeo funde los dos clips | L'aperçu coupe ici. La vidéo enchaîne les deux clips en fondu | Podgląd tu tnie. W filmie klipy przenikają się | プレビューでは切り替わります。動画では2つのクリップが重なります | 미리 보기는 여기서 끊깁니다. 영상에서는 두 클립이 겹칩니다 | 预览在此直接切换。视频中两个片段会过渡
+Volume | Volumen | Volume | Głośność | 音量 | 음량 | 音量
+The whole clip, up to 200% | Todo el clip, hasta el 200~% | Tout le clip, jusqu'à 200~% | Cały klip, do 200% | クリップ全体、最大200% | 클립 전체, 최대 200% | 整个片段，最高200%
+Volume of each kind | Volumen por tipo | Volume par type | Głośność rodzajów | 種類ごとの音量 | 종류별 음량 | 分类音量
+Players | Jugadores | Joueurs | Gracze | プレイヤー | 플레이어 | 玩家
+Hostile | Hostiles | Hostiles | Wrogie | 敵対 | 적대적 | 敌对
+Neutral | Neutrales | Neutres | Neutralne | 友好 | 친화적 | 友好
+Blocks | Bloques | Blocs | Bloki | ブロック | 블록 | 方块
+Weather | Clima | Météo | Pogoda | 天候 | 날씨 | 天气
+Ambient | Ambiente | Ambiance | Otoczenie | 環境音 | 환경 | 环境
+Interface | Interfaz | Interface | Interfejs | UI | 인터페이스 | 界面
+Microphone | Micrófono | Micro | Mikrofon | マイク | 마이크 | 麦克风
+Picture | Imagen | Image | Obraz | 映像 | 화면 | 画面
+Rec. | Orig. | Orig. | Oryg. | 元 | 원본 | 原始
+Rise | Alba | Aube | Świt | 朝 | 일출 | 日出
+Noon | Día | Midi | Dzień | 昼 | 정오 | 正午
+Set{sun} | Ocaso | Soir | Zmrok | 夕 | 일몰 | 日落
+Night | Noche | Nuit | Noc | 夜 | 밤 | 夜晚
+Time of day | Hora del día | Heure du jour | Pora dnia | 時刻 | 시간대 | 时间
+As recorded, sunrise, noon, sunset or midnight | Original, amanecer, mediodía, atardecer o medianoche | D'origine, lever du soleil, midi, coucher ou minuit | Oryginalna, świt, południe, zachód lub północ | 録画どおり、日の出、正午、日没、真夜中 | 녹화 그대로, 일출, 정오, 일몰, 자정 | 与录制时相同、日出、正午、日落或午夜
+As recorded | Original | D'origine | Oryginalna | 録画どおり | 녹화 그대로 | 与录制时相同
+Clock | Reloj | Horloge | Zegar | 時計 | 시계 | 时钟
+Only for this clip. Motion blur is on in the export | Solo para este clip. El desenfoque está activo en la exportación | Seulement pour ce clip. Le flou est activé dans l'export | Tylko dla tego klipu. Rozmycie jest włączone w eksporcie | このクリップのみ。書き出しではモーションブラーがオンです | 이 클립에만 적용됩니다. 내보내기에서 모션 블러가 켜져 있습니다 | 仅此片段。导出中已开启动态模糊
+Goes on with the camera path of the clip beside it. To stop it, add a camera key here and turn on Player's view from here. | Sigue la cámara del clip de al lado. Para pararla, añade aquí un punto de cámara y activa "Vista del jugador desde aquí". | Prolonge la caméra du clip voisin. Pour l'arrêter, ajoutez ici un point de caméra et activez «~Vue du joueur à partir d'ici~». | Kontynuuje ruch kamery z sąsiedniego klipu. Aby go zatrzymać, dodaj tu punkt kamery i włącz "Widok gracza od tego miejsca". | 隣のクリップのカメラの動きを引き継ぎます。止めるには、ここにカメラキーを追加して「ここからプレイヤー視点」をオンにします。 | 옆 클립의 카메라 경로를 이어받습니다. 멈추려면 여기에 카메라 키를 추가하고 "여기부터 플레이어 시점"을 켜세요. | 延续相邻片段的镜头路径。要停止，请在此添加镜头关键帧并开启“从此处起为玩家视角”。
+Shows what the player saw. Press F to fly, then I to add a camera key. | Muestra lo que vio el jugador. Presiona F para volar y luego I para añadir un punto de cámara. | Montre ce que voyait le joueur. Appuyez sur F pour voler, puis sur I pour ajouter un point de caméra. | Pokazuje to, co widział gracz. Naciśnij F, by latać, potem I, by dodać punkt kamery. | プレイヤーが見ていた映像です。Fで飛行し、Iでカメラキーを追加します。 | 플레이어가 본 화면입니다. F로 비행하고 I로 카메라 키를 추가하세요. | 显示玩家看到的画面。按F飞行，再按I添加镜头关键帧。
+One camera key: its view is held for the whole clip. | Un punto de cámara: su vista se mantiene todo el clip. | Un seul point de caméra~: sa vue est gardée tout le clip. | Jeden punkt kamery: jego widok trwa przez cały klip. | カメラキーが1つ：クリップ全体でその視点になります。 | 카메라 키 하나: 클립 내내 그 시점을 유지합니다. | 只有一个镜头关键帧：整个片段保持该视角。
+Follows a path through %d key. / Follows a path through %d keys. | Sigue un recorrido por %d punto. / Sigue un recorrido por %d puntos. | Suit un trajet par %d point. / Suit un trajet par %d points. | Ruch przez %d punkt. / Ruch przez %d punkty. / Ruch przez %d punktów. | %d個のキーを通って動きます。 | 키 %d개를 지나는 경로로 움직입니다. | 沿%d个关键帧的路径移动。
+Smooth | Suave | Fluide | Płynny | 滑らか | 부드럽게 | 平滑
+Momentum | Inercia | Inertie | Z rozpędem | 慣性 | 관성 | 惯性
+Use the player's view | Usar la vista del jugador | Utiliser la vue du joueur | Użyj widoku gracza | プレイヤー視点を使う | 플레이어 시점 사용 | 使用玩家视角
+Removes the camera keys of this clip | Quita los puntos de cámara de este clip | Retire les points de caméra de ce clip | Usuwa punkty kamery z tego klipu | このクリップのカメラキーを削除します | 이 클립의 카메라 키를 지웁니다 | 移除此片段的镜头关键帧
+Shift+Enter starts a new line. | Shift+Enter empieza otra línea. | Maj+Entrée pour aller à la ligne. | Shift+Enter zaczyna nowy wiersz. | Shift＋Enterで改行します。 | Shift+Enter로 줄을 바꿉니다. | Shift+回车换行。
+Across | Horizontal | Horizontal | W poziomie | 横位置 | 가로 위치 | 水平位置
+Down | Vertical | Vertical | W pionie | 縦位置 | 세로 위치 | 垂直位置
+Rounded | Redondeado | Arrondi | Zaokrąglone | 角丸 | 둥글게 | 圆角
+Any color | Cualquier color | N'importe quelle couleur | Dowolny kolor | 好きな色 | 원하는 색 | 任意颜色
+Fade | Fundido | Fondu | Zanikanie | フェード | 페이드 | 淡入淡出
+How long it takes to appear and to go | Cuánto tarda en aparecer y desaparecer | Durée d'apparition et de disparition | Czas pojawiania się i znikania | 現れるときと消えるときの長さ | 나타나고 사라지는 시간 | 出现和消失所需的时间
+Delete title | Eliminar título | Supprimer le titre | Usuń napis | タイトルを削除 | 자막 삭제 | 删除标题
+From %s, %s long. Drag it on the timeline. | Desde %s, dura %s. Arrástralo en la línea de tiempo. | À partir de %s, dure %s. Déplacez-le dans le montage. | Od %s, długość %s. Przeciągnij go na osi czasu. | %sから%s間。タイムライン上でドラッグできます。 | %s부터 %s 동안. 타임라인에서 끌어 옮기세요. | 从%s开始，时长%s。可在时间轴上拖动。
+At %s | En %s | À %s | Czas: %s | %sの位置 | %s 위치 | 位于%s
+From here on the video shows what the player saw, until the next key with a view of its own. | Desde aquí el vídeo muestra lo que vio el jugador, hasta el próximo punto con vista propia. | À partir d'ici, la vidéo montre ce que voyait le joueur, jusqu'au prochain point ayant sa propre vue. | Od tego miejsca film pokazuje to, co widział gracz, aż do następnego punktu z własnym widokiem. | ここから、独自の視点を持つ次のキーまで、プレイヤーが見ていた映像になります。 | 여기부터 별도 시점이 있는 다음 키까지 플레이어가 본 화면이 나옵니다. | 从此处起显示玩家看到的画面，直到下一个有自己视角的关键帧。
+Yaw | Giro | Lacet | Obrót | 左右 | 좌우 | 偏航
+Pitch | Cabeceo | Tangage | Góra/dół | 上下 | 상하 | 俯仰
+Tilt | Ladeo | Roulis | Przechył | 傾き | 기울기 | 倾斜
+FOV | FOV | FOV | FOV | 視野 | 시야각 | 视野
+Linear{clips} | Lineal | Linéaire | Liniowe | 一定 | 일정 | 匀速
+In | Inicio | Début | Start | 始め | 시작 | 缓入
+Out | Final | Fin | Koniec | 終わり | 끝 | 缓出
+Both | Ambos | Mixte | Oba | 両方 | 양쪽 | 两者
+Cut | Salto | Saut | Skok | カット | 끊기 | 切换
+Easing to the next key | Transición al punto siguiente | Transition vers le point suivant | Przejście do następnego punktu | 次のキーへの動き方 | 다음 키로 넘어가는 방식 | 到下一个关键帧的过渡
+Steady, slow start, slow end, both, or hold and jump | Lineal, inicio lento, final lento, ambos o salto directo | Linéaire, début lent, fin lente, les deux, ou saut direct | Liniowe, wolny początek, wolny koniec, oba lub skok | 一定、ゆっくり開始、ゆっくり終了、両方、または一気に切り替え | 일정하게, 천천히 시작, 천천히 끝, 양쪽, 또는 바로 전환 | 匀速、慢起、慢停、两者兼有，或直接跳转
+Next to a player's view this switches hard. In, Out and Both glide there. | Junto a la vista del jugador el cambio es brusco. Inicio, Final y Ambos lo suavizan. | À côté d'une vue du joueur, le passage est net. Début, Fin et Mixte l'adoucissent. | Obok widoku gracza zmiana jest nagła. Start, Koniec i Oba ją wygładzają. | プレイヤー視点の隣では急に切り替わります。「始め」「終わり」「両方」なら滑らかに動きます。 | 플레이어 시점 옆에서는 바로 전환됩니다. 시작, 끝, 양쪽을 고르면 부드럽게 이어집니다. | 与玩家视角相邻时会直接切换。选择缓入、缓出或两者可平滑过渡。
+Glides to and from the player's view. | Pasa suavemente a la vista del jugador y desde ella. | Passe en douceur vers la vue du joueur et depuis celle-ci. | Płynnie przechodzi do widoku gracza i z powrotem. | プレイヤー視点との間を滑らかに動きます。 | 플레이어 시점과 부드럽게 이어집니다. | 与玩家视角之间平滑过渡。
+Use the current view | Usar la vista actual | Utiliser la vue actuelle | Użyj obecnego widoku | 今の視点を使う | 현재 시점 사용 | 使用当前视角
+Fly somewhere first (F), then press this | Vuela primero a algún sitio (F) y luego presiona aquí | Volez d'abord quelque part (F), puis cliquez ici | Najpierw gdzieś poleć (F), potem to naciśnij | 先に飛んで移動（F）してから押してください | 먼저 원하는 곳으로 비행(F)한 뒤 누르세요 | 先飞到某处（F），再点击此处
+Player's view from here | Vista del jugador desde aquí | Vue du joueur à partir d'ici | Widok gracza od tego miejsca | ここからプレイヤー視点 | 여기부터 플레이어 시점 | 从此处起为玩家视角
+Delete key | Eliminar punto | Supprimer le point | Usuń punkt | キーを削除 | 키 삭제 | 删除关键帧
+
+# export panel
+Best quality | Máxima calidad | Qualité maximale | Najlepsza jakość | 最高画質 | 최고 품질 | 最佳质量
+20 MB, Discord | 20 MB, Discord | 20 Mo, Discord | 20 MB, Discord | 20 MB、Discord | 20 MB, Discord | 20 MB，Discord
+50 MB, Nitro Basic | 50 MB, Nitro Basic | 50 Mo, Nitro Basic | 50 MB, Nitro Basic | 50 MB、Nitro Basic | 50 MB, Nitro Basic | 50 MB，Nitro Basic
+100 MB, boosted server | 100 MB, servidor mejorado | 100 Mo, serveur boosté | 100 MB, ulepszony serwer | 100 MB、ブースト済みサーバー | 100 MB, 부스트 서버 | 100 MB，已助力服务器
+1 GB, Nitro | 1 GB, Nitro | 1 Go, Nitro | 1 GB, Nitro | 1 GB、Nitro | 1 GB, Nitro | 1 GB，Nitro
+4:2:0, 10 bit | 4:2:0, 10 bits | 4:2:0, 10 bits | 4:2:0, 10 bitów | 4:2:0、10 bit | 4:2:0, 10비트 | 4:2:0，10位
+4:2:2, 10 bit | 4:2:2, 10 bits | 4:2:2, 10 bits | 4:2:2, 10 bitów | 4:2:2、10 bit | 4:2:2, 10비트 | 4:2:2，10位
+4:4:4, 10 bit | 4:4:4, 10 bits | 4:4:4, 10 bits | 4:4:4, 10 bitów | 4:4:4、10 bit | 4:4:4, 10비트 | 4:4:4，10位
+Sapphire HUD | HUD de Sapphire | HUD Sapphire | HUD Sapphire | SapphireのHUD | Sapphire HUD | Sapphire HUD
+Titles | Títulos | Titres | Tytuły | タイトル | 제목 | 标题
+Action bar | Barra de acción | Barre d'action | Pasek akcji | アクションバー | 액션 바 | 动作栏
+Hotbar | Barra rápida | Barre d'accès | Pasek szybkiego wyboru | ホットバー | 핫바 | 快捷栏
+Mouse pointer | Puntero del ratón | Pointeur de souris | Wskaźnik myszy | マウスポインター | 마우스 포인터 | 鼠标指针
+HUD with a free camera | HUD con cámara libre | HUD en caméra libre | HUD przy wolnej kamerze | フリーカメラ中のHUD | 자유 카메라에서 HUD | 自由镜头时显示HUD
+Wide, tall, square, classic or as recorded | Horizontal, vertical, cuadrado, clásico o como se grabó | Large, vertical, carré, classique ou d'origine | Szeroki, wysoki, kwadrat, klasyczny lub oryginalny | 横長、縦長、正方形、4:3、または録画どおり | 가로형, 세로형, 정사각형, 4:3, 녹화 그대로 | 横屏、竖屏、方形、经典或与录制时相同
+The short side of the video | El lado corto del vídeo | Le petit côté de la vidéo | Krótszy bok filmu | 動画の短い辺 | 영상의 짧은 쪽 | 视频的短边
+Most players show 60. More makes the file larger. | La mayoría de reproductores muestra 60. Más hace el archivo más grande. | La plupart des lecteurs affichent 60. Plus alourdit le fichier. | Większość odtwarzaczy pokazuje 60. Więcej powiększa plik. | 多くのプレーヤーは60まで表示します。増やすとファイルが大きくなります。 | 대부분의 영상 재생기는 60까지 보여 줍니다. 높이면 파일이 커집니다. | 多数播放器显示60帧。更高会使文件更大。
+Frame rate{clips} | Fotogramas/s | Images/s | Klatki/s | フレームレート | 프레임 속도 | 帧率
+File size | Tamaño del archivo | Taille du fichier | Rozmiar pliku | ファイルサイズ | 파일 크기 | 文件大小
+The video is made to fit | El vídeo se ajusta a ese tamaño | La vidéo est ajustée à cette taille | Film zostanie dopasowany | 収まるように動画を作ります | 크기에 맞춰 영상을 만듭니다 | 视频会按此大小生成
+Motion blur | Desenfoque de movimiento | Flou de mouvement | Rozmycie ruchu | モーションブラー | 모션 블러 | 动态模糊
+Blends several frames into one. Takes longer | Mezcla varios fotogramas en uno. Tarda más | Fusionne plusieurs images en une. Plus long | Łączy kilka klatek w jedną. Trwa dłużej | 複数のフレームを1つに重ねます。時間がかかります | 여러 프레임을 하나로 섞습니다. 시간이 더 걸립니다 | 将多帧混合为一帧。耗时更长
+Strength{clips} | Intensidad | Intensité | Siła | 強さ | 강도 | 强度
+The trails of Sapphire's Phosphor. 10 is the longest | Las estelas de Phosphor de Sapphire. 10 es la más larga | Les traînées de Phosphor de Sapphire. 10 est la plus longue | Smugi z trybu Phosphor. 10 to najdłuższe | SapphireのPhosphorの残像。10が最も長くなります | Sapphire Phosphor의 잔상입니다. 10이 가장 깁니다 | Sapphire的Phosphor拖影。10为最长
+Smears the world while the camera moves. 10 is the longest | Difumina el mundo cuando se mueve la cámara. 10 es lo más largo | Étale le monde quand la caméra bouge. 10 est le plus long | Rozmywa świat, gdy kamera się porusza. 10 to najdłuższe | カメラが動くと世界が流れます。10が最も長くなります | 카메라가 움직이면 세상이 번집니다. 10이 가장 깁니다 | 镜头移动时画面会拖动。10为最长
+The colors of a look over the whole video | Los colores de un estilo en todo el vídeo | Les couleurs d'un style sur toute la vidéo | Kolory wybranego stylu w całym filmie | 動画全体にプリセットの色を付けます | 영상 전체에 스타일의 색을 적용합니다 | 为整个视频应用一种风格的颜色
+My colors | Mis colores | Mes couleurs | Moje kolory | 自分の色 | 내 색상 | 我的颜色
+Sound | Sonido | Son | Dźwięk | 音 | 소리 | 声音
+More options | Más opciones | Plus d'options | Więcej opcji | その他の設定 | 추가 옵션 | 更多选项
+Hearts, hotbar, chat and everything else on the screen | Corazones, barra rápida, chat y todo lo demás en pantalla | Cœurs, barre d'accès, tchat et tout le reste à l'écran | Serca, pasek, czat i wszystko inne na ekranie | ハート、ホットバー、チャットなど画面上のすべて | 하트, 핫바, 채팅 등 화면의 모든 것 | 生命、快捷栏、聊天等屏幕上的所有内容
+What is shown | Qué se muestra | Ce qui est affiché | Co widać | 表示するもの | 표시할 것 | 显示内容
+My field of view | Mi campo de visión | Mon champ de vision | Moje pole widzenia | 自分の視野 | 내 시야 범위 | 我的视野
+Instead of the recorded one | En lugar del grabado | Au lieu de celui enregistré | Zamiast nagranego | 録画時の視野の代わりに使います | 녹화된 시야 대신 사용 | 代替录制时的视野
+Scale the HUD with the size | Ajustar el HUD al tamaño | Adapter le HUD à la taille | Skaluj HUD z rozmiarem | サイズに合わせてHUDを拡大 | 크기에 맞춰 HUD 조절 | HUD随尺寸缩放
+Off: as small as it was on the recorded screen | No: tan pequeño como en la pantalla grabada | Non~: aussi petit que sur l'écran enregistré | Wył.: tak mały jak na nagranym ekranie | オフ：録画時の画面と同じ小ささ | 꺼짐: 녹화된 화면 그대로 작게 | 关：与录制时屏幕上一样小
+Frames per picture | Fotogramas por imagen | Images par image finale | Klatki na obraz | 1枚あたりのフレーム数 | 화면당 프레임 | 每幅画面的帧数
+More is smoother and slower | Más es más fluido y más lento | Plus, c'est plus fluide et plus lent | Więcej: płynniej, ale wolniej | 多いほど滑らかで遅くなります | 많을수록 부드럽지만 느립니다 | 越多越平滑，但越慢
+Shutter | Obturador | Obturateur | Migawka | シャッター | 셔터 | 快门
+How long the blur is. 180° looks like film | Duración del desenfoque. 180° parece cine | Longueur du flou. 180° donne un aspect cinéma | Długość rozmycia. 180° wygląda jak film | ぼかしの長さ。180°で映画のような見た目 | 흐림의 길이입니다. 180°는 영화처럼 보입니다 | 模糊的长度。180°像电影效果
+File | Archivo | Fichier | Plik | ファイル | 파일 | 文件
+H.264 plays everywhere | H.264 funciona en todas partes | H.264 se lit partout | H.264 działa wszędzie | H.264はどこでも再生できます | H.264는 어디서나 재생됩니다 | H.264在任何地方都能播放
+Encoder | Codificador | Encodeur | Koder | エンコーダー | 인코더 | 编码器
+Automatic | Automático | Automatique | Automatyczny | 自動 | 자동 | 自动
+Automatic takes the graphics card when it can | Automático usa la tarjeta gráfica si puede | Automatique utilise la carte graphique si possible | Automatyczny używa karty graficznej, gdy się da | 自動では可能ならグラフィックカードを使います | 자동은 가능하면 그래픽 카드를 씁니다 | 自动会尽可能使用显卡
+File type | Tipo de archivo | Type de fichier | Typ pliku | ファイル形式 | 파일 형식 | 文件类型
+4:2:0 plays everywhere | 4:2:0 funciona en todas partes | 4:2:0 se lit partout | 4:2:0 działa wszędzie | 4:2:0はどこでも再生できます | 4:2:0은 어디서나 재생됩니다 | 4:2:0在任何地方都能播放
+Good | Buena | Bonne | Dobra | 標準 | 좋음 | 良好
+High{clips} | Alta | Élevée | Wysoka | 高 | 높음 | 高
+Master | Máster | Master | Master | マスター | 원본급 | 母版
+Own value | Valor propio | Valeur au choix | Własna wartość | 数値を指定 | 직접 입력 | 自定义数值
+0 to 63, lower is better and larger | De 0 a 63; menos es mejor y pesa más | De 0 à 63~; plus bas, c'est mieux et plus lourd | Od 0 do 63; mniej to lepiej i większy plik | 0～63。小さいほど高画質でサイズも大きくなります | 0-63, 낮을수록 품질과 용량이 커집니다 | 0到63，越低质量越好、文件越大
+Keyframe every | Fotograma clave cada | Image clé toutes les | Klatka kluczowa co | キーフレーム間隔 | 키프레임 간격 | 关键帧间隔
+Shorter is easier to edit and larger | Más corto se edita mejor y pesa más | Plus court~: montage facile, fichier plus lourd | Krócej: łatwiejszy montaż, większy plik | 短いほど編集しやすく、サイズは大きくなります | 짧을수록 편집하기 쉽고 용량이 커집니다 | 越短越便于编辑，但文件更大
+Sound quality | Calidad del sonido | Qualité du son | Jakość dźwięku | 音質 | 음질 | 音质
+Draw at twice the size | Dibujar al doble de tamaño | Rendu à double taille | Rysuj w podwójnym rozmiarze | 2倍の大きさで描画 | 두 배 크기로 그리기 | 以两倍尺寸绘制
+Smoother edges. Takes much longer | Bordes más suaves. Tarda mucho más | Bords plus lisses. Bien plus long | Gładsze krawędzie. Trwa dużo dłużej | 輪郭が滑らかになります。かなり時間がかかります | 가장자리가 부드러워집니다. 훨씬 오래 걸립니다 | 边缘更平滑。耗时长得多
+Preview while exporting | Vista previa al exportar | Aperçu pendant l'export | Podgląd podczas eksportu | 書き出し中にプレビュー | 내보내는 동안 미리 보기 | 导出时预览
+Where videos are saved | Dónde se guardan los vídeos | Où sont enregistrées les vidéos | Gdzie zapisywane są filmy | 動画の保存先 | 영상이 저장되는 곳 | 视频保存位置
+Save videos in | Guardar vídeos en | Enregistrer les vidéos dans | Zapisuj filmy w | 動画の保存先 | 영상 저장 위치 | 视频保存到
+Choose a folder | Elegir una carpeta | Choisir un dossier | Wybierz folder | フォルダーを選択 | 폴더 선택 | 选择文件夹
+Open the folder | Abrir la carpeta | Ouvrir le dossier | Otwórz folder | フォルダーを開く | 폴더 열기 | 打开文件夹
+Use the usual folder | Usar la carpeta habitual | Reprendre le dossier habituel | Użyj zwykłego folderu | 標準のフォルダーに戻す | 기본 폴더 사용 | 使用默认文件夹
+Own ffmpeg | ffmpeg propio | Mon ffmpeg | Własny ffmpeg | 自分のffmpeg | 내 ffmpeg | 自己的ffmpeg
+This ffmpeg works | Este ffmpeg funciona | Ce ffmpeg fonctionne | Ten ffmpeg działa | このffmpegは使えます | 이 ffmpeg는 작동합니다 | 此ffmpeg可用
+Use an ffmpeg from your PC | Usar un ffmpeg de tu PC | Utiliser un ffmpeg de votre PC | Użyj ffmpeg z komputera | PCにあるffmpegを使います | PC에 있는 ffmpeg 사용 | 使用电脑上的ffmpeg
+ffmpeg %s is ready. | ffmpeg %s está listo. | ffmpeg %s est prêt. | ffmpeg %s jest gotowy. | ffmpeg %sを使用できます。 | ffmpeg %s 준비됨. | ffmpeg %s已就绪。
+ffmpeg is asked for at the first export. | Se pedirá ffmpeg en la primera exportación. | ffmpeg sera demandé au premier export. | O ffmpeg zapytamy przy pierwszym eksporcie. | ffmpegは最初の書き出し時に確認します。 | ffmpeg는 처음 내보낼 때 묻습니다. | 首次导出时会询问ffmpeg。
+Forget my ffmpeg | Olvidar mi ffmpeg | Oublier mon ffmpeg | Zapomnij mój ffmpeg | 自分のffmpegを解除 | 내 ffmpeg 해제 | 移除自己的ffmpeg
+Extra ffmpeg options | Opciones extra de ffmpeg | Options ffmpeg en plus | Dodatkowe opcje ffmpeg | ffmpegの追加オプション | ffmpeg 추가 옵션 | 额外的ffmpeg选项
+Added at the end, for those who know them | Se añaden al final, para quien las conozca | Ajoutées à la fin, pour les connaisseurs | Dodawane na końcu, dla znających się | 最後に追加されます（詳しい人向け） | 끝에 추가됩니다. 아는 분만 쓰세요 | 附加在末尾，供熟悉的人使用
+Export video | Exportar vídeo | Exporter la vidéo | Eksportuj film | 動画を書き出す | 영상 내보내기 | 导出视频
+%s of %s long | %s de %s | %s sur %s | %s z %s | %s／全体%s | 전체 %2$s 중 %1$s | %s，共%s
+, needs %s | , necesita %s | , nécessite %s | , potrzeba %s | 、%s必要 | , %s 필요 | ，需要%s
+%s to %s | de %s a %s | de %s à %s | od %s do %s | %s～%s | %s-%s | %s到%s
+, takes %s | , tarda %s | , prend %s | , zajmie %s | 、所要時間%s | , %s 걸림 | ，耗时%s
+
+# making the video
+Making videos needs ffmpeg, a free program. Choose the one on your PC. | Para crear vídeos se necesita ffmpeg, un programa gratuito. Elige el de tu PC. | Il faut ffmpeg, un logiciel gratuit, pour créer des vidéos. Choisissez celui de votre PC. | Do tworzenia filmów potrzebny jest ffmpeg, darmowy program. Wskaż ten na swoim komputerze. | 動画の作成には無料ソフトのffmpegが必要です。PCにあるものを選んでください。 | 영상을 만들려면 무료 프로그램 ffmpeg가 필요합니다. PC에 있는 것을 고르세요. | 制作视频需要免费程序ffmpeg。请选择电脑上的ffmpeg。
+Making videos needs ffmpeg (%s, from %s, %s). Download it once? | Para crear vídeos se necesita ffmpeg (%s, de %s, %s). ¿Descargarlo? Solo hace falta una vez. | Il faut ffmpeg (%s, de %s, %s) pour créer des vidéos. Le télécharger une fois pour toutes~? | Do tworzenia filmów potrzebny jest ffmpeg (%s, od %s, %s). Pobrać? Wystarczy raz. | 動画の作成にはffmpegが必要です（%s、%s提供、%s）。ダウンロードしますか？1回だけで済みます。 | 영상을 만들려면 ffmpeg가 필요합니다 (%s, %s 제공, %s). 한 번만 내려받을까요? | 制作视频需要ffmpeg（%s，来自%s，%s）。是否下载？只需一次。
+Choose my own | Elegir el mío | Choisir le mien | Wskażę własny | 自分で選ぶ | 직접 고르기 | 自行选择
+Download | Descargar | Télécharger | Pobierz | ダウンロード | 내려받기 | 下载
+Choose ffmpeg.exe | Elige ffmpeg.exe | Choisir ffmpeg.exe | Wybierz ffmpeg.exe | ffmpeg.exeを選択 | ffmpeg.exe 선택 | 选择ffmpeg.exe
+Programs | Programas | Programmes | Programy | プログラム | 프로그램 | 程序
+That file is not a working ffmpeg | Ese archivo no es un ffmpeg que funcione | Ce fichier n'est pas un ffmpeg valide | Ten plik nie jest działającym ffmpeg | そのファイルは使用できるffmpegではありません | 작동하는 ffmpeg 파일이 아닙니다 | 该文件不是可用的ffmpeg
+Stop the download? | ¿Detener la descarga? | Arrêter le téléchargement~? | Zatrzymać pobieranie? | ダウンロードを中止しますか？ | 내려받기를 멈출까요? | 停止下载？
+Stop the export? | ¿Detener la exportación? | Arrêter l'export~? | Zatrzymać eksport? | 書き出しを中止しますか？ | 내보내기를 멈출까요? | 停止导出？
+ffmpeg is needed to make videos. | Se necesita ffmpeg para crear vídeos. | ffmpeg est nécessaire pour créer des vidéos. | Do tworzenia filmów potrzebny jest ffmpeg. | 動画の作成にはffmpegが必要です。 | 영상을 만들려면 ffmpeg가 필요합니다. | 制作视频需要ffmpeg。
+The video is not finished yet. | El vídeo aún no está terminado. | La vidéo n'est pas encore terminée. | Film nie jest jeszcze gotowy. | 動画はまだ完成していません。 | 영상이 아직 완성되지 않았습니다. | 视频尚未完成。
+Go on | Continuar | Continuer | Kontynuuj | 続ける | 계속 | 继续
+Stop | Detener | Arrêter | Zatrzymaj | 中止 | 멈추기 | 停止
+Looking for ffmpeg | Buscando ffmpeg | Recherche de ffmpeg | Szukam ffmpeg | ffmpegを探しています | ffmpeg 찾는 중 | 正在查找ffmpeg
+Downloading ffmpeg | Descargando ffmpeg | Téléchargement de ffmpeg | Pobieram ffmpeg | ffmpegをダウンロード中 | ffmpeg 내려받는 중 | 正在下载ffmpeg
+%s of %s. The export goes on after that | %s de %s. Después sigue la exportación | %s sur %s. L'export continue ensuite | %s z %s. Potem eksport ruszy dalej | %s／%s。その後、書き出しを続けます | %s/%s. 끝나면 내보내기를 계속합니다 | %s/%s。完成后将继续导出
+Preparing | Preparando | Préparation | Przygotowuję | 準備中 | 준비 중 | 正在准备
+Testing the encoder | Probando el codificador | Test de l'encodeur | Testuję koder | エンコーダーを確認中 | 인코더 확인 중 | 正在测试编码器
+Exporting | Exportando | Export en cours | Eksportuję | 書き出し中 | 내보내는 중 | 正在导出
+Finishing the file | Terminando el archivo | Finalisation du fichier | Kończę plik | ファイルを仕上げ中 | 파일 마무리 중 | 正在完成文件
+Frame %d of %d | Fotograma %d de %d | Image %d sur %d | Klatka %d z %d | フレーム%d／%d | 프레임 %d/%d | 第%d帧，共%d帧
+%s left | Quedan %s | Reste %s | Zostało %s | 残り%s | %s 남음 | 剩余%s
+Video saved | Vídeo guardado | Vidéo enregistrée | Zapisano film | 動画を保存しました | 영상 저장됨 | 视频已保存
+Saved in %s | Guardado en %s | Enregistrée dans %s | Zapisano w %s | %sに保存しました | %s에 저장됨 | 已保存到%s
+Not exported | No se exportó | Non exportée | Nie wyeksportowano | 書き出せませんでした | 내보내지 못했습니다 | 未能导出
+Copy file | Copiar archivo | Copier le fichier | Kopiuj plik | ファイルをコピー | 파일 복사 | 复制文件
+Show in folder | Ver en la carpeta | Voir dans le dossier | Pokaż w folderze | フォルダーで表示 | 폴더에서 보기 | 在文件夹中显示
+Back to editing | Volver a editar | Retour au montage | Wróć do edycji | 編集に戻る | 편집으로 돌아가기 | 返回编辑
+Copied. Paste it into a chat with Ctrl+V | Copiado. Pégalo en un chat con Ctrl+V | Copié. Collez-le dans un tchat avec Ctrl+V | Skopiowano. Wklej na czacie przez Ctrl+V | コピーしました。Ctrl＋Vでチャットに貼り付けられます | 복사했습니다. 채팅에 Ctrl+V로 붙여넣으세요 | 已复制。用Ctrl+V粘贴到聊天中
+Paste it into a chat with Ctrl+V | Pégalo en un chat con Ctrl+V | Collez-le dans un tchat avec Ctrl+V | Wklej na czacie przez Ctrl+V | Ctrl＋Vでチャットに貼り付けられます | 채팅에 Ctrl+V로 붙여넣으세요 | 用Ctrl+V粘贴到聊天中
+Paste it into Discord with Ctrl+V | Pégalo en Discord con Ctrl+V | Collez-le dans Discord avec Ctrl+V | Wklej na Discordzie przez Ctrl+V | Ctrl＋VでDiscordに貼り付けられます | Discord에 Ctrl+V로 붙여넣으세요 | 用Ctrl+V粘贴到Discord
+Windows did not take the file | Windows no aceptó el archivo | Windows n'a pas pris le fichier | Windows nie przyjął pliku | Windowsがファイルを受け付けませんでした | Windows가 파일을 받지 않았습니다 | Windows未接受该文件
+Cancel the export | Cancelar la exportación | Annuler l'export | Anuluj eksport | 書き出しをキャンセル | 내보내기 취소 | 取消导出
+Cut it in the editor | Recórtalo en el editor | Coupez-le dans l'éditeur | Przytnij w edytorze | エディターで短くしてください | 편집기에서 자르세요 | 在编辑器中裁剪
+
+# recording during play
+Name this recording | Nombre de la grabación | Nom de l'enregistrement | Nazwij nagranie | 録画の名前 | 녹화 이름 | 为录像命名
+Stop recording | Detener la grabación | Arrêter l'enregistrement | Zakończ nagrywanie | 録画を停止 | 녹화 멈추기 | 停止录制
+Stop and delete this recording | Detener y eliminar esta grabación | Arrêter et supprimer cet enregistrement | Zakończ i usuń to nagranie | 録画を停止して削除 | 녹화를 멈추고 삭제 | 停止并删除此录像
+Go on recording | Seguir grabando | Reprendre l'enregistrement | Nagrywaj dalej | 録画を続ける | 녹화 계속 | 继续录制
+Pause recording | Pausar la grabación | Mettre l'enregistrement en pause | Wstrzymaj nagrywanie | 録画を一時停止 | 녹화 일시정지 | 暂停录制
+Clips and recordings | Clips y grabaciones | Clips et enregistrements | Klipy i nagrania | クリップと録画 | 클립과 녹화 | 片段和录像
+Delete this recording? | ¿Eliminar esta grabación? | Supprimer cet enregistrement~? | Usunąć to nagranie? | この録画を削除しますか？ | 이 녹화를 삭제할까요? | 删除此录像？
+%s to save | %s para guardar | %s pour enregistrer | %s, aby zapisać | %sで保存 | %s 키로 저장 | 按%s保存
+Mouse %d | Ratón %d | Souris %d | Mysz %d | マウス%d | 마우스 %d | 鼠标%d
+Not recording | Sin grabar | Pas d'enregistrement | Brak nagrywania | 録画していません | 녹화 안 됨 | 未在录制
+Not recording · %s | Sin grabar · %s | Pas d'enregistrement · %s | Brak nagrywania · %s | 録画できません · %s | 녹화 안 됨 · %s | 未录制 · %s
+No marker · %s | Sin marca · %s | Pas de marqueur · %s | Brak znacznika · %s | マーカーなし · %s | 마커 없음 · %s | 未添加标记 · %s
+Clips are off · %s again to turn on | Clips desactivado · %s otra vez para activarlo | Clips désactivé · encore %s pour activer | Klipy wyłączone · naciśnij %s, by włączyć | クリップはオフ · もう一度%sでオン | 클립 꺼짐 · %s 다시 누르면 켜짐 | 片段已关闭 · 再按%s开启
+Clips on · saves your last %ds from now | Clips activado · guarda tus últimos %d s | Clips activé · enregistre vos %d dernières s | Klipy włączone · zapisują ostatnie %d s | クリップはオン · 直前%d秒を保存します | 클립 켜짐 · 이제 마지막 %d초를 저장합니다 | 片段已开启 · 将保存最后%d秒
+Clips on · %s | Clips activado · %s | Clips activé · %s | Klipy włączone · %s | クリップはオン · %s | 클립 켜짐 · %s | 片段已开启 · %s
+Clips on · recording | Clips activado · grabando | Clips activé · enregistrement | Klipy włączone · nagrywam | クリップはオン · 録画中 | 클립 켜짐 · 녹화 중 | 片段已开启 · 录制中
+Clips on again | Clips activado de nuevo | Clips réactivé | Klipy znów włączone | クリップを再開しました | 클립 다시 켜짐 | 片段已重新开启
+Clips paused | Clips en pausa | Clips en pause | Klipy wstrzymane | クリップを一時停止しました | 클립 일시정지됨 | 片段已暂停
+Saving clip | Guardando clip | Enregistrement du clip | Zapisuję klip | クリップを保存中 | 클립 저장 중 | 正在保存片段
+Saving recording | Guardando grabación | Finalisation de l'enregistrement | Zapisuję nagranie | 録画を保存中 | 녹화 저장 중 | 正在保存录像
+Not saved · %s | Sin guardar · %s | Non enregistré · %s | Nie zapisano · %s | 保存できません · %s | 저장 안 됨 · %s | 未保存 · %s
+Clip saved · %ds | Clip guardado · %d s | Clip enregistré · %d s | Zapisano klip · %d s | クリップを保存 · %d秒 | 클립 저장됨 · %d초 | 片段已保存 · %d秒
+Recording saved · %s | Grabación guardada · %s | Enregistrement terminé · %s | Zapisano nagranie · %s | 録画を保存 · %s | 녹화 저장됨 · %s | 录像已保存 · %s
+Marker added | Marca añadida | Marqueur ajouté | Dodano znacznik | マーカーを追加しました | 마커 추가됨 | 已添加标记
+
+# times, sizes and what happened
+%s KB | %s KB | %s Ko | %s KB | %s KB | %s KB | %s KB
+%s MB | %s MB | %s Mo | %s MB | %s MB | %s MB | %s MB
+%s GB | %s GB | %s Go | %s GB | %s GB | %s GB | %s GB
+%ss | %s s | %s s | %s s | %s秒 | %s초 | %s秒
+a few seconds | unos segundos | quelques secondes | kilka sekund | 数秒 | 몇 초 | 几秒
+about %d s | unos %d s | environ %d s | około %d s | 約%d秒 | 약 %d초 | 约%d秒
+about %d min | unos %d min | environ %d min | około %d min | 約%d分 | 약 %d분 | 约%d分钟
+about %s h | unas %s h | environ %s h | około %s h | 約%s時間 | 약 %s시간 | 约%s小时
+Today | Hoy | Aujourd'hui | Dzisiaj | 今日 | 오늘 | 今天
+Yesterday | Ayer | Hier | Wczoraj | 昨日 | 어제 | 昨天
+today, %s | hoy, %s | aujourd'hui, %s | dzisiaj, %s | 今日 %s | 오늘 %s | 今天 %s
+yesterday, %s | ayer, %s | hier, %s | wczoraj, %s | 昨日 %s | 어제 %s | 昨天 %s
+EEEE, MMM d | EEEE, d MMM | EEEE d MMM | EEEE, d MMM | M月d日(E) | M월 d일 (E) | M月d日 EEE
+MMM d, yyyy | d MMM yyyy | d MMM yyyy | d MMM yyyy | yyyy年M月d日 | yyyy년 M월 d일 | yyyy年M月d日
+Singleplayer | Un jugador | Solo | Tryb jednoosobowy | シングルプレイ | 싱글플레이 | 单人游戏
+combo | combo | combo | combo | コンボ | 콤보 | 连击
+%d hit combo | combo de %d | combo de %d | combo %d ciosów | %dヒットコンボ | %d히트 콤보 | %d连击
+kill | baja | kill | zabójstwo | キル | 킬 | 击杀
+final kill | baja final | kill final | ostateczne zabójstwo | ファイナルキル | 파이널 킬 | 最终击杀
+bed break | cama rota | lit détruit | zniszczone łóżko | ベッド破壊 | 침대 파괴 | 拆床
+marker | marca | marqueur | znacznik | マーカー | 마커 | 标记
+%d combo / %d combos | %d combo / %d combos | %d combo / %d combos | %d combo | コンボ%d回 | 콤보 %d개 | %d组连击
+%d kill / %d kills | %d baja / %d bajas | %d kill / %d kills | %d zabójstwo / %d zabójstwa / %d zabójstw | %dキル | %d킬 | %d次击杀
+%d final kill / %d final kills | %d baja final / %d bajas finales | %d kill final / %d kills finaux | %d ostateczne zabójstwo / %d ostateczne zabójstwa / %d ostatecznych zabójstw | %dファイナルキル | 파이널 킬 %d회 | %d次最终击杀
+%d bed break / %d bed breaks | %d cama rota / %d camas rotas | %d lit détruit / %d lits détruits | %d zniszczone łóżko / %d zniszczone łóżka / %d zniszczonych łóżek | ベッド破壊%d回 | 침대 파괴 %d회 | %d次拆床
+%d marker / %d markers | %d marca / %d marcas | %d marqueur / %d marqueurs | %d znacznik / %d znaczniki / %d znaczników | マーカー%d個 | 마커 %d개 | %d个标记
+%d clip / %d clips | %d clip / %d clips | %d clip / %d clips | %d klip / %d klipy / %d klipów | クリップ%d個 | 클립 %d개 | %d个片段
+
+# errors
+From another version | De otra versión | D'une autre version | Z innej wersji | 別のバージョン | 다른 버전 | 来自其他版本
+Made in %s | Hecho en %s | Fait en %s | Z wersji %s | %sで作成 | %s에서 만듦 | 制作于%s
+Needs a newer Sapphire | Necesita un Sapphire más nuevo | Nécessite un Sapphire plus récent | Wymaga nowszego Sapphire | 新しいSapphireが必要 | 최신 Sapphire 필요 | 需要更新版本的Sapphire
+Cannot be read | No se puede leer | Illisible | Nie można odczytać | 読み込めません | 읽을 수 없음 | 无法读取
+Damaged | Dañado | Endommagé | Uszkodzony | 破損 | 손상됨 | 已损坏
+Empty | Vacío | Vide | Pusty | 空 | 비어 있음 | 空
+Something went wrong | Algo salió mal | Un problème est survenu | Coś poszło nie tak | 問題が発生しました | 문제가 생겼습니다 | 出了点问题
+The file could not be read or written | No se pudo leer o escribir el archivo | Le fichier n'a pas pu être lu ou écrit | Nie udało się odczytać lub zapisać pliku | ファイルを読み書きできませんでした | 파일을 읽거나 쓰지 못했습니다 | 无法读取或写入文件
+The disk is full | El disco está lleno | Le disque est plein | Dysk jest pełny | ディスクがいっぱいです | 디스크가 가득 찼습니다 | 磁盘已满
+The disk is almost full | El disco está casi lleno | Le disque est presque plein | Dysk jest prawie pełny | ディスクの空きがほとんどありません | 디스크가 거의 가득 찼습니다 | 磁盘快满了
+The file is gone | El archivo ya no existe | Le fichier n'existe plus | Pliku już nie ma | ファイルがなくなっています | 파일이 없습니다 | 文件已不存在
+The file is damaged | El archivo está dañado | Le fichier est endommagé | Plik jest uszkodzony | ファイルが壊れています | 파일이 손상되었습니다 | 文件已损坏
+There is nothing in this file | Este archivo está vacío | Ce fichier est vide | Ten plik jest pusty | ファイルの中身がありません | 파일이 비어 있습니다 | 此文件为空
+This was recorded in another version of the game | Se grabó en otra versión del juego | Enregistré dans une autre version du jeu | Nagrano w innej wersji gry | 別のバージョンのゲームで録画されています | 다른 버전의 게임에서 녹화되었습니다 | 录制于其他游戏版本
+This was made with a newer Sapphire | Se hizo con un Sapphire más nuevo | Créé avec un Sapphire plus récent | Utworzono w nowszym Sapphire | より新しいSapphireで作成されています | 더 최신 Sapphire에서 만들었습니다 | 由更新版本的Sapphire制作
+Leave the world first | Sal primero del mundo | Quittez d'abord le monde | Najpierw opuść świat | 先にワールドを出てください | 먼저 세계에서 나가세요 | 请先离开世界
+Join a world first | Entra primero en un mundo | Rejoignez d'abord un monde | Najpierw wejdź do świata | 先にワールドに参加してください | 먼저 세계에 들어가세요 | 请先进入一个世界
+Nothing to save yet | Aún no hay nada que guardar | Rien à enregistrer pour l'instant | Nie ma jeszcze czego zapisać | まだ保存するものがありません | 아직 저장할 것이 없습니다 | 暂无可保存的内容
+Still busy with the last one | Aún se está procesando el anterior | Le précédent est encore en cours | Poprzedni jeszcze się zapisuje | 前の処理が終わっていません | 아직 앞의 작업을 처리하고 있습니다 | 仍在处理上一个
+Already recording | Ya se está grabando | Enregistrement déjà en cours | Nagrywanie już trwa | すでに録画中です | 이미 녹화 중입니다 | 已在录制
+That name does not work | Ese nombre no es válido | Ce nom n'est pas valide | Ta nazwa jest nieprawidłowa | その名前は使えません | 쓸 수 없는 이름입니다 | 该名称不可用
+It is open right now | Está abierto ahora mismo | Il est ouvert en ce moment | Jest teraz otwarty | 今開かれています | 지금 열려 있습니다 | 当前已打开
+The microphone does not work | El micrófono no funciona | Le micro ne fonctionne pas | Mikrofon nie działa | マイクが使えません | 마이크가 작동하지 않습니다 | 麦克风无法使用
+ffmpeg is missing | Falta ffmpeg | ffmpeg est absent | Brakuje ffmpeg | ffmpegがありません | ffmpeg가 없습니다 | 缺少ffmpeg
+ffmpeg stopped with an error | ffmpeg se detuvo con un error | ffmpeg s'est arrêté sur une erreur | ffmpeg zatrzymał się z błędem | ffmpegがエラーで停止しました | ffmpeg가 오류로 멈췄습니다 | ffmpeg因错误停止
+No encoder on this PC can make this | Ningún codificador de este PC puede hacerlo | Aucun encodeur de ce PC ne peut faire ça | Żaden koder na tym komputerze tego nie zrobi | このPCのエンコーダーでは作成できません | 이 PC의 인코더로는 만들 수 없습니다 | 此电脑上没有可用的编码器
+This encoder cannot make that file type | Este codificador no admite ese tipo de archivo | Cet encodeur ne prend pas ce type de fichier | Ten koder nie obsługuje tego typu pliku | このエンコーダーではその形式を作れません | 이 인코더로는 그 파일 형식을 만들 수 없습니다 | 此编码器无法生成该文件类型
+That size is too large for this encoder | Ese tamaño es demasiado grande para este codificador | Cette taille est trop grande pour cet encodeur | Ten rozmiar jest za duży dla tego kodera | このエンコーダーには大きすぎるサイズです | 이 인코더에는 너무 큰 크기입니다 | 该尺寸对此编码器来说过大
+Too long for this file size | Demasiado largo para este tamaño de archivo | Trop long pour cette taille de fichier | Za długi na ten rozmiar pliku | このファイルサイズには長すぎます | 이 파일 크기에는 너무 깁니다 | 对此文件大小来说过长
+Too long for this file size, it takes %s | Demasiado largo para este tamaño, necesita %s | Trop long pour cette taille, il faut %s | Za długi na ten rozmiar, potrzeba %s | このサイズには長すぎます。%s必要です | 이 크기에는 너무 깁니다. %s 필요합니다 | 对此大小来说过长，需要%s
+This server does not allow Clips | Este servidor no permite Clips | Ce serveur n'autorise pas Clips | Ten serwer nie pozwala na Klipy | このサーバーではクリップを使えません | 이 서버에서는 클립을 쓸 수 없습니다 | 此服务器不允许使用片段功能
+The download did not work | La descarga falló | Le téléchargement a échoué | Pobieranie nie powiodło się | ダウンロードできませんでした | 내려받지 못했습니다 | 下载失败
+The downloaded file is not the right one, it was thrown away | El archivo descargado no es el correcto y se descartó | Le fichier téléchargé n'est pas le bon, il a été supprimé | Pobrany plik nie jest właściwy, został usunięty | 正しいファイルではなかったため破棄しました | 내려받은 파일이 맞지 않아 버렸습니다 | 下载的文件不正确，已丢弃
+There is nothing to export yet | Aún no hay nada que exportar | Rien à exporter pour l'instant | Nie ma jeszcze czego eksportować | まだ書き出すものがありません | 아직 내보낼 것이 없습니다 | 暂无可导出的内容
+This project is damaged | Este proyecto está dañado | Ce projet est endommagé | Ten projekt jest uszkodzony | このプロジェクトは壊れています | 이 프로젝트는 손상되었습니다 | 此项目已损坏
+The recycle bin cannot take it | La papelera no lo admite | La corbeille ne peut pas le prendre | Kosz tego nie przyjmie | ごみ箱に入れられません | 휴지통에 넣을 수 없습니다 | 回收站无法容纳
+The replay took too long to load | La repetición tardó demasiado en cargar | Le replay a mis trop de temps à charger | Powtórka wczytywała się zbyt długo | リプレイの読み込みに時間がかかりすぎました | 리플레이를 불러오는 데 너무 오래 걸렸습니다 | 回放加载时间过长
+Some of the replay could not be shown. | No se pudo mostrar parte de la repetición. | Une partie du replay n'a pas pu être affichée. | Części powtórki nie udało się pokazać. | リプレイの一部を表示できませんでした。 | 리플레이 일부를 표시하지 못했습니다. | 部分回放内容无法显示。
+error | error | erreur | błąd | エラー | 오류 | 错误
+disk full | disco lleno | disque plein | dysk pełny | ディスク満杯 | 디스크 가득 참 | 磁盘已满
+disk almost full | disco casi lleno | disque presque plein | dysk prawie pełny | ディスク残りわずか | 디스크 거의 가득 참 | 磁盘快满了
+join a world first | entra en un mundo | rejoignez un monde | wejdź do świata | 先にワールドへ | 먼저 세계에 접속 | 请先进入世界
+nothing to save yet | aún no hay nada | rien à enregistrer | nie ma czego zapisać | まだ何もありません | 저장할 것 없음 | 暂无内容
+still saving | aún guardando | enregistrement en cours | wciąż zapisuję | 保存中です | 아직 저장 중 | 仍在保存
+no microphone | sin micrófono | pas de micro | brak mikrofonu | マイクなし | 마이크 없음 | 没有麦克风
+file error | error de archivo | erreur de fichier | błąd pliku | ファイルエラー | 파일 오류 | 文件错误
+Without motion blur: this PC could not add it | Sin desenfoque: este PC no pudo añadirlo | Sans flou de mouvement~: ce PC n'a pas pu l'ajouter | Bez rozmycia ruchu: ten komputer nie dał rady | モーションブラーなし：このPCでは追加できませんでした | 모션 블러 없음: 이 PC에서는 넣지 못했습니다 | 无动态模糊：此电脑无法添加
+The chosen encoder failed, another one was used | El codificador elegido falló y se usó otro | L'encodeur choisi a échoué, un autre a été utilisé | Wybrany koder zawiódł, użyto innego | 選んだエンコーダーが失敗したため、別のものを使いました | 고른 인코더가 실패해 다른 것을 썼습니다 | 所选编码器失败，已改用其他编码器
+The sound is simpler than in the game | El sonido es más simple que en el juego | Le son est plus simple que dans le jeu | Dźwięk jest prostszy niż w grze | 音はゲーム中より簡略化されています | 소리가 게임보다 단순합니다 | 声音比游戏中简单
+Some terrain was still loading | Parte del terreno aún se estaba cargando | Une partie du terrain chargeait encore | Część terenu jeszcze się wczytywała | 一部の地形がまだ読み込み中でした | 일부 지형이 아직 불러오는 중이었습니다 | 部分地形仍在加载
+Clips whose file is missing are black | Los clips sin archivo salen en negro | Les clips sans fichier sont noirs | Klipy bez pliku są czarne | ファイルのないクリップは黒くなります | 파일이 없는 클립은 검게 나옵니다 | 文件缺失的片段显示为黑色
+
+# shortcuts
+Playback | Reproducción | Lecture | Odtwarzanie | 再生 | 재생 | 播放
+Play or pause | Reproducir o pausar | Lire ou mettre en pause | Odtwórz lub wstrzymaj | 再生／一時停止 | 재생 또는 일시정지 | 播放或暂停
+Back, faster | Atrás, más rápido | Arrière, plus vite | Wstecz, szybciej | 逆再生、速く | 뒤로, 빠르게 | 倒放，加速
+Forward, faster | Adelante, más rápido | Avant, plus vite | Naprzód, szybciej | 早送り、速く | 앞으로, 빠르게 | 快进，加速
+One tick | Un tick | Un tick | Jeden tick | 1ティック | 한 틱 | 1刻
+One second | Un segundo | Une seconde | Jedna sekunda | 1秒 | 1초 | 1秒
+Previous, next cut | Corte anterior, siguiente | Coupe précédente, suivante | Poprzednie, następne cięcie | 前／次の分割点 | 이전, 다음 자른 곳 | 上一个、下一个剪切点
+Previous, next highlight | Momento anterior, siguiente | Temps fort précédent, suivant | Poprzedni, następny moment | 前／次のハイライト | 이전, 다음 하이라이트 | 上一个、下一个高光
+Start, end | Inicio, final | Début, fin | Początek, koniec | 最初／最後 | 처음, 끝 | 开头、结尾
+Zoom at the mouse | Zoom en el ratón | Zoom à la souris | Zoom w miejscu myszy | マウス位置でズーム | 마우스 위치에서 줌 | 在鼠标处缩放
+See everything | Ver todo | Tout voir | Pokaż wszystko | 全体を表示 | 전체 보기 | 显示全部
+Move the view | Mover la vista | Déplacer la vue | Przesuń widok | 表示を動かす | 화면 이동 | 移动视图
+Snapping | Imán | Magnétisme | Przyciąganie | スナップ | 스냅 | 吸附
+No snapping | Sin imán | Sans magnétisme | Bez przyciągania | スナップしない | 스냅 없이 | 不吸附
+Pick several | Elegir varios | Choisir plusieurs | Zaznacz kilka | 複数選択 | 여러 개 선택 | 多选
+Video start, end | Inicio, fin del vídeo | Début, fin de la vidéo | Początek, koniec filmu | 動画の始まり／終わり | 영상 시작, 끝 | 视频起点、终点
+Whole project | Todo el proyecto | Tout le projet | Cały projekt | プロジェクト全体 | 프로젝트 전체 | 整个项目
+Editing | Edición | Montage | Edycja | 編集 | 편집 | 编辑
+Split | Dividir | Couper | Podziel | 分割 | 나누기 | 分割
+Blade | Cuchilla | Lame | Ostrze | カッター | 칼날 | 刀片
+Trim start, end | Recortar inicio, final | Raccourcir début, fin | Przytnij początek, koniec | 始まり／終わりを調整 | 시작, 끝 자르기 | 修剪开头、结尾
+Copy, cut, paste | Copiar, cortar, pegar | Copier, couper, coller | Kopiuj, wytnij, wklej | コピー、切り取り、貼り付け | 복사, 잘라내기, 붙여넣기 | 复制、剪切、粘贴
+Undo, redo | Deshacer, rehacer | Annuler, rétablir | Cofnij, ponów | 元に戻す、やり直す | 실행 취소, 다시 실행 | 撤销、重做
+Clear the timeline | Vaciar la línea de tiempo | Vider le montage | Wyczyść oś czasu | タイムラインを空にする | 타임라인 비우기 | 清空时间轴
+Add title | Añadir título | Ajouter un titre | Dodaj napis | タイトルを追加 | 자막 추가 | 添加标题
+Side panel | Panel lateral | Panneau latéral | Panel boczny | サイドパネル | 옆 패널 | 侧边栏
+Add key | Añadir punto | Ajouter un point | Dodaj punkt | キーを追加 | 키 추가 | 添加关键帧
+Previous, next key | Punto anterior, siguiente | Point précédent, suivant | Poprzedni, następny punkt | 前／次のキー | 이전, 다음 키 | 上一个、下一个关键帧
+Fly | Volar | Voler | Lot | 飛行 | 비행 | 飞行
+Up, down | Subir, bajar | Monter, descendre | W górę, w dół | 上昇、下降 | 위, 아래 | 上升、下降
+Faster | Más rápido | Plus vite | Szybciej | 速く | 빠르게 | 加速
+Level | Nivelar | Remettre droit | Wyrównaj | 水平に戻す | 수평으로 | 回正
+Free the mouse | Liberar el ratón | Libérer la souris | Uwolnij mysz | マウスを解放 | 마우스 풀기 | 释放鼠标
+
+# keys
+Space | Espacio | Espace | Spacja | Space | Space | 空格
+Up | Arriba | Haut | Góra | ↑ | ↑ | ↑
+Esc | Esc | Échap | Esc | Esc | Esc | Esc
+Enter | Enter | Entrée | Enter | Enter | Enter | 回车
+Del | Supr | Suppr | Del | Del | Del | Del
+PgUp | RePág | Pg préc. | PgUp | PgUp | PgUp | PgUp
+PgDn | AvPág | Pg suiv. | PgDn | PgDn | PgDn | PgDn
+Space, K | Espacio, K | Espace, K | Spacja, K | Space, K | Space, K | 空格，K
+Left, Right | Izquierda, Derecha | Gauche, Droite | Lewo, Prawo | ←, → | ←, → | ←, →
+Shift+Left, Right | Shift+Izq., Der. | Maj+Gauche, Droite | Shift+Lewo, Prawo | Shift+←, → | Shift+←, → | Shift+←, →
+Shift+Left | Shift+Izquierda | Maj+Gauche | Shift+Lewo | Shift+← | Shift+← | Shift+←
+Shift+Right | Shift+Derecha | Maj+Droite | Shift+Prawo | Shift+→ | Shift+→ | Shift+→
+Up, Down | Arriba, Abajo | Haut, Bas | Góra, Dół | ↑, ↓ | ↑, ↓ | ↑, ↓
+PgUp, PgDn | RePág, AvPág | Pg préc., Pg suiv. | PgUp, PgDn | PgUp, PgDn | PgUp, PgDn | PgUp, PgDn
+Home, End | Inicio, Fin | Début, Fin | Home, End | Home, End | Home, End | Home, End
+Ctrl+Wheel | Ctrl+Rueda | Ctrl+Molette | Ctrl+Kółko | Ctrl+ホイール | Ctrl+휠 | Ctrl+滚轮
+\, Shift+Z | \, Shift+Z | \, Maj+Z | \, Shift+Z | \, Shift+Z | \, Shift+Z | \, Shift+Z
+Wheel, middle drag | Rueda, arrastrar con ella | Molette, glisser avec | Kółko, ciągnięcie kółkiem | ホイール、中ボタンでドラッグ | 휠, 가운데 버튼 드래그 | 滚轮，中键拖动
+hold Shift | mantener Shift | maintenir Maj | trzymaj Shift | Shiftを押し続ける | Shift 누르기 | 按住Shift
+Shift+Click, drag | Shift+Clic, arrastrar | Maj+Clic, glisser | Shift+Klik, ciągnięcie | Shift+クリック、ドラッグ | Shift+클릭, 드래그 | Shift+点击，拖动
+Shift+I, Shift+O | Shift+I, Shift+O | Maj+I, Maj+O | Shift+I, Shift+O | Shift+I, Shift+O | Shift+I, Shift+O | Shift+I, Shift+O
+Shift+I | Shift+I | Maj+I | Shift+I | Shift+I | Shift+I | Shift+I
+Shift+O | Shift+O | Maj+O | Shift+O | Shift+O | Shift+O | Shift+O
+Shift+X | Shift+X | Maj+X | Shift+X | Shift+X | Shift+X | Shift+X
+Ctrl+Del | Ctrl+Supr | Ctrl+Suppr | Ctrl+Del | Ctrl+Del | Ctrl+Del | Ctrl+Del
+Space, Shift | Espacio, Shift | Espace, Maj | Spacja, Shift | Space, Shift | Space, Shift | 空格，Shift
+Q, E, Alt+Wheel | Q, E, Alt+Rueda | Q, E, Alt+Molette | Q, E, Alt+Kółko | Q, E, Alt+ホイール | Q, E, Alt+휠 | Q, E, Alt+滚轮
+Z, X, Ctrl+Wheel | Z, X, Ctrl+Rueda | Z, X, Ctrl+Molette | Z, X, Ctrl+Kółko | Z, X, Ctrl+ホイール | Z, X, Ctrl+휠 | Z, X, Ctrl+滚轮
+Wheel | Rueda | Molette | Kółko | ホイール | 휠 | 滚轮

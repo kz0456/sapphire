@@ -1,0 +1,928 @@
+# Settings
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+# headings and folds
+After saving | Tras guardar | Après l'enregistrement | Po zapisaniu | 保存した後 | 저장한 뒤 | 保存之后
+Aim and camera | Puntería y cámara | Visée et caméra | Celowanie i kamera | 照準とカメラ | 조준과 카메라 | 瞄准与镜头
+All entities | Todas las entidades | Toutes les entités | Wszystkie istoty | すべてのエンティティ | 모든 개체 | 所有实体
+Ally | Aliado | Allié | Sojusznik | 味方 | 아군 | 友方
+Also count | Contar también | Compter aussi | Licz także | 一緒に数える | 함께 세기 | 同时计入
+Animation | Animación | Animation | Animacja | アニメーション | 애니메이션 | 动画
+Animations | Animaciones | Animations | Animacje | アニメーション | 애니메이션 | 动画
+Armor pieces | Piezas de armadura | Pièces d'armure | Części zbroi | 防具の部位 | 갑옷 부위 | 护甲部件
+Armor stands | Soportes para armadura | Porte-armures | Stojaki na zbroję | 防具立て | 갑옷 거치대 | 盔甲架
+Arrows | Flechas | Flèches | Strzały | 矢 | 화살 | 箭
+Background | Fondo | Fond | Tło | 背景 | 배경 | 背景
+Beam | Haz de luz | Rayon | Promień | 光の柱 | 광선 | 光柱
+Behavior | Comportamiento | Comportement | Zachowanie | 動作 | 동작 | 行为
+Blocks and items | Bloques y objetos | Blocs et objets | Bloki i przedmioty | ブロックとアイテム | 블록과 아이템 | 方块和物品
+Border | Borde | Bordure | Ramka | 枠線 | 테두리 | 边框
+Border (closing) | Borde (cerrándose) | Bordure (se referme) | Granica (zwęża się) | ボーダー（縮小中） | 경계 (줄어들 때) | 边界（缩小时）
+Border (still) | Borde (quieto) | Bordure (immobile) | Granica (stoi) | ボーダー（停止中） | 경계 (멈춰 있을 때) | 边界（静止时）
+Border (widening) | Borde (abriéndose) | Bordure (s'élargit) | Granica (rozszerza się) | ボーダー（拡大中） | 경계 (넓어질 때) | 边界（扩大时）
+Break alert | Aviso de rotura | Alerte de casse | Alarm zużycia | 破損の警告 | 파손 경고 | 损坏提醒
+Burning | En llamas | En feu | Podpalenie | 炎上中 | 불탈 때 | 着火时
+By type | Por tipo | Par type | Według rodzaju | 種類ごと | 종류별 | 按类型
+Camera | Cámara | Caméra | Kamera | カメラ | 카메라 | 镜头
+Camera feel | Sensación de cámara | Ressenti de la caméra | Odczucie kamery | カメラの感触 | 카메라 느낌 | 镜头手感
+Chat message | Mensaje de chat | Message de tchat | Wiadomość na czacie | チャットメッセージ | 채팅 메시지 | 聊天消息
+Cinematic zoom | Zoom cinemático | Zoom cinématique | Zoom filmowy | シネマティックズーム | 시네마틱 줌 | 电影缩放
+Color | Color | Couleur | Kolor | 色 | 색 | 颜色
+Color by value | Color según el valor | Couleur selon la valeur | Kolor zależny od wartości | 値で色を変える | 값에 따른 색 | 按数值变色
+Colors per hit kind | Color por tipo de golpe | Couleurs par type de coup | Kolory rodzajów ciosu | 攻撃の種類ごとの色 | 타격 종류별 색 | 各类攻击的颜色
+Combat tag | En combate | Marqué en combat | Znacznik walki | 戦闘タグ | 전투 상태 | 战斗状态
+Cooldown | Cooldown | Cooldown | Cooldown | クールダウン | 쿨타임 | 冷却
+Creation | Creación | Création | Tworzenie | 作成 | 만들기 | 创建
+Creatures | Criaturas | Créatures | Stworzenia | 生き物 | 생물 | 生物
+Death | Muerte | Mort | Śmierć | 死亡 | 사망 | 死亡
+Default | Predeterminado | Par défaut | Domyślne | 標準 | 기본 | 默认
+Display | Visualización | Affichage | Wyświetlanie | 表示 | 표시 | 显示
+Dropped items | Objetos en el suelo | Objets au sol | Upuszczone przedmioty | 落ちているアイテム | 떨어진 아이템 | 掉落物
+Durability colors | Colores de durabilidad | Couleurs de durabilité | Kolory trwałości | 耐久値の色 | 내구도 색 | 耐久颜色
+Durability options | Opciones de durabilidad | Options de durabilité | Opcje trwałości | 耐久値の設定 | 내구도 옵션 | 耐久选项
+Durability details | Detalles de durabilidad | Détails de durabilité | Szczegóły trwałości | 耐久値の詳細 | 내구도 세부 설정 | 耐久详情
+Editor | Editor | Éditeur | Edytor | エディター | 편집기 | 编辑器
+Effects to hide | Efectos que ocultar | Effets à masquer | Efekty do ukrycia | 隠す効果 | 숨길 효과 | 要隐藏的效果
+Ender pearl | Perla de Enderman | Perle du Néant | Perła Kresu | エンダーパール | 엔더 진주 | 末影珍珠
+Experience orbs | Orbes de experiencia | Orbes d'expérience | Kule doświadczenia | 経験値オーブ | 경험치 구슬 | 经验球
+Fill | Relleno | Remplissage | Wypełnienie | 塗りつぶし | 채우기 | 填充
+Fireballs | Bolas de fuego | Boules de feu | Kule ognia | 火の玉 | 화염구 | 火球
+First person options | Opciones en primera persona | Options à la première personne | Widok z pierwszej osoby | 一人称視点の設定 | 1인칭 옵션 | 第一人称选项
+Fishing rod | Caña de pescar | Canne à pêche | Wędka | 釣竿 | 낚싯대 | 钓鱼竿
+Fixed angles | Ángulos fijos | Angles fixes | Stałe kąty | 固定した視野角 | 고정 시야각 | 固定视野
+Flying | Volando | En vol | Lot | 飛行中 | 비행 | 飞行时
+Foe | Enemigo | Ennemi | Wróg | 敵 | 적 | 敌方
+Frame rate | Fotogramas | Images par seconde | Klatki na sekundę | フレームレート | 프레임 | 帧率
+Game's crosshair | Mira del juego | Viseur du jeu | Celownik gry | ゲーム標準のクロスヘア | 게임 십자선 | 游戏自带准星
+Golden apple | Manzana dorada | Pomme dorée | Złote jabłko | 金のリンゴ | 황금사과 | 金苹果
+Guardian curse | Maldición del guardián | Malédiction du gardien | Klątwa strażnika | ガーディアンの呪い | 수호자의 저주 | 守卫者诅咒
+Hanging entities | Cuadros y marcos | Tableaux et cadres | Obrazy i ramki | 絵画と額縁 | 그림과 액자 | 画和展示框
+Hearts | Corazones | Cœurs | Serca | ハート | 하트 | 心形
+Hidden effects | Efectos ocultos | Effets masqués | Ukryte efekty | 非表示の効果 | 숨긴 효과 | 隐藏的效果
+Hide | Ocultar | Masquer | Ukryj | 隠す | 숨기기 | 隐藏
+Highlights | Momentos | Temps forts | Najlepsze momenty | ハイライト | 하이라이트 | 高光时刻
+Highlight options | Opciones de momentos | Options des temps forts | Opcje momentów | ハイライトの設定 | 하이라이트 옵션 | 高光选项
+Hostile mobs | Mobs hostiles | Mobs hostiles | Wrogie moby | 敵対Mob | 적대적 몹 | 敌对生物
+Hotbar style | Estilo de barra rápida | Style barre d'accès | Wygląd paska | ホットバー風 | 핫바 스타일 | 快捷栏样式
+Hotbar style options | Opciones de barra rápida | Options barre d'accès | Opcje wyglądu paska | ホットバー風の設定 | 핫바 스타일 옵션 | 快捷栏样式选项
+Hunger bar | Barra de hambre | Barre de faim | Pasek głodu | 満腹度バー | 허기 막대 | 饥饿条
+Icon | Icono | Icône | Ikona | アイコン | 아이콘 | 图标
+Icon options | Opciones del icono | Options de l'icône | Opcje ikony | アイコンの設定 | 아이콘 옵션 | 图标选项
+Imported drawings | Dibujos importados | Dessins importés | Importowane rysunki | 取り込んだ画像 | 가져온 그림 | 导入的图案
+Inside blocks | Dentro de bloques | Dans un bloc | Wewnątrz bloku | ブロックの中 | 블록 안 | 卡在方块中时
+Items | Objetos | Objets | Przedmioty | アイテム | 아이템 | 物品
+Key | Tecla | Touche | Klawisz | キー | 키 | 按键
+Keys | Teclas | Touches | Klawisze | キー | 키 | 按键
+Keys shown | Teclas visibles | Touches affichées | Pokazywane klawisze | 表示するキー | 표시할 키 | 显示的按键
+Menus | Menús | Menus | Menu | メニュー | 메뉴 | 菜单
+More keys | Más teclas | Autres touches | Więcej klawiszy | その他のキー | 키 더 보기 | 更多按键
+Label | Etiqueta | Étiquette | Etykieta | ラベル | 이름표 | 标签
+Label box | Recuadro del nombre | Cadre du pseudo | Ramka nazwy | 名前の枠 | 이름표 상자 | 名字背景框
+Name box | Recuadro del nombre | Cadre du pseudo | Ramka nazwy | 名前の枠 | 이름표 상자 | 名字背景框
+Lava | Lava | Lave | Lawa | 溶岩 | 용암 | 熔岩
+Lightning | Rayos | Foudre | Błyskawice | 雷 | 번개 | 闪电
+Limits | Límites | Limites | Limity | 上限 | 한도 | 上限
+Look | Aspecto | Apparence | Wygląd | 見た目 | 모양 | 外观
+Macro 1 | Macro 1 | Macro 1 | Makro 1 | マクロ1 | 매크로 1 | 宏1
+Macro 2 | Macro 2 | Macro 2 | Makro 2 | マクロ2 | 매크로 2 | 宏2
+Macro 3 | Macro 3 | Macro 3 | Makro 3 | マクロ3 | 매크로 3 | 宏3
+Macro 4 | Macro 4 | Macro 4 | Makro 4 | マクロ4 | 매크로 4 | 宏4
+Macro 5 | Macro 5 | Macro 5 | Makro 5 | マクロ5 | 매크로 5 | 宏5
+Macro 6 | Macro 6 | Macro 6 | Makro 6 | マクロ6 | 매크로 6 | 宏6
+Macro 7 | Macro 7 | Macro 7 | Makro 7 | マクロ7 | 매크로 7 | 宏7
+Macro 8 | Macro 8 | Macro 8 | Makro 8 | マクロ8 | 매크로 8 | 宏8
+Main zoom | Zoom principal | Zoom principal | Główny zoom | 通常のズーム | 기본 줌 | 主缩放
+Mentions | Menciones | Mentions | Wzmianki | メンション | 멘션 | 提及
+Messages | Mensajes | Messages | Wiadomości | メッセージ | 메시지 | 消息
+Miscellaneous | Varios | Divers | Różne | その他 | 기타 | 杂项
+Mode | Modo | Mode | Tryb | モード | 모드 | 模式
+Mouse buttons | Botones del ratón | Boutons de souris | Przyciski myszy | マウスボタン | 마우스 버튼 | 鼠标按键
+Mouse wheel | Rueda del ratón | Molette | Kółko myszy | マウスホイール | 마우스 휠 | 鼠标滚轮
+Music | Música | Musique | Muzyka | 音楽 | 음악 | 音乐
+Name text | Texto del nombre | Texte du pseudo | Tekst nazwy | 名前の文字 | 이름 글자 | 名字文字
+New waypoints | Waypoints nuevos | Nouveaux waypoints | Nowe waypointy | 新しいウェイポイント | 새 웨이포인트 | 新路径点
+Number color | Color del número | Couleur du nombre | Kolor liczby | 数字の色 | 숫자 색 | 数字颜色
+Options | Opciones | Options | Opcje | オプション | 옵션 | 选项
+Other players | Otros jugadores | Autres joueurs | Inni gracze | 他のプレイヤー | 다른 플레이어 | 其他玩家
+Outline | Contorno | Contour | Obrys | 輪郭 | 윤곽선 | 轮廓
+Particles | Partículas | Particules | Cząstki | パーティクル | 입자 | 粒子
+Ping | Ping | Ping | Ping | Ping | 핑 | 延迟
+Popups | Avisos emergentes | Notifications | Powiadomienia | ポップアップ | 팝업 | 弹出提示
+Portal | Portal | Portail | Portal | ポータル | 포털 | 传送门
+Pressed keys | Teclas presionadas | Touches enfoncées | Wciśnięte klawisze | 押しているキー | 누른 키 | 按下的按键
+Pumpkin | Calabaza | Citrouille | Dynia | カボチャ | 호박 | 南瓜
+Recording | Grabación | Enregistrement | Nagrywanie | 録画 | 녹화 | 录制
+Ring | Anillo | Anneau | Pierścień | リング | 고리 | 圆环
+Rows | Filas | Lignes | Wiersze | 行 | 줄 | 行
+Server | Servidor | Serveur | Serwer | サーバー | 서버 | 服务器
+Server tags | Nombres del servidor | Pseudos du serveur | Nazwy z serwera | サーバーのタグ | 서버 이름표 | 服务器标签
+Server tags (Apollo) | Nombres del servidor (Apollo) | Pseudos du serveur (Apollo) | Nazwy z serwera (Apollo) | サーバーのタグ（Apollo） | 서버 이름표 (Apollo) | 服务器标签（Apollo）
+Server tags (Apollo): Background | Nombres del servidor (Apollo): fondo | Pseudos du serveur (Apollo)~: fond | Nazwy z serwera (Apollo): tło | サーバーのタグ（Apollo）：背景 | 서버 이름표 (Apollo): 배경 | 服务器标签（Apollo）：背景
+Server tags (Apollo): Border | Nombres del servidor (Apollo): borde | Pseudos du serveur (Apollo)~: bordure | Nazwy z serwera (Apollo): ramka | サーバーのタグ（Apollo）：枠線 | 서버 이름표 (Apollo): 테두리 | 服务器标签（Apollo）：边框
+Server tags (Apollo): Text | Nombres del servidor (Apollo): texto | Pseudos du serveur (Apollo)~: texte | Nazwy z serwera (Apollo): tekst | サーバーのタグ（Apollo）：文字 | 서버 이름표 (Apollo): 글자 | 服务器标签（Apollo）：文字
+Server waypoints (Apollo) | Waypoints del servidor (Apollo) | Waypoints du serveur (Apollo) | Waypointy z serwera (Apollo) | サーバーのウェイポイント（Apollo） | 서버 웨이포인트 (Apollo) | 服务器路径点（Apollo）
+Skins | Skins | Skins | Skiny | スキン | 스킨 | 皮肤
+Smoothing | Suavizado | Lissage | Wygładzanie | なめらかさ | 부드러움 | 平滑
+Sneak | Agacharse | S'accroupir | Skradanie | スニーク | 웅크리기 | 潜行
+Spikes | Picos | Pics | Skoki | 急上昇 | 급상승 | 突增
+Spike options | Opciones de picos | Options des pics | Opcje skoków | 急上昇の設定 | 급상승 옵션 | 突增选项
+Sprint | Correr | Courir | Sprint | ダッシュ | 달리기 | 疾跑
+Starting | Al empezar | Au départ | Rozpoczynanie | 開始方法 | 시작할 때 | 开始时
+Status | Estado | État | Stan | 状態 | 상태 | 状态
+Status text | Texto de estado | Texte d'état | Tekst stanu | 状態の文字 | 상태 글자 | 状态文字
+Strength of each change | Intensidad de cada cambio | Force de chaque effet | Siła każdej zmiany | 変化ごとの強さ | 변화별 강도 | 各项变化的强度
+Text | Texto | Texte | Tekst | 文字 | 글자 | 文字
+Thrown items | Objetos lanzados | Objets lancés | Rzucone przedmioty | 投げたアイテム | 던진 아이템 | 投掷物
+Turning | Giro | Rotation | Obracanie | 視点の回転 | 회전 | 转动
+Underwater | Bajo el agua | Sous l'eau | Pod wodą | 水中 | 물속 | 水下
+Value box | Recuadro del valor | Cadre de la valeur | Ramka wartości | 数値の枠 | 값 상자 | 数值框
+Warning | Aviso | Avertissement | Ostrzeżenie | 警告 | 경고 | 警告
+Wheel steps | Pasos de la rueda | Crans de molette | Kroki kółka | ホイールの段階 | 휠 단계 | 滚轮档位
+Who counts | Quién cuenta | Qui compte | Kto się liczy | 対象の相手 | 대상 | 计入对象
+Window | Ventana | Fenêtre | Okno | ウィンドウ | 창 | 窗口
+With HUD hidden (F1) | Con el HUD oculto (F1) | HUD masqué (F1) | Przy ukrytym HUD (F1) | HUD非表示中（F1） | HUD를 숨겼을 때 (F1) | 隐藏HUD时（F1）
+Wither skulls | Cráneos de Wither | Crânes de Wither | Czaszki Withera | ウィザーの頭蓋骨 | 위더 해골 | 凋灵之首
+World | Mundo | Monde | Świat | ワールド | 세계 | 世界
+You | Tú | Vous | Ty | あなた | 나 | 你
+Your arm | Tu brazo | Votre bras | Twoja ręka | 自分の腕 | 내 팔 | 你的手臂
+
+# choices
+1.7 style | Estilo 1.7 | Style 1.7 | Styl 1.7 | 1.7風 | 1.7 방식 | 1.7样式
+1.8 style | Estilo 1.8 | Style 1.8 | Styl 1.8 | 1.8風 | 1.8 방식 | 1.8样式
+Cherry blossoms | Cerezos en flor | Cerisiers en fleurs | Kwitnące wiśnie | 桜 | 벚꽃 | 樱花
+Dusk mountains | Montañas al anochecer | Montagnes au crépuscule | Góry o zmierzchu | 夕暮れの山 | 해 질 녘 산 | 黄昏群山
+Your own | El tuyo | Le vôtre | Własne | 自分の背景 | 내 배경 | 自定义
+On | Sí | Oui | Wł. | オン | 켜짐 | 开
+Off | No | Non | Wył. | オフ | 꺼짐 | 关
+Above | Encima | Au-dessus | Powyżej | 上 | 위 | 上方
+Below | Debajo | En dessous | Poniżej | 下 | 아래 | 下方
+At{Hide when} | Igual | Égal | Równe | 同じ | 같을 때 | 等于
+Above{Hide when} | Mayor | Supérieur | Większe | より大きい | 클 때 | 大于
+Below{Hide when} | Menor | Inférieur | Mniejsze | より小さい | 작을 때 | 小于
+All particles | Todas | Toutes | Wszystkie | すべて | 모든 입자 | 所有粒子
+Always | Siempre | Toujours | Zawsze | 常に | 항상 | 始终
+Arms | Brazos | Branches | Ramiona | 腕 | 팔 | 四臂
+Auto | Automático | Auto | Auto | 自動 | 자동 | 自动
+Average | Media | Moyenne | Średnia | 平均 | 평균 | 平均
+Behind you | Detrás | Derrière vous | Z tyłu | 後ろから | 뒤에서 | 从身后
+Bottom | Abajo | Bas | Dół | 下 | 아래 | 底部
+Box | Caja | Boîte | Prostokąt | 箱 | 상자 | 方框
+Circle | Círculo | Cercle | Okrąg | 円 | 원 | 圆形
+Corners | Esquinas | Coins | Rogi | 角 | 모서리 | 四角
+Cross | Cruz | Croix | Krzyż | 十字 | 십자 | 十字
+Cubic in | Cúbica, entrada | Cubique, entrée | Sześcienna, początek | 三次 イン | 3차 시작 | 三次缓入
+Cubic in-out | Cúbica, ambas | Cubique, les deux | Sześcienna, oba | 三次 イン・アウト | 3차 양쪽 | 三次缓入缓出
+Cubic out | Cúbica, salida | Cubique, sortie | Sześcienna, koniec | 三次 アウト | 3차 끝 | 三次缓出
+Dashed | Discontinua | Tirets | Kreskowana | 破線 | 점선 | 虚线
+Diagonal cross | Cruz diagonal | Croix diagonale | Ukośny krzyż | 斜め十字 | 대각선 십자 | 斜十字
+Distance | Distancia | Distance | Odległość | 距離 | 거리 | 距离
+Dot | Punto | Point | Kropka | 点 | 점 | 圆点
+End and keep new view | Salir y conservar la vista | Quitter et garder la vue | Zakończ, zostaw nowy widok | 終了して今の視点を保つ | 끝내고 새 시점 유지 | 结束并保留新视角
+End and restore old view | Salir y volver a la vista anterior | Quitter et rétablir la vue | Zakończ, przywróć widok | 終了して元の視点に戻す | 끝내고 원래 시점으로 | 结束并恢复原视角
+Expo in | Exponencial, entrada | Expo., entrée | Wykładnicza, początek | 指数 イン | 지수 시작 | 指数缓入
+Expo in-out | Exponencial, ambas | Expo., les deux | Wykładnicza, oba | 指数 イン・アウト | 지수 양쪽 | 指数缓入缓出
+Expo out | Exponencial, salida | Expo., sortie | Wykładnicza, koniec | 指数 アウト | 지수 끝 | 指数缓出
+Facing you | De frente | Face à vous | Z przodu | 正面から | 앞에서 | 从正面
+Fancy | Detallado | Détaillés | Dokładna | 描画優先 | 화려하게 | 高品质
+Fast | Rápido | Rapides | Szybka | 処理優先 | 빠르게 | 流畅
+Fixed | Fijo | Fixe | Stały | 固定 | 고정 | 固定
+Follow graphics | Según gráficos | Selon graphismes | Jak grafika | グラフィックスに従う | 그래픽 설정 따름 | 跟随图像品质
+Full{Moon} | Llena | Pleine lune | Pełnia | 満月 | 보름달 | 满月
+New{Moon} | Nueva | Nouvelle lune | Nów | 新月 | 신월 | 新月
+First quarter | Cuarto creciente | Premier quartier | Pierwsza kwadra | 上弦の月 | 상현달 | 上弦月
+Third quarter | Cuarto menguante | Dernier quartier | Ostatnia kwadra | 下弦の月 | 하현달 | 下弦月
+Waning crescent | Menguante | Dernier croissant | Sierp ubywający | 有明月 | 그믐달 | 残月
+Waning gibbous | Gibosa menguante | Gibbeuse décroissante | Garb ubywający | 寝待月 | 기우는 달 | 亏凸月
+Waxing crescent | Creciente | Premier croissant | Sierp przybywający | 三日月 | 초승달 | 蛾眉月
+Waxing gibbous | Gibosa creciente | Gibbeuse croissante | Garb przybywający | 十三夜 | 차오르는 달 | 盈凸月
+Game's own | La del juego | Celle du jeu | Z gry | ゲームのまま | 게임 기본 | 游戏自带
+Glide | Deslizar | Glissé | Płynnie | なめらか | 부드럽게 | 滑动
+Health | Vida | Vie | Życie | 体力 | 체력 | 生命值
+High | Alto | Élevé | Wysoki | 高 | 높음 | 高
+Hold | Mantener | Maintenir | Przytrzymaj | 長押し | 누르고 있기 | 按住
+Horizontal | Horizontal | Horizontal | Poziomo | 横 | 가로 | 水平
+Huge | Enorme | Énorme | Ogromna | 特大 | 매우 크게 | 特大
+Hybrid | Híbrido | Hybride | Hybrydowe | ハイブリッド | 혼합 | 混合
+Ignore the view key | Ignorar la tecla de vista | Ignorer la touche de vue | Ignoruj klawisz widoku | 視点キーを無視 | 시점 키 무시 | 忽略视角键
+Imported art | Dibujo importado | Dessin importé | Importowany rysunek | 取り込んだ画像 | 가져온 그림 | 导入的图案
+Instant | Instantáneo | Instantané | Natychmiast | 瞬時 | 즉시 | 瞬间
+Large | Grande | Grande | Duża | 大 | 크게 | 大
+Latest | Último | Dernier | Ostatni | 最新 | 최근 값 | 最新
+Left | Izquierda | Gauche | Lewo | 左 | 왼쪽 | 左
+Linear | Lineal | Linéaire | Liniowo | 一定 | 일정하게 | 匀速
+Low | Bajo | Bas | Niski | 低 | 낮음 | 低
+Maximum | Máximo | Maximum | Maksymalne | 最大 | 최대 | 最大
+Medium | Medio | Moyen | Średni | 中 | 보통 | 中
+Minimum | Mínimo | Minimum | Minimalne | 最小 | 최소 | 最小
+Native | Nativa | Native | Natywna | モニターと同じ | 모니터 해상도 | 原生
+Never | Nunca | Jamais | Nigdy | しない | 안 함 | 从不
+Normal | Normal | Normale | Normalna | 普通 | 보통 | 中
+Where the hit came from | Origen del golpe | Origine du coup | Skąd padł cios | 攻撃された方向 | 맞은 방향 | 受击方向
+Always the same | Siempre igual | Toujours la même | Zawsze taka sama | 常に同じ | 항상 같게 | 始终相同
+Own eyes | Primera persona | Première personne | Pierwsza osoba | 一人称 | 1인칭 | 第一人称
+Percent | Porcentaje | Pourcentage | Procent | パーセント | 퍼센트 | 百分比
+Phosphor | Phosphor | Phosphor | Phosphor | Phosphor | Phosphor | Phosphor
+Unity | Unity | Unity | Unity | Unity | Unity | Unity
+Potions | Pociones | Potions | Mikstury | ポーション | 포션 | 药水
+Soup | Sopa | Soupe | Zupa | スープ | 수프 | 蘑菇煲
+Press on / press off | Presionar para alternar | Appuyer pour basculer | Naciśnij, by przełączyć | 押すたびに切り替え | 눌러서 켜고 끄기 | 按一下切换
+Press to switch | Presionar para cambiar | Appuyer pour changer | Naciśnij, by zmienić | 押して切り替え | 눌러서 전환 | 按下切换
+Quad in | Cuadrática, entrada | Quadratique, entrée | Kwadratowa, początek | 二次 イン | 2차 시작 | 二次缓入
+Quad in-out | Cuadrática, ambas | Quadratique, les deux | Kwadratowa, oba | 二次 イン・アウト | 2차 양쪽 | 二次缓入缓出
+Quad out | Cuadrática, salida | Quadratique, sortie | Kwadratowa, koniec | 二次 アウト | 2차 끝 | 二次缓出
+Sine in | Senoidal, entrada | Sinus, entrée | Sinus, początek | 正弦 イン | 사인 시작 | 正弦缓入
+Sine in-out | Senoidal, ambas | Sinus, les deux | Sinus, oba | 正弦 イン・アウト | 사인 양쪽 | 正弦缓入缓出
+Sine out | Senoidal, salida | Sinus, sortie | Sinus, koniec | 正弦 アウト | 사인 끝 | 正弦缓出
+Regular | Normal | Normal | Zwykłe | 通常 | 일반 | 普通
+Remaining | Restante | Restante | Pozostała | 残り | 남은 값 | 剩余值
+Right | Derecha | Droite | Prawo | 右 | 오른쪽 | 右
+Server ping | Ping del servidor | Ping du serveur | Ping serwera | サーバーのPing | 서버 핑 | 服务器延迟
+Small | Pequeña | Petite | Mała | 小 | 작게 | 小
+Solid | Continua | Continue | Ciągła | 実線 | 실선 | 实线
+Switch view, keep looking | Cambiar la vista y seguir | Changer de vue et continuer | Zmień widok, patrz dalej | 視点を変えて続ける | 시점만 바꾸고 계속 | 切换视角并继续
+Tab list | Lista de jugadores | Liste des joueurs | Lista graczy | プレイヤーリスト | 플레이어 목록 | 玩家列表
+Tap or hold | Tocar o mantener | Appui bref ou long | Naciśnij lub przytrzymaj | 短押しか長押し | 짧게 또는 길게 | 轻按或按住
+Toggle | Alternar | Basculer | Przełączaj | 切り替え | 토글 | 切换
+Top | Arriba | Haut | Góra | 上 | 위 | 顶部
+Vertical | Vertical | Vertical | Pionowo | 縦 | 세로 | 垂直
+When aimed at | Al apuntarle | Quand on la vise | Po nakierowaniu | 狙っているとき | 조준할 때 | 瞄准时
+When background is off | Si no hay fondo | Sans fond | Gdy tło wyłączone | 背景がオフのとき | 배경이 꺼졌을 때 | 背景关闭时
+When toggled | Según el interruptor | Selon l'interrupteur | Gdy przełączone | 切り替え時 | 토글했을 때 | 切换开启时
+While held | Al mantenerla | Maintenue | Podczas trzymania | 押している間 | 누르는 동안 | 按住时
+
+# the menu's own rows
+Hold to show | Mostrar al mantener | Afficher en maintenant | Pokaż po przytrzymaniu | 押している間表示 | 누르는 동안 표시 | 按住时显示
+Show/hide while held | Mostrar/ocultar al mantener | Afficher/masquer en maintenant | Pokaż/ukryj, trzymając | 押している間 表示／非表示 | 누르는 동안 표시/숨김 | 按住时显示/隐藏
+Background color | Color de fondo | Couleur du fond | Kolor tła | 背景色 | 배경색 | 背景颜色
+Corner radius | Radio de las esquinas | Rayon des coins | Zaokrąglenie rogów | 角の丸み | 모서리 둥글기 | 圆角大小
+Padding | Margen interior | Marge intérieure | Margines | 余白 | 안쪽 여백 | 内边距
+Border color | Color del borde | Couleur de la bordure | Kolor ramki | 枠線の色 | 테두리 색 | 边框颜色
+Border width | Grosor del borde | Épaisseur de la bordure | Grubość ramki | 枠線の太さ | 테두리 굵기 | 边框粗细
+Border thickness | Grosor del borde | Épaisseur de la bordure | Grubość ramki | 枠線の太さ | 테두리 굵기 | 边框粗细
+Chroma border | Borde arcoíris | Bordure arc-en-ciel | Tęczowa ramka | 虹色の枠線 | 무지개 테두리 | 彩虹边框
+Text color | Color del texto | Couleur du texte | Kolor tekstu | 文字の色 | 글자 색 | 文字颜色
+Text shadow | Sombra del texto | Ombre du texte | Cień tekstu | 文字の影 | 글자 그림자 | 文字阴影
+Chroma text | Texto arcoíris | Texte arc-en-ciel | Tęczowy tekst | 虹色の文字 | 무지개 글자 | 彩虹文字
+Minecraft font | Fuente de Minecraft | Police Minecraft | Czcionka Minecraft | Minecraftのフォント | Minecraft 글꼴 | Minecraft字体
+Brackets | Corchetes | Crochets | Nawiasy | かっこ | 대괄호 | 方括号
+Format | Formato | Format | Format | 書式 | 형식 | 格式
+Hide when | Ocultar si es | Masquer si | Ukryj, gdy | 非表示の条件 | 숨길 때 | 隐藏条件
+Hide value | Valor para ocultar | Valeur de masquage | Wartość ukrycia | 非表示の基準値 | 숨길 기준값 | 隐藏基准值
+Below{row} | Menor que | Inférieur à | Poniżej | これより下 | 이 값 미만 | 低于
+Below color | Color si es menor | Couleur si inférieur | Kolor poniżej | 下回ったときの色 | 미만일 때 색 | 低于时的颜色
+At or above | Desde este valor | À partir de | Od wartości | これ以上 | 이 값 이상 | 达到或高于
+At or above color | Color desde ese valor | Couleur à partir de là | Kolor od wartości | これ以上のときの色 | 이상일 때 색 | 达到或高于时的颜色
+
+# rows
+Above normal priority | Prioridad alta en Windows | Priorité élevée dans Windows | Wyższy priorytet w Windows | Windowsでの優先度を上げる | Windows 우선순위 높이기 | 提高Windows优先级
+Absorption | Absorción | Absorption | Absorbcja | 衝撃吸収 | 흡수 | 伤害吸收
+Add marker key | Tecla para marcar | Touche de marqueur | Klawisz znacznika | マーカー追加キー | 마커 추가 키 | 添加标记键
+Add waypoints from chat | Añadir waypoints desde el chat | Ajouter des waypoints depuis le tchat | Dodawaj waypointy z czatu | チャットからウェイポイントを追加 | 채팅에서 웨이포인트 추가 | 从聊天添加路径点
+Aimed-at colors | Colores al apuntar | Couleurs quand on vise | Kolory po nakierowaniu | 狙ったときの色 | 조준할 때 색 | 瞄准时变色
+All particles (%) | Todas las partículas (%) | Toutes les particules (%) | Wszystkie cząstki (%) | すべてのパーティクル（%） | 모든 입자 (%) | 所有粒子（%）
+Allow above 100 % | Permitir más del 100~% | Autoriser plus de 100~% | Pozwól na ponad 100% | 100%を超える音量を許可 | 100% 초과 허용 | 允许超过100%
+Allow dig and use | Picar y usar a la vez | Miner et utiliser à la fois | Kopanie i używanie naraz | 採掘しながら使用 | 채굴 중 사용 허용 | 允许边挖边使用
+Always Swing | Mover siempre el brazo | Toujours balancer le bras | Zawsze machaj ręką | 常に腕を振る | 항상 휘두르기 | 始终挥手
+Always in spectator | Siempre en espectador | Toujours en spectateur | Zawsze w trybie widza | スペクテイターで常に表示 | 관전 모드에서 항상 | 旁观时始终显示
+Always show in spectator | Mostrar siempre en espectador | Toujours afficher en spectateur | Zawsze pokazuj w trybie widza | スペクテイターで常に表示 | 관전 모드에서 항상 표시 | 旁观时始终显示
+Angle at full bow draw | Ángulo con el arco tenso | Angle arc bandé | Kąt przy napiętym łuku | 弓を引ききったときの視野 | 활을 다 당겼을 때 | 满弓时的视野
+Angle under water | Ángulo bajo el agua | Angle sous l'eau | Kąt pod wodą | 水中の視野 | 물속에서 | 水下视野
+Angle when flying | Ángulo al volar | Angle en vol | Kąt podczas lotu | 飛行中の視野 | 비행할 때 | 飞行时的视野
+Angle when sped up | Ángulo con velocidad | Angle avec vitesse | Kąt z szybkością | 加速中の視野 | 신속 효과일 때 | 加速时的视野
+Angle when sprinting | Ángulo al correr | Angle en courant | Kąt podczas sprintu | ダッシュ中の視野 | 달릴 때 | 疾跑时的视野
+Anvils | Yunques | Enclumes | Kowadła | 金床 | 모루 | 铁砧
+Apollo teams | Equipos de Apollo | Équipes Apollo | Drużyny Apollo | Apolloのチーム | Apollo 팀 | Apollo队伍
+Armor durability | Durabilidad de la armadura | Durabilité de l'armure | Trwałość zbroi | 防具の耐久値 | 갑옷 내구도 | 护甲耐久
+Arrow hit ding | Aviso de flecha acertada | Son de flèche réussie | Dźwięk trafienia strzałą | 矢が当たった音 | 화살 명중음 | 箭矢命中提示音
+Arrows stuck in blocks | Flechas clavadas en bloques | Flèches plantées dans les blocs | Strzały wbite w bloki | ブロックに刺さった矢 | 블록에 박힌 화살 | 插在方块上的箭
+Ask before removing | Preguntar antes de borrar | Demander avant de supprimer | Pytaj przed usunięciem | 削除前に確認 | 지우기 전에 확인 | 删除前询问
+Ask in singleplayer | Preguntar en un jugador | Demander en solo | Pytaj w grze jednoosobowej | シングルプレイで確認 | 싱글플레이에서 확인 | 单人游戏时询问
+Ask on servers | Preguntar en servidores | Demander sur les serveurs | Pytaj na serwerach | サーバーで確認 | 서버에서 확인 | 在服务器上询问
+Ask on the button itself | Preguntar en el propio botón | Demander sur le bouton même | Pytaj na samym przycisku | ボタン上で確認 | 버튼에서 바로 확인 | 直接在按钮上确认
+Attach to the hotbar | Fijar a la barra rápida | Fixer à la barre d'accès | Przyczep do paska | ホットバーに固定 | 핫바에 붙이기 | 固定在快捷栏旁
+Attempts | Intentos | Tentatives | Próby | 試行回数 | 시도 횟수 | 尝试次数
+Average of | Respuestas por media | Réponses par moyenne | Odpowiedzi w średniej | 平均する回数 | 평균 낼 횟수 | 取平均的次数
+Background music | Música de fondo | Musique de fond | Muzyka w tle | BGM | 배경 음악 | 背景音乐
+Bad ping | Ping malo | Mauvais ping | Zły ping | 悪いPing | 나쁜 핑 | 较差延迟
+Beam opacity | Opacidad del haz | Opacité du rayon | Krycie promienia | 光の柱の不透明度 | 광선 불투명도 | 光柱不透明度
+Beam width | Ancho del haz | Largeur du rayon | Szerokość promienia | 光の柱の幅 | 광선 폭 | 光柱宽度
+Biome color | Color del bioma | Couleur du biome | Kolor biomu | バイオームの色 | 생물군계 색 | 生物群系颜色
+Blasts and fuses | Explosiones y mechas | Explosions et mèches | Wybuchy i lonty | 爆発と導火線 | 폭발과 도화선 | 爆炸和引信
+Blend every Nth frame | Mezclar cada N fotogramas | Fusionner une image sur N | Mieszaj co N-tą klatkę | Nフレームごとに合成 | N번째 프레임마다 섞기 | 每N帧混合一次
+Blindness | Ceguera | Cécité | Ślepota | 盲目 | 실명 | 失明
+Blink at | Parpadear desde (s) | Clignoter à partir de (s) | Migaj od (s) | 点滅を始める秒数 | 깜박임 시작 (초) | 闪烁起始（秒）
+Blink icons | Parpadeo de iconos | Icônes clignotantes | Migające ikony | アイコンも点滅 | 아이콘도 깜박임 | 图标同时闪烁
+Blink when ending | Parpadear al acabarse | Clignoter vers la fin | Migaj pod koniec | 終わりかけに点滅 | 끝날 때 깜박임 | 快结束时闪烁
+Blinking dot | Punto parpadeante | Point clignotant | Migająca kropka | 点を点滅 | 깜박이는 점 | 闪烁圆点
+Block Hitting | Golpear al bloquear | Coup pendant la parade | Ciosy podczas bloku | 防御しながら攻撃 | 막으면서 치기 | 格挡攻击
+Block entity distance | Distancia de cofres y similares | Distance des coffres et similaires | Zasięg skrzyń i podobnych | チェストなどの描画距離 | 상자류 표시 거리 | 箱子等方块的距离
+Block view brightness | Brillo dentro de un bloque | Luminosité dans un bloc | Jasność wewnątrz bloku | ブロック内の明るさ | 블록 안 밝기 | 方块内的亮度
+Blocked by walls | Ocultos tras las paredes | Masqués par les murs | Zasłaniane przez ściany | 壁で隠れる | 벽에 가려짐 | 被墙遮挡
+Blocked hits | Golpes bloqueados | Coups parés | Zablokowane ciosy | 防いだ攻撃 | 막은 타격 | 格挡次数
+Blocks and items (%) | Bloques y objetos (%) | Blocs et objets (%) | Bloki i przedmioty (%) | ブロックとアイテム（%） | 블록과 아이템 (%) | 方块和物品（%）
+Blur hand | Desenfocar la mano | Flou sur la main | Rozmyj rękę | 手もぼかす | 손도 흐리게 | 模糊手部
+Blur strength | Intensidad del desenfoque | Force du flou | Siła rozmycia | ぼかしの強さ | 흐림 강도 | 模糊强度
+Heart flashing | Parpadeo de corazones | Clignotement des cœurs | Miganie serc | ハートの点滅 | 하트 깜박임 | 心形闪烁
+Menu background | Fondo del menú | Fond des menus | Tło menu | メニューの背景 | 메뉴 배경 | 菜单背景
+Your own picture or video | Tu propia imagen o vídeo | Votre image ou vidéo | Własny obraz lub film | 自分の画像や動画 | 내 사진이나 영상 | 自己的图片或视频
+Change | Cambiar | Changer | Zmień | 変更 | 변경 | 更换
+Strength{blur} | Intensidad | Intensité | Siła | 強さ | 강도 | 强度
+Blur while in menus | Desenfoque en los menús | Flou dans les menus | Rozmycie w menu | メニュー中もぼかす | 메뉴에서도 흐림 | 菜单中保持模糊
+Bolt color | Color del rayo | Couleur de l'éclair | Kolor błyskawicy | 稲妻の色 | 번개 색 | 闪电颜色
+Boots | Botas | Bottes | Buty | ブーツ | 부츠 | 靴子
+Borderless fullscreen | Pantalla completa sin bordes | Plein écran sans bordure | Pełny ekran bez ramki | ボーダーレス全画面 | 테두리 없는 전체 화면 | 无边框全屏
+Bosses | Jefes | Boss | Bossowie | ボス | 보스 | Boss
+Bow and arrow | Arco y flechas | Arc et flèches | Łuk i strzały | 弓と矢 | 활과 화살 | 弓和箭
+Bow draw strength | Efecto al tensar el arco | Effet de l'arc bandé | Siła przy napinaniu łuku | 弓を引くときの強さ | 활 당길 때 강도 | 拉弓时的强度
+Bow spread | Apertura con el arco | Écart avec l'arc | Rozsunięcie przy łuku | 弓を引くと広がる | 활 당기면 벌어짐 | 拉弓扩散
+Bow spread style | Tipo de apertura | Type d'écart | Styl rozsunięcia | 広がり方 | 벌어지는 방식 | 扩散方式
+Box behind name | Recuadro tras el nombre | Cadre derrière le pseudo | Tło za nazwą | 名前の背景 | 이름 뒤 상자 | 名字背景框
+Box color | Color del recuadro | Couleur du cadre | Kolor tła | 背景の色 | 상자 색 | 背景框颜色
+Box edges | Aristas de la caja | Arêtes de la boîte | Krawędzie pudełka | 箱の辺 | 상자 모서리 | 方框边线
+Box height | Alto del recuadro | Hauteur du cadre | Wysokość ramki | 枠の高さ | 상자 높이 | 框高度
+Box width | Ancho del recuadro | Largeur du cadre | Szerokość ramki | 枠の幅 | 상자 폭 | 框宽度
+Break alert sound | Sonido de aviso de rotura | Son d'alerte de casse | Dźwięk alarmu zużycia | 破損の警告音 | 파손 경고음 | 损坏提醒音
+Break alert threshold | Umbral del aviso | Seuil d'alerte | Próg alarmu | 警告する耐久値 | 경고 기준 | 提醒阈值
+Break alert volume | Volumen del aviso | Volume d'alerte | Głośność alarmu | 警告の音量 | 경고 음량 | 提醒音量
+Brightness (%) | Brillo (%) | Luminosité (%) | Jasność (%) | 明るさ（%） | 밝기 (%) | 亮度（%）
+Broken tools | Herramientas rotas | Outils cassés | Zepsute narzędzia | 壊れた道具 | 부서진 도구 | 工具损坏
+Browse button | Botón Carpeta | Bouton Dossier | Przycisk Folder | フォルダーボタン | 폴더 버튼 | 文件夹按钮
+Buffer memory (MB) | Memoria reservada (MB) | Mémoire tampon (Mo) | Pamięć bufora (MB) | バッファメモリ（MB） | 버퍼 메모리 (MB) | 缓冲内存（MB）
+Camera view while looking | Vista de cámara al mirar | Vue pendant le regard libre | Widok podczas rozglądania | 見回し中の視点 | 둘러볼 때 시점 | 环视时的视角
+Canvas | Lienzo | Canevas | Płótno | キャンバス | 캔버스 | 画布
+Chat text shadow | Sombra del texto del chat | Ombre du texte du tchat | Cień tekstu czatu | チャット文字の影 | 채팅 글자 그림자 | 聊天文字阴影
+Chestplate | Peto | Plastron | Napierśnik | チェストプレート | 흉갑 | 胸甲
+Chests and doors | Cofres y puertas | Coffres et portes | Skrzynie i drzwi | チェストとドア | 상자와 문 | 箱子和门
+Chroma | Arcoíris | Arc-en-ciel | Tęcza | 虹色 | 무지개색 | 彩虹
+Chroma speed | Velocidad del arcoíris | Vitesse de l'arc-en-ciel | Szybkość tęczy | 虹色の速さ | 무지개 속도 | 彩虹速度
+Cinematic smoothing (%) | Suavizado cinemático (%) | Lissage cinématique (%) | Płynność filmowa (%) | シネマティックの滑らかさ（%） | 시네마틱 부드러움 (%) | 电影平滑度（%）
+Cinematic zoom in time | Tiempo de entrada | Durée d'entrée | Czas zbliżania | ズームインの時間 | 확대 시간 | 放大时长
+Cinematic zoom magnification | Aumento cinemático | Grossissement cinématique | Powiększenie filmowe | シネマティックの倍率 | 시네마틱 배율 | 电影缩放倍数
+Cinematic zoom out time | Tiempo de salida | Durée de sortie | Czas oddalania | ズームアウトの時間 | 축소 시간 | 缩小时长
+Clear lava | Lava transparente | Lave transparente | Przejrzysta lawa | 透明な溶岩 | 투명한 용암 | 清澈熔岩
+Clear underwater view | Vista clara bajo el agua | Vue nette sous l'eau | Czysty widok pod wodą | 水中の模様を消す | 물속 무늬 제거 | 清晰水下画面
+Clear water | Agua transparente | Eau transparente | Przejrzysta woda | 透明な水 | 투명한 물 | 清澈水体
+Click counts only | Solo el número de clics | Nombre de clics seulement | Tylko liczba kliknięć | クリック数のみ | 클릭 수만 | 只显示点击数
+Client menus | Menús del cliente | Menus du client | Menu klienta | クライアントのメニュー | 클라이언트 메뉴 | 客户端菜单
+Clip bed breaks | Clips de camas rotas | Clips de lits détruits | Klipy zniszczonych łóżek | ベッド破壊をクリップ | 침대 파괴 클립 | 拆床片段
+Clip combos | Clips de combos | Clips de combos | Klipy combo | コンボをクリップ | 콤보 클립 | 连击片段
+Clip kills | Clips de bajas | Clips de kills | Klipy zabójstw | キルをクリップ | 킬 클립 | 击杀片段
+Clip length | Duración del clip | Durée du clip | Długość klipu | クリップの長さ | 클립 길이 | 片段时长
+Clipboard button | Botón Copiar | Bouton Copier | Przycisk Kopiuj | コピーボタン | 복사 버튼 | 复制按钮
+Clips folder | Carpeta de clips | Dossier des clips | Folder klipów | クリップのフォルダー | 클립 폴더 | 片段文件夹
+Closing border color | Color del borde al cerrarse | Couleur quand elle se referme | Kolor zwężającej się granicy | 縮小中のボーダーの色 | 줄어드는 경계 색 | 边界颜色（缩小时）
+Still border color | Color del borde quieto | Couleur quand elle est immobile | Kolor stojącej granicy | 停止中のボーダーの色 | 멈춘 경계 색 | 边界颜色（静止时）
+Widening border color | Color del borde al abrirse | Couleur quand elle s'élargit | Kolor rosnącej granicy | 拡大中のボーダーの色 | 넓어지는 경계 색 | 边界颜色（扩大时）
+Color by durability | Color según la durabilidad | Couleur selon la durabilité | Kolor według trwałości | 耐久値で色を変える | 내구도에 따른 색 | 按耐久变色
+Color by hit kind | Color según el golpe | Couleur selon le coup | Kolor według ciosu | 攻撃の種類で色を変える | 타격 종류에 따른 색 | 按攻击类型变色
+Color by ping | Color según el ping | Couleur selon le ping | Kolor według pingu | Pingで色を変える | 핑에 따른 색 | 按延迟变色
+Color icon by ping | Icono según el ping | Icône selon le ping | Ikona według pingu | アイコンもPingで色を変える | 핑에 따른 아이콘 색 | 图标按延迟变色
+Color ping by value | Color según el ping | Couleur selon le ping | Kolor według pingu | Pingで色を変える | 핑에 따른 색 | 按延迟变色
+Color when not inverted | Color sin invertir | Couleur sans inversion | Kolor bez odwrócenia | 反転しないときの色 | 반전하지 않을 때 색 | 不反转时的颜色
+Combat tag time (s) | Duración del combate (s) | Durée du marquage (s) | Czas znacznika walki (s) | 戦闘タグの時間（秒） | 전투 상태 시간 (초) | 战斗状态时长（秒）
+Combo hits | Golpes del combo | Coups du combo | Ciosy w combo | コンボのヒット数 | 콤보 타격 수 | 连击次数
+Compact durations | Tiempos abreviados | Durées abrégées | Krótki zapis czasu | 時間を短く表示 | 짧은 시간 표기 | 简短时间格式
+Compact waypoints | Waypoints compactos | Waypoints compacts | Kompaktowe waypointy | コンパクト表示 | 간단한 웨이포인트 | 紧凑路径点
+Compass width | Ancho de la brújula | Largeur de la boussole | Szerokość kompasu | コンパスの幅 | 나침반 폭 | 指南针宽度
+Confirm delay | Espera para confirmar | Délai de confirmation | Zwłoka potwierdzenia | 確認までの待ち時間 | 확인 대기 시간 | 确认等待时间
+Confirm deletion | Confirmar al eliminar | Confirmer la suppression | Potwierdzaj usuwanie | 削除を確認 | 삭제 확인 | 删除前确认
+Container FPS | FPS en contenedores | FPS dans les conteneurs | FPS w pojemnikach | チェスト画面のFPS | 상자 화면 FPS | 容器界面FPS
+Contrast (%) | Contraste (%) | Contraste (%) | Kontrast (%) | コントラスト（%） | 대비 (%) | 对比度（%）
+Cooldown (ms) | Cooldown (ms) | Cooldown (ms) | Cooldown (ms) | クールダウン（ms） | 쿨타임 (ms) | 冷却（ms）
+Corner roundness | Redondez de esquinas | Arrondi des coins | Zaokrąglenie rogów | 角の丸み | 모서리 둥글기 | 圆角大小
+Count | Qué contar | Compter | Co liczyć | 数えるもの | 세는 대상 | 计数对象
+Count fire resistance potions | Contar pociones de cuerpo ignífugo | Compter les potions de résistance au feu | Licz mikstury odporności na ogień | 火炎耐性も数える | 화염 저항 포션 포함 | 计入抗火药水
+Count speed potions | Contar pociones de velocidad | Compter les potions de vitesse | Licz mikstury szybkości | 移動速度上昇も数える | 신속 포션 포함 | 计入迅捷药水
+Create a waypoint on death | Crear un waypoint al morir | Créer un waypoint à la mort | Twórz waypoint po śmierci | 死亡時にウェイポイントを作成 | 죽으면 웨이포인트 만들기 | 死亡时创建路径点
+Creature voices | Voces de criaturas | Cris des créatures | Głosy stworzeń | 生き物の声 | 생물 소리 | 生物叫声
+Critical durability color | Color de durabilidad crítica | Couleur de durabilité critique | Kolor krytycznej trwałości | 耐久値 危険の色 | 내구도 위험 색 | 耐久告急颜色
+Critical hit | Golpe crítico | Coup critique | Cios krytyczny | クリティカル | 치명타 | 暴击
+Critical hits (%) | Golpes críticos (%) | Coups critiques (%) | Ciosy krytyczne (%) | クリティカル（%） | 치명타 (%) | 暴击（%）
+Crits | Críticos | Critiques | Krytyki | クリティカル | 치명타 | 暴击
+Ctrl+click copies | Ctrl+clic copia | Ctrl+clic pour copier | Ctrl+klik kopiuje | Ctrl＋クリックでコピー | Ctrl+클릭으로 복사 | Ctrl+点击复制
+Curse flash size | Tamaño de la maldición | Taille de la malédiction | Rozmiar klątwy | 呪いの表示の大きさ | 저주 화면 크기 | 诅咒画面大小
+Curse flash strength | Intensidad de la maldición | Force de la malédiction | Siła klątwy | 呪いの表示の濃さ | 저주 화면 강도 | 诅咒画面强度
+Customize the game's crosshair | Personalizar la mira del juego | Personnaliser le viseur du jeu | Dostosuj celownik gry | ゲーム標準のクロスヘアを変更 | 게임 십자선 꾸미기 | 自定义游戏自带准星
+Dash length | Largo de los trazos | Longueur des tirets | Długość kresek | 破線の長さ | 점선 길이 | 虚线长度
+Day speed | Velocidad del día | Vitesse du jour | Szybkość dnia | 1日の速さ | 하루 속도 | 昼夜速度
+Death waypoints to keep | Waypoints de muerte guardados | Waypoints de mort gardés | Zachowane waypointy śmierci | 残す死亡地点の数 | 남길 사망 지점 수 | 保留的死亡点数量
+Default new color | Color inicial | Couleur de départ | Kolor początkowy | 初期の色 | 기본 색 | 默认颜色
+Delay | Espera | Délai | Opóźnienie | 待ち時間 | 대기 시간 | 等待时间
+Descending | Descendiendo | Descente | Opadanie | 下降中 | 하강 중 | 下降
+Digits instead of numerals | Cifras en vez de números romanos | Chiffres au lieu de romains | Cyfry zamiast rzymskich | ローマ数字を算用数字に | 로마 숫자 대신 숫자 | 用数字代替罗马数字
+Disable block miss penalty | Sin penalización al golpear el aire | Sans pénalité de coup dans le vide | Bez kary za pudło | 空振りのペナルティをなくす | 헛손질 페널티 없애기 | 取消挥空惩罚
+Dismounting | Desmontando | Descente de monture | Zsiadanie | 降りる動作 | 내리는 중 | 下马
+Dot color | Color del punto | Couleur du point | Kolor kropki | 点の色 | 점 색 | 圆点颜色
+Dot size | Tamaño del punto | Taille du point | Rozmiar kropki | 点の大きさ | 점 크기 | 圆点大小
+Double-tap forward | Doble toque adelante | Double appui vers l'avant | Dwa razy do przodu | 前進キーを2回押す | 앞으로 두 번 누르기 | 双击前进
+Draw arm when F1 hides HUD | Mostrar el brazo con F1 | Afficher le bras avec F1 | Pokazuj rękę po F1 | F1中も腕を表示 | F1로 숨겨도 팔 표시 | 按F1时仍显示手臂
+Draw range | Alcance de dibujo | Distance d'affichage | Zasięg rysowania | 描画距離 | 표시 거리 | 显示距离
+Draw this crosshair | Dibujar esta mira | Afficher ce viseur | Rysuj ten celownik | このクロスヘアを使う | 이 십자선 표시 | 显示此准星
+Dropped item distance | Distancia de objetos en el suelo | Distance des objets au sol | Zasięg upuszczonych przedmiotów | 落ちたアイテムの描画距離 | 떨어진 아이템 표시 거리 | 掉落物显示距离
+Durability | Durabilidad | Durabilité | Trwałość | 耐久値 | 내구도 | 耐久度
+Durability bar | Barra de durabilidad | Barre de durabilité | Pasek trwałości | 耐久値バー | 내구도 막대 | 耐久条
+Durability position | Posición de la durabilidad | Position de la durabilité | Położenie trwałości | 耐久値の位置 | 내구도 위치 | 耐久位置
+Ease-in curve | Curva de entrada | Courbe d'entrée | Krzywa zbliżania | ズームインの動き | 확대 곡선 | 放大曲线
+Ease-in time | Tiempo de entrada | Durée d'entrée | Czas zbliżania | ズームインの時間 | 확대 시간 | 放大时长
+Ease-out curve | Curva de salida | Courbe de sortie | Krzywa oddalania | ズームアウトの動き | 축소 곡선 | 缩小曲线
+Ease-out time | Tiempo de salida | Durée de sortie | Czas oddalania | ズームアウトの時間 | 축소 시간 | 缩小时长
+Eating and drinking | Comer y beber | Manger et boire | Jedzenie i picie | 食べる音と飲む音 | 먹고 마시기 | 吃喝声
+Edge color | Color del contorno | Couleur du contour | Kolor krawędzi | 辺の色 | 가장자리 색 | 边线颜色
+Edge color, aimed at | Contorno al apuntar | Contour quand on vise | Krawędź po nakierowaniu | 辺の色（狙ったとき） | 가장자리 색 (조준 시) | 边线颜色（瞄准时）
+Edge color, hit cooldown | Contorno tras un golpe | Contour après un coup | Krawędź po ciosie | 辺の色（被弾直後） | 가장자리 색 (피격 직후) | 边线颜色（受击后）
+Edge width | Grosor del contorno | Épaisseur du contour | Grubość krawędzi | 辺の太さ | 가장자리 굵기 | 边线粗细
+Enable HurtCam | Sacudida al recibir daño | Secousse de dégâts | Drżenie od obrażeń | 被ダメージ時の揺れ | 피격 흔들림 켜기 | 受伤抖动
+HurtCam multiplier | Intensidad de la sacudida | Force de la secousse | Siła drżenia | 揺れの倍率 | 흔들림 배율 | 抖动倍数
+Shake direction | Dirección de la sacudida | Sens de la secousse | Kierunek drżenia | 揺れる向き | 흔들리는 방향 | 抖动方向
+Use OLD HurtCam type | Usar la sacudida antigua | Utiliser l'ancienne secousse | Użyj starego drżenia | 旧バージョンの揺れを使う | 옛날 흔들림 사용 | 使用旧版抖动
+Enchanted hits (%) | Golpes encantados (%) | Coups enchantés (%) | Zaklęte ciosy (%) | エンチャント攻撃（%） | 마법 부여 타격 (%) | 附魔攻击（%）
+Ender pearl time (s) | Espera de la perla (s) | Recharge de la perle (s) | Czas perły (s) | エンダーパールの時間（秒） | 엔더 진주 시간 (초) | 末影珍珠时长（秒）
+Endermen | Endermen | Endermen | Endermany | エンダーマン | 엔더맨 | 末影人
+Entity culling | Omitir entidades ocultas | Ignorer les entités cachées | Pomijaj zasłonięte istoty | 隠れたエンティティを省く | 가려진 개체 건너뛰기 | 剔除被遮挡的实体
+Entity detail distance | Distancia de detalles | Distance des détails | Zasięg szczegółów istot | 装備などの描画距離 | 개체 세부 표시 거리 | 实体细节距离
+Entity distance | Distancia de entidades | Distance des entités | Zasięg istot | エンティティの描画距離 | 개체 표시 거리 | 实体显示距离
+Entity shadows | Sombras de entidades | Ombres des entités | Cienie istot | エンティティの影 | 개체 그림자 | 实体阴影
+Exact sizing | Tamaño exacto | Taille exacte | Dokładny rozmiar | 正確な大きさ | 정확한 크기 | 精确大小
+Exhaustion bar | Barra de cansancio | Barre d'épuisement | Pasek wyczerpania | 疲労度バー | 피로도 막대 | 消耗条
+Experience | Experiencia | Expérience | Doświadczenie | 経験値 | 경험치 | 经验
+Extra names | Nombres adicionales | Pseudos en plus | Dodatkowe nicki | 追加する名前 | 추가 이름 | 额外名字
+Extreme from | Extremo desde | Extrême à partir de | Skrajny od | 極端と見なす値 | 매우 높음 기준 | 极高起点
+Extreme ping color | Color de ping extremo | Couleur de ping extrême | Kolor skrajnego pingu | 極端なPingの色 | 매우 높은 핑 색 | 极高延迟颜色
+Eye line | Línea de los ojos | Ligne des yeux | Linia oczu | 目の高さの線 | 눈높이 선 | 视线高度线
+Eye line color | Color de la línea de ojos | Couleur de la ligne des yeux | Kolor linii oczu | 目の線の色 | 눈높이 선 색 | 高度线颜色
+Eye line color, aimed at | Línea de ojos al apuntar | Ligne des yeux quand on vise | Linia oczu po nakierowaniu | 目の線の色（狙ったとき） | 눈높이 선 색 (조준 시) | 高度线颜色（瞄准时）
+Eye line color, hit cooldown | Línea de ojos tras un golpe | Ligne des yeux après un coup | Linia oczu po ciosie | 目の線の色（被弾直後） | 눈높이 선 색 (피격 직후) | 高度线颜色（受击后）
+Eye line width | Grosor de la línea de ojos | Épaisseur de la ligne des yeux | Grubość linii oczu | 目の線の太さ | 눈높이 선 굵기 | 高度线粗细
+F3+B switches hitboxes | F3+B alterna las hitboxes | F3+B bascule les hitbox | F3+B przełącza hitboxy | F3+Bでヒットボックスを切り替え | F3+B로 히트박스 전환 | F3+B切换碰撞箱
+Fade duration (ms) | Duración del fundido (ms) | Durée du fondu (ms) | Czas zanikania (ms) | フェード時間（ms） | 페이드 시간 (ms) | 淡出时长（ms）
+Fade length (ticks) | Duración del fundido (ticks) | Durée du fondu (ticks) | Czas zanikania (ticki) | フェード時間（tick） | 페이드 시간 (틱) | 淡出时长（刻）
+Fade on death too | Fundir también al morir | Fondu aussi à la mort | Zanikanie też przy śmierci | 死亡時もフェード | 죽을 때도 페이드 | 死亡时也淡出
+Fade the overlay | Desvanecer el tinte | Estomper la teinte | Płynne zanikanie koloru | 色をフェードさせる | 색을 서서히 없애기 | 颜色渐隐
+Fake name | Nombre falso | Faux pseudo | Fałszywy nick | 偽の名前 | 가짜 이름 | 假名字
+Fewer ambient effects | Menos efectos ambientales | Moins d'effets d'ambiance | Mniej efektów otoczenia | 環境エフェクトを減らす | 환경 효과 줄이기 | 减少环境效果
+Fill color | Color de relleno | Couleur de remplissage | Kolor wypełnienia | 塗りつぶしの色 | 채우기 색 | 填充颜色
+Fill color, aimed at | Relleno al apuntar | Remplissage quand on vise | Wypełnienie po nakierowaniu | 塗りの色（狙ったとき） | 채우기 색 (조준 시) | 填充颜色（瞄准时）
+Fill color, hit cooldown | Relleno tras un golpe | Remplissage après un coup | Wypełnienie po ciosie | 塗りの色（被弾直後） | 채우기 색 (피격 직후) | 填充颜色（受击后）
+Fill faces | Rellenar las caras | Remplir les faces | Wypełnij ściany | 面を塗りつぶす | 면 채우기 | 填充表面
+Fire and sizzling | Fuego y chisporroteo | Feu et crépitements | Ogień i skwierczenie | 炎とジュッという音 | 불과 지글거림 | 火焰和嘶嘶声
+Fire resistance | Cuerpo ignífugo | Résistance au feu | Odporność na ogień | 火炎耐性 | 화염 저항 | 防火
+Fireworks | Fuegos artificiales | Feux d'artifice | Fajerwerki | 花火 | 폭죽 | 烟花
+Flame strength | Intensidad de las llamas | Force des flammes | Siła płomieni | 炎の濃さ | 불꽃 강도 | 火焰强度
+Flight change strength | Efecto al volar | Effet en vol | Siła zmiany w locie | 飛行時の変化の強さ | 비행 시 변화 강도 | 飞行变化强度
+Flip wheel direction | Invertir la rueda | Inverser la molette | Odwróć kółko | ホイールの向きを逆に | 휠 방향 뒤집기 | 反转滚轮方向
+Fly boost | Vuelo rápido | Vol rapide | Szybki lot | 飛行ブースト | 비행 가속 | 飞行加速
+Fly boost amount | Velocidad del vuelo rápido | Vitesse du vol rapide | Szybkość lotu | 飛行ブーストの倍率 | 비행 가속 배율 | 飞行加速倍数
+Follow real sun | Seguir el sol real | Suivre le vrai soleil | Według prawdziwego słońca | 現実の太陽に合わせる | 실제 해에 맞추기 | 跟随真实太阳
+Food preview | Vista previa de comida | Aperçu de la nourriture | Podgląd jedzenia | 食べ物の回復量を表示 | 음식 미리 보기 | 食物效果预览
+Footsteps | Pasos | Bruits de pas | Kroki | 足音 | 발소리 | 脚步声
+Force this color | Forzar este color | Imposer cette couleur | Wymuś ten kolor | この色に統一 | 이 색으로 고정 | 强制使用此颜色
+Free camera collision | La cámara libre choca con bloques | Collision de la caméra libre | Kolizje wolnej kamery | フリーカメラの衝突 | 자유 카메라 충돌 | 自由镜头碰撞
+Full health color | Color con vida llena | Couleur vie pleine | Kolor pełnego życia | 体力満タンの色 | 체력 가득 색 | 满血颜色
+Gamma (%) | Gamma (%) | Gamma (%) | Gamma (%) | ガンマ（%） | 감마 (%) | 伽马（%）
+Gap | Separación | Espacement | Odstęp | 間隔 | 간격 | 间距
+Give up at crash no. | Rendirse en el fallo n.º | Abandonner au plantage n° | Poddaj się przy awarii nr | あきらめるクラッシュ回数 | 포기할 충돌 횟수 | 第几次崩溃时放弃
+Leave the world from crash no. | Salir del mundo desde el fallo n.º | Quitter le monde dès le plantage n° | Opuść świat od awarii nr | ワールドを出るクラッシュ回数 | 세계를 나갈 충돌 횟수 | 第几次崩溃起退出世界
+Glide out at start | Alejarse suavemente al empezar | Recul fluide au départ | Płynne odsunięcie na starcie | 開始時に滑らかに離れる | 시작할 때 부드럽게 멀어짐 | 开始时平滑拉远
+Glint Rendering | Brillo de la 1.7 | Scintillement de la 1.7 | Poświata z 1.7 | 1.7の光沢 | 1.7 반짝임 | 1.7附魔光效
+Glint distance | Distancia del brillo | Distance du scintillement | Zasięg poświaty | 光沢の描画距離 | 반짝임 표시 거리 | 附魔光效距离
+Glint toggle key | Tecla del brillo | Touche du scintillement | Klawisz poświaty | 光沢の切り替えキー | 반짝임 전환 키 | 附魔光效切换键
+Golden apple time (s) | Espera de la manzana (s) | Recharge de la pomme (s) | Czas jabłka (s) | 金のリンゴの時間（秒） | 황금사과 시간 (초) | 金苹果时长（秒）
+Good ping | Ping bueno | Bon ping | Dobry ping | 良いPing | 좋은 핑 | 良好延迟
+HUD editor FPS | FPS en el editor de HUD | FPS de l'éditeur de HUD | FPS w edytorze HUD | HUD編集中のFPS | HUD 편집기 FPS | HUD编辑器FPS
+HUD refresh rate | Actualización del HUD | Rafraîchissement du HUD | Odświeżanie HUD | HUDの更新頻度 | HUD 갱신 빈도 | HUD刷新率
+Hand and inventory | Mano e inventario | Main et inventaire | Ręka i ekwipunek | 手とインベントリ | 손과 인벤토리 | 手部和物品栏
+Hand only | Solo la mano | Main seulement | Tylko ręka | 手だけ | 손만 | 仅手部
+Haste | Prisa | Célérité | Pośpiech | 採掘速度上昇 | 성급함 | 急迫
+Header color | Color del encabezado | Couleur de l'en-tête | Kolor nagłówka | 見出しの色 | 제목 줄 색 | 标题栏颜色
+Healing preview | Vista previa de curación | Aperçu des soins | Podgląd leczenia | 体力回復量を表示 | 회복 미리 보기 | 恢复量预览
+Health boost | Recuperación | Bonus de vie | Zwiększenie życia | 体力増強 | 체력 신장 | 生命提升
+Health lead | Ventaja de vida | Avance en vie | Przewaga życia | 体力の差 | 체력 차이 | 血量优势
+Held item | Objeto en la mano | Objet tenu | Trzymany przedmiot | 持っているアイテム | 손에 든 아이템 | 手持物品
+Held item durability | Durabilidad del objeto en mano | Durabilité de l'objet tenu | Trwałość trzymanego przedmiotu | 持ち物の耐久値 | 손에 든 아이템 내구도 | 手持物品耐久
+Helmet | Casco | Casque | Hełm | ヘルメット | 투구 | 头盔
+Hide HUD in cinematic zoom | Ocultar HUD en zoom cinemático | Masquer le HUD en zoom cinématique | Ukryj HUD w zoomie filmowym | シネマティック中はHUDを隠す | 시네마틱 줌에서 HUD 숨기기 | 电影缩放时隐藏HUD
+Hide achievement popups | Ocultar avisos de logros | Masquer les succès | Ukryj powiadomienia o osiągnięciach | 実績の通知を隠す | 도전 과제 알림 숨기기 | 隐藏成就提示
+Hide all nametags | Ocultar todos los nombres | Masquer tous les pseudos | Ukryj wszystkie nazwy | すべてのネームタグを隠す | 모든 이름표 숨기기 | 隐藏所有名字标签
+Hide armor stand names | Ocultar nombres de soportes | Masquer les noms des porte-armures | Ukryj nazwy stojaków | 防具立ての名前を隠す | 갑옷 거치대 이름 숨기기 | 隐藏盔甲架名字
+Hide arrows in flight | Ocultar flechas en vuelo | Masquer les flèches en vol | Ukryj lecące strzały | 飛んでいる矢を隠す | 날아가는 화살 숨기기 | 隐藏飞行中的箭
+Hide arrows in the ground | Ocultar flechas en el suelo | Masquer les flèches au sol | Ukryj strzały w ziemi | 刺さった矢を隠す | 땅에 박힌 화살 숨기기 | 隐藏地上的箭
+Hide stuck arrows | Ocultar flechas clavadas | Masquer les flèches plantées | Ukryj wbite strzały | 体に刺さった矢を隠す | 몸에 박힌 화살 숨기기 | 隐藏身上的箭
+Hide bobber and line | Ocultar flotador e hilo | Masquer bouchon et fil | Ukryj spławik i żyłkę | 浮きと糸を隠す | 찌와 낚싯줄 숨기기 | 隐藏浮标和鱼线
+Hide bolts | Ocultar rayos | Masquer les éclairs | Ukryj błyskawice | 稲妻を隠す | 번개 숨기기 | 隐藏闪电
+Hide closing border | Ocultar borde al cerrarse | Masquer quand elle se referme | Ukryj zwężającą się granicę | 縮小中のボーダーを隠す | 줄어드는 경계 숨기기 | 隐藏缩小中的边界
+Hide still border | Ocultar borde quieto | Masquer quand elle est immobile | Ukryj stojącą granicę | 停止中のボーダーを隠す | 멈춘 경계 숨기기 | 隐藏静止边界
+Hide widening border | Ocultar borde al abrirse | Masquer quand elle s'élargit | Ukryj rosnącą granicę | 拡大中のボーダーを隠す | 넓어지는 경계 숨기기 | 隐藏扩大中的边界
+Hide durability on unbreakable items | Ocultar durabilidad de irrompibles | Masquer la durabilité des incassables | Ukryj trwałość niezniszczalnych | 壊れないアイテムの耐久値を隠す | 부서지지 않는 아이템 내구도 숨기기 | 隐藏无法破坏物品的耐久
+Hide empty slots | Ocultar casillas vacías | Masquer les cases vides | Ukryj puste pola | 空のスロットを隠す | 빈 칸 숨기기 | 隐藏空格子
+Hide foliage | Ocultar vegetación | Masquer la végétation | Ukryj rośliny | 草花を隠す | 풀과 꽃 숨기기 | 隐藏花草
+Hide missing ping | Ocultar ping sin datos | Masquer le ping absent | Ukryj brak pingu | 不明なPingを隠す | 핑 정보 없으면 숨기기 | 隐藏无数据的延迟
+Hide mob and other names | Ocultar nombres de mobs y otros | Masquer les noms des mobs et autres | Ukryj nazwy mobów i inne | Mobなどの名前を隠す | 몹과 기타 이름 숨기기 | 隐藏生物等名字
+Hide my name | Ocultar mi nombre | Masquer mon pseudo | Ukryj mój nick | 自分の名前を隠す | 내 이름 숨기기 | 隐藏我的名字
+Hide my skin | Ocultar mi skin | Masquer mon skin | Ukryj mój skin | 自分のスキンを隠す | 내 스킨 숨기기 | 隐藏我的皮肤
+Hide other skins | Ocultar otras skins | Masquer les autres skins | Ukryj inne skiny | 他人のスキンを隠す | 다른 스킨 숨기기 | 隐藏其他皮肤
+Hide ping over 500 ms | Ocultar ping de más de 500 ms | Masquer le ping de plus de 500 ms | Ukryj ping ponad 500 ms | 500 ms超のPingを隠す | 500 ms 넘는 핑 숨기기 | 隐藏超过500 ms的延迟
+Hide players' names | Ocultar nombres de jugadores | Masquer les pseudos des joueurs | Ukryj nicki graczy | プレイヤー名を隠す | 플레이어 이름 숨기기 | 隐藏玩家名字
+Hide red score numbers | Ocultar números rojos | Masquer les scores en rouge | Ukryj czerwone liczby | 赤いスコアを隠す | 빨간 점수 숨기기 | 隐藏红色分数
+Hide when HUD is hidden | Ocultar con el HUD | Masquer avec le HUD | Ukryj razem z HUD | HUD非表示中は隠す | HUD와 함께 숨기기 | 随HUD一起隐藏
+Hide with the HUD | Ocultar con el HUD | Masquer avec le HUD | Ukryj razem z HUD | HUDと一緒に隠す | HUD와 함께 숨기기 | 随HUD一起隐藏
+Hide when ready | Ocultar cuando esté lista | Masquer quand elle est prête | Ukryj, gdy gotowa | 使えるときは隠す | 준비되면 숨기기 | 就绪时隐藏
+High FPS recording | Grabación con muchos FPS | Enregistrement à FPS élevés | Nagrywanie w wysokich FPS | 高FPS録画 | 고프레임 녹화 | 高帧率录制
+High durability color | Color de durabilidad alta | Couleur de durabilité élevée | Kolor wysokiej trwałości | 耐久値 高の色 | 내구도 높음 색 | 高耐久颜色
+High ping color | Color de ping alto | Couleur de ping élevé | Kolor wysokiego pingu | 高いPingの色 | 높은 핑 색 | 高延迟颜色
+Highlight color | Color de resaltado | Couleur de surbrillance | Kolor wyróżnienia | 強調の色 | 강조 색 | 高亮颜色
+Highlight my row | Resaltar mi fila | Mettre ma ligne en valeur | Wyróżnij mój wiersz | 自分の行を強調 | 내 줄 강조 | 高亮我的一行
+Highlight your name | Resaltar tu nombre | Mettre votre pseudo en valeur | Wyróżnij swój nick | 自分の名前を強調 | 내 이름 강조 | 高亮你的名字
+Hit while blocking | Golpe bloqueado | Coup paré | Cios w blok | 防御中の被弾 | 막을 때 맞은 타격 | 格挡时受击
+Hit window (ticks) | Margen del golpe (ticks) | Fenêtre du coup (ticks) | Okno ciosu (ticki) | 攻撃の受付時間（tick） | 타격 인정 시간 (틱) | 攻击判定时间（刻）
+Hit-cooldown colors | Colores tras un golpe | Couleurs après un coup | Kolory po ciosie | 被弾直後の色 | 피격 직후 색 | 受击后变色
+Hits | Golpes | Coups | Ciosy | 攻撃 | 타격 | 命中
+Hold-key speed | Velocidad al mantener la tecla | Vitesse touche maintenue | Szybkość przy trzymaniu | 長押し時の速さ | 키를 누를 때 속도 | 按住时的速度
+Hotbar side | Lado de la barra rápida | Côté de la barre d'accès | Strona paska | ホットバーのどちら側 | 핫바 쪽 | 快捷栏哪一侧
+Hour of day | Hora del día | Heure du jour | Godzina | 時刻 | 시각 | 时刻
+Hue (degrees) | Matiz (grados) | Teinte (degrés) | Odcień (stopnie) | 色相（度） | 색조 (도) | 色相（度）
+Hunger | Hambre | Faim | Głód | 空腹 | 허기 | 饥饿
+Hurt camera shake | Sacudida por daño de la 1.7 | Secousse de dégâts de la 1.7 | Drżenie od obrażeń z 1.7 | 1.7の被ダメージの揺れ | 1.7 피격 흔들림 | 1.7受伤抖动
+Hurt overlay color | Color del tinte de daño | Couleur de la teinte de dégâts | Kolor po trafieniu | ダメージ時の色 | 피격 색 | 受伤颜色
+Keep hurt color | Mantener el color de daño | Garder la couleur de dégâts | Zachowaj kolor trafienia | ダメージ時の色は元のまま | 피격 색 유지 | 保留受伤颜色
+Keep nametag colors | Mantener los colores de los nombres | Garder les couleurs des pseudos | Zachowaj kolory nazw graczy | ネームタグの色は元のまま | 이름표 색 유지 | 保留名字标签颜色
+Hypixel party color | Color del grupo de Hypixel | Couleur du groupe Hypixel | Kolor party Hypixel | Hypixelパーティーの色 | Hypixel 파티 색 | Hypixel组队颜色
+Hypixel team color | Color del equipo de Hypixel | Couleur d'équipe Hypixel | Kolor drużyny Hypixel | Hypixelチームの色 | Hypixel 팀 색 | Hypixel队伍颜色
+Hypixel teams | Equipos de Hypixel | Équipes Hypixel | Drużyny Hypixel | Hypixelのチーム | Hypixel 팀 | Hypixel队伍
+Icon background color | Fondo del icono | Fond de l'icône | Tło ikony | アイコンの背景色 | 아이콘 배경색 | 图标背景颜色
+Icon color | Color del icono | Couleur de l'icône | Kolor ikony | アイコンの色 | 아이콘 색 | 图标颜色
+Icon shadow | Sombra del icono | Ombre de l'icône | Cień ikony | アイコンの影 | 아이콘 그림자 | 图标阴影
+Ignore GUI scale | Ignorar la escala de interfaz | Ignorer la taille d'interface | Ignoruj skalę interfejsu | GUIの大きさを無視 | GUI 비율 무시 | 忽略界面尺寸
+Import drawings | Importar dibujos | Importer des dessins | Importuj rysunki | 画像を取り込む | 그림 가져오기 | 导入图案
+Import drawn crosshairs | Importar miras dibujadas | Importer des viseurs dessinés | Importuj narysowane celowniki | 描いたクロスヘアを取り込む | 그린 십자선 가져오기 | 导入绘制的准星
+Include file name | Incluir el nombre del archivo | Inclure le nom du fichier | Dołącz nazwę pliku | ファイル名を含める | 파일 이름 포함 | 包含文件名
+Include reach margin | Incluir el margen de golpe | Inclure la marge de portée | Uwzględnij margines ciosu | 攻撃が届く範囲を含める | 타격 여유 범위 포함 | 包含攻击判定余量
+Instant damage | Daño instantáneo | Dégâts instantanés | Natychmiastowe obrażenia | ダメージ | 즉시 피해 | 瞬间伤害
+Instant health | Curación instantánea | Soin instantané | Natychmiastowe leczenie | 即時回復 | 즉시 회복 | 瞬间治疗
+Inventory | Inventario | Inventaire | Ekwipunek | インベントリ | 인벤토리 | 物品栏
+Containers | Contenedores | Conteneurs | Pojemniki | コンテナ | 상자 | 容器
+Invert background | Invertir el fondo | Inverser le fond | Odwróć tło | 背景を反転 | 배경 반전 | 反转背景
+Invert colors behind it | Invertir los colores de detrás | Inverser les couleurs derrière | Odwróć kolory za nim | 後ろの色を反転 | 뒤의 색 반전 | 反转后方颜色
+Invert tint | Tinte al invertir | Teinte de l'inversion | Odcień odwrócenia | 反転時の色合い | 반전 색조 | 反转色调
+Tint when inverted | Tinte al invertir | Teinte de l'inversion | Odcień po odwróceniu | 反転時の色合い | 반전할 때 색조 | 反转时的色调
+Invisibility | Invisibilidad | Invisibilité | Niewidzialność | 透明化 | 투명화 | 隐身
+Invisible arm visibility | Visibilidad del brazo invisible | Visibilité du bras invisible | Widoczność niewidzialnej ręki | 透明化中の腕の見え方 | 투명할 때 팔 표시 | 隐身时手臂可见度
+Item Transforms | Objetos en mano de la 1.7 | Objets tenus de la 1.7 | Trzymane przedmioty z 1.7 | 1.7のアイテムの持ち方 | 1.7 아이템 위치 | 1.7手持物品位置
+Third Person Item Transforms | Objetos de la 1.7 en tercera persona | Objets de la 1.7 à la troisième personne | Przedmioty z 1.7 w trzeciej osobie | 三人称でも1.7の持ち方 | 3인칭 1.7 아이템 위치 | 1.7第三人称手持位置
+Item count | Cantidad de objetos | Nombre d'objets | Liczba przedmiotów | アイテムの個数 | 아이템 개수 | 物品数量
+Item name color | Color del nombre del objeto | Couleur du nom de l'objet | Kolor nazwy przedmiotu | アイテム名の色 | 아이템 이름 색 | 物品名称颜色
+Item names | Nombres de objetos | Noms des objets | Nazwy przedmiotów | アイテム名 | 아이템 이름 | 物品名称
+Item pickups | Objetos recogidos | Ramassage d'objets | Podnoszenie przedmiotów | アイテムを拾う音 | 아이템 줍기 | 拾取物品
+Jukebox records | Discos del tocadiscos | Disques du jukebox | Płyty z szafy grającej | ジュークボックス | 주크박스 음반 | 唱片机唱片
+Jump boost | Salto elevado | Sauts améliorés | Zwiększony skok | 跳躍力上昇 | 점프 강화 | 跳跃提升
+Keep middle pixel | Conservar el píxel central | Garder le pixel central | Zachowaj środkowy piksel | 中央のドットを残す | 가운데 픽셀 유지 | 保留中心像素
+Keep recording between servers | Seguir grabando entre servidores | Continuer entre les serveurs | Nagrywaj po zmianie serwera | サーバーをまたいで録画を続ける | 서버가 바뀌어도 계속 녹화 | 切换服务器时继续录制
+Keep wheel steps | Recordar los pasos de la rueda | Garder les crans | Zapamiętaj kroki | ホイールの段階を保つ | 휠 단계 유지 | 保留滚轮档位
+Key behavior | Uso de la tecla | Rôle de la touche | Działanie klawisza | キーの動作 | 키 동작 | 按键方式
+Key mode | Modo de la tecla | Mode de la touche | Tryb klawisza | キーのモード | 키 모드 | 按键模式
+Key size | Tamaño de las teclas | Taille des touches | Rozmiar klawiszy | キーの大きさ | 키 크기 | 按键大小
+Label background | Fondo de la etiqueta | Fond de l'étiquette | Tło etykiety | ラベルの背景 | 이름표 배경 | 标签背景
+Label background opacity | Opacidad del fondo | Opacité du fond | Krycie tła | 背景の不透明度 | 배경 불투명도 | 背景不透明度
+Label border | Borde de la etiqueta | Bordure de l'étiquette | Ramka etykiety | ラベルの枠線 | 이름표 테두리 | 标签边框
+Label color | Color de la etiqueta | Couleur de l'étiquette | Kolor etykiety | ラベルの色 | 항목 이름 색 | 标签颜色
+Label padding | Margen de la etiqueta | Marge de l'étiquette | Margines etykiety | ラベルの余白 | 이름표 여백 | 标签内边距
+Large spike (%) | Pico grande (%) | Grand pic (%) | Duży skok (%) | 大きな急上昇（%） | 큰 급상승 (%) | 大幅突增（%）
+Large spike color | Color de pico grande | Couleur de grand pic | Kolor dużego skoku | 大きな急上昇の色 | 큰 급상승 색 | 大幅突增颜色
+Medium spike (%) | Pico medio (%) | Pic moyen (%) | Średni skok (%) | 中くらいの急上昇（%） | 중간 급상승 (%) | 中等突增（%）
+Medium spike color | Color de pico medio | Couleur de pic moyen | Kolor średniego skoku | 中くらいの急上昇の色 | 중간 급상승 색 | 中等突增颜色
+Layout | Disposición | Disposition | Układ | 並べ方 | 배치 | 布局
+Lazy chunk loading | Carga gradual de chunks | Chargement progressif des chunks | Stopniowe ładowanie chunków | チャンクを少しずつ読み込む | 청크 나눠 불러오기 | 分帧加载区块
+Leave button first | Botón de salir primero | Bouton Quitter en premier | Najpierw przycisk wyjścia | 退出ボタンを左に | 나가기 버튼을 왼쪽에 | 离开按钮放在前面
+Left click CPS | CPS del clic izquierdo | CPS du clic gauche | CPS lewego przycisku | 左クリックのCPS | 왼쪽 클릭 CPS | 左键CPS
+Right click CPS | CPS del clic derecho | CPS du clic droit | CPS prawego przycisku | 右クリックのCPS | 오른쪽 클릭 CPS | 右键CPS
+Leggings | Grebas | Jambières | Nogawice | レギンス | 레깅스 | 护腿
+Length | Largo | Longueur | Długość | 長さ | 길이 | 长度
+Limit FPS when unfocused | Limitar FPS en segundo plano | Limiter les FPS en arrière-plan | Limit FPS w tle | 非アクティブ時のFPS制限 | 백그라운드 FPS 제한 | 后台限制FPS
+Limit death waypoints | Limitar waypoints de muerte | Limiter les waypoints de mort | Ogranicz waypointy śmierci | 死亡地点の数を制限 | 사망 지점 수 제한 | 限制死亡点数量
+Line color | Color de la línea | Couleur de la ligne | Kolor linii | 線の色 | 선 색 | 线条颜色
+Line pattern | Tipo de línea | Type de ligne | Wzór linii | 線の種類 | 선 모양 | 线条样式
+Line thickness | Grosor del hilo | Épaisseur du fil | Grubość żyłki | 糸の太さ | 낚싯줄 굵기 | 鱼线粗细
+Line width | Grosor de la línea | Épaisseur de la ligne | Grubość linii | 線の太さ | 선 굵기 | 线条粗细
+List background | Fondo de la lista | Fond de la liste | Tło listy | リストの背景 | 목록 배경 | 列表背景
+Long chat history | Historial de chat largo | Long historique du tchat | Długa historia czatu | 長いチャット履歴 | 긴 채팅 기록 | 更长的聊天记录
+Long-press time (ms) | Pulsación larga (ms) | Durée d'un appui long (ms) | Długie przytrzymanie (ms) | 長押しの時間（ms） | 길게 누르는 시간 (ms) | 长按时间（ms）
+Longer Unsneak | Levantarse más despacio | Se relever plus lentement | Wolniejsze wstawanie | ゆっくり立ち上がる | 천천히 일어서기 | 缓慢起身
+Look direction | Dirección de la mirada | Direction du regard | Kierunek patrzenia | 向いている方向 | 보는 방향 | 朝向线
+Look line color | Color de la línea de mirada | Couleur du regard | Kolor linii wzroku | 視線の色 | 시선 색 | 朝向线颜色
+Look line color, aimed at | Línea de mirada al apuntar | Regard quand on vise | Linia wzroku po nakierowaniu | 視線の色（狙ったとき） | 시선 색 (조준 시) | 朝向线颜色（瞄准时）
+Look line color, hit cooldown | Línea de mirada tras un golpe | Regard après un coup | Linia wzroku po ciosie | 視線の色（被弾直後） | 시선 색 (피격 직후) | 朝向线颜色（受击后）
+Look line width | Grosor de la línea de mirada | Épaisseur du regard | Grubość linii wzroku | 視線の太さ | 시선 굵기 | 朝向线粗细
+Look-around key | Tecla para mirar alrededor | Touche de regard libre | Klawisz rozglądania | 見回すキー | 둘러보기 키 | 环视键
+Low durability color | Color de durabilidad baja | Couleur de durabilité faible | Kolor niskiej trwałości | 耐久値 低の色 | 내구도 낮음 색 | 低耐久颜色
+Low durability indicator | Aviso de durabilidad baja | Indicateur de durabilité faible | Wskaźnik niskiej trwałości | 耐久値の警告 | 내구도 경고 | 低耐久提醒
+Low durability indicator threshold | Umbral de durabilidad baja | Seuil de durabilité faible | Próg niskiej trwałości | 耐久値の警告ライン | 내구도 경고 기준 | 低耐久提醒阈值
+Low health at | Vida baja desde | Vie basse à partir de | Mało życia od | 低体力と見なす値 | 낮은 체력 기준 | 低血量阈值
+Low health color | Color con poca vida | Couleur vie basse | Kolor przy małym życiu | 低体力の色 | 낮은 체력 색 | 低血量颜色
+Low health tint | Tinte con poca vida | Teinte vie basse | Zmiana koloru przy małym życiu | 低体力で色を変える | 체력 낮으면 색 변경 | 低血量变色
+Low ping color | Color de ping bajo | Couleur de ping bas | Kolor niskiego pingu | 低いPingの色 | 낮은 핑 색 | 低延迟颜色
+Medium ping color | Color de ping medio | Couleur de ping moyen | Kolor średniego pingu | 中くらいのPingの色 | 보통 핑 색 | 中等延迟颜色
+Lower the flames | Bajar las llamas | Abaisser les flammes | Obniż płomienie | 炎を下げる | 불꽃 낮추기 | 降低火焰
+Macro 1 key | Tecla de la macro 1 | Touche de la macro 1 | Klawisz makra 1 | マクロ1のキー | 매크로 1 키 | 宏1按键
+Macro 2 key | Tecla de la macro 2 | Touche de la macro 2 | Klawisz makra 2 | マクロ2のキー | 매크로 2 키 | 宏2按键
+Macro 3 key | Tecla de la macro 3 | Touche de la macro 3 | Klawisz makra 3 | マクロ3のキー | 매크로 3 키 | 宏3按键
+Macro 4 key | Tecla de la macro 4 | Touche de la macro 4 | Klawisz makra 4 | マクロ4のキー | 매크로 4 키 | 宏4按键
+Macro 5 key | Tecla de la macro 5 | Touche de la macro 5 | Klawisz makra 5 | マクロ5のキー | 매크로 5 키 | 宏5按键
+Macro 6 key | Tecla de la macro 6 | Touche de la macro 6 | Klawisz makra 6 | マクロ6のキー | 매크로 6 키 | 宏6按键
+Macro 7 key | Tecla de la macro 7 | Touche de la macro 7 | Klawisz makra 7 | マクロ7のキー | 매크로 7 키 | 宏7按键
+Macro 8 key | Tecla de la macro 8 | Touche de la macro 8 | Klawisz makra 8 | マクロ8のキー | 매크로 8 키 | 宏8按键
+Magnification | Aumento | Grossissement | Powiększenie | 倍率 | 배율 | 放大倍数
+Magnify held item | Ampliar el objeto en mano | Agrandir l'objet tenu | Powiększaj trzymany przedmiot | 持ち物も拡大 | 손에 든 아이템도 확대 | 放大手持物品
+Main menu FPS | FPS del menú principal | FPS du menu principal | FPS w menu głównym | メインメニューのFPS | 메인 메뉴 FPS | 主菜单FPS
+Marker diamond | Rombo del marcador | Losange du repère | Romb znacznika | ひし形のマーカー | 마름모 마커 | 菱形标记
+Marker size | Tamaño del marcador | Taille du repère | Rozmiar znacznika | マーカーの大きさ | 마커 크기 | 标记大小
+Max packs | Máximo de paquetes | Nombre max. de packs | Maks. liczba paczek | パックの最大数 | 최대 팩 수 | 最多资源包数
+Max rows | Máximo de filas | Nombre max. de lignes | Maks. liczba wierszy | 最大行数 | 최대 줄 수 | 最多行数
+Max unfocused FPS | FPS en segundo plano | FPS en arrière-plan | FPS w tle | 非アクティブ時のFPS | 백그라운드 최대 FPS | 后台最高FPS
+Max wheel steps | Máximo de pasos de la rueda | Nombre max. de crans | Maks. liczba kroków | ホイールの最大段階 | 최대 휠 단계 | 最多滚轮档位
+Max width | Ancho máximo | Largeur maximale | Maks. szerokość | 最大の幅 | 최대 폭 | 最大宽度
+Maximum distance | Distancia máxima | Distance maximale | Maksymalna odległość | 最大距離 | 최대 거리 | 最大距离
+Maximum durability | Durabilidad máxima | Durabilité maximale | Maksymalna trwałość | 最大耐久値 | 최대 내구도 | 最大耐久
+Maximum render distance | Distancia máxima | Distance maximale | Maksymalna odległość | 最大描画距離 | 최대 표시 거리 | 最大显示距离
+Medium durability color | Color de durabilidad media | Couleur de durabilité moyenne | Kolor średniej trwałości | 耐久値 中の色 | 내구도 보통 색 | 中等耐久颜色
+Medium-low durability color | Color de durabilidad media-baja | Couleur de durabilité assez faible | Kolor obniżonej trwałości | 耐久値 やや低の色 | 내구도 약간 낮음 색 | 较低耐久颜色
+Mention sound | Sonido de mención | Son de mention | Dźwięk wzmianki | メンションの音 | 멘션 소리 | 提及提示音
+Menu clicks | Clics de menú | Clics des menus | Kliknięcia menu | メニューのクリック音 | 메뉴 클릭음 | 菜单点击音
+Middle gap | Hueco central | Vide au centre | Przerwa w środku | 中央のすき間 | 가운데 틈 | 中心间隙
+Minecarts | Vagonetas | Wagonnets | Wagoniki | トロッコ | 마인카트 | 矿车
+Minecraft GUI scale | Escala de interfaz de Minecraft | Taille d'interface Minecraft | Skala interfejsu Minecraft | MinecraftのGUIの大きさ | Minecraft GUI 비율 | Minecraft界面尺寸
+Minimal view bobbing | Balanceo mínimo | Balancement réduit | Minimalne kołysanie | 画面の揺れを最小に | 화면 흔들림 최소화 | 最小视角摇晃
+Mining and building | Picar y construir | Miner et construire | Kopanie i budowanie | 採掘と建築 | 채굴과 건축 | 挖掘和建造
+Mining fatigue | Fatiga al picar | Fatigue | Wyczerpanie | 採掘速度低下 | 피로 | 挖掘疲劳
+Mobs getting hurt | Mobs heridos | Mobs blessés | Ranione moby | Mobのダメージ音 | 몹 피격음 | 生物受伤声
+Players getting hurt | Jugadores heridos | Joueurs blessés | Ranieni gracze | プレイヤーのダメージ音 | 플레이어 피격음 | 玩家受伤声
+Moon | Luna | Lune | Księżyc | 月 | 달 | 月相
+Mouse speed (%) | Velocidad del ratón (%) | Vitesse de la souris (%) | Szybkość myszy (%) | マウスの速さ（%） | 마우스 속도 (%) | 鼠标速度（%）
+Mouse wheel refines zoom | Ajustar el zoom con la rueda | Ajuster le zoom à la molette | Kółko zmienia zoom | ホイールで倍率を調整 | 휠로 줌 조절 | 滚轮微调缩放
+Movement arrows | Flechas de movimiento | Flèches de déplacement | Strzałki ruchu | 移動キーを矢印で表示 | 이동 키 화살표 | 移动箭头
+Name color | Color del nombre | Couleur du pseudo | Kolor nazwy | 名前の色 | 이름 색 | 名字颜色
+Nametag distance | Distancia de los nombres | Distance des pseudos | Zasięg nazw graczy | ネームタグの描画距離 | 이름표 표시 거리 | 名字标签距离
+Nausea | Náusea | Nausée | Nudności | 吐き気 | 멀미 | 反胃
+Nether portals | Portales del Nether | Portails du Nether | Portale do Netheru | ネザーポータル | 네더 포털 | 下界传送门
+Night vision | Visión nocturna | Nyctalopie | Widzenie w ciemności | 暗視 | 야간 투시 | 夜视
+No chat background | Chat sin fondo | Tchat sans fond | Czat bez tła | チャットの背景なし | 채팅 배경 없음 | 无聊天背景
+No flames when fireproof | Sin llamas si eres ignífugo | Sans flammes si ignifugé | Bez płomieni przy odporności | 火炎耐性中は炎を非表示 | 화염 저항 시 불꽃 숨기기 | 防火时不显示火焰
+No map bobbing | Mapa sin balanceo | Carte sans balancement | Mapa bez kołysania | 地図を揺らさない | 지도 흔들림 없음 | 手持地图不摇晃
+Note blocks | Bloques musicales | Blocs musicaux | Bloki dźwiękowe | 音符ブロック | 노트 블록 | 音符盒
+Notify when a clip is saved | Avisar al guardar un clip | Prévenir quand un clip est enregistré | Powiadamiaj o zapisaniu klipu | クリップの保存を通知 | 클립 저장 알림 | 保存片段时提示
+Numbers only | Solo números | Nombres seulement | Tylko liczby | 数字のみ | 숫자만 | 仅数字
+On inventory model | En el modelo del inventario | Sur le modèle de l'inventaire | Na modelu w ekwipunku | インベントリのモデルにも表示 | 인벤토리 모델에 표시 | 在物品栏模型上显示
+Only show when looking near | Mostrar solo al mirar cerca | Afficher si on regarde à côté | Pokaż tylko, patrząc w pobliże | 近くを見たときだけ表示 | 근처를 볼 때만 표시 | 仅在看向附近时显示
+Only warn about armor | Avisar solo de la armadura | Prévenir pour l'armure seulement | Ostrzegaj tylko o zbroi | 防具のみ警告 | 갑옷만 경고 | 仅提醒护甲
+Open Clips key | Tecla para abrir Clips | Touche d'ouverture de Clips | Klawisz otwierania Klipów | クリップを開くキー | 클립 열기 키 | 打开片段的按键
+Opponent | Rival | Adversaire | Przeciwnik | 相手 | 상대 | 对手
+Other particles (%) | Otras partículas (%) | Autres particules (%) | Inne cząstki (%) | その他のパーティクル（%） | 기타 입자 (%) | 其他粒子（%）
+Outline color | Color del contorno | Couleur du contour | Kolor obrysu | 輪郭の色 | 윤곽선 색 | 轮廓颜色
+Outline width | Grosor del contorno | Épaisseur du contour | Grubość obrysu | 輪郭の太さ | 윤곽선 굵기 | 轮廓粗细
+Own crosshair for allies | Mira propia para aliados | Viseur propre aux alliés | Osobny celownik dla sojuszników | 味方用のクロスヘア | 아군 전용 십자선 | 友方专用准星
+Own crosshair for foes | Mira propia para enemigos | Viseur propre aux ennemis | Osobny celownik dla wrogów | 敵用のクロスヘア | 적 전용 십자선 | 敌方专用准星
+Own size | Tamaño propio | Taille propre | Własny rozmiar | 独自の大きさ | 별도 크기 | 单独设置大小
+Particle collisions | Colisiones de partículas | Collisions des particules | Kolizje cząstek | パーティクルの衝突 | 입자 충돌 | 粒子碰撞
+Pause clips key | Tecla para pausar clips | Touche de pause des clips | Klawisz pauzy klipów | クリップ一時停止キー | 클립 일시정지 키 | 暂停片段的按键
+Pause menu | Menú de pausa | Menu de pause | Menu pauzy | ポーズメニュー | 일시정지 메뉴 | 暂停菜单
+Pause menu FPS | FPS del menú de pausa | FPS du menu de pause | FPS w menu pauzy | ポーズ中のFPS | 일시정지 메뉴 FPS | 暂停菜单FPS
+Pause recording key | Tecla para pausar la grabación | Touche de pause d'enregistrement | Klawisz pauzy nagrywania | 録画一時停止キー | 녹화 일시정지 키 | 暂停录制的按键
+Permanent effects | Efectos permanentes | Effets permanents | Stałe efekty | 永続の効果 | 영구 효과 | 永久效果
+Ping as number | Ping en números | Ping en chiffres | Ping jako liczba | Pingを数字で表示 | 핑을 숫자로 | 以数字显示延迟
+Ping mode | Tipo de ping | Type de ping | Tryb pingu | Pingの種類 | 핑 방식 | 延迟模式
+Ping number color | Color del número de ping | Couleur du ping | Kolor liczby pingu | Pingの数字の色 | 핑 숫자 색 | 延迟数字颜色
+Ping number shadow | Sombra del número de ping | Ombre du ping | Cień liczby pingu | Pingの数字の影 | 핑 숫자 그림자 | 延迟数字阴影
+Players, armor and dropped items | Jugadores, armaduras y objetos | Joueurs, armures et objets au sol | Gracze, zbroje i przedmioty | プレイヤー、防具、落ちたアイテム | 플레이어, 갑옷, 떨어진 아이템 | 玩家、护甲和掉落物
+Poison | Veneno | Poison | Trucizna | 毒 | 독 | 中毒
+Potions (%) | Pociones (%) | Potions (%) | Mikstury (%) | ポーション（%） | 포션 (%) | 药水（%）
+Pots | Pociones | Potions | Mikstury | ポーション | 포션 | 药水
+Pots left | Pociones restantes | Potions restantes | Pozostałe mikstury | 残りのポーション | 남은 포션 | 剩余药水
+Prefix color | Color del prefijo | Couleur du préfixe | Kolor przedrostka | 接頭文字の色 | 앞 글자 색 | 前缀颜色
+Preloaded chunks | Chunks precargados | Chunks préchargés | Wczytane na zapas chunki | 保持するチャンク | 미리 불러온 청크 | 预加载区块
+Pressed color | Color al presionar | Couleur touche enfoncée | Kolor po wciśnięciu | 押したときの色 | 누를 때 색 | 按下时的颜色
+Pressed text color | Color del texto al presionar | Couleur du texte enfoncé | Kolor tekstu po wciśnięciu | 押したときの文字色 | 누를 때 글자 색 | 按下时的文字颜色
+Profiler key | Tecla del analizador | Touche de l'analyseur | Klawisz profilera | プロファイラーのキー | 분석기 키 | 分析器按键
+Progress color | Color del progreso | Couleur de progression | Kolor postępu | 進行バーの色 | 진행 색 | 进度颜色
+Pumpkin mask strength | Intensidad de la calabaza | Force de la citrouille | Siła maski dyni | カボチャの視界の濃さ | 호박 가면 강도 | 南瓜遮挡强度
+Put new screenshots on clipboard | Copiar capturas nuevas | Copier les nouvelles captures | Kopiuj nowe zrzuty do schowka | 新しいスクショを自動コピー | 새 스크린샷 자동 복사 | 自动复制新截图
+Quick waypoint name | Nombre del waypoint rápido | Nom du waypoint rapide | Nazwa szybkiego waypointu | クイック追加の名前 | 빠른 웨이포인트 이름 | 快速路径点名称
+Record key | Tecla de grabación | Touche d'enregistrement | Klawisz nagrywania | 録画キー | 녹화 키 | 录制键
+Record microphone | Grabar el micrófono | Enregistrer le micro | Nagrywaj mikrofon | マイクを録音 | 마이크 녹음 | 录制麦克风
+Redstone parts | Mecanismos de redstone | Mécanismes de redstone | Elementy redstone | レッドストーン装置 | 레드스톤 장치 | 红石元件
+Refine with keys only | Ajustar solo con teclas | Ajuster aux touches seulement | Zmieniaj tylko klawiszami | キーだけで調整 | 키로만 조절 | 仅用按键微调
+Refresh rate | Tasa de refresco | Fréquence d'affichage | Odświeżanie ekranu | リフレッシュレート | 주사율 | 刷新率
+Regeneration | Regeneración | Régénération | Regeneracja | 再生能力 | 재생 | 生命恢复
+Regular hit | Golpe normal | Coup normal | Zwykły cios | 通常の攻撃 | 일반 타격 | 普通攻击
+Remember toggle after restart | Recordar el estado al reiniciar | Garder l'état au redémarrage | Pamiętaj stan po restarcie | 再起動後も状態を保つ | 재시작해도 상태 유지 | 重启后记住状态
+Remove button | Botón Eliminar | Bouton Supprimer | Przycisk Usuń | 削除ボタン | 삭제 버튼 | 删除按钮
+Resistance | Resistencia | Résistance | Odporność | 耐性 | 저항 | 抗性提升
+Reverse sideways | Invertir izquierda y derecha | Inverser gauche et droite | Odwróć lewo i prawo | 左右を反転 | 좌우 반전 | 左右反转
+Reverse up and down | Invertir arriba y abajo | Inverser haut et bas | Odwróć górę i dół | 上下を反転 | 상하 반전 | 上下反转
+Riding | Montando | Sur une monture | Jazda | 騎乗中 | 탑승 중 | 骑乘
+Ring color | Color del anillo | Couleur de l'anneau | Kolor pierścienia | リングの色 | 고리 색 | 圆环颜色
+Track color | Color de fondo del anillo | Couleur de fond de l'anneau | Kolor tła pierścienia | リングの下地の色 | 고리 바탕 색 | 轨道颜色
+Room for ping numbers | Espacio para el ping | Place pour le ping | Miejsce na ping | Pingの数字用の幅 | 핑 숫자 자리 | 为延迟数字留空
+Round box corners | Recuadro redondeado | Cadre arrondi | Zaokrąglone rogi | 枠の角を丸く | 상자 모서리 둥글게 | 圆角背景框
+Round hotbar corners | Barra rápida redondeada | Barre d'accès arrondie | Zaokrąglony pasek | ホットバーの角を丸く | 핫바 모서리 둥글게 | 圆角快捷栏
+Row borders | Bordes de las filas | Bordures des lignes | Ramki wierszy | 行の枠線 | 줄 테두리 | 行边框
+Run the day fast | Acelerar el día | Accélérer le jour | Przyspiesz dzień | 1日を早送り | 하루 빨리 돌리기 | 加速昼夜
+Samples | Muestras | Échantillons | Próbki | サンプル数 | 샘플 수 | 采样数
+Saturation (%) | Saturación (%) | Saturation (%) | Nasycenie (%) | 彩度（%） | 채도 (%) | 饱和度（%）
+Saturation outline | Contorno de saturación | Contour de saturation | Obrys nasycenia | 隠し満腹度の枠 | 포만감 윤곽선 | 饱和度轮廓
+Save clip key | Tecla para guardar clip | Touche d'enregistrement de clip | Klawisz zapisu klipu | クリップ保存キー | 클립 저장 키 | 保存片段键
+Save highlights by themselves | Guardar momentos automáticamente | Enregistrer les temps forts automatiquement | Zapisuj momenty automatycznie | ハイライトを自動保存 | 하이라이트 자동 저장 | 自动保存高光
+Save last 15 s key | Tecla: últimos 15 s | Touche~: 15 dernières s | Klawisz: ostatnie 15 s | 直前15秒の保存キー | 최근 15초 저장 키 | 保存最近15秒的按键
+Save last 30 s key | Tecla: últimos 30 s | Touche~: 30 dernières s | Klawisz: ostatnie 30 s | 直前30秒の保存キー | 최근 30초 저장 키 | 保存最近30秒的按键
+Scoreboard team | Equipo del marcador | Équipe du scoreboard | Drużyna ze scoreboardu | スコアボードのチーム | 스코어보드 팀 | 计分板队伍
+Seconds after a highlight | Segundos tras un momento | Secondes après un temps fort | Sekundy po momencie | ハイライト後の秒数 | 하이라이트 이후 초 | 高光后的秒数
+Send in menus | Enviar desde los menús | Envoyer dans les menus | Wysyłaj też w menu | メニュー中も送信 | 메뉴에서도 보내기 | 菜单中也发送
+Server cooldowns | Cooldowns del servidor | Cooldowns du serveur | Cooldowny z serwera | サーバーのクールダウン | 서버 쿨타임 | 服务器冷却
+Server team view | Equipo según el servidor | Équipe selon le serveur | Drużyna z serwera | サーバーのチーム情報 | 서버 팀 정보 | 服务器队伍信息
+Severe ping | Ping muy malo | Très mauvais ping | Bardzo zły ping | とても悪いPing | 매우 나쁜 핑 | 极差延迟
+Shadow under letters | Sombra bajo las letras | Ombre sous les lettres | Cień pod literami | 文字の影 | 글자 그림자 | 文字阴影
+Shape | Forma | Forme | Kształt | 形 | 모양 | 形状
+Share button | Botón Compartir | Bouton Partager | Przycisk Udostępnij | 共有ボタン | 공유 버튼 | 分享按钮
+View button | Botón Ver | Bouton Voir | Przycisk Pokaż | 表示ボタン | 보기 버튼 | 查看按钮
+Show +/- trend | Mostrar tendencia +/- | Afficher la tendance +/- | Pokaż trend +/- | ＋／－の増減を表示 | +/- 방향 표시 | 显示+/-趋势
+Show Sapphire capes | Mostrar capas de Sapphire | Afficher les capes Sapphire | Pokaż peleryny Sapphire | Sapphireのマントを表示 | Sapphire 망토 표시 | 显示Sapphire披风
+Show Sapphire icon in Tab | Icono de Sapphire en la lista | Icône Sapphire dans la liste | Ikona Sapphire na liście | リストにSapphireアイコンを表示 | 목록에 Sapphire 아이콘 표시 | 在玩家列表显示Sapphire图标
+Show Sapphire icon on nametags | Icono de Sapphire en los nombres | Icône Sapphire sur les pseudos | Ikona Sapphire przy nazwach | ネームタグにSapphireアイコンを表示 | 이름표에 Sapphire 아이콘 표시 | 在名字标签显示Sapphire图标
+Show a message when a macro is blocked by the cooldown | Avisar si el cooldown bloquea una macro | Avertir si le cooldown bloque une macro | Powiadom, gdy cooldown zablokuje makro | クールダウンでマクロが使えないとき通知 | 쿨타임으로 막힌 매크로 알림 | 宏因冷却未触发时提示
+Show armor | Mostrar armadura | Afficher l'armure | Pokaż zbroję | 防具を表示 | 갑옷 표시 | 显示护甲
+Show arrow | Mostrar flecha | Afficher la flèche | Pokaż strzałkę | 矢印を表示 | 화살표 표시 | 显示箭头
+Show artwork | Mostrar carátula | Afficher la pochette | Pokaż okładkę | ジャケットを表示 | 앨범 표지 표시 | 显示封面
+Show bar | Mostrar la barra | Afficher la barre | Pokaż pasek | バーを表示 | 막대 표시 | 显示血条
+Show beams | Mostrar haces de luz | Afficher les rayons | Pokaż promienie | 光の柱を表示 | 광선 표시 | 显示光柱
+Show biome | Mostrar bioma | Afficher le biome | Pokaż biom | バイオームを表示 | 생물군계 표시 | 显示生物群系
+Show buttons | Mostrar botones | Afficher les boutons | Pokaż przyciski | ボタンを表示 | 버튼 표시 | 显示按钮
+Show chunk count | Mostrar número de chunks | Afficher le nombre de chunks | Pokaż liczbę chunków | チャンク数を表示 | 청크 수 표시 | 显示区块数
+Show degrees | Mostrar grados | Afficher les degrés | Pokaż stopnie | 角度を表示 | 각도 표시 | 显示角度
+Show distance | Mostrar distancia | Afficher la distance | Pokaż odległość | 距離を表示 | 거리 표시 | 显示距离
+Show dot | Mostrar punto | Afficher le point | Pokaż kropkę | 点を表示 | 점 표시 | 显示圆点
+Show effect durations | Mostrar duración | Afficher la durée | Pokaż czas trwania | 効果時間を表示 | 지속 시간 표시 | 显示持续时间
+Show effect levels | Mostrar nivel | Afficher le niveau | Pokaż poziom | レベルを表示 | 레벨 표시 | 显示等级
+Show effect names | Mostrar nombre del efecto | Afficher le nom | Pokaż nazwę efektu | 効果名を表示 | 효과 이름 표시 | 显示效果名称
+Show effects in inventory | Mostrar efectos en el inventario | Afficher les effets dans l'inventaire | Pokaż efekty w ekwipunku | インベントリで効果を表示 | 인벤토리에 효과 표시 | 在物品栏显示效果
+Show facing | Mostrar orientación | Afficher l'orientation | Pokaż kierunek | 向きを表示 | 바라보는 방향 표시 | 显示朝向
+Show file extension | Mostrar extensión del archivo | Afficher l'extension du fichier | Pokaż rozszerzenie pliku | 拡張子を表示 | 파일 확장자 표시 | 显示文件扩展名
+Show icon | Mostrar icono | Afficher l'icône | Pokaż ikonę | アイコンを表示 | 아이콘 표시 | 显示图标
+Show icons | Mostrar iconos | Afficher les icônes | Pokaż ikony | アイコンを表示 | 아이콘 표시 | 显示图标
+Show in third person | Mostrar en tercera persona | Afficher à la troisième personne | Pokaż w trzeciej osobie | 三人称でも表示 | 3인칭에서도 표시 | 第三人称时显示
+Show label | Mostrar etiqueta | Afficher l'étiquette | Pokaż etykietę | ラベルを表示 | 표시 글자 보이기 | 显示标签
+Show marker | Mostrar marcador | Afficher le repère | Pokaż znacznik | マーカーを表示 | 마커 표시 | 显示标记
+Show mouse buttons | Mostrar botones del ratón | Afficher les boutons de souris | Pokaż przyciski myszy | マウスボタンを表示 | 마우스 버튼 표시 | 显示鼠标按键
+Show movement keys | Mostrar teclas de movimiento | Afficher les touches de déplacement | Pokaż klawisze ruchu | 移動キーを表示 | 이동 키 표시 | 显示移动按键
+Show my own name | Mostrar mi propio nombre | Afficher mon propre pseudo | Pokaż moją nazwę | 自分の名前を表示 | 내 이름 표시 | 显示自己的名字
+Show name | Mostrar nombre | Afficher le nom | Pokaż nazwę | 名前を表示 | 이름 표시 | 显示名称
+Show names | Mostrar nombres | Afficher les noms | Pokaż nazwy | 名前を表示 | 이름 표시 | 显示名称
+Show or hide chat | Mostrar u ocultar el chat | Afficher ou masquer le tchat | Pokaż lub ukryj czat | チャットの表示切り替え | 채팅 표시/숨기기 | 显示或隐藏聊天
+Show recording message | Mostrar aviso de grabación | Afficher le message d'enregistrement | Pokaż komunikat o nagrywaniu | 計測中のメッセージを表示 | 분석 중 메시지 표시 | 显示分析提示
+Show saturation value | Mostrar el valor de saturación | Afficher la valeur de saturation | Pokaż wartość nasycenia | 隠し満腹度の数値を表示 | 포만감 수치 표시 | 显示饱和度数值
+Show server | Mostrar servidor | Afficher le serveur | Pokaż serwer | サーバーを表示 | 서버 표시 | 显示服务器
+Show server waypoints | Mostrar waypoints del servidor | Afficher les waypoints du serveur | Pokaż waypointy serwera | サーバーのウェイポイントを表示 | 서버 웨이포인트 표시 | 显示服务器路径点
+Show space bar | Mostrar barra espaciadora | Afficher la barre d'espace | Pokaż spację | スペースキーを表示 | 스페이스 바 표시 | 显示空格键
+Show the server's tags | Mostrar nombres del servidor | Afficher les pseudos du serveur | Pokaż nazwy z serwera | サーバーのタグを表示 | 서버 이름표 표시 | 显示服务器标签
+Show through blocks | Mostrar a través de bloques | Afficher à travers les blocs | Pokaż przez bloki | ブロック越しに表示 | 블록 너머로 표시 | 透过方块显示
+Show through own model | Mostrar sobre el modelo | Afficher par-dessus le modèle | Pokaż przed modelem | モデルの前に表示 | 모델 앞에 표시 | 显示在模型前方
+Show time | Mostrar tiempo | Afficher le temps | Pokaż czas | 時間を表示 | 시간 표시 | 显示时间
+Show version | Mostrar versión | Afficher la version | Pokaż wersję | バージョンを表示 | 버전 표시 | 显示版本
+Show when paused | Mostrar en pausa | Afficher en pause | Pokaż po wstrzymaniu | 一時停止中も表示 | 일시정지 중에도 표시 | 暂停时显示
+Show while typing | Mostrar al escribir | Afficher pendant la saisie | Pokaż podczas pisania | 入力中も表示 | 입력 중에도 표시 | 输入时显示
+Show with player list | Mostrar con la lista de jugadores | Afficher avec la liste des joueurs | Pokaż przy liście graczy | リスト表示中も表示 | 플레이어 목록과 함께 표시 | 打开玩家列表时显示
+Shrink PNG files | Reducir archivos PNG | Réduire les fichiers PNG | Zmniejszaj pliki PNG | PNGファイルを小さくする | PNG 파일 줄이기 | 压缩PNG文件
+Shrink lines far away | Líneas más finas de lejos | Lignes plus fines au loin | Cieńsze linie z daleka | 遠くの線を細く | 멀면 선을 가늘게 | 远处线条变细
+Side padding | Margen lateral | Marge latérale | Margines boczny | 左右の余白 | 좌우 여백 | 左右边距
+Top and bottom padding | Margen superior e inferior | Marge en haut et en bas | Margines górny i dolny | 上下の余白 | 위아래 여백 | 上下边距
+Size | Tamaño | Taille | Rozmiar | 大きさ | 크기 | 大小
+Skip highlight key | Tecla para omitir momento | Touche pour ignorer un temps fort | Klawisz pominięcia momentu | ハイライトを飛ばすキー | 하이라이트 건너뛰기 키 | 跳过高光键
+Slow aim when magnified (%) | Puntería lenta con zoom (%) | Visée ralentie en zoom (%) | Wolne celowanie w zoomie (%) | ズーム中の照準を遅く（%） | 확대 시 조준 감속 (%) | 放大时降低灵敏度（%）
+Slowness | Lentitud | Lenteur | Spowolnienie | 移動速度低下 | 구속 | 缓慢
+Smooth FOV | FOV suave | Champ de vision fluide | Płynne pole widzenia | 視野を滑らかに | 부드러운 시야 변화 | 平滑视野
+Smooth Sneaking | Agachado suave | Accroupissement fluide | Płynne skradanie | 滑らかなスニーク | 부드러운 웅크리기 | 平滑潜行
+Smooth aim while zoomed | Puntería suave con zoom | Visée fluide en zoom | Płynne celowanie przy zoomie | ズーム中の照準を滑らかに | 확대 시 부드러운 조준 | 放大时平滑瞄准
+Smooth chat | Chat suave | Tchat fluide | Płynny czat | 滑らかなチャット | 부드러운 채팅 | 平滑聊天
+Smooth hand sway | Balanceo suave de la mano | Balancement fluide de la main | Płynny ruch ręki | 手の揺れを滑らかに | 부드러운 손 흔들림 | 平滑手部晃动
+Smooth swings | Golpes suaves | Coups fluides | Płynne ciosy | 腕の振りを滑らかに | 부드러운 휘두르기 | 平滑挥手
+Snap to center | Ajustar al centro | Aligner au centre | Przyciągnij do środka | 中央に合わせる | 가운데에 맞추기 | 对齐中心
+Sneak in containers | Agacharse en contenedores | S'accroupir dans les conteneurs | Skradanie w pojemnikach | チェスト画面でスニーク | 상자 화면에서 웅크리기 | 打开容器时潜行
+Sneaking (container) | Agachado (contenedor) | Accroupi (conteneur) | Skradanie (pojemnik) | スニーク（コンテナ） | 웅크리기 (상자) | 潜行（容器）
+Sneaking (held) | Agachado (mantenido) | Accroupi (maintenu) | Skradanie (trzymane) | スニーク（長押し） | 웅크리기 (누름) | 潜行（按住）
+Sneaking (toggled) | Agachado (alternado) | Accroupi (basculé) | Skradanie (przełączone) | スニーク（切り替え） | 웅크리기 (토글) | 潜行（切换）
+Sprinting (always) | Corriendo (siempre) | Course (toujours) | Sprint (zawsze) | ダッシュ（常時） | 달리기 (항상) | 疾跑（始终）
+Sprinting (held) | Corriendo (mantenido) | Course (maintenue) | Sprint (trzymany) | ダッシュ（長押し） | 달리기 (누름) | 疾跑（按住）
+Sprinting (toggled) | Corriendo (alternado) | Course (basculée) | Sprint (przełączony) | ダッシュ（切り替え） | 달리기 (토글) | 疾跑（切换）
+Sprinting (vanilla) | Corriendo (vanilla) | Course (vanilla) | Sprint (vanilla) | ダッシュ（バニラ） | 달리기 (바닐라) | 疾跑（原版）
+Sort by | Ordenar por | Trier par | Sortuj według | 並び順 | 정렬 기준 | 排序方式
+Source | Origen | Source | Źródło | 取得元 | 출처 | 来源
+Space bar thickness | Grosor de la barra espaciadora | Épaisseur de la barre d'espace | Grubość spacji | スペースキーの太さ | 스페이스 바 두께 | 空格键厚度
+Speed | Velocidad | Vitesse | Szybkość | 移動速度上昇 | 신속 | 速度
+Speed change strength | Efecto con velocidad | Effet de la vitesse | Siła zmiany przy szybkości | 加速時の変化の強さ | 신속 시 변화 강도 | 加速变化强度
+Sprint change strength | Efecto al correr | Effet de la course | Siła zmiany przy sprincie | ダッシュ時の変化の強さ | 달릴 때 변화 강도 | 疾跑变化强度
+Underwater change strength | Efecto bajo el agua | Effet sous l'eau | Siła zmiany pod wodą | 水中での変化の強さ | 물속 변화 강도 | 水下变化强度
+Spike warning | Aviso de picos | Alerte de pic | Ostrzeżenie o skoku | 急上昇の警告 | 급상승 경고 | 突增提醒
+Splash potions | Pociones arrojadizas | Potions jetables | Miotane mikstury | スプラッシュポーション | 투척용 포션 | 喷溅药水
+Splash potions only | Solo pociones arrojadizas | Potions jetables seulement | Tylko miotane mikstury | スプラッシュポーションのみ | 투척용 포션만 | 仅喷溅药水
+Spread distance | Distancia de apertura | Distance d'écart | Wielkość rozsunięcia | 広がる距離 | 벌어지는 거리 | 扩散距离
+Stack repeated messages | Agrupar mensajes repetidos | Regrouper les messages répétés | Łącz powtórzone wiadomości | 同じメッセージをまとめる | 반복 메시지 묶기 | 合并重复消息
+Steady head-bob | Menos balanceo al caminar | Marche plus stable | Mniejsze kołysanie głowy | 歩行時の揺れを抑える | 걸을 때 흔들림 줄이기 | 减少行走摇晃
+Step factor (%) | Factor por paso (%) | Facteur par cran (%) | Mnożnik kroku (%) | 1段階の倍率（%） | 단계별 배율 (%) | 每档倍数（%）
+Step glide speed | Suavidad entre pasos | Vitesse entre les crans | Szybkość przejścia kroku | 段階の切り替え速度 | 단계 전환 속도 | 档位过渡速度
+Stop at straight up/down | Parar en la vertical | Arrêter à la verticale | Zatrzymaj w pionie | 真上・真下で止める | 수직에서 멈추기 | 垂直方向时停止
+Stop at the ends | Parar en los extremos | S'arrêter aux extrémités | Zatrzymaj na końcach | 両端で止める | 양 끝에서 멈추기 | 到两端时停止
+Streamer mode | Modo streamer | Mode streamer | Tryb streamera | 配信者モード | 스트리머 모드 | 主播模式
+Strength | Fuerza | Force | Siła | 攻撃力上昇 | 힘 | 力量
+Survive crashes in game | Seguir tras un fallo del juego | Continuer après un plantage | Przetrwaj awarie w grze | クラッシュしてもゲームを続ける | 충돌해도 게임 유지 | 崩溃后保持游戏运行
+Swirl strength | Intensidad del remolino | Force du tourbillon | Siła wiru | 渦の強さ | 소용돌이 강도 | 漩涡强度
+Teammate markers | Marcadores de compañeros | Repères des coéquipiers | Znaczniki drużyny | チームメイトのマーカー | 팀원 마커 | 队友标记
+Temperature | Temperatura | Température | Temperatura | 色温度 | 색온도 | 色温
+Text size | Tamaño del texto | Taille du texte | Rozmiar tekstu | 文字の大きさ | 글자 크기 | 文字大小
+Third person | Tercera persona | Troisième personne | Trzecia osoba | 三人称 | 3인칭 | 第三人称
+Time color | Color del tiempo | Couleur du temps | Kolor czasu | 時間の色 | 시간 색 | 时间颜色
+Time position | Posición del tiempo | Position du temps | Położenie czasu | 時間の位置 | 시간 위치 | 时间位置
+Timeout (s) | Tiempo límite (s) | Délai (s) | Limit czasu (s) | 時間切れ（秒） | 제한 시간 (초) | 超时（秒）
+Timestamps | Hora de los mensajes | Heure des messages | Godzina wiadomości | 時刻を表示 | 시각 표시 | 时间戳
+Tint rows by ping | Teñir filas según el ping | Teinter les lignes selon le ping | Kolor wierszy według pingu | Pingで行に色を付ける | 핑에 따라 줄 색칠 | 按延迟给行着色
+Toggle state | Estado del interruptor | État de l'interrupteur | Stan przełącznika | 切り替えの状態 | 토글 상태 | 切换状态
+Turn | Rotación | Rotation | Obrót | 回転 | 회전 | 旋转
+Turn sideways | Girar a los lados | Tourner sur les côtés | Obrót na boki | 左右に向く | 좌우로 돌리기 | 左右转动
+Turn up and down | Girar arriba y abajo | Tourner de haut en bas | Obrót w górę i w dół | 上下に向く | 위아래로 돌리기 | 上下转动
+Type | Tipo | Type | Rodzaj | 種類 | 종류 | 类型
+Update interval (s) | Intervalo (s) | Intervalle (s) | Odstęp aktualizacji (s) | 更新間隔（秒） | 갱신 간격 (초) | 更新间隔（秒）
+Uppercase effect names | Efectos en mayúsculas | Effets en majuscules | Nazwy efektów wielkimi literami | 効果名を大文字に | 효과 이름 대문자 | 效果名称大写
+Use fixed angles | Usar ángulos fijos | Utiliser des angles fixes | Użyj stałych kątów | 視野角を固定 | 고정 시야각 사용 | 使用固定视野
+Use own look | Usar aspecto propio | Utiliser son propre style | Użyj własnego wyglądu | 独自の見た目を使う | 별도 모양 사용 | 使用单独外观
+Use own visibility | Usar visibilidad propia | Utiliser sa propre visibilité | Użyj własnej widoczności | 独自の表示設定を使う | 별도 표시 설정 사용 | 使用单独可见性
+Use today's real moon phase | Usar la fase lunar real de hoy | Utiliser la vraie phase de la lune | Użyj dzisiejszej fazy księżyca | 今日の実際の月齢を使う | 오늘의 실제 달 모양 사용 | 使用今天的真实月相
+Value color | Color del valor | Couleur de la valeur | Kolor wartości | 数値の色 | 값 색 | 数值颜色
+Vertical shift | Desplazamiento vertical | Décalage vertical | Przesunięcie w pionie | 上下の位置 | 세로 위치 | 垂直偏移
+Villagers | Aldeanos | Villageois | Osadnicy | 村人 | 주민 | 村民
+Visibility | Visibilidad | Visibilité | Widoczność | 表示条件 | 표시 조건 | 可见性
+Visible through walls | Visible a través de paredes | Visible à travers les murs | Widoczne przez ściany | 壁越しに表示 | 벽 너머로 표시 | 透过墙壁显示
+Warn below | Avisar por debajo de | Avertir en dessous de | Ostrzegaj poniżej | 警告する個数 | 경고 기준 개수 | 低于此数时警告
+Warning color | Color de aviso | Couleur d'alerte | Kolor ostrzeżenia | 警告の色 | 경고 색 | 警告颜色
+Water and lava | Agua y lava | Eau et lave | Woda i lawa | 水と溶岩 | 물과 용암 | 水和熔岩
+Water breathing | Respiración acuática | Apnée | Oddychanie pod wodą | 水中呼吸 | 수중 호흡 | 水下呼吸
+Waypoint markers | Marcadores de waypoints | Repères de waypoints | Znaczniki waypointów | ウェイポイントのマーカー | 웨이포인트 마커 | 路径点标记
+Weakness | Debilidad | Faiblesse | Osłabienie | 弱体化 | 나약함 | 虚弱
+Weather and caves | Clima y cuevas | Météo et grottes | Pogoda i jaskinie | 天気と洞窟 | 날씨와 동굴 | 天气和洞穴
+Wheel does not change slot | La rueda no cambia la casilla | La molette ne change pas de case | Kółko nie zmienia pola | ホイールでスロットを変えない | 휠로 칸을 바꾸지 않음 | 滚轮不切换格子
+When F5 is pressed | Al presionar F5 | En appuyant sur F5 | Po wciśnięciu F5 | F5を押したとき | F5를 누를 때 | 按下F5时
+Whole number | Número entero | Nombre entier | Liczba całkowita | 整数で表示 | 정수로 표시 | 显示整数
+Wither | Wither | Wither | Obumieranie | ウィザー | 위더 | 凋零
+World strength | Intensidad en el mundo | Intensité du monde | Siła rozmycia świata | 世界のぼかしの強さ | 세계 흐림 강도 | 世界模糊强度
+Your clips and recordings | Tus clips y grabaciones | Vos clips et enregistrements | Twoje klipy i nagrania | クリップと録画 | 내 클립과 녹화 | 你的片段和录像
+X-Ray | Rayos X | Rayons X | Rentgen | 透視 | 엑스레이 | 透视
+Block opacity | Opacidad de los bloques | Opacité des blocs | Krycie bloków | ブロックの不透明度 | 블록 불투명도 | 方块不透明度
+
+# staff nametags
+Sticky tag distance | Distancia de los nombres fijos | Distance des pseudos fixes | Zasięg stałych nazw | 固定タグの距離 | 고정 이름표 거리 | 固定标签距离
+Equipment | Equipamiento | Équipement | Wyposażenie | 装備 | 장비 | 装备
+Enchants | Encantamientos | Enchantements | Zaklęcia | エンチャント | 마법 부여 | 附魔
+Tag size | Tamaño del nombre | Taille du pseudo | Rozmiar nazwy | タグの大きさ | 이름표 크기 | 标签大小
+Constant size | Tamaño constante | Taille constante | Stały rozmiar | 大きさを一定に | 크기 일정하게 | 固定大小
+
+# keys
+Open Clips | Abrir Clips | Ouvrir Clips | Otwórz Klipy | クリップを開く | 클립 열기 | 打开片段
+Add marker | Añadir marca | Ajouter un marqueur | Dodaj znacznik | マーカーを追加 | 마커 추가 | 添加标记
+Create a Waypoint | Crear un waypoint | Créer un waypoint | Utwórz waypoint | ウェイポイントを作成 | 웨이포인트 만들기 | 创建路径点
+Manage Waypoints | Gestionar waypoints | Gérer les waypoints | Zarządzaj waypointami | ウェイポイントを管理 | 웨이포인트 관리 | 管理路径点
+Quick add waypoint | Añadir waypoint rápido | Ajout rapide de waypoint | Szybki waypoint | ウェイポイントを素早く追加 | 웨이포인트 빠른 추가 | 快速添加路径点
+Toggle waypoint visibility | Mostrar u ocultar waypoints | Afficher ou masquer les waypoints | Pokaż lub ukryj waypointy | ウェイポイントの表示切り替え | 웨이포인트 표시/숨기기 | 显示或隐藏路径点
+Flip hitboxes | Alternar hitboxes | Basculer les hitbox | Przełącz hitboxy | ヒットボックスを切り替え | 히트박스 전환 | 切换碰撞箱
+Look around without turning | Mirar alrededor sin girar | Regarder autour sans tourner | Rozglądaj się bez obrotu | 向きを変えずに見回す | 몸을 돌리지 않고 둘러보기 | 不转身环顾四周
+Open Sapphire module menu | Abrir el menú de Sapphire | Ouvrir le menu Sapphire | Otwórz menu Sapphire | Sapphireメニューを開く | Sapphire 메뉴 열기 | 打开Sapphire菜单
+Pause or resume keeping clips | Pausar o reanudar los clips | Pause/reprise des clips | Wstrzymaj lub wznów klipy | クリップの一時停止／再開 | 클립 일시정지/재개 | 暂停或继续片段
+Pause or resume recording | Pausar o reanudar la grabación | Pause/reprise de l'enregistrement | Wstrzymaj lub wznów nagrywanie | 録画の一時停止／再開 | 녹화 일시정지/재개 | 暂停或继续录制
+Save clip | Guardar clip | Enregistrer le clip | Zapisz klip | クリップを保存 | 클립 저장 | 保存片段
+Save last 15 seconds | Guardar los últimos 15 segundos | Garder les 15 dernières secondes | Zapisz ostatnie 15 sekund | 直前の15秒を保存 | 최근 15초 저장 | 保存最近15秒
+Save last 30 seconds | Guardar los últimos 30 segundos | Garder les 30 dernières secondes | Zapisz ostatnie 30 sekund | 直前の30秒を保存 | 최근 30초 저장 | 保存最近30秒
+Skip highlight | Omitir momento | Ignorer le temps fort | Pomiń moment | ハイライトを飛ばす | 하이라이트 건너뛰기 | 跳过高光
+Start or stop recording | Iniciar o detener la grabación | Lancer/arrêter l'enregistrement | Zacznij lub zakończ nagrywanie | 録画の開始／停止 | 녹화 시작/중지 | 开始或停止录制
+Time Changer - pull clock back | Cambiar la hora: atrasar | Heure~: reculer | Pora dnia: cofnij | 時刻を戻す | 시간 되돌리기 | 时间调整：后退
+Time Changer - push clock ahead | Cambiar la hora: adelantar | Heure~: avancer | Pora dnia: przesuń naprzód | 時刻を進める | 시간 앞당기기 | 时间调整：前进
+Toggle FPS profiler | Alternar el analizador de FPS | Basculer l'analyseur de FPS | Przełącz profiler FPS | FPSプロファイラーの切り替え | FPS 분석기 켜기/끄기 | 开关FPS分析器
+Toggle HurtCam | Alternar la sacudida por daño | Basculer la secousse de dégâts | Przełącz drżenie od obrażeń | 被ダメージ時の揺れの切り替え | 피격 흔들림 켜기/끄기 | 开关受伤抖动
+Toggle Motion Blur | Alternar el desenfoque de mov. | Basculer le flou de mouvement | Przełącz rozmycie ruchu | モーションブラーの切り替え | 모션 블러 켜기/끄기 | 开关动态模糊
+Zoom: cinematic zoom | Zoom: cinemático | Zoom~: cinématique | Zoom: filmowy | ズーム：シネマティック | 줌: 시네마틱 | 缩放：电影
+Zoom: magnify | Zoom: ampliar | Zoom~: agrandir | Zoom: powiększ | ズーム：拡大 | 줌: 확대 | 缩放：放大
+Zoom: step back | Zoom: alejar un paso | Zoom~: reculer d'un cran | Zoom: oddal o krok | ズーム：1段階戻す | 줌: 한 단계 멀리 | 缩放：拉远一档
+Zoom: step closer | Zoom: acercar un paso | Zoom~: avancer d'un cran | Zoom: przybliż o krok | ズーム：1段階近づける | 줌: 한 단계 가까이 | 缩放：拉近一档
+Disable Dynamic FPS (Toggle) | Desactivar FPS dinámicos | Désactiver les FPS dynamiques | Wyłącz dynamiczne FPS | 動的FPSを無効にする | 동적 FPS 끄기 | 关闭动态FPS
+Force Unfocused Mode (Toggle) | Forzar modo en segundo plano | Forcer le mode arrière-plan | Wymuś tryb tła | 非アクティブ状態にする | 백그라운드 모드 강제 | 强制后台模式
+Dynamic FPS | FPS dinámicos | FPS dynamiques | Dynamiczne FPS | 動的FPS | 동적 FPS | 动态FPS
+Reload Shaders (F3 + ) | Recargar shaders (F3 + ) | Recharger les shaders (F3 + ) | Przeładuj shadery (F3 + ) | シェーダーを再読み込み（F3 + ） | 셰이더 다시 불러오기 (F3 + ) | 重新加载光影（F3 + ）
+Shaderpack Selection Screen | Elegir shaders | Choix des shaders | Wybór shaderów | シェーダーの選択画面 | 셰이더 선택 화면 | 光影包选择界面
+Toggle Shaders | Alternar shaders | Basculer les shaders | Przełącz shadery | シェーダーの切り替え | 셰이더 켜기/끄기 | 开关光影
+Wireframe (SP only) | Malla (solo en un jugador) | Fil de fer (solo seulement) | Siatka (tylko jednoosobowo) | ワイヤーフレーム（シングルのみ） | 와이어프레임 (싱글 전용) | 线框（仅单人）
+Quick Waypoint | Waypoint rápido | Waypoint rapide | Szybki waypoint | クイックウェイポイント | 빠른 웨이포인트 | 快速路径点
+
+# where a HUD box is anchored
+Top left | Arriba a la izquierda | En haut à gauche | Lewy górny róg | 左上 | 왼쪽 위 | 左上
+Top center | Arriba en el centro | En haut au centre | Środek u góry | 上中央 | 위쪽 가운데 | 上方居中
+Top right | Arriba a la derecha | En haut à droite | Prawy górny róg | 右上 | 오른쪽 위 | 右上
+Center left | Centro izquierda | Au centre à gauche | Środek po lewej | 左中央 | 왼쪽 가운데 | 左侧居中
+Center | Centro | Au centre | Środek | 中央 | 가운데 | 居中
+Center right | Centro derecha | Au centre à droite | Środek po prawej | 右中央 | 오른쪽 가운데 | 右侧居中
+Bottom left | Abajo a la izquierda | En bas à gauche | Lewy dolny róg | 左下 | 왼쪽 아래 | 左下
+Bottom center | Abajo en el centro | En bas au centre | Środek na dole | 下中央 | 아래쪽 가운데 | 下方居中
+Bottom right | Abajo a la derecha | En bas à droite | Prawy dolny róg | 右下 | 오른쪽 아래 | 右下
+Bottom center left | Junto a la barra, izquierda | Barre d'accès, à gauche | Lewa strona paska | ホットバーの左 | 핫바 왼쪽 | 快捷栏左侧
+Bottom center right | Junto a la barra, derecha | Barre d'accès, à droite | Prawa strona paska | ホットバーの右 | 핫바 오른쪽 | 快捷栏右侧

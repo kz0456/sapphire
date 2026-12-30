@@ -1,0 +1,6 @@
+.work/
+.gradle/
+.kotlin/
+build/
+run/
+logs/

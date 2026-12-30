@@ -1,0 +1,28 @@
+{
+  "required": false,
+  "package": "dev.replay.mixin.render",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.7.11",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "client": [
+    "EffectRendererMixin",
+    "EntityRendererMixin",
+    "GuiIngameMixin",
+    "GuiNewChatMixin",
+    "HudCacheMixin",
+    "HudManagerMixin",
+    "HudSpaceMixin",
+    "ItemRendererMixin",
+    "LabelMixin",
+    "MinecraftAccessor",
+    "NameTagMixin",
+    "RenderGlobalMixin",
+    "RenderManagerMixin",
+    "RenderPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

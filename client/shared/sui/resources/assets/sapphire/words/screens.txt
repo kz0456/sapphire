@@ -1,0 +1,123 @@
+# Other screens
+# English | es | fr | pl | ja | ko | zh   (see client/shared/text/README.md)
+
+Back | Atrás | Retour | Wstecz | 戻る | 뒤로 | 返回
+
+# leaving a world or server
+Really save and quit? | ¿Guardar y salir? | Enregistrer et quitter~? | Na pewno zapisać i wyjść? | 本当に保存して終了しますか？ | 정말 저장하고 나갈까요? | 确定保存并退出？
+Really disconnect? | ¿Desconectar? | Vraiment quitter~? | Na pewno rozłączyć? | 本当に切断しますか？ | 정말 연결을 끊을까요? | 确定断开连接？
+Save and quit | Guardar y salir | Enregistrer et quitter | Zapisz i wyjdź | 保存して終了 | 저장하고 나가기 | 保存并退出
+Disconnect | Desconectar | Se déconnecter | Rozłącz | 切断 | 연결 끊기 | 断开连接
+Save and leave this world? | ¿Guardar y salir de este mundo? | Enregistrer et quitter ce monde~? | Zapisać i opuścić ten świat? | 保存してこのワールドを出ますか？ | 저장하고 이 세계를 나갈까요? | 保存并离开这个世界？
+Leave this server? | ¿Salir de este servidor? | Quitter ce serveur~? | Opuścić ten serwer? | このサーバーから退出しますか？ | 이 서버에서 나갈까요? | 离开此服务器？
+
+# after a crash
+Sapphire stopped the crash so you can save your progress. Going back to the title screen is the safest choice. | Sapphire detuvo el fallo para que puedas guardar tu progreso. Lo más seguro es volver al menú principal. | Sapphire a arrêté le plantage pour que vous puissiez sauvegarder. Le plus sûr est de revenir au menu principal. | Sapphire zatrzymał awarię, byś mógł zapisać postęp. Najbezpieczniej wrócić do menu głównego. | Sapphireがクラッシュを止めたので、進行状況を保存できます。タイトル画面に戻るのが最も安全です。 | Sapphire가 충돌을 막아 진행 상황을 저장할 수 있습니다. 타이틀 화면으로 돌아가는 것이 가장 안전합니다. | Sapphire阻止了崩溃，你可以保存进度。返回标题画面最安全。
+Crashes caught this session: %d of %d. At the limit, or after several crashes within a few seconds, the game closes normally. | Fallos detenidos en esta sesión: %d de %d. Al llegar al límite, o tras varios fallos en pocos segundos, el juego se cierra normalmente. | Plantages arrêtés cette session~: %d sur %d. À la limite, ou après plusieurs plantages en quelques secondes, le jeu se ferme normalement. | Zatrzymane awarie w tej sesji: %d z %d. Po osiągnięciu limitu lub kilku awariach w parę sekund gra zamknie się normalnie. | 今回止めたクラッシュ：%d／%d。上限に達するか、数秒間に何度もクラッシュすると、ゲームは通常どおり終了します。 | 이번 세션에서 막은 충돌: %d/%d. 한도에 이르거나 몇 초 안에 여러 번 충돌하면 게임이 정상 종료됩니다. | 本次会话已拦截崩溃：%d/%d。达到上限或几秒内多次崩溃时，游戏将正常关闭。
+Reason: %s | Motivo: %s | Raison~: %s | Powód: %s | 原因：%s | 원인: %s | 原因：%s
+unknown | desconocido | inconnue | nieznany | 不明 | 알 수 없음 | 未知
+No error details were recorded. | No se registraron detalles del error. | Aucun détail enregistré. | Nie zapisano szczegółów błędu. | エラーの詳細は記録されていません。 | 오류 정보가 기록되지 않았습니다. | 未记录错误详情。
+Report file: %s | Archivo del informe: %s | Fichier du rapport~: %s | Plik raportu: %s | レポートファイル：%s | 보고서 파일: %s | 报告文件：%s
+The report could not be written to disk. | No se pudo guardar el informe en el disco. | Le rapport n'a pas pu être enregistré. | Nie udało się zapisać raportu na dysku. | レポートをディスクに保存できませんでした。 | 보고서를 디스크에 저장하지 못했습니다. | 无法将报告写入磁盘。
+Return to title screen | Volver al menú principal | Retour au menu principal | Wróć do menu głównego | タイトル画面へ戻る | 타이틀 화면으로 | 返回标题画面
+Copied | Copiado | Copié | Skopiowano | コピーしました | 복사됨 | 已复制
+Copy report to clipboard | Copiar informe | Copier le rapport | Kopiuj raport do schowka | レポートをコピー | 보고서 복사 | 复制报告到剪贴板
+Share report online (%s) | Compartir informe (%s) | Partager en ligne (%s) | Udostępnij raport (%s) | レポートを共有（%s） | 보고서 공유 (%s) | 在线分享报告（%s）
+Close the game | Cerrar el juego | Fermer le jeu | Zamknij grę | ゲームを終了 | 게임 종료 | 关闭游戏
+Uploading the report to %s... | Subiendo el informe a %s... | Envoi du rapport vers %s... | Wysyłam raport do %s... | レポートを%sにアップロード中... | 보고서를 %s에 올리는 중... | 正在将报告上传到%s...
+Uploaded and copied to the clipboard: %s | Subido y copiado al portapapeles: %s | Envoyé et copié dans le presse-papiers~: %s | Wysłano i skopiowano do schowka: %s | アップロードしてコピーしました：%s | 업로드하고 클립보드에 복사했습니다: %s | 已上传并复制到剪贴板：%s
+The upload failed (%s). | No se pudo subir (%s). | L'envoi a échoué (%s). | Wysyłanie nieudane (%s). | アップロードできませんでした（%s）。 | 업로드하지 못했습니다 (%s). | 上传失败（%s）。
+
+# sending logs
+Send logs | Enviar registros | Envoyer les journaux | Wyślij logi | ログを送信 | 로그 보내기 | 发送日志
+Sent privately to Sapphire's team. Untick what you do not want to send. | Se envía en privado al equipo de Sapphire. Desmarca lo que no quieras enviar. | Envoyé en privé à l'équipe Sapphire. Décochez ce que vous ne voulez pas envoyer. | Trafia prywatnie do zespołu Sapphire. Odznacz to, czego nie chcesz wysyłać. | Sapphireチームにのみ送信されます。送りたくないものはチェックを外してください。 | Sapphire 팀에만 비공개로 전송됩니다. 보내지 않을 항목은 선택을 해제하세요. | 仅私下发送给Sapphire团队。取消勾选不想发送的内容。
+Never sent: account details, passwords, game chat. | Nunca se envía: datos de la cuenta, contraseñas ni chat. | Jamais envoyés~: compte, mots de passe, tchat du jeu. | Nigdy nie wysyłamy: danych konta, haseł, czatu. | アカウント情報、パスワード、チャットは送信されません。 | 계정 정보, 비밀번호, 게임 채팅은 절대 보내지 않습니다. | 绝不发送：账号信息、密码、游戏聊天。
+Game log (last 3 sessions, without chat) | Registro del juego (últimas 3 sesiones, sin chat) | Journal du jeu (3 dernières sessions, sans tchat) | Log gry (3 ostatnie sesje, bez czatu) | ゲームのログ（直近3回分、チャットなし） | 게임 로그 (최근 3회, 채팅 제외) | 游戏日志（最近3次，不含聊天）
+Crash reports (last week) | Informes de fallos (última semana) | Rapports de plantage (7 derniers jours) | Raporty o awariach (ostatni tydzień) | クラッシュレポート（1週間以内） | 충돌 보고서 (최근 1주일) | 崩溃报告（最近一周）
+FPS Profiler results | Resultados del analizador de FPS | Résultats de l'analyseur de FPS | Wyniki profilera FPS | FPSプロファイラーの結果 | FPS 분석기 결과 | FPS分析器结果
+Launcher log | Registro del launcher | Journal du launcher | Log launchera | ランチャーのログ | 런처 로그 | 启动器日志
+System and mod list | Lista de sistema y mods | Système et liste des mods | Informacje o systemie i lista modów | システム情報とMod一覧 | 시스템 정보와 모드 목록 | 系统信息和模组列表
+Debug session (GPU, CPU, FPS) | Sesión de diagnóstico (GPU, CPU, FPS) | Session de diagnostic (GPU, CPU, FPS) | Sesja diagnostyczna (GPU, CPU, FPS) | 診断データ（GPU、CPU、FPS） | 진단 기록 (GPU, CPU, FPS) | 诊断数据（GPU、CPU、FPS）
+What went wrong? (optional) | ¿Qué pasó? (opcional) | Que s'est-il passé~? (facultatif) | Co się stało? (opcjonalnie) | 何が起きましたか？（任意） | 어떤 문제가 있었나요? (선택) | 出了什么问题？（可选）
+Sending... | Enviando... | Envoi... | Wysyłam... | 送信中... | 보내는 중... | 正在发送...
+Send | Enviar | Envoyer | Wyślij | 送信 | 보내기 | 发送
+Sent. Your report id is %s. Quote it when you ask for help. | Enviado. Tu número de informe es %s. Indícalo al pedir ayuda. | Envoyé. Votre numéro de rapport est %s. Indiquez-le pour demander de l'aide. | Wysłano. Numer raportu to %s. Podaj go, prosząc o pomoc. | 送信しました。レポートIDは%sです。お問い合わせの際にお伝えください。 | 보냈습니다. 보고서 번호는 %s입니다. 도움을 요청할 때 알려 주세요. | 已发送。你的报告编号是%s，求助时请提供。
+Could not send the logs: %s | No se pudieron enviar los registros: %s | Impossible d'envoyer les journaux~: %s | Nie udało się wysłać logów: %s | ログを送信できませんでした：%s | 로그를 보내지 못했습니다: %s | 无法发送日志：%s
+
+# resource packs
+%d Folder / %d Folders | %d carpeta / %d carpetas | %d dossier / %d dossiers | %d folder / %d foldery / %d folderów | フォルダー%d個 | 폴더 %d개 | %d个文件夹
+%d Pack / %d Packs | %d paquete / %d paquetes | %d pack / %d packs | %d paczka / %d paczki / %d paczek | パック%d個 | 팩 %d개 | %d个资源包
+Clear Glass | Vidrio transparente | Verre transparent | Przezroczyste szkło | 透明なガラス | 투명 유리 | 透明玻璃
+Show Incompatible Packs | Mostrar incompatibles | Afficher les incompatibles | Pokazuj niezgodne paczki | 非対応パックも表示 | 호환되지 않는 팩 표시 | 显示不兼容的资源包
+Transparent Background | Fondo transparente | Fond transparent | Przezroczyste tło | 背景を透過 | 투명 배경 | 透明背景
+Pack Previews | Vista previa de paquetes | Aperçu des packs | Podgląd paczek | パックのプレビュー | 팩 미리 보기 | 资源包预览
+The default look of Minecraft | El aspecto normal de Minecraft | L'apparence d'origine de Minecraft | Domyślny wygląd Minecrafta | Minecraftの標準の見た目 | Minecraft의 기본 모습 | Minecraft的默认外观
+Back to %s | Volver a %s | Retour à %s | Wróć do: %s | %sに戻る | %s(으)로 돌아가기 | 返回%s
+Res: | Res.: | Rés.~: | Rozdz.: | 解像度： | 해상도: | 分辨率：
+Lightmap | Luz | Lumière | Światło | 光 | 조명 | 光照
+Sounds | Sonidos | Sons | Dźwięki | 音 | 소리 | 声音
+No resource packs found | No se encontraron paquetes | Aucun pack trouvé | Nie znaleziono paczek | リソースパックが見つかりません | 리소스 팩을 찾지 못했습니다 | 未找到资源包
+Search... | Buscar... | Rechercher... | Szukaj... | 検索... | 검색... | 搜索...
+
+# the game's Options
+Super Secret Settings... | Ajustes supersecretos... | Paramètres super secrets... | Supertajne ustawienia... | 極秘設定... | 초특급 비밀 설정... | 超级秘密设置...
+
+# key names
+NONE{key} | Ninguna | Aucune | Brak | なし | 없음 | 无
+SPACE{key} | Espacio | Espace | Spacja | スペース | 스페이스 | 空格
+LSHIFT{key} | Shift izq. | Maj gauche | Lewy Shift | 左Shift | 왼쪽 Shift | 左Shift
+RSHIFT{key} | Shift der. | Maj droite | Prawy Shift | 右Shift | 오른쪽 Shift | 右Shift
+LCONTROL{key} | Ctrl izq. | Ctrl gauche | Lewy Ctrl | 左Ctrl | 왼쪽 Ctrl | 左Ctrl
+RCONTROL{key} | Ctrl der. | Ctrl droite | Prawy Ctrl | 右Ctrl | 오른쪽 Ctrl | 右Ctrl
+LMENU{key} | Alt izq. | Alt gauche | Lewy Alt | 左Alt | 왼쪽 Alt | 左Alt
+RMENU{key} | Alt Gr | Alt Gr | Prawy Alt | 右Alt | 오른쪽 Alt | 右Alt
+LMETA{key} | Win izq. | Win gauche | Lewy Win | 左Win | 왼쪽 Win | 左Win
+RMETA{key} | Win der. | Win droite | Prawy Win | 右Win | 오른쪽 Win | 右Win
+APPS{key} | Menú | Menu | Menu | メニュー | 메뉴 | 菜单
+RETURN{key} | Enter | Entrée | Enter | Enter | Enter | 回车
+BACK{key} | Retroceso | Retour arr. | Backspace | Backspace | 백스페이스 | 退格
+DELETE{key} | Supr | Suppr | Delete | Delete | Delete | Delete
+INSERT{key} | Insert | Inser | Insert | Insert | Insert | Insert
+HOME{key} | Inicio | Début | Home | Home | Home | Home
+END{key} | Fin | Fin | End | End | End | End
+PRIOR{key} | RePág | Pg préc. | Page Up | PageUp | Page Up | PageUp
+NEXT{key} | AvPág | Pg suiv. | Page Down | PageDown | Page Down | PageDown
+UP{key} | Arriba | Haut | Góra | ↑ | ↑ | ↑
+DOWN{key} | Abajo | Bas | Dół | ↓ | ↓ | ↓
+LEFT{key} | Izquierda | Gauche | Lewo | ← | ← | ←
+RIGHT{key} | Derecha | Droite | Prawo | → | → | →
+TAB{key} | Tab | Tab | Tab | Tab | Tab | Tab
+CAPITAL{key} | Bloq Mayús | Verr. Maj | Caps Lock | CapsLock | Caps Lock | CapsLock
+ESCAPE{key} | Esc | Échap | Esc | Esc | Esc | Esc
+PAUSE{key} | Pausa | Pause | Pause | Pause | Pause | Pause
+SCROLL{key} | Bloq Despl | Arrêt défil | Scroll Lock | ScrollLock | Scroll Lock | ScrollLock
+SYSRQ{key} | Impr Pant | Impr. écran | Print Screen | PrintScreen | Print Screen | PrintScreen
+NUMLOCK{key} | Bloq Num | Verr. Num | Num Lock | NumLock | Num Lock | NumLock
+NUMPAD0{key} | Num 0 | Num 0 | Num 0 | テンキー0 | 숫자패드 0 | 小键盘0
+NUMPAD1{key} | Num 1 | Num 1 | Num 1 | テンキー1 | 숫자패드 1 | 小键盘1
+NUMPAD2{key} | Num 2 | Num 2 | Num 2 | テンキー2 | 숫자패드 2 | 小键盘2
+NUMPAD3{key} | Num 3 | Num 3 | Num 3 | テンキー3 | 숫자패드 3 | 小键盘3
+NUMPAD4{key} | Num 4 | Num 4 | Num 4 | テンキー4 | 숫자패드 4 | 小键盘4
+NUMPAD5{key} | Num 5 | Num 5 | Num 5 | テンキー5 | 숫자패드 5 | 小键盘5
+NUMPAD6{key} | Num 6 | Num 6 | Num 6 | テンキー6 | 숫자패드 6 | 小键盘6
+NUMPAD7{key} | Num 7 | Num 7 | Num 7 | テンキー7 | 숫자패드 7 | 小键盘7
+NUMPAD8{key} | Num 8 | Num 8 | Num 8 | テンキー8 | 숫자패드 8 | 小键盘8
+NUMPAD9{key} | Num 9 | Num 9 | Num 9 | テンキー9 | 숫자패드 9 | 小键盘9
+NUMPADENTER{key} | Num Enter | Num Entrée | Num Enter | テンキーEnter | 숫자패드 Enter | 小键盘回车
+ADD{key} | Num + | Num + | Num + | テンキー+ | 숫자패드 + | 小键盘+
+SUBTRACT{key} | Num - | Num - | Num - | テンキー- | 숫자패드 - | 小键盘-
+MULTIPLY{key} | Num * | Num * | Num * | テンキー* | 숫자패드 * | 小键盘*
+DIVIDE{key} | Num / | Num / | Num / | テンキー/ | 숫자패드 / | 小键盘/
+DECIMAL{key} | Num . | Num . | Num , | テンキー. | 숫자패드 . | 小键盘.
+MINUS{key} | - | - | - | - | - | -
+EQUALS{key} | = | = | = | = | = | =
+LBRACKET{key} | [ | [ | [ | [ | [ | [
+RBRACKET{key} | ] | ] | ] | ] | ] | ]
+SEMICOLON{key} | ; | ; | ; | ; | ; | ;
+APOSTROPHE{key} | ' | ' | ' | ' | ' | '
+GRAVE{key} | ` | ` | ` | ` | ` | `
+BACKSLASH{key} | \ | \ | \ | \ | \ | \
+COMMA{key} | , | , | , | , | , | ,
+PERIOD{key} | . | . | . | . | . | .
+SLASH{key} | / | / | / | / | / | /
+Video settings | Ajustes de vídeo | Options graphiques | Ustawienia graficzne | ビデオ設定 | 비디오 설정 | 视频设置

@@ -1,0 +1,43 @@
+{
+  "required": false,
+  "package": "dev.hcfopt.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "MinecraftMixin",
+    "WorldLightMixin",
+    "ServerAddressMixin",
+    "OldServerPingerMixin",
+    "NetworkManagerErrorMixin",
+    "EntityItemMixin",
+    "EntityXPOrbMixin",
+    "EntityLivingBaseMixin",
+    "EntityAccessor",
+    "WorldMixin",
+    "EntityCollisionMixin",
+    "SarcioEntityQueryMixin",
+    "ChunkEntityMixin",
+    "ActiveChunksMixin",
+    "TileEntityRendererDispatcherMixin",
+    "RenderEntityItemMixin",
+    "EffectRendererMixin",
+    "EntityFXQuadMixin",
+    "WorldRendererParticleMixin",
+    "CorpseNameMixin",
+    "ArmorTextureMixin",
+    "RenderGlobalCloudsMixin",
+    "ItemCountMixin",
+    "OslServerRaceMixin",
+    "OslIntegratedServerMixin",
+    "LiquidFlowMixin",
+    "FlowMemoWorldMixin",
+    "FlowMemoChunkMixin",
+    "DataWatcherReadMixin",
+    "ZeroMoveMixin",
+    "MaterialScanMixin",
+    "MaterialScanChunkMixin",
+    "MaterialScanChunkProviderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
