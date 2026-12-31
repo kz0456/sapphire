@@ -110,6 +110,8 @@ public final class NameTags {
 			GLCompat.glPopMatrix();
 			GLCompat.glMatrixMode(GL11.GL_MODELVIEW);
 			GLCompat.glPopMatrix();
+			// a name tag ends with lighting on, which would shade the HUD
+			GLCompat.glDisable(GL11.GL_LIGHTING);
 			minecraft.gameRenderer.disableLightMap(tickDelta);
 		} finally {
 			replaying = false;
