@@ -15,25 +15,29 @@ import java.util.Map;
  * The video encoders of ffmpeg which are used, and their arguments.
  */
 final class Encoder {
-  private enum Kind { NVENC, AMF, QSV, X264, X265, SVT, VPX, PRORES, FFV1 }
+  private enum Kind { NVENC, AMF, QSV, VAAPI, X264, OPENH264, X265, SVT, VPX, PRORES, FFV1 }
 
   /**
    * All encoders in the order they are tried.
    */
-  static final List<Encoder> ALL = Collections.unmodifiableList(Arrays.asList(
+  static final List<Encoder> ALL = here(Arrays.asList(
       new Encoder("h264_nvenc", Codec.H264, Kind.NVENC, 1, 51, 4096, "yuv420p", null, "yuv444p", null, null, null),
       new Encoder("h264_amf", Codec.H264, Kind.AMF, 0, 51, 4096, "nv12", null, null, null, null, null),
       new Encoder("h264_qsv", Codec.H264, Kind.QSV, 1, 51, 4096, "nv12", null, null, null, null, null),
+      new Encoder("h264_vaapi", Codec.H264, Kind.VAAPI, 1, 51, 4096, "nv12", null, null, null, null, null),
       new Encoder("libx264", Codec.H264, Kind.X264, 0, 51, 16384, "yuv420p", "yuv422p", "yuv444p", "yuv420p10le",
           "yuv422p10le", "yuv444p10le"),
+      new Encoder("libopenh264", Codec.H264, Kind.OPENH264, 1, 51, 3840, "yuv420p", null, null, null, null, null),
       new Encoder("hevc_nvenc", Codec.HEVC, Kind.NVENC, 1, 51, 8192, "yuv420p", null, "yuv444p", "p010le", null, null),
       new Encoder("hevc_amf", Codec.HEVC, Kind.AMF, 0, 51, 8192, "nv12", null, null, "p010le", null, null),
       new Encoder("hevc_qsv", Codec.HEVC, Kind.QSV, 1, 51, 8192, "nv12", null, null, "p010le", null, null),
+      new Encoder("hevc_vaapi", Codec.HEVC, Kind.VAAPI, 1, 51, 8192, "nv12", null, null, "p010le", null, null),
       new Encoder("libx265", Codec.HEVC, Kind.X265, 0, 51, 16384, "yuv420p", "yuv422p", "yuv444p", "yuv420p10le",
           "yuv422p10le", "yuv444p10le"),
       new Encoder("av1_nvenc", Codec.AV1, Kind.NVENC, 1, 63, 8192, "yuv420p", null, null, "p010le", null, null),
       new Encoder("av1_amf", Codec.AV1, Kind.AMF, 0, 63, 8192, "nv12", null, null, "p010le", null, null),
       new Encoder("av1_qsv", Codec.AV1, Kind.QSV, 1, 51, 8192, "nv12", null, null, "p010le", null, null),
+      new Encoder("av1_vaapi", Codec.AV1, Kind.VAAPI, 1, 63, 8192, "nv12", null, null, "p010le", null, null),
       new Encoder("libsvtav1", Codec.AV1, Kind.SVT, 1, 63, 16384, "yuv420p", null, null, "yuv420p10le", null, null),
       new Encoder("libvpx-vp9", Codec.VP9, Kind.VPX, 0, 63, 16384, "yuv420p", "yuv422p", "yuv444p", "yuv420p10le",
           "yuv422p10le", "yuv444p10le"),
@@ -41,6 +45,18 @@ final class Encoder {
           "yuv444p10le"),
       new Encoder("ffv1", Codec.FFV1, Kind.FFV1, 0, 0, 16384, "yuv420p", "yuv422p", "yuv444p", "yuv420p10le",
           "yuv422p10le", "yuv444p10le")));
+
+  /**
+   * Leaves out the encoders which do not exist on this system.
+   */
+  private static List<Encoder> here(List<Encoder> encoders) {
+    boolean linux = System.getProperty("os.name", "").startsWith("Linux");
+    List<Encoder> found = new ArrayList<>();
+    // Fedora leaves x264 out of its ffmpeg and has OpenH264 instead
+    for (Encoder encoder : encoders)
+      if (linux || encoder.kind != Kind.VAAPI && encoder.kind != Kind.OPENH264) found.add(encoder);
+    return Collections.unmodifiableList(found);
+  }
 
   final String name;
   final Codec codec;
@@ -58,7 +74,7 @@ final class Encoder {
     this.best = best;
     this.worst = worst;
     this.maxWidth = maxWidth;
-    hardware = kind == Kind.NVENC || kind == Kind.AMF || kind == Kind.QSV;
+    hardware = kind == Kind.NVENC || kind == Kind.AMF || kind == Kind.QSV || kind == Kind.VAAPI;
     for (Colour colour : Colour.values())
       if (formats[colour.ordinal()] != null) this.formats.put(colour, formats[colour.ordinal()]);
   }
@@ -91,8 +107,11 @@ final class Encoder {
    */
   List<String> arguments(ExportSettings settings, long bitRate) {
     List<String> a = new ArrayList<>();
+    if (kind == Kind.VAAPI) add(a, "-init_hw_device", "vaapi");
     add(a, "-an", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=" + formats.get(settings.colour)
-        + ",setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv", "-c:v", name);
+        + ",setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+        + (kind == Kind.VAAPI ? ",hwupload" : ""),
+        "-c:v", name);
     if (kind != Kind.FFV1 && kind != Kind.PRORES)
       add(a, "-g", String.valueOf(Math.max(1, Math.round(settings.keyframeSeconds * settings.fps()))));
     String q = String.valueOf(quality(settings));
@@ -115,12 +134,22 @@ final class Encoder {
         if (size) limits(a, bitRate);
         else add(a, "-global_quality", q);
         break;
+      case VAAPI:
+        add(a, "-rc_mode", size ? "VBR" : "CQP");
+        if (size) limits(a, bitRate);
+        else add(a, "-global_quality", q);
+        break;
       case X264:
       case X265:
         add(a, "-preset", kind == Kind.X264 ? "medium" : "fast");
         if (size) limits(a, bitRate);
         else add(a, "-crf", q);
         if (kind == Kind.X265) add(a, "-x265-params", "log-level=error");
+        break;
+      case OPENH264:
+        add(a, "-profile:v", "high");
+        if (size) add(a, "-rc_mode", "bitrate", "-b:v", String.valueOf(bitRate));
+        else add(a, "-rc_mode", "quality", "-qmin", q, "-qmax", q, "-b:v", "100M");
         break;
       case SVT:
         // this encoder refuses -maxrate next to a bit rate
@@ -160,7 +189,7 @@ final class Encoder {
       q = by[settings.quality.ordinal()];
     }
     q = Math.max(best, Math.min(worst, q));
-    return kind == Kind.AMF && codec == Codec.AV1 ? 4 * q : q;
+    return (kind == Kind.AMF || kind == Kind.VAAPI) && codec == Codec.AV1 ? 4 * q : q;
   }
 
   /**

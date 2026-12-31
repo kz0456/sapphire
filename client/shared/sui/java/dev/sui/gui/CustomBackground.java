@@ -1,5 +1,6 @@
 package dev.sui.gui;
 
+import dev.sapphire.desktop.LinuxDialogs;
 import dev.sapphire.text.T;
 import dev.sui.Sui;
 import dev.sui.feature.clips.ClipsModule;
@@ -28,6 +29,7 @@ import net.minecraft.client.Minecraft;
 public final class CustomBackground {
   private static final List<String> PICTURES = Arrays.asList("png", "jpg", "jpeg", "jfif", "bmp", "gif");
   private static final List<String> VIDEOS = Arrays.asList("mp4", "webm", "mov", "mkv", "avi", "m4v");
+  private static final boolean LINUX = System.getProperty("os.name", "").startsWith("Linux");
   private static final String PREFIX = "custom-", STILL = ".still.png", PART = ".part";
 
   /**
@@ -134,7 +136,7 @@ public final class CustomBackground {
     filter.setLength(filter.length() - 1);
     String title = T.t("Choose a background");
     work(() -> {
-      String path = windows(PICK, title, filter.toString());
+      String path = LINUX ? LinuxDialogs.pick(false, title, filter.toString(), "") : windows(PICK, title, filter.toString());
       LATER.add(() -> {
         if (path == null) fail("The file picker didn't open");
         else if (path.trim().isEmpty()) busy = false;
@@ -174,9 +176,9 @@ public final class CustomBackground {
     }
     String question = T.f("Videos need ffmpeg, a free program (%s). Download it once?", offer);
     work(() -> {
-      String answer = windows(ASK, question, "");
+      boolean agreed = LINUX ? Boolean.TRUE.equals(LinuxDialogs.ask("Sapphire", question)) : String.valueOf(windows(ASK, question, "")).contains("Yes");
       LATER.add(() -> {
-        if (answer == null || !answer.contains("Yes")) {
+        if (!agreed) {
           say(null);
           busy = false;
           return;

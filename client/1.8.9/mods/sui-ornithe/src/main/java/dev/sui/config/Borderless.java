@@ -58,7 +58,7 @@ public final class Borderless {
   private static void pylonSync(Object display, Minecraft mc) throws Exception {
     // Minecraft cannot toggle fullscreen until its framebuffer exists.
     if (want && pendingEnable && mc.getFramebuffer() == null) return;
-    boolean changed = pylonExclusive(display, !want && !Resolution.desktopFallback());
+    boolean changed = pylonExclusive(display, !want && Resolution.exclusiveAvailable() && !Resolution.desktopFallback());
     if (want && pendingEnable) {
       long now = System.currentTimeMillis();
       if (now - lastToggle < 1000) return;

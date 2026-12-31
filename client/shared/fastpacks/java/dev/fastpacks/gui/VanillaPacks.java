@@ -1,5 +1,6 @@
 package dev.fastpacks.gui;
 
+import dev.sapphire.desktop.LinuxOpener;
 import dev.sapphire.text.T;
 import dev.fastpacks.pack.ExtraPacks;
 import dev.fastpacks.pack.FolderView;
@@ -292,7 +293,7 @@ public final class VanillaPacks extends GuiScreenResourcePacks {
     private void openInExplorer() {
         File target = directory(mc.getResourcePackRepository().getDirResourcepacks(), path);
         Thread opener = new Thread(() -> {
-            try { java.awt.Desktop.getDesktop().open(target); }
+            try { if (!LinuxOpener.open(target.getAbsolutePath())) java.awt.Desktop.getDesktop().open(target); }
             catch (Throwable error) {
                 try { new ProcessBuilder("explorer.exe", target.getAbsolutePath()).start(); }
                 catch (Throwable ignored) { dev.fastpacks.FastPacks.reportOnce("open folder", error); }

@@ -4,7 +4,6 @@ import dev.sui.Sui;
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Array;
 import java.lang.reflect.Method;
-import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -23,11 +22,18 @@ public final class GamePriority {
 
   private GamePriority() {}
 
+  /**
+   * Whether the system lets the game raise its own priority.
+   */
+  public static boolean available() {
+    return System.getProperty("os.name", "").startsWith("Windows");
+  }
+
   public static synchronized void apply(boolean aboveNormal) {
     try {
       if (!initialised) {
         initialised = true;
-        if (System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")) init();
+        if (available()) init();
       }
       if (setPriorityClass != null) setPriorityClass.invokeWithArguments(currentProcess, aboveNormal ? ABOVE_NORMAL_PRIORITY_CLASS : NORMAL_PRIORITY_CLASS);
     } catch (Throwable error) {

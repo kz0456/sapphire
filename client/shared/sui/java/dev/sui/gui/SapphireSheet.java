@@ -2638,7 +2638,7 @@ public final class SapphireSheet {
   private static String plain(String error) {
     if (error.contains("filename-safe")) return "Use 3 to 40 letters, numbers, spaces, - or _";
     if (error.contains("already exists")) return "That name is taken";
-    if (error.contains("does not allow")) return "Windows does not allow that name";
+    if (error.contains("does not allow")) return "That name is not allowed";
     return error;
   }
 

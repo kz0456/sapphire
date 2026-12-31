@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.envoy.Envoy;
+import dev.sapphire.desktop.LinuxOpener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.gui.GuiScreen;
@@ -93,6 +94,7 @@ public final class InventoryInteraction {
                 URI target = new URI(address);
                 String protocol = target.getScheme();
                 if (protocol == null || !("http".equalsIgnoreCase(protocol) || "https".equalsIgnoreCase(protocol))) return true;
+                if (LinuxOpener.open(target.toString())) return true;
                 Class<?> api = Class.forName("java.awt.Desktop");
                 Object desktop = api.getMethod("getDesktop").invoke(null);
                 api.getMethod("browse", URI.class).invoke(desktop, target);

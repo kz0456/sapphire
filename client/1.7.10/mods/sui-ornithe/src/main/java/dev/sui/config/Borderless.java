@@ -56,7 +56,7 @@ public final class Borderless {
   }
 
   private static void pylonSync(Object display, Minecraft mc) throws Exception {
-    boolean changed = pylonExclusive(display, !want && !Resolution.desktopFallback());
+    boolean changed = pylonExclusive(display, !want && Resolution.exclusiveAvailable() && !Resolution.desktopFallback());
     if (want && pendingEnable) {
       long now = System.currentTimeMillis();
       if (now - lastToggle < 1000) return;

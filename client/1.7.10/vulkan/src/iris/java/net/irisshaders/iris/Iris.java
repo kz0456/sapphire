@@ -158,15 +158,6 @@ public class Iris {
 		}
 
 
-		// so packs stay off there until it is rebuilt; see ShaderpackApi.unsupportedHere()
-		if (yt.ren.astatine.shaderpack.ShaderpackApi.unsupportedHere() != null) {
-			logger.info("Shaders are disabled: " + yt.ren.astatine.shaderpack.ShaderpackApi.unsupportedHere());
-
-			setShadersDisabled();
-
-			return;
-		}
-
 		if (!irisConfig.areShadersEnabled()) {
 			logger.info("Shaders are disabled because enableShaders is set to false in iris.properties");
 

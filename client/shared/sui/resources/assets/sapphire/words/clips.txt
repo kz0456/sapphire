@@ -376,7 +376,7 @@ Making videos needs ffmpeg, a free program. Choose the one on your PC. | Para cr
 Making videos needs ffmpeg (%s, from %s, %s). Download it once? | Para crear vídeos se necesita ffmpeg (%s, de %s, %s). ¿Descargarlo? Solo hace falta una vez. | Il faut ffmpeg (%s, de %s, %s) pour créer des vidéos. Le télécharger une fois pour toutes~? | Do tworzenia filmów potrzebny jest ffmpeg (%s, od %s, %s). Pobrać? Wystarczy raz. | 動画の作成にはffmpegが必要です（%s、%s提供、%s）。ダウンロードしますか？1回だけで済みます。 | 영상을 만들려면 ffmpeg가 필요합니다 (%s, %s 제공, %s). 한 번만 내려받을까요? | 制作视频需要ffmpeg（%s，来自%s，%s）。是否下载？只需一次。
 Choose my own | Elegir el mío | Choisir le mien | Wskażę własny | 自分で選ぶ | 직접 고르기 | 自行选择
 Download | Descargar | Télécharger | Pobierz | ダウンロード | 내려받기 | 下载
-Choose ffmpeg.exe | Elige ffmpeg.exe | Choisir ffmpeg.exe | Wybierz ffmpeg.exe | ffmpeg.exeを選択 | ffmpeg.exe 선택 | 选择ffmpeg.exe
+Choose ffmpeg | Elige ffmpeg | Choisir ffmpeg | Wybierz ffmpeg | ffmpegを選択 | ffmpeg 선택 | 选择ffmpeg
 Programs | Programas | Programmes | Programy | プログラム | 프로그램 | 程序
 That file is not a working ffmpeg | Ese archivo no es un ffmpeg que funcione | Ce fichier n'est pas un ffmpeg valide | Ten plik nie jest działającym ffmpeg | そのファイルは使用できるffmpegではありません | 작동하는 ffmpeg 파일이 아닙니다 | 该文件不是可用的ffmpeg
 Stop the download? | ¿Detener la descarga? | Arrêter le téléchargement~? | Zatrzymać pobieranie? | ダウンロードを中止しますか？ | 내려받기를 멈출까요? | 停止下载？
@@ -403,7 +403,7 @@ Back to editing | Volver a editar | Retour au montage | Wróć do edycji | 編�
 Copied. Paste it into a chat with Ctrl+V | Copiado. Pégalo en un chat con Ctrl+V | Copié. Collez-le dans un tchat avec Ctrl+V | Skopiowano. Wklej na czacie przez Ctrl+V | コピーしました。Ctrl＋Vでチャットに貼り付けられます | 복사했습니다. 채팅에 Ctrl+V로 붙여넣으세요 | 已复制。用Ctrl+V粘贴到聊天中
 Paste it into a chat with Ctrl+V | Pégalo en un chat con Ctrl+V | Collez-le dans un tchat avec Ctrl+V | Wklej na czacie przez Ctrl+V | Ctrl＋Vでチャットに貼り付けられます | 채팅에 Ctrl+V로 붙여넣으세요 | 用Ctrl+V粘贴到聊天中
 Paste it into Discord with Ctrl+V | Pégalo en Discord con Ctrl+V | Collez-le dans Discord avec Ctrl+V | Wklej na Discordzie przez Ctrl+V | Ctrl＋VでDiscordに貼り付けられます | Discord에 Ctrl+V로 붙여넣으세요 | 用Ctrl+V粘贴到Discord
-Windows did not take the file | Windows no aceptó el archivo | Windows n'a pas pris le fichier | Windows nie przyjął pliku | Windowsがファイルを受け付けませんでした | Windows가 파일을 받지 않았습니다 | Windows未接受该文件
+Could not copy the file | No se pudo copiar el archivo | Impossible de copier le fichier | Nie udało się skopiować pliku | ファイルをコピーできませんでした | 파일을 복사하지 못했습니다 | 无法复制文件
 Cancel the export | Cancelar la exportación | Annuler l'export | Anuluj eksport | 書き出しをキャンセル | 내보내기 취소 | 取消导出
 Cut it in the editor | Recórtalo en el editor | Coupez-le dans l'éditeur | Przytnij w edytorze | エディターで短くしてください | 편집기에서 자르세요 | 在编辑器中裁剪
 

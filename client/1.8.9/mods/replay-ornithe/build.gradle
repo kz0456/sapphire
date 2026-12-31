@@ -15,7 +15,7 @@ ploceus {
     disableLibraryUpgrades()
 }
 
-sourceSets.main.java.srcDirs('../../../shared/replay/java', '../../../shared/replaystate/java', '../../../shared/text/java')
+sourceSets.main.java.srcDirs('../../../shared/replay/java', '../../../shared/replaystate/java', '../../../shared/text/java', '../../../shared/desktop/java')
 sourceSets.main.resources.srcDir('../../../shared/replay/resources')
 sourceSets.main.resources.srcDir('../../../licenses/mods')
 
@@ -23,7 +23,7 @@ sourceSets.main.resources.srcDir('../../../licenses/mods')
 configurations { sapphireOnly }
 sourceSets {
     sapphire {
-        java.srcDirs = ['../../../shared/sui/java', '../../../shared/replaystate/java', '../../../shared/text/java', '../sui-ornithe/src/main/java']
+        java.srcDirs = ['../../../shared/sui/java', '../../../shared/replaystate/java', '../../../shared/text/java', '../../../shared/desktop/java', '../sui-ornithe/src/main/java']
         resources.srcDirs = []
         compileClasspath = configurations.compileClasspath + configurations.sapphireOnly
     }

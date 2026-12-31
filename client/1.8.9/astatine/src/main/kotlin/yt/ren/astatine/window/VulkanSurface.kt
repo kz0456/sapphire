@@ -1,5 +1,6 @@
 package yt.ren.astatine.window
 
+import dev.sapphire.desktop.GraphicsDriver
 import dev.sapphire.replay.ReplayState
 import net.fabricmc.loader.api.FabricLoader
 import org.lwjgl.sdl.SDL
@@ -7,6 +8,7 @@ import org.lwjgl.sdl.SDLError.SDL_GetError
 import org.lwjgl.sdl.SDLHints.*
 import org.lwjgl.sdl.SDLProperties.*
 import org.lwjgl.sdl.SDLVideo.*
+import org.lwjgl.system.Platform
 import pl.tomgirl.pylon.window.DisplaySdl
 import pl.tomgirl.pylon.window.GpuSurface
 import pl.tomgirl.pylon.window.MainThread
@@ -24,15 +26,29 @@ class VulkanSurface : GpuSurface {
         check(window == 0L) { "Surface has already been created" }
         NativeLoader.load()
         locateVulkanLibrary()
-        MainThread.run { window = createSdlWindow(title, width, height, resizable) }
-        if (Headless.enabled) println("[astatine] headless: SDL video driver ${SDL_GetCurrentVideoDriver()}, no Vulkan surface")
+        val headless = Headless.enabled
+        val linux = Platform.get() == Platform.LINUX && !headless
+        try {
+            MainThread.run { window = createSdlWindow(title, width, height, resizable) }
+            initialize(headless)
+        } catch (error: Throwable) {
+            if (linux) GraphicsDriver.missing.accept(false)
+            throw error
+        }
+        if (linux && GraphicsDriver.software(Native.deviceName())) GraphicsDriver.missing.accept(true)
+        GL.attach()
+        ready = true
+        return window
+    }
+
+    private fun initialize(headless: Boolean) {
+        if (headless) println("[astatine] headless: SDL video driver ${SDL_GetCurrentVideoDriver()}, no Vulkan surface")
         val sdl = SDL.getLibrary()
         // sapphire.cacheRoot is the player's game folder when the launcher's warm-up runs in a temporary one
         val cacheRoot = System.getProperty("sapphire.cacheRoot")?.takeIf { it.isNotBlank() }?.let { Path.of(it) }
             ?: FabricLoader.getInstance().gameDir
         val cache = cacheRoot.resolve("astatine").resolve("pipelines.bin")
 
-        val headless = Headless.enabled
         MainThread.run {
             Native.initialize(
                 window,
@@ -46,9 +62,6 @@ class VulkanSurface : GpuSurface {
                 cache.toAbsolutePath().toString(),
             )
         }
-        GL.attach()
-        ready = true
-        return window
     }
 
     override fun makeCurrent() {}
@@ -110,7 +123,8 @@ class VulkanSurface : GpuSurface {
             SDL_SetBooleanProperty(
                 properties,
                 SDL_PROP_WINDOW_CREATE_HIGH_PIXEL_DENSITY_BOOLEAN,
-                DisplaySdl.instance().isHighPixelDensity
+                // a scaled Wayland desktop stretches the picture otherwise
+                Platform.get() == Platform.LINUX || DisplaySdl.instance().isHighPixelDensity
             )
             val handle = SDL_CreateWindowWithProperties(properties)
             check(handle != 0L) { "Unable to create the window: ${SDL_GetError()}" }

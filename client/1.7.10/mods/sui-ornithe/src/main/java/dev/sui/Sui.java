@@ -28,6 +28,7 @@ public final class Sui implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         dev.sui.terrain.TerrainPreload.register();
+        dev.sui.report.DriverWarning.register();
         System.out.println("[SUI] Initializing private offline UI");
         try { dev.sui.config.LegacyNames.migrate(Minecraft.getMinecraft().mcDataDir); }
         catch (Throwable error) { reportOnce("old file names", error); }

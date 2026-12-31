@@ -15,7 +15,7 @@ ploceus {
     disableLibraryUpgrades()
 }
 
-sourceSets.main.java.srcDirs('../../../shared/envoy/java', '../../../shared/replaystate/java', '../../../shared/text/java')
+sourceSets.main.java.srcDirs('../../../shared/envoy/java', '../../../shared/replaystate/java', '../../../shared/text/java', '../../../shared/desktop/java')
 sourceSets.main.resources.srcDir('../../../shared/envoy/resources')
 sourceSets.main.resources.srcDir('../../../licenses/mods')
 

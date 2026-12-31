@@ -1,5 +1,6 @@
 package net.irisshaders.iris.gui;
 
+import dev.sapphire.desktop.LinuxDialogs;
 import org.jetbrains.annotations.Nullable;
 
 import java.awt.FileDialog;
@@ -26,6 +27,8 @@ public final class FileDialogUtil {
 	public static CompletableFuture<Optional<Path>> fileSelectDialog(DialogType dialog, String title, @Nullable Path origin,
 		@Nullable String filterLabel, String... filters) {
 		return CompletableFuture.supplyAsync(() -> {
+			if (System.getProperty("os.name", "").startsWith("Linux")) return linuxDialog(dialog, title, origin, filterLabel, filters);
+
 			FileDialog fileDialog = new FileDialog((Frame) null, title, dialog == DialogType.SAVE ? FileDialog.SAVE : FileDialog.LOAD);
 
 			if (origin != null) {
@@ -59,6 +62,15 @@ public final class FileDialogUtil {
 
 			return Optional.of(directory == null ? Paths.get(file) : Paths.get(directory, file));
 		});
+	}
+
+	private static Optional<Path> linuxDialog(DialogType dialog, String title, @Nullable Path origin, @Nullable String filterLabel, String... filters) {
+		String filter = filters.length == 0 ? "" : filterLabel + "|" + String.join(";", filters);
+		String start = origin == null ? "" : origin.toAbsolutePath().toString();
+		String folder = origin == null ? "" : origin.toAbsolutePath().getParent().toString();
+		String path = dialog == DialogType.SAVE ? LinuxDialogs.save(title, filter, start) : LinuxDialogs.pick(false, title, filter, folder);
+		if (path == null) throw new IllegalStateException("Neither zenity nor kdialog is installed");
+		return path.isEmpty() ? Optional.empty() : Optional.of(Paths.get(path));
 	}
 
 	private static String toExtension(String filter) {

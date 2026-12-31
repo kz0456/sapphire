@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.util.ResourceLocation;
 
 /**
- * Shows the current Windows media session.
+ * Shows the track that is playing on the system.
  *
  * <p>The editor always uses an example.
  */

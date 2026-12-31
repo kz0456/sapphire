@@ -78,6 +78,7 @@ sourceSets {
         java {
             srcDir("../../shared/renderer/java")
             srcDir("../../shared/replaystate/java")
+            srcDir("../../shared/desktop/java")
             srcDir("src/core/java")
             srcDir("src/iris/java")
         }

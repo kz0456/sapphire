@@ -5,7 +5,7 @@ import dev.sui.social.SafeText;
 import java.awt.image.BufferedImage;
 
 /**
- * Reads the Windows media session.
+ * Reads the media session of the system.
  *
  * <p>One worker owns the session, and the game only sees immutable snapshots.
  */
@@ -93,7 +93,7 @@ public final class MediaSession {
     Thread owner = Thread.currentThread();
     BufferedImage written = null;
     String cover = null;
-    try (WindowsMedia reader = new WindowsMedia()) {
+    try (MediaReader reader = MediaReader.open()) {
       while (owner == worker && System.nanoTime() - requested < 2_500_000_000L) {
         WindowsMedia.Track track = reader.read(artwork);
         // this takes a while, so it is done here rather than on the client thread
@@ -110,7 +110,7 @@ public final class MediaSession {
     } catch (InterruptedException stopped) {
       owner.interrupt();
     } catch (RuntimeException | LinkageError unavailable) {
-      // the media service may be restarting or not available on this version of Windows
+      // the media service may be restarting or not available on this system
       if (worker == owner) retry = System.nanoTime() + 15_000_000_000L;
     } finally {
       synchronized (this) {

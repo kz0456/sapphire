@@ -4,15 +4,18 @@ import com.sun.jna.Callback;
 import com.sun.jna.Function;
 import com.sun.jna.Memory;
 import com.sun.jna.Native;
+import com.sun.jna.Platform;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import com.sun.jna.WString;
 import com.sun.jna.ptr.PointerByReference;
 import dev.replay.api.ReplayError;
 import dev.replay.format.FormatException;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Deletes files in a way that lets the player get them back.
@@ -68,14 +71,31 @@ public final class RecycleBin implements Bin {
     if (!Files.exists(file)) return;
     boolean refused;
     try {
-      refused = !recycle(file.toAbsolutePath().toString());
+      refused = !(Platform.isWindows() ? recycle(file.toAbsolutePath().toString()) : trash(file));
     } catch (RuntimeException | LinkageError e) {
       // there is no recycle bin on this system
       refused = true;
     }
     if (!Files.exists(file)) return;
     if (refused) throw new FormatException(ReplayError.Code.NO_BIN, file.getFileName().toString(), 0);
-    throw new IOException("Windows did not delete " + file.getFileName());
+    throw new IOException("The system did not delete " + file.getFileName());
+  }
+
+  /**
+   * Move a file to the trash of a Linux desktop.
+   *
+   * @return Whether it was moved. The file still exists otherwise, for example on a drive without a trash.
+   */
+  private static boolean trash(Path file) throws IOException {
+    File nowhere = new File("/dev/null");
+    Process process = new ProcessBuilder("gio", "trash", "--", file.toAbsolutePath().toString()).redirectOutput(nowhere).redirectError(nowhere).start();
+    try {
+      if (process.waitFor(20, TimeUnit.SECONDS)) return process.exitValue() == 0;
+      process.destroy();
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    }
+    return false;
   }
 
   /**

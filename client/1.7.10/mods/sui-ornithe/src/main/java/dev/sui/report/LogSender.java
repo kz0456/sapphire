@@ -1,5 +1,6 @@
 package dev.sui.report;
 
+import dev.sapphire.desktop.LinuxSystem;
 import dev.sapphire.text.T;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -235,9 +236,10 @@ public final class LogSender {
     kv(j, "minecraft", MINECRAFT);
     kv(j, "renderer", "vulkan");
     if (system) {
-      kv(j, "os", System.getProperty("os.name", "") + " " + System.getProperty("os.version", "") + " " + System.getProperty("os.arch", ""));
+      kv(j, "os", System.getProperty("os.name", "") + " " + System.getProperty("os.version", "") + " " + System.getProperty("os.arch", "")
+          + (LinuxSystem.current() ? ", " + LinuxSystem.describe() : ""));
       kv(j, "gameJava", System.getProperty("java.version", ""));
-      String cpu = System.getenv("PROCESSOR_IDENTIFIER");
+      String cpu = LinuxSystem.current() ? LinuxSystem.processor() : System.getenv("PROCESSOR_IDENTIFIER");
       kv(j, "hardware", (cpu == null ? "" : cpu) + " | " + gpu);
       kv(j, "gameRamMb", Long.toString(Runtime.getRuntime().maxMemory() >> 20));
     }

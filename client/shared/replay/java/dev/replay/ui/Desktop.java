@@ -1,5 +1,7 @@
 package dev.replay.ui;
 
+import com.sun.jna.Platform;
+import dev.sapphire.desktop.LinuxDialogs;
 import dev.replay.engine.EngineContext;
 import dev.replay.engine.EngineImpl;
 import java.io.ByteArrayOutputStream;
@@ -7,11 +9,14 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * What Windows does for the screens.
+ * What the system does for the screens.
  *
  * <p>Nothing here blocks the game. Answers arrive on the client thread.
  */
@@ -51,13 +56,17 @@ public final class Desktop {
     later("folder", () -> {
       try {
         File there = file.getAbsoluteFile();
+        if (there.isFile() && !Platform.isWindows()) {
+          if (!select(there)) new ProcessBuilder("xdg-open", there.getParent()).start();
+          return;
+        }
         if (there.isFile()) {
           // Explorer splits its own command line, so the quotes belong around the path only
           new ProcessBuilder("explorer.exe", "/select,\"" + there.getPath() + "\"").start();
           return;
         }
         while (there != null && !there.isDirectory()) there = there.getParentFile();
-        if (there != null) new ProcessBuilder("explorer.exe", there.getPath()).start();
+        if (there != null) new ProcessBuilder(Platform.isWindows() ? "explorer.exe" : "xdg-open", there.getPath()).start();
       } catch (IOException e) {
         EngineImpl.LOG.warn("Could not open the folder", e);
       }
@@ -77,8 +86,8 @@ public final class Desktop {
    */
   public static void copy(File file, Consumer<Boolean> done) {
     later("copy", () -> {
-      String out = file.isFile() ? run(COPY, file.getAbsolutePath(), "", "", 20) : null;
-      context.post(() -> done.accept(out != null));
+      boolean copied = file.isFile() && (Platform.isWindows() ? run(COPY, file.getAbsolutePath(), "", "", 20) != null : copyLinux(file));
+      context.post(() -> done.accept(copied));
     });
   }
 
@@ -97,40 +106,101 @@ public final class Desktop {
 
   private static void pick(String script, String title, String filter, File start, Consumer<File> done) {
     later("dialog", () -> {
-      String path = run(script, start != null && start.isDirectory() ? start.getAbsolutePath() : "", title, filter, 600);
+      String folder = start != null && start.isDirectory() ? start.getAbsolutePath() : "";
+      String path = Platform.isWindows() ? run(script, folder, title, filter, 600) : LinuxDialogs.pick(PICK_FOLDER.equals(script), title, filter, folder);
       context.post(() -> done.accept(path == null || path.trim().isEmpty() ? null : new File(path.trim())));
     });
   }
 
   /**
-   * Run a script.
+   * Ask the file manager of a Linux desktop to open the folder with the file selected.
+   */
+  private static boolean select(File file) {
+    // gdbus reads this as an array written in its own notation
+    String uri = file.toPath().toUri().toString().replace("\\", "\\\\").replace("'", "\\'");
+    return execute(Arrays.asList("gdbus", "call", "--session", "--dest", "org.freedesktop.FileManager1", "--object-path", "/org/freedesktop/FileManager1",
+        "--method", "org.freedesktop.FileManager1.ShowItems", "['" + uri + "']", ""), 10) != null;
+  }
+
+  /**
+   * Copy a file with wl-copy on Wayland or xclip on X11, trying the other when one is missing.
+   */
+  private static boolean copyLinux(File file) {
+    boolean wayland = System.getenv("WAYLAND_DISPLAY") != null;
+    File list = null;
+    try {
+      list = File.createTempFile("sapphire-copy-", ".txt");
+      Files.write(list.toPath(), (file.toPath().toUri() + "\r\n").getBytes(StandardCharsets.UTF_8));
+      for (int attempt = 0; attempt < 2; attempt++) {
+        ProcessBuilder builder = (attempt == 0) == wayland
+            ? new ProcessBuilder("wl-copy", "--type", "text/uri-list")
+            : new ProcessBuilder("xclip", "-selection", "clipboard", "-t", "text/uri-list", "-i");
+        // the tool keeps running to serve the clipboard, so it must not hold a pipe of the game
+        File nowhere = new File("/dev/null");
+        builder.redirectInput(list).redirectOutput(nowhere).redirectError(nowhere);
+        try {
+          Process process = builder.start();
+          if (!process.waitFor(10, TimeUnit.SECONDS) || process.exitValue() == 0) return true;
+        } catch (IOException missing) {
+          // this tool is not installed, try the other one
+        }
+      }
+    } catch (IOException e) {
+      EngineImpl.LOG.warn("Could not copy the file", e);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    } finally {
+      if (list != null) list.delete();
+    }
+    return false;
+  }
+
+  private static String read(InputStream from) throws IOException {
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    byte[] buffer = new byte[1024];
+    try (InputStream in = from) {
+      for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
+    }
+    return new String(out.toByteArray(), StandardCharsets.UTF_8);
+  }
+
+  /**
+   * Run a PowerShell script.
    *
    * @return What it wrote, or null if it failed.
    */
   private static String run(String script, String file, String title, String filter, int seconds) {
+    ProcessBuilder builder = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-WindowStyle", "Hidden", "-Command",
+        "$ErrorActionPreference='Stop'; " + script);
+    builder.environment().put("SAPPHIRE_FILE", file);
+    builder.environment().put("SAPPHIRE_TITLE", title);
+    builder.environment().put("SAPPHIRE_FILTER", filter);
+    return execute(builder, seconds);
+  }
+
+  private static String execute(List<String> command, int seconds) {
+    return execute(new ProcessBuilder(command), seconds);
+  }
+
+  /**
+   * Run a program.
+   *
+   * @return What it wrote, or null if it failed.
+   */
+  private static String execute(ProcessBuilder builder, int seconds) {
     try {
-      ProcessBuilder builder = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-WindowStyle", "Hidden", "-Command",
-          "$ErrorActionPreference='Stop'; " + script);
-      builder.environment().put("SAPPHIRE_FILE", file);
-      builder.environment().put("SAPPHIRE_TITLE", title);
-      builder.environment().put("SAPPHIRE_FILTER", filter);
       builder.redirectErrorStream(true);
       Process process = builder.start();
       process.getOutputStream().close();
-      ByteArrayOutputStream out = new ByteArrayOutputStream();
-      byte[] buffer = new byte[1024];
-      try (InputStream in = process.getInputStream()) {
-        for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
-      }
+      String text = read(process.getInputStream());
       if (!process.waitFor(seconds, TimeUnit.SECONDS)) {
         process.destroy();
         return null;
       }
-      String text = new String(out.toByteArray(), StandardCharsets.UTF_8);
       if (process.exitValue() == 0) return text;
-      EngineImpl.LOG.warn("Windows refused: {}", text.trim());
+      EngineImpl.LOG.warn("The system refused: {}", text.trim());
     } catch (IOException e) {
-      EngineImpl.LOG.warn("Windows refused", e);
+      EngineImpl.LOG.warn("The system refused", e);
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
     }

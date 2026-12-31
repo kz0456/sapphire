@@ -1,5 +1,6 @@
 package dev.sui.feature.shotchat;
 
+import dev.sapphire.desktop.LinuxOpener;
 import java.awt.Desktop;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -59,6 +60,7 @@ public final class ShotDesktop {
       new ProcessBuilder("open", target.getAbsolutePath()).start();
       return;
     }
+    if (LinuxOpener.open(target.getAbsolutePath())) return;
     try {
       if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.OPEN)) {
         Desktop.getDesktop().open(target);

@@ -1,3 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 gradlew text eol=lf
+launcher/scripts/linux/* text eol=lf
+client/shared/renderer/linux/* text eol=lf

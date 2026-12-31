@@ -1,5 +1,6 @@
 package dev.replay.ui;
 
+import com.sun.jna.Platform;
 import dev.sapphire.text.T;
 import dev.replay.api.EngineSettings;
 import dev.replay.api.ExportJob;
@@ -114,7 +115,7 @@ final class Exporting {
    * @param then Invoked if it works.
    */
   void choose(Runnable then) {
-    Desktop.pickFile(T.t("Choose ffmpeg.exe"), "ffmpeg|ffmpeg*.exe|" + T.t("Programs") + "|*.exe", null, picked -> {
+    Desktop.pickFile(T.t("Choose ffmpeg"), Platform.isWindows() ? "ffmpeg|ffmpeg*.exe|" + T.t("Programs") + "|*.exe" : "ffmpeg|ffmpeg*", null, picked -> {
       if (picked == null) return;
       EngineSettings s = Replays.engine().settings();
       Replays.engine().settings(s.withFfmpegPath(picked.getAbsolutePath()));
@@ -203,7 +204,7 @@ final class Exporting {
     Desktop.copy(file, ok -> {
       copied = ok ? 2 : 0;
       if (ok) screen.say("Copied. Paste it into a chat with Ctrl+V");
-      else screen.warn("Windows did not take the file");
+      else screen.warn("Could not copy the file");
     });
   }
 

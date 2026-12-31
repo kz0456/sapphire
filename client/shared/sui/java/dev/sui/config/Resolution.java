@@ -27,6 +27,7 @@ public final class Resolution {
   private static String appliedExclusive;
   private static Method isExclusive;
   private static boolean desktopFallback;
+  private static Boolean wayland;
 
   /**
    * When the game was last in the background, or 0 once the window is right again.
@@ -44,6 +45,21 @@ public final class Resolution {
 
   public static boolean desktopFallback() {
     return desktopFallback;
+  }
+
+  /**
+   * Whether fullscreen can change the mode of the monitor. Wayland does not let games do that and would stretch the picture
+   * instead, so fullscreen is borderless there.
+   */
+  static boolean exclusiveAvailable() {
+    if (wayland == null) {
+      try {
+        wayland = "wayland".equals(Class.forName("org.lwjgl.sdl.SDLVideo").getMethod("SDL_GetCurrentVideoDriver").invoke(null));
+      } catch (ReflectiveOperationException | LinkageError error) {
+        wayland = false;
+      }
+    }
+    return !wayland;
   }
 
   /**

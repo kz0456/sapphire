@@ -84,25 +84,8 @@ public final class ShaderpackApi {
 	 *
 	 * @return Null on success, or a short message for the player.
 	 */
-
-
-
-
-
-	public static String unsupportedHere() {
-		String os = System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT);
-		if (os.contains("linux") && !Boolean.getBoolean("astatine.linuxShaders")) {
-			return "Shader packs are not available on Linux yet.";
-		}
-		return null;
-	}
-
 	public static String select(String nameOrNull) {
 		String name = nameOrNull == null || nameOrNull.isBlank() ? null : nameOrNull.trim();
-
-		if (name != null && unsupportedHere() != null) {
-			return unsupportedHere();
-		}
 
 		if (name != null) {
 			if (!packs().contains(name)) {

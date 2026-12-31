@@ -21,6 +21,8 @@ final class FfmpegSetupImpl implements FfmpegSetup {
       "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/" + BUILD + ".zip",
       "693f3e224bc184b40524a62ca47526cfebaf2504414021b92fe75f677ad868b9", "GPL-3.0", "BtbN on GitHub", 195_110_184);
 
+  private static final String PROGRAM = windows() ? "ffmpeg.exe" : "ffmpeg";
+
   private final EngineContext context;
   private final Executor threads;
   private volatile Ffmpeg found;
@@ -111,15 +113,15 @@ final class FfmpegSetupImpl implements FfmpegSetup {
       File file = new File(chosen);
       if (!file.isAbsolute()) file = new File(context.folder().getAbsoluteFile().getParentFile(), chosen);
       places.add(file);
-      places.add(new File(file, "ffmpeg.exe"));
-      places.add(new File(file, "bin/ffmpeg.exe"));
+      places.add(new File(file, PROGRAM));
+      places.add(new File(file, "bin/" + PROGRAM));
     }
     String path = System.getenv("PATH");
     if (path != null)
       for (String entry : path.split(File.pathSeparator)) {
         File folder = new File(entry.replace("\"", "").trim());
         // a relative entry would depend on the folder the game runs in
-        if (folder.isAbsolute()) places.add(new File(folder, windows() ? "ffmpeg.exe" : "ffmpeg"));
+        if (folder.isAbsolute()) places.add(new File(folder, PROGRAM));
       }
     places.add(new File(FfmpegDownload.folder(context.folder(), WINDOWS), "ffmpeg.exe"));
     return places;

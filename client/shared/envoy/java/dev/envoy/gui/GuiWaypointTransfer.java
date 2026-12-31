@@ -1,5 +1,6 @@
 package dev.envoy.gui;
 
+import dev.sapphire.desktop.LinuxDialogs;
 import dev.sapphire.text.T;
 import dev.envoy.Envoy;
 import dev.envoy.module.waypoint.LocalWaypoints;
@@ -112,22 +113,14 @@ final class GuiWaypointTransfer extends GuiScreen {
         status = "";
         initGui();
         CompletableFuture.supplyAsync(() -> {
-            boolean save = export != null;
-            FileDialog dialog = new FileDialog((Frame) null, T.t(save ? "Save waypoint group" : "Open waypoint group"), save ? FileDialog.SAVE : FileDialog.LOAD);
-            dialog.setFilenameFilter((directory, name) -> name.toLowerCase(Locale.ROOT).endsWith(EXTENSION));
-            if (save) dialog.setFile("waypoint-group" + EXTENSION);
             try {
-                dialog.setVisible(true);
-                String filename = dialog.getFile();
-                if (filename == null) return null;
-                Path selected = new File(dialog.getDirectory(), filename).toPath();
-                if (!save) return readFile(selected);
+                Path selected = choose(export != null);
+                if (selected == null) return null;
+                if (export == null) return readFile(selected);
                 writeFile(selected, export);
                 return "";
             } catch (IOException error) {
                 throw new java.io.UncheckedIOException(error);
-            } finally {
-                dialog.dispose();
             }
         }).whenComplete((text, error) -> mc.addScheduledTask(() -> {
             if (mc.currentScreen != this) return;
@@ -143,6 +136,30 @@ final class GuiWaypointTransfer extends GuiScreen {
             }
             initGui();
         }));
+    }
+
+    /**
+     * Ask for the file. Returns null if none was chosen.
+     */
+    private static Path choose(boolean save) throws IOException {
+        String title = T.t(save ? "Save waypoint group" : "Open waypoint group");
+        String suggested = save ? "waypoint-group" + EXTENSION : "";
+        if (System.getProperty("os.name", "").startsWith("Linux")) {
+            String filter = "*" + EXTENSION + "|*" + EXTENSION;
+            String path = save ? LinuxDialogs.save(title, filter, suggested) : LinuxDialogs.pick(false, title, filter, "");
+            if (path == null) throw new IOException("Neither zenity nor kdialog is installed");
+            return path.isEmpty() ? null : new File(path).toPath();
+        }
+        FileDialog dialog = new FileDialog((Frame) null, title, save ? FileDialog.SAVE : FileDialog.LOAD);
+        dialog.setFilenameFilter((directory, name) -> name.toLowerCase(Locale.ROOT).endsWith(EXTENSION));
+        if (save) dialog.setFile(suggested);
+        try {
+            dialog.setVisible(true);
+            String filename = dialog.getFile();
+            return filename == null ? null : new File(dialog.getDirectory(), filename).toPath();
+        } finally {
+            dialog.dispose();
+        }
     }
 
     static String readFile(Path selected) throws IOException {

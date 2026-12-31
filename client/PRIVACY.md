@@ -24,7 +24,7 @@ To request removal of account data, contact help@sapphireclient.com.
 
 ## Media player
 
-This optional HUD reads the current title, artist, playback time and cover from Windows. Track details stay on your computer. A screenshot you share can include the HUD.
+This optional HUD reads the current title, artist, playback time and cover from your system. Track details stay on your computer. A screenshot you share can include the HUD.
 
 ## Clips
 

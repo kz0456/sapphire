@@ -239,7 +239,7 @@ AT_EXPORT(jlongArray, frameDelays)(JNIEnv *env, jclass, jboolean start) {
         }
         // negative ids are what reached the screen, and presenters that do not count leave them out
         if (const auto &seen = delays::pictures; seen.shown) {
-            for (const std::uint64_t value: {~0ull, seen.frames, seen.shown, ~1ull, seen.gap(0.5), seen.gap(0.99),
+            for (const auto value: std::initializer_list<std::uint64_t>{~0ull, seen.frames, seen.shown, ~1ull, seen.gap(0.5), seen.gap(0.99),
                                              ~2ull, seen.worst, seen.late, ~3ull, seen.refresh, seen.held})
                 data[length++] = static_cast<jlong>(value);
         }

@@ -230,7 +230,7 @@ Name | Nombre | Nom | Nazwa | 名前 | 이름 | 名称
 Enter saves, Esc cancels | Enter guarda, Esc cancela | Entrée enregistre, Échap annule | Enter zapisuje, Esc anuluje | Enterで保存、Escでキャンセル | Enter 저장, Esc 취소 | 回车保存，Esc取消
 Use 3 to 40 letters, numbers, spaces, - or _ | Usa de 3 a 40 letras, números, espacios, - o _ | De 3 à 40 lettres, chiffres, espaces, - ou _ | Od 3 do 40 liter, cyfr, spacji, - lub _ | 英数字、スペース、-、_で3～40文字 | 영문, 숫자, 공백, -, _로 3-40자 | 3到40个字母、数字、空格、-或_
 That name is taken | Ese nombre ya está en uso | Ce nom est déjà pris | Ta nazwa jest zajęta | その名前は使われています | 이미 사용 중인 이름입니다 | 该名称已被使用
-Windows does not allow that name | Windows no permite ese nombre | Windows n'autorise pas ce nom | Windows nie pozwala na tę nazwę | Windowsでは使えない名前です | Windows에서 쓸 수 없는 이름입니다 | Windows不允许使用该名称
+That name is not allowed | Ese nombre no está permitido | Ce nom n'est pas autorisé | Ta nazwa jest niedozwolona | その名前は使えません | 사용할 수 없는 이름입니다 | 不能使用该名称
 Could not save preset | No se pudo guardar el preajuste | Impossible d'enregistrer le préréglage | Nie udało się zapisać stylu | プリセットを保存できませんでした | 프리셋을 저장하지 못했습니다 | 无法保存预设
 Could not save profile | No se pudo guardar el perfil | Impossible d'enregistrer le profil | Nie udało się zapisać profilu | プロファイルを保存できませんでした | 프로필을 저장하지 못했습니다 | 无法保存配置
 

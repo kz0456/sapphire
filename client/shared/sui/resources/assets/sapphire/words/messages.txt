@@ -79,6 +79,10 @@ opens the configuration screen | abre la pantalla de configuración | ouvre l'é
 Motion blur: §aon | Desenfoque de movimiento: §aactivado | Flou de mouvement~: §aactivé | Rozmycie ruchu: §awłączone | モーションブラー：§aオン | 모션 블러: §a켜짐 | 动态模糊：§a开
 Motion blur: §coff | Desenfoque de movimiento: §cdesactivado | Flou de mouvement~: §cdésactivé | Rozmycie ruchu: §cwyłączone | モーションブラー：§cオフ | 모션 블러: §c꺼짐 | 动态模糊：§c关
 
+# missing graphics driver
+No Vulkan driver was found for your graphics card. The game will be very slow until you install one. | No se encontró un controlador Vulkan para tu tarjeta gráfica. El juego irá muy lento hasta que instales uno. | Aucun pilote Vulkan trouvé pour votre carte graphique. Le jeu sera très lent tant que vous n'en installez pas un. | Nie znaleziono sterownika Vulkan dla karty graficznej. Gra będzie działać bardzo wolno, dopóki go nie zainstalujesz. | グラフィックカードのVulkanドライバーが見つかりません。インストールするまで、ゲームの動作がとても遅くなります。 | 그래픽 카드의 Vulkan 드라이버를 찾지 못했습니다. 설치하기 전까지 게임이 매우 느립니다. | 未找到显卡的Vulkan驱动。安装驱动之前，游戏会非常慢。
+Vulkan could not start. Install or update the driver of your graphics card. | Vulkan no pudo iniciarse. Instala o actualiza el controlador de tu tarjeta gráfica. | Impossible de démarrer Vulkan. Installez ou mettez à jour le pilote de votre carte graphique. | Nie udało się uruchomić Vulkana. Zainstaluj lub zaktualizuj sterownik karty graficznej. | Vulkanを起動できませんでした。グラフィックカードのドライバーをインストールまたは更新してください。 | Vulkan을 시작하지 못했습니다. 그래픽 카드 드라이버를 설치하거나 업데이트하세요. | 无法启动Vulkan。请安装或更新显卡驱动。
+
 # Discord status
 Watching a replay | Viendo una repetición | Regarde un replay | Ogląda powtórkę | リプレイを視聴中 | 리플레이 보는 중 | 正在看回放
 In the menus | En los menús | Dans les menus | W menu | メニュー画面 | 메뉴 화면 | 在菜单中

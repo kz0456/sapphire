@@ -2,15 +2,21 @@ package dev.replay.export;
 
 import com.sun.jna.Function;
 import com.sun.jna.Native;
+import com.sun.jna.Platform;
 import dev.replay.api.ExportSettings;
 import dev.replay.api.Project;
 import dev.replay.engine.EngineContext;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Decides where a finished video goes. Nothing is ever overwritten.
@@ -24,23 +30,46 @@ final class Names {
   private static boolean asked;
 
   /**
-   * Returns Sapphire's folder among the player's videos, or null if there is none or Windows protects it from the game.
+   * Returns Sapphire's folder among the player's videos, or null if there is none or the system protects it from the game.
    */
   private static synchronized File videos() {
     if (asked) return own;
     asked = true;
     try {
-      char[] path = new char[260];
-      int none = Function.getFunction("shell32", "SHGetFolderPathW").invokeInt(new Object[] {null, 0x0E, null, 0, path});
-      if (none != 0 || path[0] == 0) return null;
-      File folder = new File(Native.toString(path), "Sapphire");
+      File all = Platform.isWindows() ? windowsVideos() : linuxVideos();
+      if (all == null) return null;
+      File folder = new File(all, "Sapphire");
       Files.createDirectories(folder.toPath());
       Files.delete(Files.createTempFile(folder.toPath(), "Sapphire", ".part"));
       own = folder;
     } catch (IOException | RuntimeException | LinkageError e) {
-      // not on Windows, or not allowed
+      // not allowed
     }
     return own;
+  }
+
+  private static File windowsVideos() {
+    char[] path = new char[260];
+    int none = Function.getFunction("shell32", "SHGetFolderPathW").invokeInt(new Object[] {null, 0x0E, null, 0, path});
+    return none != 0 || path[0] == 0 ? null : new File(Native.toString(path));
+  }
+
+  /**
+   * Returns the videos folder of a Linux desktop, which has a translated name on most systems.
+   */
+  private static File linuxVideos() throws IOException {
+    String home = System.getProperty("user.home");
+    String config = System.getenv("XDG_CONFIG_HOME");
+    Path names = Paths.get(config != null && config.startsWith("/") ? config : home + "/.config", "user-dirs.dirs");
+    if (Files.isRegularFile(names)) {
+      Matcher line = Pattern.compile("(?m)^\\s*XDG_VIDEOS_DIR=\"(.+?)/?\"").matcher(new String(Files.readAllBytes(names), StandardCharsets.UTF_8));
+      if (line.find()) {
+        String path = line.group(1).replace("$HOME", home);
+        // a desktop without a videos folder points this at the home folder itself
+        if (path.startsWith("/") && !path.equals(home)) return new File(path);
+      }
+    }
+    return new File(home, "Videos");
   }
 
   static File folder(EngineContext context) {
