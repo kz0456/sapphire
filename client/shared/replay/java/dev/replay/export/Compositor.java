@@ -68,6 +68,28 @@ final class Compositor {
   }
 
   /**
+   * Prepare for resampling.
+   *
+   * <p>Known grays are blended here too. Black three times and white once is 64.
+   *
+   * @return Whether the renderer supports this.
+   */
+  boolean prepareResampling() {
+    try {
+      blend = new Blend(scene);
+      if (!Blend.resamples()) return false;
+      for (int i = 0; i < 4; i++) {
+        fill(i == 1 ? 1 : 0);
+        add(i == 0);
+      }
+      average(4);
+      return Math.abs(grey() - 64) <= 1;
+    } catch (RuntimeException | LinkageError e) {
+      return false;
+    }
+  }
+
+  /**
    * Whether the blur gives the right result.
    *
    * <p>The renderer does not report errors, so known grays are blended. Black three times and white once is 137 in sRGB.
@@ -126,6 +148,20 @@ final class Compositor {
    */
   void resolve(double open) {
     blend.resolve(open);
+  }
+
+  /**
+   * See {@link Blend#add}.
+   */
+  void add(boolean first) {
+    blend.add(first);
+  }
+
+  /**
+   * See {@link Blend#average}.
+   */
+  void average(int count) {
+    blend.average(count);
   }
 
   /**

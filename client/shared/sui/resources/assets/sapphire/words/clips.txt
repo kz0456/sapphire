@@ -320,6 +320,10 @@ Blends several frames into one. Takes longer | Mezcla varios fotogramas en uno. 
 Strength{clips} | Intensidad | Intensité | Siła | 強さ | 강도 | 强度
 The trails of Sapphire's Phosphor. 10 is the longest | Las estelas de Phosphor de Sapphire. 10 es la más larga | Les traînées de Phosphor de Sapphire. 10 est la plus longue | Smugi z trybu Phosphor. 10 to najdłuższe | SapphireのPhosphorの残像。10が最も長くなります | Sapphire Phosphor의 잔상입니다. 10이 가장 깁니다 | Sapphire的Phosphor拖影。10为最长
 Smears the world while the camera moves. 10 is the longest | Difumina el mundo cuando se mueve la cámara. 10 es lo más largo | Étale le monde quand la caméra bouge. 10 est le plus long | Rozmywa świat, gdy kamera się porusza. 10 to najdłuższe | カメラが動くと世界が流れます。10が最も長くなります | 카메라가 움직이면 세상이 번집니다. 10이 가장 깁니다 | 镜头移动时画面会拖动。10为最长
+Resample | Resample | Resample | Resample | リサンプル | 리샘플 | 重采样
+Resample from | FPS de origen | FPS d'origine | Źródłowe FPS | 元のFPS | 원본 FPS | 源FPS
+The FPS before blending. More is smoother and slower | Los FPS antes de mezclar. Más es más fluido y más lento | Les FPS avant la fusion. Plus, c'est plus fluide et plus lent | FPS przed łączeniem. Więcej: płynniej, ale wolniej | 重ねる前のFPS。多いほど滑らかで遅くなります | 섞기 전 FPS입니다. 많을수록 부드럽지만 느립니다 | 混合前的FPS。越多越平滑，但越慢
+Nothing to blend. Pick a lower frame rate for the video. | No hay nada que mezclar. Elige menos fotogramas/s para el vídeo. | Rien à fusionner. Choisis moins d'images/s pour la vidéo. | Nie ma czego łączyć. Wybierz mniej klatek/s dla filmu. | 重ねるフレームがありません。動画のフレームレートを下げてください。 | 섞을 프레임이 없습니다. 영상의 프레임 속도를 낮추세요. | 没有可混合的帧。请降低视频帧率。
 The colors of a look over the whole video | Los colores de un estilo en todo el vídeo | Les couleurs d'un style sur toute la vidéo | Kolory wybranego stylu w całym filmie | 動画全体にプリセットの色を付けます | 영상 전체에 스타일의 색을 적용합니다 | 为整个视频应用一种风格的颜色
 My colors | Mis colores | Mes couleurs | Moje kolory | 自分の色 | 내 색상 | 我的颜色
 Sound | Sonido | Son | Dźwięk | 音 | 소리 | 声音

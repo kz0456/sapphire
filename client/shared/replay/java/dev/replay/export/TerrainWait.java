@@ -16,12 +16,18 @@ final class TerrainWait {
   private int inRow;
   private int timeouts;
 
+  /**
+   * Whether this picture is used as it is, so its other samples do not wait either.
+   */
+  private boolean gaveUp;
+
   void reset() {
     inRow = 0;
   }
 
   void newPicture() {
     started = 0;
+    gaveUp = false;
   }
 
   /**
@@ -36,8 +42,10 @@ final class TerrainWait {
   boolean incomplete(int pending, long now) {
     if (pending <= 0) {
       inRow = 0;
+      started = 0;
       return false;
     }
+    if (gaveUp) return false;
     if (started == 0) {
       started = moved = now;
       fewest = pending;
@@ -51,6 +59,7 @@ final class TerrainWait {
     if (!givesUp) return true;
     inRow++;
     timeouts++;
+    gaveUp = true;
     return false;
   }
 

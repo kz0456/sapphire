@@ -27,6 +27,16 @@ public final class Blend {
   private static final Program SHARE = new Program("uniform sampler2D picture; uniform float share;\n"
       + "void main() { gl_FragColor = texture2D(picture, gl_TexCoord[0].xy) * share; }");
 
+  /**
+   * Adds plain color values, as video editors do.
+   *
+   * <p>They are added as whole numbers around 0, which the sum stores exactly, so that what stands still keeps its color.
+   */
+  private static final Program ADD_PLAIN = new Program("uniform sampler2D picture;\n"
+      + "void main() { gl_FragColor = vec4(floor(texture2D(picture, gl_TexCoord[0].xy).rgb * 255.0 + 0.5) - 128.0, 1.0); }");
+  private static final Program SHOW_PLAIN = new Program("uniform sampler2D picture; uniform float share;\n"
+      + "void main() { gl_FragColor = vec4((texture2D(picture, gl_TexCoord[0].xy).rgb * share + 128.0) / 255.0, 1.0); }");
+
   private final Framebuffer scene;
 
   /**
@@ -78,6 +88,13 @@ public final class Blend {
    */
   public static boolean adds() {
     return ADD.ready() && SHOW.ready() && SHARE.ready();
+  }
+
+  /**
+   * Whether this renderer can resample.
+   */
+  public static boolean resamples() {
+    return ADD_PLAIN.ready() && SHOW_PLAIN.ready();
   }
 
   /**
@@ -168,6 +185,41 @@ public final class Blend {
     try {
       SHOW.use("picture");
       Pass.picture(picture, 0, 0, 1, 1, 1);
+    } finally {
+      Program.none();
+      Pass.end();
+    }
+  }
+
+  /**
+   * Add the scene to the plain sum.
+   *
+   * @param first Whether a new picture of the video begins.
+   */
+  public void add(boolean first) {
+    Pass.begin(sums[0], scene.framebufferWidth, scene.framebufferHeight);
+    try {
+      if (first) Pass.fill(0, 0, 0, 0);
+      Pass.add();
+      ADD_PLAIN.use("picture");
+      Pass.picture(scene.framebufferTexture, 0, 0, 1, 1, 1);
+    } finally {
+      Program.none();
+      Pass.end();
+    }
+  }
+
+  /**
+   * Turn the plain sum into the scene.
+   *
+   * @param count How many pictures were added.
+   */
+  public void average(int count) {
+    Pass.begin(scene.framebufferObject, scene.framebufferWidth, scene.framebufferHeight);
+    try {
+      SHOW_PLAIN.use("picture");
+      SHOW_PLAIN.set("share", 1F / count);
+      Pass.picture(textures[0], 0, 0, 1, 1, 1);
     } finally {
       Program.none();
       Pass.end();

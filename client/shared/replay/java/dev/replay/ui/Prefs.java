@@ -48,8 +48,8 @@ public final class Prefs {
     String shape = "WIDE";
     int width = 1920, height = 1080, fpsNum = 60, fpsDen = 1;
     String container = "MP4", codec = "H264", encoder = "", quality = "HIGH", colour = "YUV420";
-    boolean pick = true, blur, phosphor, unity, sound = true, preview = true, scaleGui = true, more, supersample, ownFov;
-    int customQuality = -1, blurSamples = 8, shutter = 180, glow = 5, smear = 3, audioKbps = 256;
+    boolean pick = true, blur, phosphor, unity, resample, sound = true, preview = true, scaleGui = true, more, supersample, ownFov;
+    int customQuality = -1, blurSamples = 8, shutter = 180, glow = 5, smear = 3, resampleFps = 960, audioKbps = 256;
 
     /**
      * Whether to apply Color Grading, or null to follow the mod.
@@ -108,6 +108,7 @@ public final class Prefs {
       e.codec = of(ExportSettings.Codec.class, e.codec, ExportSettings.Codec.H264).name();
       e.quality = of(ExportSettings.Quality.class, e.quality, ExportSettings.Quality.HIGH).name();
       e.colour = of(ExportSettings.Colour.class, e.colour, ExportSettings.Colour.YUV420).name();
+      if (Arrays.binarySearch(ExportPanel.RESAMPLE, e.resampleFps) < 0) e.resampleFps = fresh.resampleFps;
       if (e.encoder == null) e.encoder = "";
       if (e.look == null || look(e.look) < 0) e.look = "";
       if (read.sort == null) read.sort = "NEW";
@@ -199,6 +200,6 @@ public final class Prefs {
     return new ExportSettings(e.width, e.height, e.fpsNum, e.fpsDen, of(ExportSettings.Container.class, e.container, null),
         of(ExportSettings.Codec.class, e.codec, null), e.pick ? "" : e.encoder, of(ExportSettings.Quality.class, e.quality, null),
         e.customQuality, e.target, of(ExportSettings.Colour.class, e.colour, null), e.keyframes, e.blur, e.blurSamples, e.shutter,
-        e.phosphor ? Math.max(1, e.glow) : 0, e.unity ? Math.max(1, e.smear) : 0, grade(), e.supersample, e.sound, e.audioKbps, e.preview, e.scaleGui, view(), null, Arrays.asList(e.extra));
+        e.phosphor ? Math.max(1, e.glow) : 0, e.unity ? Math.max(1, e.smear) : 0, e.resample ? e.resampleFps : 0, grade(), e.supersample, e.sound, e.audioKbps, e.preview, e.scaleGui, view(), null, Arrays.asList(e.extra));
   }
 }

@@ -166,11 +166,13 @@ public final class ScenePainterImpl implements ScenePainter {
       }
       return;
     }
-    if (!Blend.adds()) {
+    boolean resamples = style.resample > 0;
+    if (resamples ? !Blend.resamples() : !Blend.adds()) {
       render(moments);
       return;
     }
-    int count = Math.min(style.blurSamples, passed > 0 ? pace(now, took, style.blurSamples) : STILL_SAMPLES);
+    int wanted = resamples ? style.drawn() : style.blurSamples;
+    int count = Math.min(wanted, passed > 0 ? pace(now, took, wanted) : STILL_SAMPLES);
     double open = frame * ticks * style.open(), early = Math.max(0, open - frame * ticks);
     // the shutter opens at the moment as in the video, or before it if it stays open for several pictures. while
     // playing it closes there instead, as what comes next is not known yet
@@ -178,10 +180,12 @@ public final class ScenePainterImpl implements ScenePainter {
     for (int i = 0; i < count; i++) {
       moments.back(ahead ? early - open * i / count : open * (count - 1 - i) / count);
       render(moments);
-      blend.accumulate(i == 0, 1F / count);
+      if (resamples) blend.add(i == 0);
+      else blend.accumulate(i == 0, 1F / count);
     }
     moments.back(0);
-    blend.resolve(1);
+    if (resamples) blend.average(count);
+    else blend.resolve(1);
   }
 
   /**

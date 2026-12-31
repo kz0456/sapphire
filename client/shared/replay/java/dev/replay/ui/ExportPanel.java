@@ -37,6 +37,11 @@ final class ExportPanel {
   private static final String[] SHAPES = {"WIDE", "TALL", "SQUARE", "CLASSIC", "ORIGINAL"}, SHAPE_NAMES = {"16:9", "9:16", "1:1", "4:3", "Rec."};
   private static final float[] SHAPE = {16 / 9F, 9 / 16F, 1, 4 / 3F};
   private static final int[] EDGES = {720, 1080, 1440, 2160}, FPS = {30, 60, 120, 240};
+
+  /**
+   * The frame rates to resample from, in rising order.
+   */
+  static final int[] RESAMPLE = {240, 480, 960};
   private static final long[] TARGETS = {0, 20_000_000L, 50_000_000L, 100_000_000L, 1_000_000_000L};
   private static final String[] TARGET_NAMES = {"Best quality", "20 MB, Discord", "50 MB, Nitro Basic", "100 MB, boosted server", "1 GB, Nitro"};
   private static final String[] CODECS = {"H.264", "HEVC", "AV1", "VP9", "ProRes", "FFV1"};
@@ -226,9 +231,10 @@ final class ExportPanel {
       changed();
     });
     if (e.blur) {
-      form.choice("blur kind", null, new String[] {"Camera", "Phosphor", "Unity"}, e.unity ? 2 : e.phosphor ? 1 : 0, null, i -> {
+      form.choice("blur kind", null, new String[] {"Camera", "Phosphor", "Unity", "Resample"}, e.resample ? 3 : e.unity ? 2 : e.phosphor ? 1 : 0, null, i -> {
         e.phosphor = i == 1;
         e.unity = i == 2;
+        e.resample = i == 3;
         changed();
       });
       if (e.phosphor) form.slider("phosphor", T.in("clips", "Strength"), String.valueOf(e.glow), (e.glow - 1) / 9F, "The trails of Sapphire's Phosphor. 10 is the longest", (f, done) -> {
@@ -239,6 +245,13 @@ final class ExportPanel {
         e.smear = 1 + Math.round(f * 9);
         slid(done);
       });
+      if (e.resample) {
+        form.choice("resample", "Resample from", new String[] {"240", "480", "960"}, index(RESAMPLE, e.resampleFps), "The FPS before blending. More is smoother and slower", i -> {
+          e.resampleFps = RESAMPLE[i];
+          changed();
+        });
+        if (Prefs.export().drawn() == 1) form.note("Nothing to blend. Pick a lower frame rate for the video.");
+      }
       form.gap(4);
     }
     boolean graded = Prefs.graded();
@@ -318,7 +331,7 @@ final class ExportPanel {
       changed();
     });
     mods(e);
-    if (e.blur && !e.phosphor && !e.unity) {
+    if (e.blur && !e.phosphor && !e.unity && !e.resample) {
       form.head("Motion blur");
       form.slider("samples", "Frames per picture", String.valueOf(e.blurSamples), (e.blurSamples - 2) / 62F, "More is smoother and slower", (f, done) -> {
         e.blurSamples = 2 + Math.round(f * 62);

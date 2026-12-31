@@ -41,7 +41,7 @@ public final class ExportSettings extends Value {
   private static final double SHARE_MIN_BITS = 0.04;
 
   private static final ExportSettings DEFAULTS = new ExportSettings(1920, 1080, 60, 1, Container.MP4, Codec.H264, "",
-      Quality.HIGH, -1, 0, Colour.YUV420, 2, false, 8, 180, 0, 0, null, false, true, 256, true, true, ViewOptions.defaults(),
+      Quality.HIGH, -1, 0, Colour.YUV420, 2, false, 8, 180, 0, 0, 0, null, false, true, 256, true, true, ViewOptions.defaults(),
       null, null);
 
   /**
@@ -105,6 +105,13 @@ public final class ExportSettings extends Value {
   public final int unity;
 
   /**
+   * The frame rate to blend down from up to 1000, or 0 to not resample. This replaces the other blurs.
+   *
+   * <p>Each picture is the average of all pictures that a video of this frame rate has in its place, HUD included.
+   */
+  public final int resample;
+
+  /**
    * The color grading, or null to keep the colors.
    */
   public final Grade grade;
@@ -143,7 +150,7 @@ public final class ExportSettings extends Value {
 
   public ExportSettings(int width, int height, int fpsNum, int fpsDen, Container container, Codec codec,
       String encoder, Quality quality, int customQuality, long targetBytes, Colour colour, float keyframeSeconds,
-      boolean blur, int blurSamples, int shutterAngle, int phosphor, int unity, Grade grade, boolean supersample, boolean sound, int audioKbps,
+      boolean blur, int blurSamples, int shutterAngle, int phosphor, int unity, int resample, Grade grade, boolean supersample, boolean sound, int audioKbps,
       boolean showPreview, boolean scaleGui, ViewOptions view, File file, List<String> extraArguments) {
     this.width = Limits.even(width);
     this.height = Limits.even(height);
@@ -163,6 +170,7 @@ public final class ExportSettings extends Value {
     this.shutterAngle = Limits.clamp(shutterAngle, 15, 360);
     this.phosphor = Limits.clamp(phosphor, 0, 10);
     this.unity = Limits.clamp(unity, 0, 10);
+    this.resample = Limits.clamp(resample, 0, 1000);
     this.grade = grade;
     this.supersample = supersample;
     this.sound = sound;
@@ -176,163 +184,169 @@ public final class ExportSettings extends Value {
 
   public ExportSettings withWidth(int width) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withHeight(int height) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withFpsNum(int fpsNum) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withFpsDen(int fpsDen) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withContainer(Container container) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withCodec(Codec codec) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withEncoder(String encoder) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withQuality(Quality quality) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withCustomQuality(int customQuality) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withTargetBytes(long targetBytes) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withColour(Colour colour) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withKeyframeSeconds(float keyframeSeconds) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withBlur(boolean blur) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withBlurSamples(int blurSamples) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withShutterAngle(int shutterAngle) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withPhosphor(int phosphor) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withUnity(int unity) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
+        showPreview, scaleGui, view, file, extraArguments);
+  }
+
+  public ExportSettings withResample(int resample) {
+    return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withGrade(Grade grade) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withSupersample(boolean supersample) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withSound(boolean sound) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withAudioKbps(int audioKbps) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withShowPreview(boolean showPreview) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withScaleGui(boolean scaleGui) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withView(ViewOptions view) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withFile(File file) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withExtraArguments(List<String> extraArguments) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
   public ExportSettings withFps(int fpsNum, int fpsDen) {
     return new ExportSettings(width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments);
   }
 
@@ -344,10 +358,10 @@ public final class ExportSettings extends Value {
    * Returns how many pictures of the video the shutter stays open for.
    *
    * <p>Above 60 FPS the angle is relative to 60 FPS. A single picture at 240 FPS would hardly show any blur, and players
-   * which show every fourth picture would seem to stutter.
+   * which show every fourth picture would seem to stutter. Resampling only blends what belongs to one picture.
    */
   public double open() {
-    return shutterAngle / 360.0 * Math.max(1, fps() / 60);
+    return resample > 0 ? 1 : shutterAngle / 360.0 * Math.max(1, fps() / 60);
   }
 
   /**
@@ -356,6 +370,7 @@ public final class ExportSettings extends Value {
    * <p>When the shutter stays open for several pictures, these share what was drawn.
    */
   public int drawn() {
+    if (blur && resample > 0) return (int) Math.max(1, Math.round(resample / fps()));
     return blur && phosphor == 0 && unity == 0 ? (int) Math.ceil(blurSamples / Math.max(1, open())) : 1;
   }
 
@@ -378,14 +393,14 @@ public final class ExportSettings extends Value {
     double bits = limitBytes * 8.0 / Math.max(0.05, ticks / 20.0) - SHARE_AUDIO_KBPS * 1000;
     ExportSettings s = defaults().withTargetBytes(limitBytes).withAudioKbps(SHARE_AUDIO_KBPS)
         .withBlur(look.blur).withBlurSamples(look.blurSamples).withShutterAngle(look.shutterAngle).withPhosphor(look.phosphor)
-        .withUnity(look.unity).withGrade(look.grade).withScaleGui(look.scaleGui).withView(look.view);
+        .withUnity(look.unity).withResample(look.resample).withGrade(look.grade).withScaleGui(look.scaleGui).withView(look.view);
     return bits / (1920 * 1080 * 60.0) < SHARE_MIN_BITS ? s.withWidth(1280).withHeight(720) : s;
   }
 
   @Override
   Object[] values() {
     return new Object[] {width, height, fpsNum, fpsDen, container, codec, encoder, quality, customQuality,
-        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, grade, supersample, sound, audioKbps,
+        targetBytes, colour, keyframeSeconds, blur, blurSamples, shutterAngle, phosphor, unity, resample, grade, supersample, sound, audioKbps,
         showPreview, scaleGui, view, file, extraArguments};
   }
 }

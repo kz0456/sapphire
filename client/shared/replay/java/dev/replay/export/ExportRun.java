@@ -105,7 +105,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
   /**
    * How many pictures the shutter stays open for.
    */
-  private double open;
+  private double open = 1;
 
   /**
    * Whether a previous picture of the same scene exists, for the Phosphor and Unity blurs.
@@ -320,6 +320,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
     if (settings.sound) sound = context.find(SoundRecorder.class);
     picture = new Compositor(adapter, settings.width, settings.height, oversize());
     if (settings.unity > 0) blur = settings.blur && Foreign.unity(settings.unity, false, true);
+    else if (settings.resample > 0) blur = settings.blur && picture.prepareResampling();
     else blur = settings.blur && picture.prepareBlur(settings.phosphor > 0, open = shutter());
     if (settings.blur && !blur) warnings.add(Warning.BLUR_UNAVAILABLE);
     source.begin(project, () -> guarded(this::loop));
@@ -516,7 +517,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
         if (soundOn && sample == 0) sound.frame(timeline.sample(frame), clip, ears());
         placed = true;
         tried = false;
-        terrain.newPicture();
+        if (sample == 0) terrain.newPicture();
       }
       boolean last = sample == samples - 1;
       if (!drawSample(c, tick, last, over ? frame - first : -1, stored, before, under)) return false;
@@ -531,7 +532,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
     way.add(under ? new int[] {clip, frame - timeline.overlap(clip)} : new int[] {-1, 0});
     if (under) storedBefore++;
     else read++;
-    pace.frame();
+    pace.frame(samples);
     long now = System.nanoTime();
     if (settings.showPreview && now - lastPreview > 100_000_000) {
       lastPreview = now;
@@ -566,7 +567,14 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
         if (terrain.incomplete(adapter.terrainPending())) return false;
         if (terrain.timeouts() > 0) warnings.add(Warning.TERRAIN_INCOMPLETE);
       }
-      if (blur && settings.phosphor == 0 && settings.unity == 0 && !c.skipBlur) {
+      boolean resamples = blur && settings.resample > 0 && !c.skipBlur;
+      if (resamples) {
+        overlay(pose);
+        picture.add(sample == 0);
+        if (!last) return true;
+        picture.average(samples);
+        picture.scene.bindFramebuffer(true);
+      } else if (blur && settings.phosphor == 0 && settings.unity == 0 && !c.skipBlur) {
         picture.accumulate(sample == 0, 1F / samples);
         if (!last) return true;
         picture.resolve(open);
@@ -578,9 +586,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
         glows = true;
         picture.scene.bindFramebuffer(true);
       }
-      if (Minecraft.getMinecraft().theWorld != null && (pose == null || settings.view.hudInFreeCamera))
-        adapter.renderOverlay(source.partial());
-      if (Minecraft.getMinecraft().theWorld != null) picture.grading.finish(picture.scene, settings.grade);
+      if (!resamples) overlay(pose);
       Decor.fade(picture.scene.framebufferObject, width, height, Decor.black(project, clip, tick));
       if (stored >= 0) picture.mixIn(stored(before, stored), 1 - (stored + 1F) / (storedCount + 1));
       if (!under) {
@@ -598,6 +604,15 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
       Scene.fixedHud = false;
       Scene.oversize = 1;
     }
+  }
+
+  /**
+   * Draw what lies over the world, and grade the colors.
+   */
+  private void overlay(CameraPose pose) {
+    if (Minecraft.getMinecraft().theWorld == null) return;
+    if (pose == null || settings.view.hudInFreeCamera) adapter.renderOverlay(source.partial());
+    picture.grading.finish(picture.scene, settings.grade);
   }
 
   /**
@@ -715,7 +730,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
     long started = pace.started();
     EngineImpl.LOG.info("Exported {} frames with {} in {} s: {}", timeline.frames, encoder.name,
         (System.nanoTime() - started) / 1_000_000_000, Ffmpeg.brief(file.getPath()));
-    pace.remember(settings, samples);
+    pace.remember(settings);
     temp.delete();
     context.post(() -> closed = true);
     done(file);

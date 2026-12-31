@@ -389,7 +389,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
   }
 
   private float sideWidth() {
-    return Math.max(182, Math.min(ui.w * 0.36F, Prefs.data.sideWidth));
+    return Math.max(194, Math.min(ui.w * 0.36F, Prefs.data.sideWidth));
   }
 
   private float lineHeight() {
@@ -440,7 +440,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     }
     ui.unclip();
     if (left) splitter("shelf split", x + w - 3, y, 6, h, false, v -> Prefs.data.shelfWidth = Math.max(150, Math.min(ui.w * 0.32F, v)));
-    else splitter("side split", x - 3, y, 6, h, false, v -> Prefs.data.sideWidth = Math.max(182, Math.min(ui.w * 0.36F, ui.w - v)));
+    else splitter("side split", x - 3, y, 6, h, false, v -> Prefs.data.sideWidth = Math.max(194, Math.min(ui.w * 0.36F, ui.w - v)));
   }
 
   /**

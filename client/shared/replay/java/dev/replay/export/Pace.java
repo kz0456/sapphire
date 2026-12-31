@@ -26,6 +26,7 @@ final class Pace {
   private long waitStart;
   private int clips;
   private int all;
+  private long samples;
 
   long started() {
     return started;
@@ -45,9 +46,15 @@ final class Pace {
     return (waitStart == 0 ? System.nanoTime() : waitStart) - waited;
   }
 
-  synchronized void frame() {
+  /**
+   * Count a finished picture.
+   *
+   * @param drawn How often the world was drawn for it.
+   */
+  synchronized void frame(int drawn) {
     long now = clock();
     all++;
+    samples += drawn;
     frames.add(now);
     while (now - frames.peekFirst() > WINDOW) frames.remove();
   }
@@ -63,13 +70,13 @@ final class Pace {
     return (long) (framesLeft / rate * 1000 + Math.max(0, clipsLeft) * (waited / Math.max(1, clips)) / 1e6);
   }
 
-  private static double pixels(ExportSettings s, int samples) {
+  private static double pixels(ExportSettings s, double samples) {
     return (double) s.width * s.height * (s.supersample ? 4 : 1) * samples / 1e6;
   }
 
-  synchronized void remember(ExportSettings s, int samples) {
+  synchronized void remember(ExportSettings s) {
     double rate = framesPerSecond();
-    if (rate > 0) secondsPerMegapixel = 1 / rate / pixels(s, samples);
+    if (rate > 0) secondsPerMegapixel = 1 / rate / pixels(s, (double) samples / all);
   }
 
   /**
