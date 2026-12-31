@@ -3,6 +3,9 @@ import { fileURLToPath as file_url_to_path } from 'node:url';
 import path from 'node:path';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 
+const platform = process.argv[2] || 'win32';
+if (!['win32', 'linux'].includes(platform)) throw new Error('the platform must be win32 or linux.');
+const executable = platform === 'win32' ? 'Sapphire.exe' : 'sapphire';
 const root = file_url_to_path(new URL('../', import.meta.url));
 const { version } = JSON.parse(await readFile(path.join(root, 'dist/package.json'), 'utf8'));
 const output_root = process.env.SAPPHIRE_PACKAGE_OUT || path.join(root, 'release');
@@ -19,12 +22,12 @@ const outputs = await packager({
   dir: path.join(root, 'dist'),
   out: output_root,
   name: 'Sapphire',
-  executableName: 'Sapphire',
+  executableName: path.parse(executable).name,
   appBundleId: 'sapphire.launcher',
   appVersion: version,
   buildVersion: version,
   electronVersion: '45.2.1',
-  platform: 'win32',
+  platform,
   arch: 'x64',
   asar: true,
   overwrite: false,
@@ -42,7 +45,8 @@ const outputs = await packager({
 });
 // Electron fuses: switches compiled into the executable. Off by default they let anyone run the
 // launcher as plain Node, attach a debugger, or load an edited app.asar. Packager has already written
-// app.asar's hash into the executable, so integrity checking can be switched on.
+// app.asar's hash into the Windows executable, so integrity checking can be switched on there. Electron
+// has no such check on Linux.
 const FUSE_SENTINEL = Buffer.from('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX');
 const FUSES = {
   // RunAsNode
@@ -54,23 +58,23 @@ const FUSES = {
   // EnableNodeCliInspectArguments
   3: '0',
   // EnableEmbeddedAsarIntegrityValidation
-  4: '1',
+  4: platform === 'win32' ? '1' : '0',
   // OnlyLoadAppFromAsar
   5: '1',
   // GrantFileProtocolExtraPrivileges
   7: '0'
 };
 for (const output of outputs) {
-  const exe = path.join(output, 'Sapphire.exe');
+  const exe = path.join(output, executable);
   const data = await readFile(exe);
   const at = data.indexOf(FUSE_SENTINEL);
   if (at < 0 || data.indexOf(FUSE_SENTINEL, at + 1) >= 0)
-    throw new Error('Sapphire.exe must hold exactly one Electron fuse wire.');
+    throw new Error(`${executable} must hold exactly one Electron fuse wire.`);
   const wire = at + FUSE_SENTINEL.length;
   if (data[wire] !== 1) throw new Error(`Unknown Electron fuse wire version ${data[wire]}.`);
   const count = data[wire + 1];
   for (const [index, value] of Object.entries(FUSES)) {
-    if (Number(index) >= count) throw new Error(`Electron fuse ${index} is missing from Sapphire.exe.`);
+    if (Number(index) >= count) throw new Error(`Electron fuse ${index} is missing from ${executable}.`);
     data[wire + 2 + Number(index)] = value.charCodeAt(0);
   }
   await writeFile(exe, data);

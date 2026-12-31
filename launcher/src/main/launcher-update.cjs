@@ -9,6 +9,13 @@ const path = require('node:path');
 const { signed_by_pinned_key } = require('./game-files.cjs');
 
 const interval = 30 * 60_000;
+// Linux has a channel for each kind of package, every other channel holds the Windows installer.
+const packages = {
+  'linux-deb': { kind: 'deb-package', name: 'sapphire.deb' },
+  'linux-pacman': { kind: 'pacman-package', name: 'sapphire.pkg.tar.zst' },
+  'linux-rpm': { kind: 'rpm-package', name: 'sapphire.rpm' }
+};
+const installer_for = (channel) => packages[channel] || { kind: 'nsis-installer', name: 'sapphire-setup.exe' };
 const timestamp = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/;
 
 function compare_versions(left, right) {
@@ -28,14 +35,15 @@ function verify_manifest(bytes, signature, keys, channel) {
   if (!signed_by_pinned_key(bytes, signature, keys)) throw new Error('Invalid release signature');
   const manifest = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   const { download, version, minimumVersion } = manifest.launcher;
+  const installer = installer_for(channel);
   const directory = channel === 'live' ? 'downloads' : 'downloads/' + channel;
   if (manifest.schema !== 1 || manifest.channel !== channel ||
       !Number.isSafeInteger(manifest.sequence) || manifest.sequence < 1 ||
       ![manifest.issued, manifest.expires].every(time => timestamp.test(time) && Number.isFinite(Date.parse(time))) ||
       Date.parse(manifest.expires) <= Date.parse(manifest.issued) ||
       ![manifest.notes, manifest.builds, manifest.revokedBuilds].every(Array.isArray) ||
-      compare_versions(version, minimumVersion) < 0 || download.kind !== 'nsis-installer' ||
-      download.name !== 'sapphire-setup.exe' || download.path !== directory + '/sapphire-setup.exe' ||
+      compare_versions(version, minimumVersion) < 0 || download.kind !== installer.kind ||
+      download.name !== installer.name || download.path !== directory + '/' + installer.name ||
       !Number.isSafeInteger(download.size) || download.size < 1 || download.size > 2 ** 31 ||
       typeof download.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(download.sha256))
     throw new Error('Invalid launcher manifest');
@@ -63,7 +71,7 @@ function create_launcher_update({ base_url, channel, keys, version, cache, busy,
   if ((base.origin !== 'https://sapphireclient.com' &&
       !(base.protocol === 'http:' && ['127.0.0.1', '[::1]', 'localhost'].includes(base.hostname))) ||
       !/^[a-z][a-z0-9-]{0,31}$/.test(channel)) throw new Error('Invalid update server or channel');
-  const file = path.join(cache, 'sapphire-setup.exe');
+  const file = path.join(cache, installer_for(channel).name);
   const receipt = path.join(cache, 'release.json');
   const partial = file + '.part';
   let latest, ready, checking, timer, controller;

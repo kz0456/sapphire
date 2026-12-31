@@ -9,6 +9,8 @@ const messages = Object.freeze({
     'secure account storage is unavailable. Enable the operating system key store, then restart Sapphire.',
   'account-storage':
     'could not read or save Sapphire accounts. Check the launcher data folder and operating system key store.',
+  'keyring-locked':
+    'your saved accounts are locked in the system keyring. Unlock it and restart Sapphire, or sign in again.',
   'account-data':
     'Sapphire account data is invalid. Restore it from a trusted backup or remove the affected Sapphire account files.',
   'auth-canceled': 'Microsoft sign-in canceled.',

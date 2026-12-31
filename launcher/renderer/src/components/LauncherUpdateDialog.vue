@@ -28,12 +28,18 @@ const dialog = ref(null);
 const primary = ref(null);
 const later = ref(null);
 const deferring = ref(false);
+const copied = ref(false);
 
 async function defer() {
   if (phase.value === 'installing' || deferring.value) return;
   deferring.value = true;
   await action((api) => api.deferUpdate());
   deferring.value = false;
+}
+
+async function copy() {
+  await action((api) => api.copyUpdateCommand());
+  copied.value = true;
 }
 
 function escape(event) {
@@ -43,6 +49,7 @@ function escape(event) {
 onMounted(() => window.addEventListener('keydown', escape));
 onBeforeUnmount(() => window.removeEventListener('keydown', escape));
 watch(phase, async () => {
+  copied.value = false;
   await nextTick();
   (primary.value?.$el || later.value?.$el || dialog.value)?.focus();
 }, { immediate: true });
@@ -70,6 +77,19 @@ watch(phase, async () => {
           ? t('Restart Sapphire to install version %s. Choose Later to check your game files now.', version)
           : t('Sapphire will restart after installing version %s. Choose Later to check your game files now.', version) }}
       </p>
+      <p v-else-if="phase === 'manual'" id="update-text">
+        {{ t('This system can’t install updates from the launcher. Get version %s from the website.', version) }}
+      </p>
+      <template v-else-if="phase === 'install-error' && update.command">
+        <p id="update-text">{{ t('Run this command in a terminal, then restart Sapphire.') }}</p>
+        <div class="update-command">
+          <code><template v-for="part in update.command.split(/(?<=\/)/)">{{ part }}<wbr></template></code>
+          <Button type="quiet" class="copy" @click="copy">
+            <span :class="{ hidden: copied }">{{ t('Copy') }}</span>
+            <span :class="{ hidden: !copied }">{{ t('Copied') }}</span>
+          </Button>
+        </div>
+      </template>
       <p v-else-if="failed" id="update-text">
         {{ phase === 'download-error'
           ? t('Check your connection and try again, or choose Later to continue with version %s.', display_version(state.appVersion))
@@ -87,7 +107,11 @@ watch(phase, async () => {
       <div v-if="phase !== 'installing'" class="dialog-actions">
         <Button ref="later" type="quiet" :disabled="deferring" @click="defer">{{ t('Later') }}</Button>
         <Button
-          v-if="phase !== 'downloading'" ref="primary" type="accent" :disabled="deferring"
+          v-if="phase === 'manual'" ref="primary" type="accent" :disabled="deferring"
+          @click="action((api) => api.openDownloadPage())"
+        >{{ t('Open website') }}</Button>
+        <Button
+          v-else-if="phase !== 'downloading'" ref="primary" type="accent" :disabled="deferring"
           @click="action((api) => api.installUpdate())"
         >{{ t(failed ? 'Try again' : update.cached ? 'Restart and install' : 'Download and install') }}</Button>
       </div>
@@ -123,6 +147,26 @@ watch(phase, async () => {
 
 .update-details { display: flex; justify-content: space-between; }
 .update-details span { font: 12px var(--mono); color: var(--text); }
+.update-command {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--fill-2);
+}
+.update-command code {
+  flex: 1;
+  font: 12px/1.5 var(--mono);
+  font-variant-ligatures: none;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.update-command .copy { display: grid; justify-items: end; margin-right: -4px; padding: 6px 4px; }
+/* Both words keep their room, so that the command does not move. */
+.update-command .copy span { grid-area: 1 / 1; }
+.update-command .hidden { visibility: hidden; }
 .dialog-actions .quiet { padding: 6px 4px; }
 progress {
   appearance: none;

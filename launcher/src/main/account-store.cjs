@@ -10,12 +10,8 @@ function create_account_store(root, safe_storage, platform = process.platform) {
 
   async function available() {
     try {
-      if (
-        !safe_storage ||
-        !(await safe_storage.isAsyncEncryptionAvailable()) ||
-        (platform === 'linux' &&
-          ['basic_text', 'unknown'].includes(safe_storage.getSelectedStorageBackend()))
-      )
+      // without a keyring on Linux, only the permissions of the file protect it, as in other launchers
+      if (!safe_storage || !(await safe_storage.isAsyncEncryptionAvailable()))
         throw new AuthError('secure-storage-unavailable');
     } catch {
       throw new AuthError('secure-storage-unavailable');
@@ -68,8 +64,10 @@ function create_account_store(root, safe_storage, platform = process.platform) {
       const bytes = await read('microsoft.bin');
       if (!bytes) return { version: 1, profiles: [] };
       await available();
+      const decrypted = await safe_storage.decryptStringAsync(bytes).catch(() => {
+        throw new AuthError(platform === 'linux' ? 'keyring-locked' : 'account-storage');
+      });
       try {
-        const decrypted = await safe_storage.decryptStringAsync(bytes);
         const value = parse(decrypted.result);
         if (decrypted.shouldReEncrypt) await this.write_microsoft(value);
         return value;

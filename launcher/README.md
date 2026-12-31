@@ -18,6 +18,14 @@ npx --yes electron-builder@26.0.12 --prepackaged release/Sapphire-win32-x64 --wi
 
 This creates `installer/sapphire-setup.exe`.
 
+## Linux packages
+
+Run `npm run package:linux`, then on Linux:
+
+```sh
+bash scripts/linux/package.sh <deb|pacman|rpm> release/Sapphire-linux-x64 <version> <output folder>
+```
+
 ## Settings for development
 
 - `SAPPHIRE_USER_DATA_DIR`: use another data folder instead of `%APPDATA%/Sapphire`

@@ -23,6 +23,8 @@ context_bridge.exposeInMainWorld(
     applyUpdate: () => invoke('sapphire:apply-update'),
     installUpdate: () => invoke('sapphire:install-update'),
     deferUpdate: () => invoke('sapphire:defer-update'),
+    copyUpdateCommand: () => invoke('sapphire:copy-update-command'),
+    openDownloadPage: () => invoke('sapphire:open-download-page'),
     inspectRuntime: () => invoke('sapphire:inspect-runtime'),
     cancelDownload: () => invoke('sapphire:cancel-download'),
     selectRuntime: () => invoke('sapphire:select-runtime'),

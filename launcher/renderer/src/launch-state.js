@@ -11,7 +11,7 @@ const STAGES = {
 const FAILURES = {
   files: { line: 'Game files are missing or changed.', detail: 'check' },
   account: { line: 'Your sign-in needs renewing.', detail: 'accounts' },
-  start: { line: 'Windows could not open the game.', detail: '' }
+  start: { line: 'Could not open the game.', detail: '' }
 };
 
 function progress(stage, needs_account) {

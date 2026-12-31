@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const { createReadStream: create_read_stream } = require('node:fs');
 const os = require('node:os');
+const { execFile: exec_file } = require('node:child_process');
 const path = require('node:path');
 const { createHash: create_hash } = require('node:crypto');
 const { versions, validatePreferences: validate_preferences } = require('./preferences.cjs');
@@ -289,6 +290,17 @@ async function read_runtime_version(runtime_root) {
   return contract.minecraftVersion;
 }
 
+// Downloads carry no permissions. Java itself and the helper it starts other programs with need to be executable.
+async function make_executable(root, contract, records) {
+  const helper = path.posix.join(path.posix.dirname(path.posix.dirname(contract.java.path)), 'lib/jspawnhelper');
+  for (const name of [contract.java.path, helper]) {
+    if (!records.has(name)) continue;
+    const filename = await confined(root, name);
+    const { mode } = await fs.stat(filename);
+    if ((mode & 0o100) === 0) await fs.chmod(filename, mode | 0o755);
+  }
+}
+
 /**
  * Hashes every file the contract lists. state (verified-state.cjs): a folder whose files are unchanged
  * since they last hashed correctly is accepted without hashing, unless full. quick: only that
@@ -329,6 +341,7 @@ async function verify_runtime(runtime_root, version, platform, arch, { state, fu
       quick: true
     };
   if (quick) return null;
+  if (contract.platform !== 'win32') await make_executable(root, contract, records);
   const before = state ? await state.snapshot(root, names) : null;
   const paths = new Map();
   try {
@@ -446,6 +459,16 @@ function mod_arguments(contract, resolve) {
   return [`-Dfabric.addMods=${names.map(resolve).join(path.delimiter)}`];
 }
 
+// Java cannot open files with special characters in their name, such as resource packs with colors, without a UTF-8
+// locale. A single locale that is set but not installed already turns it off.
+function utf8_locale(env) {
+  return new Promise(resolve => {
+    exec_file('locale', ['charmap'], { env, timeout: 5000 }, (error, charmap, warnings) => {
+      resolve(!error && charmap.trim() === 'UTF-8' && !warnings.trim());
+    });
+  });
+}
+
 // stage is told which step is about to run: files, then account when the client needs one.
 async function plan_launch(runtime_root, value, user_data, get_profile, stage = () => {}, state = null, launcher_version = 'unknown') {
   const settings = validate_preferences(value);
@@ -500,6 +523,7 @@ async function plan_launch(runtime_root, value, user_data, get_profile, stage = 
   ]);
   for (const key of Object.keys(env))
     if (injected_options.has(key.toUpperCase())) delete env[key];
+  if (process.platform === 'linux' && !await utf8_locale(env)) env.LC_ALL = 'C.UTF-8';
   return {
     executable: paths.get(contract.java.path),
     args,

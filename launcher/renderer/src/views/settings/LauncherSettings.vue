@@ -86,7 +86,7 @@ const choices = computed(() => ({
   </div>
   <div
     v-for="row in [
-      { key: 'theme', title: 'Theme', detail: 'System follows Windows.' },
+      { key: 'theme', title: 'Theme', detail: 'System follows your PC.' },
       { key: 'launchAction', title: 'Launch action', detail: 'What happens to the launcher when the client starts.' },
       { key: 'closeAction', title: 'Close action', detail: 'What happens when you close the launcher.' },
       { key: 'header', title: 'Header layout', detail: 'Position of the main navigation.' }

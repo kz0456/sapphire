@@ -183,7 +183,9 @@ function create_accounts({
       try {
         microsoft = validate_profiles(await store.read_microsoft(), 'microsoft');
       } catch (error) {
-        storage_error = error instanceof AuthError ? error : new AuthError('account-storage');
+        // the keyring may be gone for good, so this must not stop the player from signing in again
+        if (error.code === 'keyring-locked') status = { state: 'error', ...auth_failure(error) };
+        else storage_error = error instanceof AuthError ? error : new AuthError('account-storage');
       }
       if (
         ![...local.profiles, ...microsoft.profiles].some(

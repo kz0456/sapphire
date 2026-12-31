@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.sapphireclient.Sapphire</id>
+  <name>Sapphire</name>
+  <summary>Minecraft 1.7.10 and 1.8.9 client</summary>
+  <developer id="com.sapphireclient">
+    <name>Sapphire</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>A Vulkan PvP client for Minecraft 1.7.10 and 1.8.9. It needs a Minecraft: Java Edition account.</p>
+  </description>
+  <launchable type="desktop-id">sapphire.desktop</launchable>
+  <icon type="stock">sapphire</icon>
+  <categories>
+    <category>Game</category>
+  </categories>
+  <url type="homepage">https://sapphireclient.com</url>
+  <url type="help">https://sapphireclient.com/help/</url>
+  <url type="vcs-browser">https://github.com/kz0456/sapphire</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-fantasy">mild</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+</component>

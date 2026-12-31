@@ -1,0 +1,9 @@
+# Ubuntu only lets programs with a profile create the namespaces of the Chromium sandbox.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile sapphire "/opt/Sapphire/sapphire" flags=(unconfined) {
+  userns,
+
+  include if exists <local/sapphire>
+}

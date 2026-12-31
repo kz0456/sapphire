@@ -71,7 +71,7 @@ if (
 )
   throw new Error('SAPPHIRE_USER_DATA_DIR must be an absolute directory path.');
 const game_server = 'https://sapphireclient.com';
-const game_channel = 'live';
+const game_channel = process.platform === 'linux' ? 'linux' : 'live';
 app.setName('Sapphire');
 // The data folder was named SapphireLauncher before the first release: move it over once. If the
 // move fails (another copy still has it open), this run keeps using the old folder.
@@ -118,6 +118,9 @@ let launcher_ready = false;
 let child = null;
 let account_bridge = null;
 let launcher_update;
+// Whether the system only changes with a restart, such as Bazzite, so that packages cannot be installed right away.
+let manual_update = false;
+let update_command = '';
 let restart_task;
 let finishing_quit = false;
 // Set once the app is ready when this launcher downloads its game files (always when packaged).
@@ -219,6 +222,7 @@ const warmup = create_warmup({
 
 // Also recognize a Sapphire game started by a previous launcher process.
 function external_game_running() {
+  if (process.platform !== 'win32') return linux_game_running();
   const powershell = path.join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0/powershell.exe');
   const script = String.raw`
     $ErrorActionPreference = 'Stop'
@@ -232,6 +236,17 @@ function external_game_running() {
       env: { ...process.env, SAPPHIRE_GAME_PATH: path.join(model.userData, 'game') + path.sep }
     }, error => resolve(!!error));
   });
+}
+
+// Reads the command line of every process this user can see.
+async function linux_game_running() {
+  const game = path.join(model.userData, 'game') + path.sep;
+  const entries = await fs.readdir('/proc').catch(() => []);
+  const running = await Promise.all(entries.filter(entry => /^\d+$/.test(entry)).map(async pid => {
+    const [executable = '', ...args] = (await fs.readFile(`/proc/${pid}/cmdline`, 'utf8').catch(() => '')).split('\0');
+    return path.basename(executable) === 'java' && [executable, ...args].some(value => value.includes(game));
+  }));
+  return running.includes(true);
 }
 
 // Counts this launcher as one player online while it is open and no game it started is running (the game counts
@@ -251,16 +266,56 @@ function start_presence() {
   require('node:timers').setInterval(ping, 120_000).unref();
 }
 
+// The installers leave the name of their package manager next to the app.
+function linux_package_kind() {
+  try {
+    const kind = read_file_sync(path.join(process.resourcesPath, 'package-type'), 'utf8').trim();
+    return ['deb', 'pacman', 'rpm'].includes(kind) ? kind : '';
+  } catch {
+    return '';
+  }
+}
+
+// The desktop asks for the password. Closing that prompt, or a failed install, rejects.
+async function install_linux_package(kind, file) {
+  update_command = linux_install_command(kind, file);
+  const command = {
+    deb: ['apt-get', 'install', '-y', '-o', 'DPkg::Lock::Timeout=60', '-o', 'Dpkg::Options::=--force-confold', file],
+    pacman: ['pacman', '-U', '--noconfirm', file],
+    rpm: exists_sync('/usr/bin/dnf')
+      ? ['dnf', 'install', '-y', file]
+      : ['zypper', '--non-interactive', 'install', '--allow-unsigned-rpm', file]
+  }[kind];
+  const [code] = await once(spawn('pkexec', command, { stdio: 'ignore' }), 'exit');
+  // the player closed the password prompt
+  if (code === 126) update_command = '';
+  if (code !== 0) throw new Error(`Installing the update failed (${code}).`);
+}
+
+// The same install for a terminal, as small desktops have nothing that asks pkexec's password.
+function linux_install_command(kind, file) {
+  const install = {
+    deb: 'apt install',
+    pacman: 'pacman -U',
+    rpm: exists_sync('/usr/bin/dnf') ? 'dnf install' : 'zypper install --allow-unsigned-rpm'
+  }[kind];
+  const quoted = /^[\w./-]+$/.test(file) ? file : `'${file.replaceAll("'", "'\\''")}'`;
+  return `sudo ${install} ${quoted}`;
+}
+
 function start_launcher_update() {
-  if (process.platform !== 'win32' || !app.isPackaged || process.env.SAPPHIRE_DISABLE_UPDATES === '1') return;
+  if (!app.isPackaged || process.env.SAPPHIRE_DISABLE_UPDATES === '1' || user_data_override) return;
   const exe = app.getPath('exe');
-  if (!exe || !exists_sync(path.join(path.dirname(exe), 'Uninstall ' + path.basename(exe)))) return;
-  if (user_data_override) return;
+  const linux_package = process.platform === 'linux' ? linux_package_kind() : '';
+  if (!linux_package &&
+      (process.platform !== 'win32' || !exe || !exists_sync(path.join(path.dirname(exe), 'Uninstall ' + path.basename(exe)))))
+    return;
+  const channel = linux_package ? `linux-${linux_package}` : game_channel;
   const update_session = session.fromPartition('launcher-updates');
   launcher_update = create_launcher_update({
-    base_url: game_server, channel: game_channel, keys: release_keys.keys, version: model.appVersion,
+    base_url: game_server, channel, keys: release_keys.keys, version: model.appVersion,
     fetch_impl: (url, options) => update_session.fetch(url, { ...options, credentials: 'omit' }),
-    cache: path.join(model.userData, 'launcher', 'updates', game_channel),
+    cache: path.join(model.userData, 'launcher', 'updates', channel),
     busy: () => game_busy() || ['offer', 'download-error', 'install-error'].includes(model.launcherUpdate?.phase),
     external_game: external_game_running,
     progress(value) {
@@ -270,6 +325,11 @@ function start_launcher_update() {
     },
     publish(ready) { model.updateReady = ready; publish(); },
     async handoff(file) {
+      if (linux_package) {
+        await install_linux_package(linux_package, file);
+        app.relaunch({ execPath: exe, args: [] });
+        return;
+      }
       const installer = spawn(file, ['--updated', '/currentuser', '--force-run'], {
         detached: true, stdio: 'ignore', cwd: path.dirname(file)
       });
@@ -278,11 +338,15 @@ function start_launcher_update() {
     }
   });
   model.launcherUpdate = { phase: 'checking' };
+  manual_update = !!linux_package && exists_sync('/run/ostree-booted');
+  // asks once, as a later check would download the package
+  if (manual_update) return Promise.resolve(launcher_update.check({ offerOnly: true })).finally(() => launcher_update?.stop());
   return launcher_update.start({ offerOnly: true });
 }
 
 function offer_update(version) {
-  model.launcherUpdate = { phase: 'offer', version, cached: launcher_update.ready };
+  if (manual_update) model.launcherUpdate = { phase: 'manual', version };
+  else model.launcherUpdate = { phase: 'offer', version, cached: launcher_update.ready };
   publish();
 }
 
@@ -301,11 +365,12 @@ async function install_update() {
       return;
     }
   }
+  update_command = '';
   model.launcherUpdate = { phase: 'installing', version: launcher_update.version };
   publish();
   await apply_update();
   if (!finishing_quit && !quitting) {
-    model.launcherUpdate = { phase: 'install-error', version: prompt.version };
+    model.launcherUpdate = { phase: 'install-error', version: prompt.version, command: update_command };
     publish();
   }
 }
@@ -538,6 +603,7 @@ async function check_updates() {
 function minecraft_directory() {
   const override = (user_data_override && process.env.SAPPHIRE_MINECRAFT_DIR) || '';
   if (override) return path.isAbsolute(override) ? override : '';
+  if (process.platform === 'linux') return path.join(app.getPath('home'), '.minecraft');
   return process.platform === 'win32' && process.env.APPDATA
     ? path.join(process.env.APPDATA, '.minecraft')
     : '';
@@ -693,24 +759,29 @@ async function launch() {
     });
     await prepare_game_directory(launch_settings.version);
     const live_accounts = ['local', 'microsoft', 'profile'].includes(plan.accountMode);
-    const launch_id = process.platform === 'win32' ? random_uuid() : null;
+    const launch_id = random_uuid();
     const client_id = await launcher_id.saved();
-    const launch_marker = launch_id ? `-Dsapphire.launchInstance=${launch_id}` : null;
+    const launch_marker = `-Dsapphire.launchInstance=${launch_id}`;
     if (downloaded && !game_files.trusted(plan.buildId, plan.contractHash))
       throw new Error('Game files changed. Check files before launching.');
     const args = [...plan.args];
     if (live_accounts) args.unshift('-Dsapphire.accountBridge=stdio');
-    if (launch_marker) args.unshift(launch_marker);
+    args.unshift(launch_marker);
     child = spawn(plan.executable, args, {
       cwd: plan.cwd,
-      env: { ...plan.env, SAPPHIRE_CLIENT_ID: client_id },
+      env: {
+        ...plan.env,
+        SAPPHIRE_CLIENT_ID: client_id,
+        // A Linux desktop finds the icon of the game's window through the launcher's desktop file.
+        ...(process.platform === 'linux' && { SDL_APP_ID: 'sapphire' })
+      },
       shell: false,
       detached: false,
       windowsHide: false,
       stdio: live_accounts ? ['pipe', 'pipe', 'ignore'] : 'ignore'
     });
     const launched = child;
-    if (launch_marker) game_closures.set(launched, {
+    game_closures.set(launched, {
       launch_marker,
       request_file: plan.closeRequest ? path.join(plan.gameDirectory, `sapphire-close-${launch_id}.request`) : null
     });
@@ -802,14 +873,14 @@ async function request_game_close(launched, request_file) {
 }
 
 function close_game(launched) {
-  if (process.platform !== 'win32') {
-    if (!launched.kill()) throw new Error('Could not close the Minecraft process.');
-    return;
-  }
   const { launch_marker, request_file } = game_closures.get(launched) || {};
   if (!Number.isSafeInteger(launched.pid) || launched.pid <= 0 || !launch_marker)
     throw new Error('Wait for Minecraft to start, then try again.');
   if (request_file) return request_game_close(launched, request_file);
+  if (process.platform !== 'win32') {
+    if (!launched.kill()) throw new Error('Could not close the Minecraft process.');
+    return;
+  }
   const system_root = process.env.SystemRoot;
   if (!system_root || !path.win32.isAbsolute(system_root))
     throw new Error('Windows could not send the Minecraft close request.');
@@ -898,7 +969,7 @@ function confirm_game_reset() {
         cancelId: 0
       });
       if (response !== 1) return;
-      if (process.platform === 'win32' && await external_game_running())
+      if (await external_game_running())
         throw new Error('Close Minecraft before deleting the game files.');
       // Index requests can finish after deletion. Only a new check may start another download.
       ++reset_revision;
@@ -944,6 +1015,11 @@ function register_ipc() {
   handle('sapphire:apply-update', () => model.launcherUpdate ? undefined : apply_update());
   handle('sapphire:install-update', install_update);
   handle('sapphire:defer-update', defer_update);
+  handle('sapphire:copy-update-command', () => clipboard.writeText(update_command));
+  handle('sapphire:open-download-page', () => {
+    void shell.openExternal(`${game_server}/download`).catch(() => {});
+    return defer_update();
+  });
   handle('sapphire:account-sign-in', (method) =>
     account_action(() => accounts.sign_in(method === 'link' ? 'link' : undefined)));
   handle('sapphire:account-link-open', () => {
@@ -1172,12 +1248,16 @@ async function create_window() {
       window.hide();
     }
   });
-  window.once('ready-to-show', () => {
+  const ready = () => {
+    if (launcher_ready) return;
     launcher_ready = true;
     if (!process.argv.includes('--hidden')) window.show();
     for (const link of pending_links.splice(0)) void use_link(link);
-  });
+  };
+  window.once('ready-to-show', ready);
   await window.loadURL(`${origin}/index.html`);
+  // Wayland never draws a hidden window, so it would wait forever for its first picture.
+  if (process.platform === 'linux') ready();
 }
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
@@ -1192,7 +1272,9 @@ else {
   });
   app.on('before-quit', (event) => {
     quitting = true;
-    if (!finishing_quit && (restart_task || (!model.launcherUpdate && launcher_update?.ready && !game_busy()))) {
+    // Linux asks for a password to update, which must not come up when quitting.
+    const update_on_quit = process.platform !== 'linux' && !model.launcherUpdate && launcher_update?.ready && !game_busy();
+    if (!finishing_quit && (restart_task || update_on_quit)) {
       event.preventDefault();
       void apply_update();
       return;

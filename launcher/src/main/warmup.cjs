@@ -494,7 +494,7 @@ function create_warmup(options) {
     try {
       await dismiss(state.version);
       check();
-      if (platform === 'win32' && (await external_game()))
+      if (await external_game())
         throw new WarmupError('Close Minecraft before optimizing.');
       check();
       await prepare(state.version);

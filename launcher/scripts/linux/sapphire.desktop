@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Sapphire
+Comment=Minecraft 1.7.10 and 1.8.9 client
+Exec=sapphire %U
+Icon=sapphire
+Terminal=false
+Categories=Game;
+StartupWMClass=sapphire
+MimeType=x-scheme-handler/sapphire;

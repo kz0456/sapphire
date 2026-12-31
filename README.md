@@ -21,7 +21,7 @@
 
 ## Requirements
 
-64-bit Windows 10 or 11 and a graphics card with Vulkan.
+64-bit Windows 10, Windows 11 or Linux, and a graphics card with Vulkan.
 
 ## Building
 
