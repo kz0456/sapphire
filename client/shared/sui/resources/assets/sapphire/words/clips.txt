@@ -330,6 +330,8 @@ Sound | Sonido | Son | Dźwięk | 音 | 소리 | 声音
 More options | Más opciones | Plus d'options | Więcej opcji | その他の設定 | 추가 옵션 | 更多选项
 Hearts, hotbar, chat and everything else on the screen | Corazones, barra rápida, chat y todo lo demás en pantalla | Cœurs, barre d'accès, tchat et tout le reste à l'écran | Serca, pasek, czat i wszystko inne na ekranie | ハート、ホットバー、チャットなど画面上のすべて | 하트, 핫바, 채팅 등 화면의 모든 것 | 生命、快捷栏、聊天等屏幕上的所有内容
 What is shown | Qué se muestra | Ce qui est affiché | Co widać | 表示するもの | 표시할 것 | 显示内容
+Everything | Todo | Tout | Wszystko | すべて | 모두 | 全部
+%s hidden | %s ocultos | %s masqués | Ukryte: %s | %s個を非表示 | %s개 숨김 | 已隐藏%s项
 My field of view | Mi campo de visión | Mon champ de vision | Moje pole widzenia | 自分の視野 | 내 시야 범위 | 我的视野
 Instead of the recorded one | En lugar del grabado | Au lieu de celui enregistré | Zamiast nagranego | 録画時の視野の代わりに使います | 녹화된 시야 대신 사용 | 代替录制时的视野
 Scale the HUD with the size | Ajustar el HUD al tamaño | Adapter le HUD à la taille | Skaluj HUD z rozmiarem | サイズに合わせてHUDを拡大 | 크기에 맞춰 HUD 조절 | HUD随尺寸缩放

@@ -128,6 +128,20 @@ final class Form {
     y += 20;
   }
 
+  /**
+   * Add a line that opens and closes the rows after it.
+   */
+  void fold(Object id, String text, boolean open, Runnable flip) {
+    float t = ui.hot(Ui.key(own(id), "row"));
+    place(id, 21).click(() -> {
+      dev.sui.sapphire.Gfx.click();
+      flip.run();
+    });
+    ui.text("§l" + text, x, y + 10.5F, 10, Look.mix(Look.HEADING, Look.TEXT, t));
+    ui.icon(open ? "chevron-down" : "chevron-right", x + w - 11, y + 5, 11, Look.mix(Look.MUTED, Look.TEXT, t));
+    y += 22;
+  }
+
   interface Open {
     void under(float left, float top, float bottom, float width);
   }

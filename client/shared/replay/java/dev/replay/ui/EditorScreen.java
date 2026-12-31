@@ -756,18 +756,18 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     Menu menu = new Menu(this).least(130);
     for (int i = 0; i < at.length; i++) {
       int index = at[i];
-      menu.pick(names[i], shown[index], () -> {
+      menu.tick(names[i], () -> shown[index], () -> index == 0 || !ExportPanel.partOfHud(index) || shown[0], () -> {
         shown[index] = !shown[index];
         Prefs.save();
         if (desk.session != null) desk.session.view(Prefs.view());
       });
     }
     menu.line();
-    menu.pick("Motion blur", Prefs.data.export.blur, () -> {
+    menu.tick("Motion blur", () -> Prefs.data.export.blur, () -> true, () -> {
       Prefs.data.export.blur = !Prefs.data.export.blur;
       panel.changed();
     });
-    menu.pick("Color Grading", Prefs.graded(), () -> {
+    menu.tick("Color Grading", Prefs::graded, () -> true, () -> {
       Prefs.graded(!Prefs.graded());
       panel.changed();
     });

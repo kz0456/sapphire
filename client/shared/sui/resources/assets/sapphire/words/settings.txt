@@ -742,6 +742,7 @@ Shadow under letters | Sombra bajo las letras | Ombre sous les lettres | Cień p
 Shape | Forma | Forme | Kształt | 形 | 모양 | 形状
 Share button | Botón Compartir | Bouton Partager | Przycisk Udostępnij | 共有ボタン | 공유 버튼 | 分享按钮
 View button | Botón Ver | Bouton Voir | Przycisk Pokaż | 表示ボタン | 보기 버튼 | 查看按钮
+Show | Mostrar | Afficher | Pokaż | 表示 | 표시 | 显示
 Show +/- trend | Mostrar tendencia +/- | Afficher la tendance +/- | Pokaż trend +/- | ＋／－の増減を表示 | +/- 방향 표시 | 显示+/-趋势
 Show Sapphire capes | Mostrar capas de Sapphire | Afficher les capes Sapphire | Pokaż peleryny Sapphire | Sapphireのマントを表示 | Sapphire 망토 표시 | 显示Sapphire披风
 Show Sapphire icon in Tab | Icono de Sapphire en la lista | Icône Sapphire dans la liste | Ikona Sapphire na liście | リストにSapphireアイコンを表示 | 목록에 Sapphire 아이콘 표시 | 在玩家列表显示Sapphire图标
@@ -788,6 +789,15 @@ Show version | Mostrar versión | Afficher la version | Pokaż wersję | バー�
 Show when paused | Mostrar en pausa | Afficher en pause | Pokaż po wstrzymaniu | 一時停止中も表示 | 일시정지 중에도 표시 | 暂停时显示
 Show while typing | Mostrar al escribir | Afficher pendant la saisie | Pokaż podczas pisania | 入力中も表示 | 입력 중에도 표시 | 输入时显示
 Show with player list | Mostrar con la lista de jugadores | Afficher avec la liste des joueurs | Pokaż przy liście graczy | リスト表示中も表示 | 플레이어 목록과 함께 표시 | 打开玩家列表时显示
+Levels | Niveles | Niveaux | Poziomy | レベル | 레벨 | 等级
+Times | Tiempos | Durées | Czasy | 時間 | 시간 | 时间
+Time | Tiempo | Temps | Czas | 時間 | 시간 | 时间
+Facing | Dirección | Direction | Kierunek | 向き | 방향 | 朝向
+Biome | Bioma | Biome | Biom | バイオーム | 생물군계 | 生物群系
+Chunks | Chunks | Chunks | Chunki | チャンク | 청크 | 区块
+Armor | Armadura | Armure | Zbroja | 防具 | 갑옷 | 护甲
+Arrow | Flecha | Flèche | Strzałka | 矢印 | 화살표 | 箭头
+Mouse | Ratón | Souris | Mysz | マウス | 마우스 | 鼠标
 Shrink PNG files | Reducir archivos PNG | Réduire les fichiers PNG | Zmniejszaj pliki PNG | PNGファイルを小さくする | PNG 파일 줄이기 | 压缩PNG文件
 Shrink lines far away | Líneas más finas de lejos | Lignes plus fines au loin | Cieńsze linie z daleka | 遠くの線を細く | 멀면 선을 가늘게 | 远处线条变细
 Side padding | Margen lateral | Marge latérale | Margines boczny | 左右の余白 | 좌우 여백 | 左右边距

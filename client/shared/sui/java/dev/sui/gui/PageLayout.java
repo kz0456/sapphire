@@ -1,6 +1,7 @@
 package dev.sui.gui;
 
 import dev.sapphire.text.T;
+import dev.sui.extra.Choices;
 import dev.sui.hud.AbstractHudModule;
 import dev.sui.hud.Setting;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import java.util.Set;
  * Advanced.
  * <li>About 11 rows are in view, which are the main mode, the switches to show and hide things, and the main size and
  * color. Timings, limits, padding and extra colors are folded.
+ * <li>Three or more switches for the parts of one box share a row of buttons.
  * <li>A named fold is one clear topic of at least four rows. A page has three at most, and none inside another. Only a
  * set that repeats, such as one fold per kind of entity, may be longer. What is left goes in Advanced.
  * <li>A page without a HUD box and with 15 rows or fewer has no folds and no entry here.
@@ -35,12 +37,40 @@ public final class PageLayout {
   }
 
   /**
+   * The switches for the parts of a box, as one row of buttons.
+   */
+  public static final class Chips extends Choices {
+    public final List<Setting.Toggle> switches = new ArrayList<>();
+    private final List<String> labels = new ArrayList<>();
+
+    Chips(int count) { super("Show", count); }
+
+    @Override public int count() { return switches.size(); }
+    @Override public String label(int i) { return T.t(labels.get(i)); }
+    @Override public boolean on(int i) { return switches.get(i).get(); }
+    @Override public void press(int i) { switches.get(i).set(!on(i)); }
+
+    /**
+     * Returns the name on the button of a setting, or null if it has none.
+     */
+    public String label(Setting<?> setting) {
+      int i = switches.indexOf(setting);
+      return i < 0 ? null : label(i);
+    }
+  }
+
+  /**
    * The rows of one page. A flat page keeps its group headings in view.
    */
   public static final class Page {
     public final List<Setting<?>> view = new ArrayList<>(), advanced = new ArrayList<>();
     public final List<Fold> folds = new ArrayList<>();
     public boolean flat, boxInAdvanced;
+
+    /**
+     * The rows in view that share a row of buttons, or null for none.
+     */
+    public Chips chips;
   }
 
   /**
@@ -84,7 +114,7 @@ public final class PageLayout {
   }
 
   private static final class Spec {
-    String[] view;
+    String[] view, chips = {};
     final List<String[]> folds = new ArrayList<>();
     final List<Rule> rules = new ArrayList<>();
     boolean repeats, boxInAdvanced;
@@ -93,6 +123,13 @@ public final class PageLayout {
      * Set the mod's own rows in view, in order.
      */
     Spec view(String... names) { view = names; return this; }
+
+    /**
+     * Put switches in view that share a row of buttons.
+     *
+     * @param names The name of each switch and the one on its button, as "Show icons=Icons".
+     */
+    Spec chips(String... names) { chips = names; return this; }
 
     /**
      * Add a fold.
@@ -144,10 +181,11 @@ public final class PageLayout {
         "Magnify held item", "Steady head-bob")
         .fold("Animation", "Ease-in time", "Ease-out time", "Ease-in curve", "Ease-out curve")
         .fold("Wheel steps", "{Wheel steps}").fold("Cinematic zoom", "{Cinematic zoom}");
-    page("Keystrokes").view("Show movement keys", "Show mouse buttons", "Show space bar", "Left click CPS", "Right click CPS", "Pressed color")
+    page("Keystrokes").chips("Show movement keys=Movement", "Show mouse buttons=Mouse", "Show space bar=Space").view("Left click CPS", "Right click CPS", "Pressed color")
         .dims("Show movement keys", "Movement arrows").dims("Show space bar", "Space bar thickness");
-    page("Potion status").view("Show icons", "Show effect names", "Show effect levels", "Color by effect", "Show effect durations",
-        "Show effects in inventory", "Blink when ending").fold("Effects to hide", "{Hidden effects}").dims("Blink when ending", "Blink icons", "Blink at")
+    page("Potion status").chips("Show icons=Icons", "Show effect names=Names", "Show effect levels=Levels", "Show effect durations=Times")
+        .view("Color by effect", "Show effects in inventory")
+        .fold("Time", "Blink when ending", "Blink icons", "Blink at", "Time color", "Compact durations").fold("Effects to hide", "{Hidden effects}").dims("Blink when ending", "Blink icons", "Blink at")
         .dims("!Color by effect", "Text color");
     page("Armour status").view("Layout", "Durability", "Held item", "Color by durability", "Vanilla mode")
         .fold("Durability details", "{Durability options}", "{Durability colors}").fold("Break alert", "{Break alert}")
@@ -176,10 +214,10 @@ public final class PageLayout {
     page("Clips").boxInAdvanced().view("Your clips and recordings", "Save clip key", "Record key", "Clip length", "Highlights", "Record microphone")
         .fold("Highlight options", "{Highlights}").fold("Recording", "{Recording}").fold("More keys", "{Keys}")
         .dims("Clip combos", "Combo hits").dims("Highlights", "{Highlights}");
-    page("Coordinates").view("Layout", "Show facing", "Show biome", "Show chunk count").dims("Show biome", "Biome color");
+    page("Coordinates").chips("Show facing=Facing", "Show biome=Biome", "Show chunk count=Chunks").view("Layout").dims("Show biome", "Biome color");
     page("Combo").view();
     page("Potion counter").view("Count", "Splash potions only", "Numbers only", "Warn below");
-    page("Team HUD").view("Show armour", "Show distance", "Show arrow", "Max rows", "Sort by");
+    page("Team HUD").chips("Show armour=Armor", "Show distance=Distance", "Show arrow=Arrow").view("Max rows", "Sort by");
 
     Spec hitboxes = page("Hitboxes").view("Visibility", "Edge colour", "Edge width", "Eye line", "Look direction", "Aimed-at colours",
         "Hit-cooldown colours", "Fill faces", "Fill colour").dims("Fill faces", "Fill colour").dims("Line pattern=Dashed", "Dash length");
@@ -220,6 +258,13 @@ public final class PageLayout {
       page.view.addAll(basic);
       left.removeAll(basic);
     } else if (listed) {
+      if (spec.chips.length > 0) page.chips = new Chips(spec.chips.length);
+      for (String chip : spec.chips) {
+        String[] parts = chip.split("=");
+        take(parts[0], left, page.view);
+        page.chips.switches.add((Setting.Toggle) page.view.get(page.view.size() - 1));
+        page.chips.labels.add(parts[1]);
+      }
       for (String name : spec.view) take(name, left, page.view);
     } else
       for (Setting<?> s : basic)
@@ -310,6 +355,7 @@ public final class PageLayout {
     if (spec.folds.size() > 3 && !spec.repeats) out.add("more than 3 folds");
     List<String> names = new ArrayList<>();
     if (spec.view != null) names.addAll(Arrays.asList(spec.view));
+    for (String chip : spec.chips) names.add(chip.split("=")[0]);
     for (String[] fold : spec.folds) if (!fold[0].startsWith("?")) names.addAll(Arrays.asList(fold).subList(1, fold.length));
     for (Rule rule : spec.rules) names.add(rule.row);
     for (String name : names) {

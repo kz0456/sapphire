@@ -53,6 +53,11 @@ final class ExportPanel {
   private static final String[] SHOWN = {"HUD", "Sapphire HUD", "Chat", "Scoreboard", "Boss bar", "Titles", "Action bar", "Hotbar", "Crosshair",
       "Name tags", "Particles", "Hand", "Open menus", "Mouse pointer", "HUD with a free camera"};
 
+  /**
+   * The parts in the list, with the most wanted first.
+   */
+  private static final int[] PARTS = {2, 3, 9, 10, 8, 7, 4, 5, 6, 1, 12, 13};
+
   private final EditorScreen screen;
   private final Desk desk;
   private final Form form = new Form();
@@ -280,7 +285,7 @@ final class ExportPanel {
     });
     view(0);
     view(11);
-    form.toggle("more", "More options", e.more, null, () -> {
+    form.fold("more", "More options", e.more, () -> {
       e.more = !e.more;
       changed();
     });
@@ -302,35 +307,76 @@ final class ExportPanel {
   }
 
   /**
-   * Add a switch for each mod the replay shows, as long as it has an effect.
+   * Whether a part of the picture is only there with the HUD.
+   */
+  static boolean partOfHud(int view) {
+    return view >= 1 && view <= 8;
+  }
+
+  /**
+   * Returns how many of a list are left out.
+   */
+  private static String hidden(int count) {
+    return count == 0 ? "Everything" : T.f("%s hidden", count);
+  }
+
+  /**
+   * Add the list of what is in the picture, apart from the HUD and the hand, which have their own switches.
+   */
+  private void parts(Prefs.Export e) {
+    int out = 0;
+    for (int i : PARTS) if (!e.view[i]) out++;
+    form.picker("parts", "What is shown", hidden(out), null, (left, top, bottom, width) -> {
+      Menu menu = new Menu(screen).least(width);
+      for (int i : PARTS) menu.tick(SHOWN[i], () -> e.view[i], () -> e.view[0] || !partOfHud(i), () -> {
+        e.view[i] = !e.view[i];
+        changed();
+      });
+      screen.open(menu.under(left, top, bottom));
+    });
+  }
+
+  /**
+   * Add the list of the mods the replay shows, as long as leaving them out has an effect.
    */
   private void mods(Prefs.Export e) {
     List<String> names = new ArrayList<>();
     for (Map.Entry<String, Boolean> mod : ReplayMods.there().entrySet())
-      // the scoreboard and boss bar have theirs above, and the notice that Clips records is in no replay
+      // the scoreboard and boss bar are among the parts, and the notice that Clips records is in no replay
       if ((mod.getValue() || e.view[0] && e.view[1]) && !Arrays.asList(SHOWN).contains(mod.getKey()) && !mod.getKey().equals("Clips"))
         names.add(mod.getKey());
     if (names.isEmpty()) return;
     names.sort(Comparator.comparing(SapphireSheet::shown, T.order()));
-    form.head("Mods");
-    for (String name : names) form.toggle(Ui.key("mod", name), SapphireSheet.shown(name), !e.hiddenMods.contains(name), null, () -> {
-      if (!e.hiddenMods.remove(name)) e.hiddenMods.add(name);
-      changed();
+    int out = 0;
+    for (String name : names) if (e.hiddenMods.contains(name)) out++;
+    form.picker("mods", "Mods", hidden(out), null, (left, top, bottom, width) -> {
+      Menu menu = new Menu(screen).least(width);
+      for (String name : names) menu.tick(SapphireSheet.shown(name), () -> !e.hiddenMods.contains(name), () -> true, () -> {
+        if (!e.hiddenMods.remove(name)) e.hiddenMods.add(name);
+        changed();
+      });
+      screen.open(menu.under(left, top, bottom));
     });
   }
 
   private void more(Prefs.Export e, Codec codec) {
-    form.head("What is shown");
-    for (int i = 1; i < SHOWN.length; i++) if (i != 11) view(i);
+    form.gap(4);
+    parts(e);
+    mods(e);
+    form.head("Picture");
     form.toggle("own fov", "My field of view", e.ownFov, "Instead of the recorded one", () -> {
       e.ownFov = !e.ownFov;
       changed();
     });
+    view(14);
     form.toggle("scale gui", "Scale the HUD with the size", e.scaleGui, "Off: as small as it was on the recorded screen", () -> {
       e.scaleGui = !e.scaleGui;
       changed();
     });
-    mods(e);
+    form.toggle("supersample", "Draw at twice the size", e.supersample, "Smoother edges. Takes much longer", () -> {
+      e.supersample = !e.supersample;
+      changed();
+    });
     if (e.blur && !e.phosphor && !e.unity && !e.resample) {
       form.head("Motion blur");
       form.slider("samples", "Frames per picture", String.valueOf(e.blurSamples), (e.blurSamples - 2) / 62F, "More is smoother and slower", (f, done) -> {
@@ -395,10 +441,6 @@ final class ExportPanel {
       if (done) changed();
     });
     form.gap(4);
-    form.toggle("supersample", "Draw at twice the size", e.supersample, "Smoother edges. Takes much longer", () -> {
-      e.supersample = !e.supersample;
-      changed();
-    });
     form.toggle("show preview", "Preview while exporting", e.preview, null, () -> {
       e.preview = !e.preview;
       changed();

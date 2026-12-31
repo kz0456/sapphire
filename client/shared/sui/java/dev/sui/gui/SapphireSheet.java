@@ -2058,6 +2058,7 @@ public final class SapphireSheet {
       int i = (int) (offset / stride);
       if (offset < 0 || offset - i * stride >= stride - 3 || i >= choices.perLine || first + i >= choices.count()) return;
       choices.press(first + i);
+      if (choices instanceof PageLayout.Chips) menu.afterChange(((PageLayout.Chips) choices).switches.get(first + i));
       Gfx.click();
       menu.saveCurrent();
     }
@@ -2191,7 +2192,17 @@ public final class SapphireSheet {
       // a search also looks through folded options, listed under the names of their folds
       boolean searching = !query().isEmpty();
       if (page.flat) settingRows(out, page.view, true);
-      else for (Setting<?> s : page.view) out.add(settingRow(s, label(s), true));
+      else {
+        // a search lists the switches one by one, by the names it knows
+        if (page.chips != null && !searching) out.add(chipLine(page.chips));
+        for (Setting<?> s : page.view) {
+          String chip = page.chips == null ? null : page.chips.label(s);
+          if (chip != null && !searching) continue;
+          Row row = settingRow(s, label(s), true);
+          if (chip != null) row.found += " " + chip;
+          out.add(row);
+        }
+      }
       for (PageLayout.Fold fold : page.folds) {
         List<Row> rows = new ArrayList<>();
         for (Setting<?> s : fold.rows) rows.add(settingRow(s, label(s), true));
@@ -2212,6 +2223,21 @@ public final class SapphireSheet {
       for (Row row : out) waits(row, searching);
     } else bridgeRows(out, card.bridgeMod);
     return out;
+  }
+
+  private Row chipLine(final PageLayout.Chips chips) {
+    Row row = new ChoiceLine(chips, 0, true, false);
+    row.resets(() -> {
+      for (Setting<?> s : chips.switches) if (ModuleMenu.changed(s)) return true;
+      return false;
+    }, () -> {
+      for (Setting<?> s : chips.switches) {
+        s.reset();
+        menu.afterChange(s);
+      }
+      menu.saveCurrent();
+    });
+    return row;
   }
 
   /**
@@ -2264,8 +2290,16 @@ public final class SapphireSheet {
     for (PageLayout.Need need : needs) {
       if (need.met()) continue;
       if (need.hides && !searching) row.shown = false;
-      else if (row.waits == null) row.waits = need.hint(SapphireSheet::label);
+      else if (row.waits == null) row.waits = need.hint(this::parentLabel);
     }
+  }
+
+  /**
+   * Returns the name of the option that a row waits for, as it is on the page.
+   */
+  private String parentLabel(Setting<?> s) {
+    String chip = page.chips == null || !query().isEmpty() ? null : page.chips.label(s);
+    return chip != null ? chip : label(s);
   }
 
   private AbstractHudModule pageOf;
