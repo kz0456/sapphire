@@ -363,4 +363,10 @@ Accounts are locked while Java is active. | No puedes cambiar de cuenta con el j
 The account operation failed. Try again. | La operación con la cuenta falló. Vuelve a intentarlo. | L’opération sur le compte a échoué. Réessayez. | Operacja na koncie nie powiodła się. Spróbuj ponownie. | アカウントの処理に失敗しました。もう一度お試しください。 | 계정 작업에 실패했습니다. 다시 시도하세요. | 账号操作失败。请重试。
 
 # changelog
+Add Sapphire for Linux | Sapphire para Linux | Sapphire pour Linux | Sapphire na Linuksa | Linux版Sapphireを追加 | Linux용 Sapphire 추가 | 新增 Linux 版 Sapphire
+Fix an issue where the hotbar turned dark at night with shader packs | Corregida la barra de acceso rápido oscura de noche con shaders | Correction de la barre d'accès rapide sombre la nuit avec les shaders | Naprawiono ciemny pasek podręczny w nocy z shaderami | シェーダー使用時に夜のホットバーが暗くなる問題を修正 | 셰이더 사용 시 밤에 핫바가 어두워지는 문제 수정 | 修复使用光影包时夜间快捷栏变暗的问题
+Add dynamic lights to the Lighting mod, previously Fullbright | Luces dinámicas en el mod Iluminación, antes Fullbright | Lumières dynamiques dans le mod Éclairage, anciennement Fullbright | Dynamiczne światła w modzie Oświetlenie, dawniej Fullbright | 「ライティング」（旧「フルブライト」）に動く光源を追加 | 조명 모드(이전 풀브라이트)에 동적 조명 추가 | “光照”模组（原“常亮”）新增动态光源
+Add resampling to video exports | Remuestreo al exportar vídeos | Rééchantillonnage à l'export des vidéos | Resampling przy eksporcie filmów | 動画の書き出しにリサンプルを追加 | 동영상 내보내기에 리샘플 추가 | 视频导出新增重采样
+Add an option to color potion names by effect | Opción para colorear los nombres de las pociones según su efecto | Option pour colorer le nom des potions selon l'effet | Opcja kolorowania nazw mikstur według efektu | ポーション名をエフェクトの色で表示する設定を追加 | 포션 이름을 효과에 따른 색으로 표시하는 설정 추가 | 新增按效果为药水名称变色的选项
+Add compact option groups to HUD mods and video exports | Opciones agrupadas en los mods de HUD y al exportar vídeos | Options regroupées dans les mods HUD et l'export vidéo | Zgrupowane opcje w modach HUD i eksporcie filmów | HUD Modと動画の書き出しの設定をまとめて表示 | HUD 모드와 동영상 내보내기 설정을 묶어서 표시 | HUD 模组和视频导出的选项现已分组显示
 Add the first public release | Primera versión pública | Première version publique | Pierwsze publiczne wydanie | 最初の公開リリース | 첫 공개 릴리스 | 首个公开版本

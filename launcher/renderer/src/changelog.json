@@ -1,5 +1,23 @@
 [
   {
+    "version": "2026.12.31-release",
+    "date": "2026-12-31",
+    "notes": [
+      "Add Sapphire for Linux",
+      "Add dynamic lights to the Lighting mod, previously Fullbright",
+      "Add resampling to video exports",
+      "Add an option to color potion names by effect"
+    ],
+    "full": [
+      "Fix an issue where the hotbar turned dark at night with shader packs",
+      "Add Sapphire for Linux",
+      "Add dynamic lights to the Lighting mod, previously Fullbright",
+      "Add resampling to video exports",
+      "Add an option to color potion names by effect",
+      "Add compact option groups to HUD mods and video exports"
+    ]
+  },
+  {
     "version": "2026.12.30.1-release",
     "date": "2026-12-30",
     "notes": [
