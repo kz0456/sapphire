@@ -20,6 +20,11 @@ public final class PotionModule extends AbstractHudModule {
   private static final ResourceLocation INVENTORY = new ResourceLocation("textures/gui/container/inventory.png");
   private static final int ICON = 18, ICON_GAP = 2, TAIL = 1;
   private static final int ROW_PITCH = 23, NORMAL_PADDING = 3;
+
+  /**
+   * The brightness from 0 to 255 up to which dark effect colors are raised, so that they can be read.
+   */
+  private static final float LEAST_BRIGHTNESS = 145;
   private static final int LEFT = -1, CENTER = 0, RIGHT = 1;
   private static final int PERMANENT_TICKS = 72000, ENDLESS_DISPLAY_TICKS = 144000;
   private static final String[] LEGACY_EFFECTS = {
@@ -32,6 +37,8 @@ public final class PotionModule extends AbstractHudModule {
   private final Setting.Toggle icons = grouped("Display", add(new Setting.Toggle("Show icons", true)));
   private final Setting.Toggle name = grouped("Display", add(new Setting.Toggle("Show effect names", true)));
   private final Setting.Toggle level = grouped("Display", add(new Setting.Toggle("Show effect levels", true)));
+  private final Setting.Toggle effectColor = grouped("Display", add(new Setting.Toggle("Color by effect", false,
+      "Give each name the color of its effect")));
   private final Setting.Toggle duration = grouped("Display", add(new Setting.Toggle("Show effect durations", true)));
   private final Setting.Toggle chat = grouped("Display", add(new Setting.Toggle("Show while typing", true)));
   private final Setting.Toggle inventory = grouped("Display", add(new Setting.Toggle("Show effects in inventory", true)));
@@ -128,8 +135,30 @@ public final class PotionModule extends AbstractHudModule {
     }
     int icon = icons.get() && potion.hasStatusIcon() ? potion.getStatusIconIndex() : -1;
     if (icon < 0 && label.isEmpty() && time.isEmpty()) return;
-    entries.add(new Entry(label, time, icon, !ambient && !unlimited && ticks <= blinkAt.get() * 20f));
+    entries.add(new Entry(label, time, icon, readable(potion.getLiquidColor()), !ambient && !unlimited && ticks <= blinkAt.get() * 20f));
   }
+
+  /**
+   * Returns a color that can be read on any background, with the hue of the given one.
+   */
+  private static int readable(int color) {
+    float r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255;
+    float bright = brightness(r, g, b);
+    if (bright < LEAST_BRIGHTNESS) {
+      // brighten as far as the strongest channel allows, then mix in white
+      float more = Math.min(LEAST_BRIGHTNESS / Math.max(1, bright), 255 / Math.max(1, Math.max(r, Math.max(g, b))));
+      r *= more;
+      g *= more;
+      b *= more;
+      float white = Math.max(0, (LEAST_BRIGHTNESS - brightness(r, g, b)) / (255 - brightness(r, g, b)));
+      r += (255 - r) * white;
+      g += (255 - g) * white;
+      b += (255 - b) * white;
+    }
+    return Math.round(r) << 16 | Math.round(g) << 8 | Math.round(b);
+  }
+
+  private static float brightness(float r, float g, float b) { return .2126f * r + .7152f * g + .0722f * b; }
 
   private static String compactDuration(int ticks) {
     int seconds = Math.max(0, ticks / 20);
@@ -169,7 +198,8 @@ public final class PotionModule extends AbstractHudModule {
       float textLeft = side == RIGHT ? left : left + iconSpace;
       float textWidth = entry.width - iconSpace;
       if (!entry.name.isEmpty()) {
-        text(entry.name, textLeft + alignment(side, textWidth - entry.nameWidth), y, textColor.get());
+        text(entry.name, textLeft + alignment(side, textWidth - entry.nameWidth), y,
+            effectColor.get() ? textColor.get() & 0xFF000000 | entry.color : textColor.get());
       }
       if (!entry.time.isEmpty() && (!entry.ending || lit)) {
         float timerY = y + (entry.name.isEmpty() ? 5 : 10);
@@ -201,15 +231,16 @@ public final class PotionModule extends AbstractHudModule {
 
   private static final class Entry {
     final String name, time;
-    final int icon;
+    final int icon, color;
     final boolean ending;
     int nameWidth, timeWidth;
     float width;
 
-    Entry(String name, String time, int icon, boolean ending) {
+    Entry(String name, String time, int icon, int color, boolean ending) {
       this.name = name;
       this.time = time;
       this.icon = icon;
+      this.color = color;
       this.ending = ending;
     }
   }

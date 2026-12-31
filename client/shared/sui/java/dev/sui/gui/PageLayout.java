@@ -146,8 +146,9 @@ public final class PageLayout {
         .fold("Wheel steps", "{Wheel steps}").fold("Cinematic zoom", "{Cinematic zoom}");
     page("Keystrokes").view("Show movement keys", "Show mouse buttons", "Show space bar", "Left click CPS", "Right click CPS", "Pressed color")
         .dims("Show movement keys", "Movement arrows").dims("Show space bar", "Space bar thickness");
-    page("Potion status").view("Show icons", "Show effect names", "Show effect levels", "Show effect durations", "Show effects in inventory",
-        "Blink when ending").fold("Effects to hide", "{Hidden effects}").dims("Blink when ending", "Blink icons", "Blink at");
+    page("Potion status").view("Show icons", "Show effect names", "Show effect levels", "Color by effect", "Show effect durations",
+        "Show effects in inventory", "Blink when ending").fold("Effects to hide", "{Hidden effects}").dims("Blink when ending", "Blink icons", "Blink at")
+        .dims("!Color by effect", "Text color");
     page("Armour status").view("Layout", "Durability", "Held item", "Color by durability", "Vanilla mode")
         .fold("Durability details", "{Durability options}", "{Durability colors}").fold("Break alert", "{Break alert}")
         .fold("Hotbar style options", "{Vanilla mode}").hides("Vanilla mode", "{Vanilla mode}")

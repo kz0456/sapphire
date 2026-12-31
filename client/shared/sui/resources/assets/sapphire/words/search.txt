@@ -80,6 +80,7 @@ Key background while the key is held | Fondo de la tecla al mantenerla | Fond de
 Letter colour while the key is held | Color de la letra al mantener la tecla | Couleur de la lettre de la touche enfoncée | Kolor litery wciśniętego klawisza | 押している間の文字の色 | 키를 누르는 동안의 글자 색 | 按住时的字母颜色
 
 # Potion status
+Give each name the color of its effect | Cada nombre toma el color de su efecto | Donne à chaque nom la couleur de son effet | Nazwy mają kolor swojego efektu | 名前をエフェクトの色で表示 | 이름을 효과의 색으로 표시 | 名称使用其效果的颜色
 Blink the time of an effect that is about to end | El tiempo parpadea cuando un efecto va a acabar | Fait clignoter le temps d'un effet qui se termine | Czas miga, gdy efekt się kończy | 切れそうなエフェクトの時間を点滅 | 곧 끝날 효과의 시간을 깜빡임 | 效果即将结束时时间闪烁
 Color of the remaining time | Color del tiempo restante | Couleur du temps restant | Kolor pozostałego czasu | 残り時間の色 | 남은 시간의 색 | 剩余时间的颜色
 Also blink effect icons when the timer is blinking | Los iconos también parpadean con el tiempo | Fait aussi clignoter les icônes | Ikony też migają razem z czasem | 時間と一緒にアイコンも点滅 | 시간이 깜빡일 때 아이콘도 깜빡임 | 时间闪烁时图标也闪烁
