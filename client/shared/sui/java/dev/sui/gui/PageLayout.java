@@ -232,6 +232,7 @@ public final class PageLayout {
     // flat pages only define what waits for what
     page("Tab List").dims("Ping as number", "Ping number color", "Ping number shadow", "Color ping by value").dims("Highlight my row", "Highlight color");
     page("Block Overlay").dims("Outline", "Outline color", "Outline width").dims("Fill", "Fill color").dims("Chroma", "Chroma speed");
+    page("Fullbright").dims("!Full bright", "Dynamic lights");
     page("DamageTint").dims("Fade the overlay", "Fade length (ticks)", "Fade on death too").hides("Colour by hit kind", "{Colours per hit kind}");
     page("Nick Hider").dims("Hide my name", "Fake name");
     page("Freelook").dims("Key behaviour=Tap or hold", "Long-press time (ms)").dims("Turn sideways", "Reverse sideways")

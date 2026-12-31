@@ -57,7 +57,7 @@ public final class RelayReportSource {
                     result.put("toggle-sneak.always-sprint", enabled && ToggleSprintModule.ALWAYS.equals(sprint));
                 }
             }
-            if ("lighting".equals(key)) result.put("lighting.full-bright", enabled);
+            if ("lighting".equals(key)) result.put("lighting.full-bright", ((dev.sui.feature.fullbright.FullbrightModule) module).bright());
         }
         return result;
     }

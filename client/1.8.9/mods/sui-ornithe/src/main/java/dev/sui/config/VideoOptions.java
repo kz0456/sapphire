@@ -103,7 +103,7 @@ public final class VideoOptions {
     add(list, "Main", toggle("View bobbing", g.viewBobbing, true, "The camera sways as you walk"));
     add(list, "Main", choice("GUI scale", g.guiScale, new String[] {"Auto", "Small", "Normal", "Large"}, 0, "Size of menus and the hotbar"));
     add(list, "Main", choice("HUD scale", GlobalOptions.hudScale, new String[] {"Auto", "Fixed", "GUI scale"}, 0, "Size of the HUD boxes before their own scale. Auto: the same at every GUI scale, doubled above GUI scale 4. Fixed: never doubled. GUI scale: follows GUI scale"));
-    add(list, "Main", slider("Brightness", Math.round(g.gammaSetting * 100f), FACTORY_BRIGHTNESS, 0, 100, 5, "Vanilla gamma. The Fullbright mod goes further"));
+    add(list, "Main", slider("Brightness", Math.round(g.gammaSetting * 100f), FACTORY_BRIGHTNESS, 0, 100, 5, "Vanilla gamma. The Lighting mod goes further"));
     add(list, "Main", toggle("Block alternatives", g.allowBlockAlternatives, true, "Random rotated block variants from resource packs"));
     add(list, "Main", dynamicFovRow());
 

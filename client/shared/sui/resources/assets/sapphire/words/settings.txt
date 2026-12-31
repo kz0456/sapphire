@@ -374,6 +374,7 @@ Closing border color | Color del borde al cerrarse | Couleur quand elle se refer
 Still border color | Color del borde quieto | Couleur quand elle est immobile | Kolor stojącej granicy | 停止中のボーダーの色 | 멈춘 경계 색 | 边界颜色（静止时）
 Widening border color | Color del borde al abrirse | Couleur quand elle s'élargit | Kolor rosnącej granicy | 拡大中のボーダーの色 | 넓어지는 경계 색 | 边界颜色（扩大时）
 Color by durability | Color según la durabilidad | Couleur selon la durabilité | Kolor według trwałości | 耐久値で色を変える | 내구도에 따른 색 | 按耐久变色
+Dynamic lights | Luces dinámicas | Lumières dynamiques | Dynamiczne światła | 動く光源 | 동적 조명 | 动态光源
 Color by effect | Color según el efecto | Couleur selon l'effet | Kolor według efektu | エフェクトで色を変える | 효과에 따른 색 | 按效果变色
 Color by hit kind | Color según el golpe | Couleur selon le coup | Kolor według ciosu | 攻撃の種類で色を変える | 타격 종류에 따른 색 | 按攻击类型变色
 Color by ping | Color según el ping | Couleur selon le ping | Kolor według pingu | Pingで色を変える | 핑에 따른 색 | 按延迟变色

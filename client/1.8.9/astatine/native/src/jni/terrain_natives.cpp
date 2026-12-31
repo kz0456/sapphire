@@ -95,6 +95,16 @@ AT_EXPORT(void, terrainSetup)(JNIEnv *env, jclass, jdouble x, jdouble y, jdouble
     });
 }
 
+AT_EXPORT(void, terrainLights)(JNIEnv *env, jclass, jdoubleArray values, jint count) {
+    jvm::handled(env, [&] {
+        terrain::Light lights[terrain::MAX_LIGHTS];
+        u32 used = std::min(static_cast<u32>(count), terrain::MAX_LIGHTS);
+        env->GetDoubleArrayRegion(values, 0, static_cast<jsize>(used * 4), reinterpret_cast<jdouble *>(lights));
+        if (env->ExceptionCheck()) return;
+        Renderer::get().command(op::TERRAIN_LIGHTS, op::TerrainLights{used, 0}, lights, used * sizeof(terrain::Light));
+    });
+}
+
 AT_EXPORT(jlong, terrainDirtySequence)(JNIEnv *, jclass) {
     return static_cast<jlong>(Renderer::get().terrain->dirtySequence());
 }

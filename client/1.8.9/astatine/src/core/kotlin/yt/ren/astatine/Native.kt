@@ -276,6 +276,9 @@ object Native {
     )
 
     @JvmStatic
+    external fun terrainLights(values: DoubleArray, count: Int)
+
+    @JvmStatic
     external fun terrainVisibleCount(): Int
 
     @JvmStatic

@@ -518,6 +518,11 @@ namespace at::terrain {
         return nullptr;
     }
 
+    void Terrain::setLights(const u8 *data, u32 count) {
+        lightCount = std::min(count, MAX_LIGHTS);
+        std::memcpy(lights, data, lightCount * sizeof(Light));
+    }
+
     void Terrain::setup(const SetupParameters &parameters) {
         cameraX = parameters.x;
         cameraY = parameters.y;
@@ -1195,7 +1200,7 @@ namespace at::terrain {
     void Terrain::reserveDraw(u32 layerIndex) {
         const std::vector<Section *> &list = shadowView ? shadowLayers[layerIndex] : layerVisible[layerIndex];
         if (list.empty()) return;
-        u64 tableBytes = sections.size() * sizeof(SectionDraw);
+        u64 tableBytes = (sections.size() + MAX_LIGHTS) * sizeof(SectionDraw);
         u64 maxCommands = list.size() * BUCKETS + 64;
         renderer.reserveRoom(maxCommands * sizeof(VkDrawIndexedIndirectCommand) + 64 + 4096, tableBytes);
     }
@@ -1210,7 +1215,8 @@ namespace at::terrain {
         prof::Lap lap;
         lap.part(prof::PART + prof::DRAW_PREPARE);
         bool translucent = layerIndex == TRANSLUCENT;
-        u64 tableBytes = sections.size() * sizeof(SectionDraw);
+        // the lights follow the sections in the same buffer
+        u64 tableBytes = (sections.size() + MAX_LIGHTS) * sizeof(SectionDraw);
         u64 maxCommands = list.size() * BUCKETS + 64;
         u64 commandBytes = maxCommands * sizeof(VkDrawIndexedIndirectCommand);
         if (!renderer.prepare(commandBytes + 64, tableBytes)) return 0;
@@ -1269,6 +1275,19 @@ namespace at::terrain {
         auto *table = reinterpret_cast<SectionDraw *>(sectionStream.address(tableOffset));
         auto *commands = reinterpret_cast<VkDrawIndexedIndirectCommand *>(data.address(commandOffset));
         auto tableBase = static_cast<u32>(tableOffset / sizeof(SectionDraw));
+        if (!renderer.externalPass) {
+            // only shader packs read the ids, and they light held items themselves
+            auto *drawRecord = reinterpret_cast<DrawRecord *>(renderer.recordStream().address(static_cast<u64>(record) * sizeof(DrawRecord)));
+            drawRecord->ids[0] = static_cast<i32>(tableBase + sections.size());
+            drawRecord->ids[1] = static_cast<i32>(lightCount);
+            auto *entry = reinterpret_cast<float *>(table + sections.size());
+            for (u32 i = 0; i < lightCount; i++, entry += 4) {
+                entry[0] = static_cast<float>(lights[i].x - originX);
+                entry[1] = static_cast<float>(lights[i].y - originY);
+                entry[2] = static_cast<float>(lights[i].z - originZ);
+                entry[3] = static_cast<float>(lights[i].level);
+            }
+        }
 
         lap.part(prof::PART + prof::DRAW_WALK);
         drawRanges.clear();

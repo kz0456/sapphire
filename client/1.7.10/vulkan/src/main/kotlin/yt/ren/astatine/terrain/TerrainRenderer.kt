@@ -178,6 +178,15 @@ object TerrainRenderer {
         schedule(world)
     }
 
+    /**
+     * Sets the lights that move, such as held torches, until the next call.
+     *
+     * Called by the Fullbright mod before a world is drawn.
+     * @param values The x, y, z and light level of each.
+     */
+    @JvmStatic
+    fun lights(values: DoubleArray, count: Int) = Native.terrainLights(values, count)
+
     private var playerChanges = 0
 
     @JvmStatic

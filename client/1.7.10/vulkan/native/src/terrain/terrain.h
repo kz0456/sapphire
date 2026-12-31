@@ -119,6 +119,14 @@ namespace at {
             bool frustumCull = true;
         };
 
+        constexpr u32 MAX_LIGHTS = 16;
+
+        // a light that moves, such as a held torch, in world coordinates
+        // level is the block light at its center, which falls by one per block like that of a placed torch
+        struct Light {
+            double x, y, z, level;
+        };
+
         class Terrain {
         public:
             explicit Terrain(Renderer &renderer);
@@ -156,6 +164,8 @@ namespace at {
             [[nodiscard]] bool extendedVertices() const { return arenaUnits == EXTENDED_UNITS; }
 
             void setup(const SetupParameters &parameters);
+
+            void setLights(const u8 *data, u32 count);
 
             u32 schedule(i32 *out, u32 max);
 
@@ -357,6 +367,8 @@ namespace at {
             const std::vector<u32> *activeList = nullptr;
             float lastClip[16] = {};
             SetupParameters lastParameters{};
+            Light lights[MAX_LIGHTS]{};
+            u32 lightCount = 0;
 
             std::mutex resultsLock;
             std::vector<std::unique_ptr<MeshResult> > results;

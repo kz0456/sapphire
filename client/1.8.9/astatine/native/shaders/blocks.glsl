@@ -43,3 +43,12 @@ layout(set = 0, binding = 1, std430) readonly buffer Draws {
 layout(set = 0, binding = 2, std430) readonly buffer Sections {
     uvec4 sections[];
 };
+
+// The block light of a corner with the moving lights of its draw, which follow the sections as position and level.
+float dynamicLight(float light, vec3 position, ivec2 lights) {
+    for (int i = 0; i < lights.y; i++) {
+        vec4 source = uintBitsToFloat(sections[lights.x + i]);
+        light = max(light, (source.w - distance(position, source.xyz)) * 16.0);
+    }
+    return light;
+}

@@ -64,7 +64,7 @@ public final class Glyphs {
     add("Particle Multiplier", "sparkles", VISUAL, "More or fewer hit particles");
     add("FOVChanger", "focus", VISUAL, "Limit speed and bow zoom");
     add("Time Changer", "cloud-sun", VISUAL, "Time of day and moon");
-    add("Fullbright", "sun", VISUAL, "See in the dark");
+    add("Fullbright", "sun", VISUAL, "Fullbright and dynamic lights");
     add("Color Grading", "palette", VISUAL, "Saturation, gamma and more");
     add("Zoom", "zoom-in", VISUAL, "Zoom while holding the key");
     add("Old Animations", "activity", VISUAL, "Older swing and block animations");
@@ -109,7 +109,7 @@ public final class Glyphs {
     add("customsky", "moon", VISUAL, "Resource pack skies");
     add("envoy", "puzzle", UTILITY, "Server feature bridge");
     add("fastpacks", "feather", UTILITY, "Faster resource pack loading");
-    add("fullbright", "sun", VISUAL, "See in the dark");
+    add("fullbright", "sun", VISUAL, "Fullbright and dynamic lights");
     add("hcfopt", "cpu", UTILITY, "Performance for busy servers");
     add("motionblur", "wind", VISUAL, "Blur when you move");
     add("astatine", "monitor", UTILITY, "Vulkan renderer");

@@ -91,6 +91,7 @@ namespace at::op {
         IRIS_DRAW_STATE = 132,
         READBACK = 133,
         FRAMEBUFFER_COPY = 134,
+        TERRAIN_LIGHTS = 135,
     };
 
     constexpr u32 HEADER = 16;
@@ -194,6 +195,12 @@ namespace at::op {
         i32 lookFace;
         u32 flags;
         u32 scheduleCap;
+    };
+
+    // followed by that many terrain::Light
+    struct TerrainLights {
+        u32 count;
+        u32 pad;
     };
 
     struct TerrainBox {

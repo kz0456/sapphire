@@ -52,6 +52,7 @@ HitFix | HitFix | HitFix | HitFix | HitFix | HitFix | HitFix
 Hitboxes | Hitboxes | Hitbox | Hitboxy | ヒットボックス | 히트박스 | 碰撞箱
 Keybinds | Teclas | Touches | Klawisze | キー割り当て | 단축키 | 按键绑定
 Keystrokes | Keystrokes | Keystrokes | Keystrokes | キー表示 | 키스트로크 | 按键显示
+Lighting | Iluminación | Éclairage | Oświetlenie | ライティング | 조명 | 光照
 Media player | Reproductor | Lecteur multimédia | Odtwarzacz | メディアプレーヤー | 미디어 플레이어 | 媒体播放器
 Menu Blur | Desenfoque de menús | Flou des menus | Rozmycie menu | メニューのぼかし | 메뉴 흐림 | 菜单模糊
 Motion Blur | Desenfoque de mov. | Flou de mouvement | Rozmycie ruchu | モーションブラー | 모션 블러 | 动态模糊
@@ -117,7 +118,7 @@ Hide the enchantment shimmer | Oculta el brillo de encantamiento | Masque l'écl
 More or fewer hit particles | Más o menos partículas al golpear | Plus ou moins de particules de coup | Więcej lub mniej cząstek ciosów | 攻撃時のパーティクルを増減 | 타격 입자를 늘리거나 줄이기 | 增减攻击粒子
 Limit speed and bow zoom | Limita el zoom de velocidad y arco | Limite le zoom de vitesse et d'arc | Ogranicza zoom szybkości i łuku | 速度や弓による視野変化を抑える | 속도와 활의 시야 변화 제한 | 限制速度和拉弓的视野变化
 Time of day and moon | Hora del día y luna | Heure du jour et lune | Pora dnia i księżyc | 時刻と月 | 시간대와 달 | 时间和月相
-See in the dark | Ver en la oscuridad | Voir dans le noir | Widzenie w ciemności | 暗い場所でも見える | 어두운 곳에서도 보기 | 黑暗中也能看清
+Fullbright and dynamic lights | Fullbright y luces dinámicas | Fullbright et lumières dynamiques | Fullbright i dynamiczne światła | フルブライトと動く光源 | 풀브라이트와 동적 조명 | 常亮和动态光源
 Saturation, gamma and more | Saturación, gamma y más | Saturation, gamma, etc. | Nasycenie, gamma i więcej | 彩度、ガンマなど | 채도, 감마 등 | 饱和度、伽马等
 Zoom while holding the key | Zoom al mantener la tecla | Zoom tant que la touche est maintenue | Zoom przy trzymaniu klawisza | キーを押している間ズーム | 키를 누르는 동안 확대 | 按住按键时放大
 Older swing and block animations | Animaciones antiguas de golpe y bloqueo | Anciennes animations de coup et de parade | Dawne animacje ciosu i bloku | 昔の攻撃と防御の動き | 예전 휘두르기와 막기 동작 | 旧版挥动和格挡动画

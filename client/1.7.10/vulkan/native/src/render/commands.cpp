@@ -333,6 +333,9 @@ namespace at {
                 terrain->publish(command.scheduleCap);
                 break;
             }
+            case op::TERRAIN_LIGHTS:
+                terrain->setLights(data + sizeof(op::TerrainLights), load<op::TerrainLights>(data).count);
+                break;
             case op::TERRAIN_MARK_DIRTY: {
                 auto command = load<op::TerrainBox>(data);
                 terrain->markDirty(command.minX, command.minY, command.minZ, command.maxX, command.maxY, command.maxZ,

@@ -2,33 +2,44 @@ package dev.sui.feature.fullbright;
 
 import dev.sui.feature.FeatureModule;
 import dev.sui.feature.Features;
+import dev.sui.hud.Setting;
 
 /**
- * The on/off switch for the Fullbright mod, which draws every block and entity at full light with normal colors.
+ * The Lighting card, which draws everything at full light or lets torches and fire light up what is near them.
  *
- * <p>There is no key for it, only this card's switch. The Fullbright mod reads its state through reflection, so Sapphire
- * still starts without it.
+ * <p>The Fullbright mod does both and reads its state through reflection, so Sapphire still starts without it. The card
+ * keeps the name it had with one option, as saved settings and servers know it by that.
  */
 public final class FullbrightModule extends FeatureModule implements Features.Synced {
+  private final Setting.Toggle full = add(new Setting.Toggle("Full bright", true, "Everything is as bright as in daylight"));
+  private final Setting.Toggle dynamic = add(new Setting.Toggle("Dynamic lights", false,
+      "Held and dropped torches, lava buckets and anything on fire light up what is near them"));
+
   public FullbrightModule() { super("Fullbright", true); }
+
   @Override public String category() { return "VISUALS"; }
 
+  @Override public String searchWords() { return "fullbright gamma brightness night dark dynamic lighting torch held light"; }
+
+  public boolean bright() { return enabled() && full.get(); }
+
   /**
-   * The mod's two fields, or null until found. They are only looked up once, as a lookup every tick cost more than the
-   * check.
+   * The mod's fields, or null until found. They are only looked up once, as a lookup every tick cost more than the check.
    */
-  private java.lang.reflect.Field enabledField, refreshField;
+  private java.lang.reflect.Field enabledField, refreshField, dynamicField;
   private boolean missing;
 
   @Override
   public void sync() {
     if (missing) return;
-    boolean on = enabled();
+    boolean on = bright();
     try {
       if (enabledField == null) {
-        enabledField = Class.forName("dev.fullbright.Fullbright").getField("enabled");
+        dynamicField = Class.forName("dev.fullbright.DynamicLights").getField("enabled");
         refreshField = Class.forName("dev.fullbright.Fullbright$LightmapRefresh").getField("request");
+        enabledField = Class.forName("dev.fullbright.Fullbright").getField("enabled");
       }
+      dynamicField.setBoolean(null, enabled() && dynamic.get() && !on);
       // compare with the mod's own value every tick, as it reads its saved file on its first tick, after this card
       // first applied its state
       if (enabledField.getBoolean(null) == on) return;

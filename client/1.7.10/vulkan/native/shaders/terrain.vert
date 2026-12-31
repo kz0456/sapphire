@@ -29,8 +29,9 @@ void main() {
     uvec4 section = sections[uint(gl_InstanceIndex) + slot];
     Draw draw = draws[section.w];
     environmentIndex = draw.textures.w;
-    vec3 local = vec3(position) * POSITION_SCALE - POSITION_OFFSET;
-    vec4 eye = draw.modelView * vec4(local + uintBitsToFloat(section.xyz), 1.0);
+    vec3 local = vec3(position) * POSITION_SCALE - POSITION_OFFSET + uintBitsToFloat(section.xyz);
+    light.x = dynamicLight(light.x, local, draw.ids.xy);
+    vec4 eye = draw.modelView * vec4(local, 1.0);
     gl_Position = environment.projection * eye;
     vEye = eye.xyz;
     vColor = vec4(unpackUnorm4x8(inVertex.w).rgb, 1.0);

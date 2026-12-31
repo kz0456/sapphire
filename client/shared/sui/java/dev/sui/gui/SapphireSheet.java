@@ -1805,7 +1805,7 @@ public final class SapphireSheet {
         {"Plain - invert background", "Invert colors behind it"}, {"Plain - invert tint", "Tint when inverted"},
         {"Plain - colour", "Color when not inverted"}, {"Plain - own size", "Ignore GUI scale"}, {"Plain - size", "Size"},
         {"Plain - third person", "Show in third person"}, {"Plain - always in spectator", "Always show in spectator"},
-        {"Raw Input", "Raw mouse input"}, {"Scroll Tweaks", "Hotbar scrolling"},
+        {"Fullbright", "Lighting"}, {"Full bright", "Fullbright"}, {"Raw Input", "Raw mouse input"}, {"Scroll Tweaks", "Hotbar scrolling"},
         {"Numerical Enchantments", "Show enchantment and potion levels as numbers"}};
     for (String[] name : names) SHOWN.put(name[0], name[1]);
   }
