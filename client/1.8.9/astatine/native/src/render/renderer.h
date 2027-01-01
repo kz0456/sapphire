@@ -355,6 +355,9 @@ namespace at {
         void writeProgramData(EnvironmentBlock *block, bool flipY);
 
         struct Packet {
+            // whether a captured draw can move, see emitPackets
+            enum Kind : u8 { SOLID, SURFACE, GROUND, FIXED };
+
             VkPipeline pipeline;
             VkBuffer buffers[2];
             u64 offsets[2];
@@ -363,7 +366,9 @@ namespace at {
             u32 record;
             u32 dynamic;
             bool flat;
-            bool ordered;
+            Kind kind;
+            // from the camera to the entity, squared
+            float distance;
         };
 
         struct DynamicState {
@@ -375,7 +380,7 @@ namespace at {
         };
 
         void capture(const VertexLayout &layout, u32 topology, VkBuffer first, u64 firstOffset, VkBuffer second,
-                     u64 secondOffset, u32 firstVertex, u32 vertices, bool flat);
+                     u64 secondOffset, u32 firstVertex, u32 vertices, bool flat, bool immediate = false);
 
         DynamicState currentDynamicState() const;
 
@@ -415,6 +420,8 @@ namespace at {
         void submitBatch();
 
         bool capturing = false;
+        // how deep the matrices were when capturing began, where every entity adds its own
+        int captureLevel = 0;
         bool emitting = false;
         std::vector<Packet> packets;
         std::vector<DynamicState> dynamicStates;

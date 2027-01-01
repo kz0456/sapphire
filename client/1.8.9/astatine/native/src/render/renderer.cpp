@@ -645,9 +645,9 @@ namespace at {
             if (layout.split) {
                 capture(layout, plan.topology, buffer, region->positions,
                         layout.attributeStride > 0 ? buffer : VK_NULL_HANDLE, region->attributes, first, vertices,
-                        flat);
+                        flat, true);
             } else {
-                capture(layout, plan.topology, buffer, region->attributes, VK_NULL_HANDLE, 0, first, vertices, flat);
+                capture(layout, plan.topology, buffer, region->attributes, VK_NULL_HANDLE, 0, first, vertices, flat, true);
             }
             return true;
         }
@@ -1922,6 +1922,7 @@ namespace at {
         // entities follow
         depthFar = false;
         capturing = !externalPass && contextValue->textures->bindless();
+        captureLevel = state.modelView.level();
     }
 
     void Renderer::endCapture() {
@@ -1942,7 +1943,7 @@ namespace at {
     }
 
     void Renderer::capture(const VertexLayout &layout, u32 topology, VkBuffer first, u64 firstOffset, VkBuffer second,
-                           u64 secondOffset, u32 firstVertex, u32 vertices, bool flat) {
+                           u64 secondOffset, u32 firstVertex, u32 vertices, bool flat, bool immediate) {
         Context &context = *contextValue;
         if (state.dirty & RenderState::TEXTURES) resolveTextures();
         if (state.dirty & RenderState::ENVIRONMENT) {
@@ -1966,16 +1967,21 @@ namespace at {
         state.dirty &= ~(DYNAMIC | RenderState::PIPELINE);
         u32 drawRecord = record();
         u32 compare = static_cast<u32>(pipelineState >> key::COMPARE_SHIFT) & 7;
-        bool ordered = (pipelineState & (key::BLEND | key::LOGIC_OP)) != 0 ||
-                       (pipelineState & key::DEPTH_TEST) == 0 || (pipelineState & key::DEPTH_WRITE) == 0 ||
-                       compare == static_cast<u32>(0x0202 - gl::NEVER);
+        const bool depth = key::has(pipelineState, key::DEPTH_TEST), write = key::has(pipelineState, key::DEPTH_WRITE);
+        const bool nearest = compare == VK_COMPARE_OP_LESS || compare == VK_COMPARE_OP_LESS_OR_EQUAL;
+        Packet::Kind kind = Packet::FIXED;
+        if (depth && write && compare != VK_COMPARE_OP_EQUAL && !key::has(pipelineState, key::BLEND | key::LOGIC_OP)) kind = Packet::SOLID;
+        else if (depth && !write && compare == VK_COMPARE_OP_EQUAL) kind = Packet::SURFACE;
+        else if (depth && !write && nearest && immediate) kind = Packet::GROUND;
         u32 dynamicIndex = static_cast<u32>(dynamicStates.size() - 1);
+        const float *entity = state.modelView.at(std::min(captureLevel + 1, state.modelView.level()));
+        const float distance = entity[12] * entity[12] + entity[13] * entity[13] + entity[14] * entity[14];
         u32 quads = vertices / 4;
         for (u32 quad = 0; quad < quads;) {
             u32 run = std::min(MAX_QUADS, quads - quad);
             packets.push_back({
                 pipeline, {first, second}, {firstOffset, second ? secondOffset : 0}, run * 6, firstVertex + quad * 4,
-                drawRecord, dynamicIndex, flat, ordered
+                drawRecord, dynamicIndex, flat, kind, distance
             });
             quad += run;
         }
@@ -1992,23 +1998,32 @@ namespace at {
             auto handle = [](auto value) { return reinterpret_cast<std::uintptr_t>(value); };
             if (a.pipeline != b.pipeline) return handle(a.pipeline) < handle(b.pipeline);
             if (a.dynamic != b.dynamic) return a.dynamic < b.dynamic;
+            // the nearest first, so that what it hides costs the GPU nothing
+            if (a.distance != b.distance) return a.distance < b.distance;
             if (a.buffers[0] != b.buffers[0]) return handle(a.buffers[0]) < handle(b.buffers[0]);
             if (a.offsets[0] != b.offsets[0]) return a.offsets[0] < b.offsets[0];
             if (a.buffers[1] != b.buffers[1]) return handle(a.buffers[1]) < handle(b.buffers[1]);
             if (a.offsets[1] != b.offsets[1]) return a.offsets[1] < b.offsets[1];
             return a.flat < b.flat;
         };
-        // a translucent skin, cape or armor pass must see the same prior color and depth as in Minecraft
-        // batch opaque draws within each uninterrupted run without moving them across an ordered draw
-        u32 runStart = 0;
-        for (u32 i = 0; i < count; i++) {
-            if (packets[i].ordered) {
-                if (i > runStart + 1) std::stable_sort(packetOrder.begin() + runStart, packetOrder.end(), comparePackets);
-                runStart = i + 1;
+        // a translucent skin, cape or armor pass must see the same prior color and depth as in Minecraft, so nothing
+        // moves across one
+        // between two of them come the solid draws where the nearest wins, the glint and hurt tint after them, which only
+        // touch pixels at the depth of their own model, and the shadows on the ground last, which whatever stands in
+        // front of them hides either way
+        for (u32 start = 0; start < count;) {
+            u32 end = start;
+            while (end < count && packets[end].kind != Packet::FIXED) end++;
+            for (Packet::Kind kind: {Packet::SOLID, Packet::SURFACE, Packet::GROUND}) {
+                const auto first = static_cast<std::ptrdiff_t>(packetOrder.size());
+                for (u32 i = start; i < end; i++) {
+                    if (packets[i].kind == kind) packetOrder.push_back(i);
+                }
+                if (kind == Packet::SOLID) std::stable_sort(packetOrder.begin() + first, packetOrder.end(), comparePackets);
             }
-            packetOrder.push_back(i);
+            if (end < count) packetOrder.push_back(end++);
+            start = end;
         }
-        if (count > runStart + 1) std::stable_sort(packetOrder.begin() + runStart, packetOrder.end(), comparePackets);
         u32 boundDynamic = ~0u;
         for (u32 index: packetOrder) {
             const Packet &packet = packets[index];
