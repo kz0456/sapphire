@@ -12,10 +12,12 @@ import com.sun.jna.ptr.LongByReference;
 import com.sun.jna.ptr.PointerByReference;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.locks.LockSupport;
 
 /**
- * Reads the Windows media session without changing it.
+ * Reads and controls the Windows media session.
  *
  * <p>Must be created, polled and closed on the same worker thread.
  */
@@ -27,6 +29,11 @@ public final class WindowsMedia implements MediaReader {
     public final double playbackRate;
     public final BufferedImage artwork;
 
+    /**
+     * What the player says it can do right now.
+     */
+    public final boolean previous, next, seek;
+
     public Track(String title, String artist, long positionMs, long durationMs, boolean playing) {
       this(title, artist, positionMs, durationMs, playing, null);
     }
@@ -37,6 +44,14 @@ public final class WindowsMedia implements MediaReader {
 
     Track(String title, String artist, long positionMs, long durationMs, boolean playing,
         BufferedImage artwork, double playbackRate) {
+      this(title, artist, positionMs, durationMs, playing, artwork, playbackRate, true, true, true);
+    }
+
+    Track(String title, String artist, long positionMs, long durationMs, boolean playing,
+        BufferedImage artwork, double playbackRate, boolean previous, boolean next, boolean seek) {
+      this.previous = previous;
+      this.next = next;
+      this.seek = seek;
       this.artwork = artwork;
       this.playbackRate = playbackRate;
       this.title = title;
@@ -52,15 +67,19 @@ public final class WindowsMedia implements MediaReader {
    *
    * <p>The interfaces of Windows.Media.Control inherit six entries from IInspectable.
    */
-  private static final int REQUEST_ASYNC = 6, CURRENT_SESSION = 6;
-  private static final int MEDIA_ASYNC = 7, TIMELINE = 8, PLAYBACK = 9;
+  private static final int REQUEST_ASYNC = 6, CURRENT_SESSION = 6, SESSIONS = 7;
+  private static final int ITEM = 6, SIZE = 7;
+  private static final int APP = 6, MEDIA_ASYNC = 7, TIMELINE = 8, PLAYBACK = 9;
   private static final int TITLE = 6, ALBUM_ARTIST = 8, ARTIST = 9;
-  private static final int STATUS = 7, RATE = 10, VALUE = 6;
+  private static final int SKIP_NEXT = 16, SKIP_PREVIOUS = 17, TOGGLE = 20, CHANGE_POSITION = 24;
+  private static final int CONTROLS = 6, STATUS = 7, RATE = 10, VALUE = 6;
+  private static final int CAN_NEXT = 12, CAN_PREVIOUS = 13, CAN_SEEK = 20;
   private static final int START = 6, END = 7, MAX_SEEK = 9, POSITION = 10, UPDATED = 11;
   private static final int PLAYING = 4, PAUSED = 5;
   private static final long UNIX_EPOCH_MS = 11644473600000L;
   private boolean initialized;
   private Com manager;
+  private final ShownPlayer player = new ShownPlayer();
   private String coverTitle, coverArtist;
   private BufferedImage cover;
   private long retryCover;
@@ -81,11 +100,12 @@ public final class WindowsMedia implements MediaReader {
     if (!includeArtwork) clearArtwork();
     if (manager == null) manager = Api.manager();
     if (manager == null) return null;
-    try (Com session = manager.object(CURRENT_SESSION)) {
+    try (Com session = session()) {
       if (session == null) {
         clearArtwork();
         return null;
       }
+      player.shown = session.text(APP);
       try (Com operation = session.object(MEDIA_ASYNC);
            Com media = operation == null ? null : operation.await()) {
         if (media == null) return null;
@@ -93,14 +113,17 @@ public final class WindowsMedia implements MediaReader {
         if (title.isEmpty()) return null;
         String artist = media.text(ARTIST);
         if (artist.isEmpty()) artist = media.text(ALBUM_ARTIST);
-        try (Com playback = session.object(PLAYBACK); Com timeline = session.object(TIMELINE)) {
+        try (Com playback = session.object(PLAYBACK); Com timeline = session.object(TIMELINE);
+             Com controls = playback == null ? null : playback.object(CONTROLS)) {
           if (playback == null) return null;
+          boolean previous = controls != null && controls.yes(CAN_PREVIOUS), next = controls != null && controls.yes(CAN_NEXT);
+          boolean seek = controls != null && controls.yes(CAN_SEEK);
           int status = playback.number(STATUS);
           if (status != PLAYING && status != PAUSED) return null;
           boolean playing = status == PLAYING;
           double rate = playing ? playback.rate() : 1.0;
           BufferedImage artwork = includeArtwork ? artwork(media, title, artist) : null;
-          if (timeline == null) return new Track(title, artist, 0, 0, playing, artwork, rate);
+          if (timeline == null) return new Track(title, artist, 0, 0, playing, artwork, rate, previous, next, false);
           long start = timeline.millis(START);
           long end = timeline.millis(END);
           if (end <= start) end = timeline.millis(MAX_SEEK);
@@ -115,13 +138,75 @@ public final class WindowsMedia implements MediaReader {
             }
           }
           if (duration > 0) position = Math.min(position, duration);
-          return new Track(title, artist, Math.max(0, position), duration, playing, artwork, rate);
+          return new Track(title, artist, Math.max(0, position), duration, playing, artwork, rate, previous, next, seek);
         }
       }
     } catch (RuntimeException error) {
       // the media service may have restarted, so request the manager again on the next poll
       releaseManager();
       throw error;
+    }
+  }
+
+  /**
+   * Returns the session to show, which is the one Windows prefers unless another one was controlled.
+   */
+  private Com session() {
+    if (player.holds()) {
+      Map<String, Boolean> players = new HashMap<>();
+      try (Com all = manager.object(SESSIONS)) {
+        for (int i = 0, count = all == null ? 0 : all.number(SIZE); i < count; i++) {
+          try (Com one = all.item(i); Com playback = one == null ? null : one.object(PLAYBACK)) {
+            int status = playback == null ? 0 : playback.number(STATUS);
+            if (status == PLAYING || status == PAUSED) players.merge(one.text(APP), status == PLAYING, Boolean::logicalOr);
+          }
+        }
+      }
+      Com held = find(player.pick(players));
+      if (held != null) return held;
+    }
+    return manager.object(CURRENT_SESSION);
+  }
+
+  /**
+   * Returns the session of an app, or null if it has none.
+   */
+  private Com find(String app) {
+    if (app == null) return null;
+    Com current = manager.object(CURRENT_SESSION);
+    if (current != null) {
+      if (app.equals(current.text(APP))) return current;
+      current.close();
+    }
+    try (Com all = manager.object(SESSIONS)) {
+      for (int i = 0, count = all == null ? 0 : all.number(SIZE); i < count; i++) {
+        Com one = all.item(i);
+        if (one == null) continue;
+        if (app.equals(one.text(APP))) return one;
+        one.close();
+      }
+    }
+    return null;
+  }
+
+  @Override
+  public void control(Control control, long positionMs) {
+    if (!initialized || manager == null) return;
+    try (Com session = find(player.shown)) {
+      if (session == null) return;
+      player.hold();
+      if (control != Control.SEEK) {
+        Com started = session.object(control == Control.NEXT ? SKIP_NEXT : control == Control.PREVIOUS ? SKIP_PREVIOUS : TOGGLE);
+        if (started != null) started.close();
+        return;
+      }
+      long start;
+      try (Com timeline = session.object(TIMELINE)) {
+        start = timeline == null ? 0 : timeline.millis(START);
+      }
+      PointerByReference started = new PointerByReference();
+      check(session.method(CHANGE_POSITION).invokeInt(new Object[] {session.pointer, (start + positionMs) * 10_000L, started}));
+      if (started.getValue() != null) new Com(started.getValue()).close();
     }
   }
 
@@ -278,6 +363,12 @@ public final class WindowsMedia implements MediaReader {
       return p == null ? null : new Com(p);
     }
 
+    Com item(int index) {
+      PointerByReference result = new PointerByReference();
+      check(method(ITEM).invokeInt(new Object[] {pointer, index, result}));
+      return result.getValue() == null ? null : new Com(result.getValue());
+    }
+
     Com query(Memory iid) {
       PointerByReference result = new PointerByReference();
       check(method(QUERY).invokeInt(new Object[] {pointer, iid, result}));
@@ -307,6 +398,8 @@ public final class WindowsMedia implements MediaReader {
       get(index, value);
       return value.getValue();
     }
+
+    boolean yes(int index) { return (number(index) & 255) != 0; }
 
     long millis(int index) {
       LongByReference value = new LongByReference();

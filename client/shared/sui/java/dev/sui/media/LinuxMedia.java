@@ -12,15 +12,29 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * Reads the media players of a Linux desktop over D-Bus (MPRIS) without changing them.
+ * Reads the media players of a Linux desktop over D-Bus (MPRIS) and controls the one that is shown.
  */
 final class LinuxMedia implements MediaReader {
   private static final String PLAYERS = "org.mpris.MediaPlayer2.", BUS = "org.freedesktop.DBus";
   private static final int SESSION_BUS = 2, TIMEOUT_MS = 500;
 
+  private static final String PLAYER = "org.mpris.MediaPlayer2.Player", PATH = "/org/mpris/MediaPlayer2";
+
   private Pointer bus;
+
+  private final ShownPlayer player = new ShownPlayer();
+
+  /**
+   * The name that the shown player has for its track, and the one of the track read last.
+   */
+  private String shownTrack, readTrack;
   private String coverUrl;
   private BufferedImage cover;
   private long retryCover;
@@ -44,15 +58,31 @@ final class LinuxMedia implements MediaReader {
     WindowsMedia.Track paused = null;
     try (Value reply = call(BUS, "/org/freedesktop/DBus", BUS, "ListNames", null); Value names = reply == null ? null : reply.child(0)) {
       if (names == null) return null;
+      List<String> players = new ArrayList<>();
       for (int i = 0, count = names.size(); i < count; i++) {
         String name;
         try (Value value = names.child(i)) {
           name = value.text();
         }
         // this one only repeats the others
-        if (!name.startsWith(PLAYERS) || name.equals(PLAYERS + "playerctld")) continue;
+        if (name.startsWith(PLAYERS) && !name.equals(PLAYERS + "playerctld")) players.add(name);
+      }
+      if (player.holds()) {
+        Map<String, Boolean> playing = new HashMap<>();
+        for (String name : players) {
+          WindowsMedia.Track track = track(name, false);
+          if (track != null) playing.put(name, track.playing);
+        }
+        String held = player.pick(playing);
+        if (held != null) players = Collections.singletonList(held);
+      }
+      for (String name : players) {
         WindowsMedia.Track track = track(name, includeArtwork);
         if (track == null) continue;
+        if (track.playing || paused == null) {
+          player.shown = name;
+          shownTrack = readTrack;
+        }
         if (track.playing) return track;
         if (paused == null) paused = track;
       }
@@ -61,7 +91,7 @@ final class LinuxMedia implements MediaReader {
   }
 
   private WindowsMedia.Track track(String player, boolean includeArtwork) {
-    try (Value reply = call(player, "/org/mpris/MediaPlayer2", "org.freedesktop.DBus.Properties", "GetAll", "('org.mpris.MediaPlayer2.Player',)");
+    try (Value reply = call(player, PATH, "org.freedesktop.DBus.Properties", "GetAll", "('" + PLAYER + "',)");
          Value all = reply == null ? null : reply.child(0);
          Value status = all == null ? null : all.get("PlaybackStatus");
          Value song = all == null ? null : all.get("Metadata")) {
@@ -69,16 +99,31 @@ final class LinuxMedia implements MediaReader {
       boolean playing = status.text().equals("Playing");
       if (!playing && !status.text().equals("Paused")) return null;
       try (Value title = song.get("xesam:title"); Value artists = song.get("xesam:artist"); Value length = song.get("mpris:length");
-           Value art = song.get("mpris:artUrl"); Value position = all.get("Position"); Value rate = all.get("Rate")) {
+           Value art = song.get("mpris:artUrl"); Value position = all.get("Position"); Value rate = all.get("Rate");
+           Value id = song.get("mpris:trackid"); Value previous = all.get("CanGoPrevious"); Value next = all.get("CanGoNext");
+           Value seek = all.get("CanSeek")) {
         if (title == null || title.text().isEmpty()) return null;
         long duration = length == null ? 0 : Math.max(0, (long) length.number() / 1000);
         long at = position == null ? 0 : Math.max(0, (long) position.number() / 1000);
         double speed = rate == null || !playing || rate.number() <= 0 ? 1 : rate.number();
+        readTrack = id == null ? "" : id.text();
         BufferedImage picture = includeArtwork && art != null ? artwork(art.text()) : null;
         return new WindowsMedia.Track(title.text(), artists == null ? "" : artists.joined(), duration > 0 ? Math.min(at, duration) : at, duration,
-            playing, picture, speed);
+            playing, picture, speed, yes(previous), yes(next), yes(seek) && readTrack.matches("(/[A-Za-z0-9_]+)+"));
       }
     }
+  }
+
+  private static boolean yes(Value value) { return value != null && value.number() != 0; }
+
+  @Override
+  public void control(Control control, long positionMs) {
+    if (bus == null || player.shown == null) return;
+    player.hold();
+    String method = control == Control.NEXT ? "Next" : control == Control.PREVIOUS ? "Previous" : control == Control.TOGGLE ? "PlayPause" : "SetPosition";
+    Value reply = call(player.shown, PATH, PLAYER, method,
+        control == Control.SEEK ? "(objectpath '" + shownTrack + "', int64 " + positionMs * 1000 + ")" : null);
+    if (reply != null) reply.close();
   }
 
   private Value call(String name, String path, String owner, String method, String arguments) {
@@ -171,7 +216,7 @@ final class LinuxMedia implements MediaReader {
     }
 
     String text() {
-      if (!type().equals("s")) return "";
+      if (!type().equals("s") && !type().equals("o")) return "";
       byte[] text = Api.glib("g_variant_get_string").invokePointer(new Object[] {pointer, null}).getByteArray(0, textLength());
       return new String(text, java.nio.charset.StandardCharsets.UTF_8).trim();
     }
@@ -198,6 +243,7 @@ final class LinuxMedia implements MediaReader {
         case "i": return Api.glib("g_variant_get_int32").invokeInt(new Object[] {pointer});
         case "u": return Api.glib("g_variant_get_uint32").invokeInt(new Object[] {pointer});
         case "d": return Api.glib("g_variant_get_double").invokeDouble(new Object[] {pointer});
+        case "b": return Api.glib("g_variant_get_boolean").invokeInt(new Object[] {pointer});
         default: return 0;
       }
     }

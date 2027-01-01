@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class GuiChatMixin {
   @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true, require = 0)
   private void sui$click(int mouseX, int mouseY, int button, CallbackInfo ci) {
-    if (sui$copy(button - 100)) ci.cancel();
+    if (button == 0 && dev.sui.Sui.hud() != null && dev.sui.Sui.hud().chatClick() || sui$copy(button - 100)) ci.cancel();
   }
 
   /**

@@ -5,7 +5,7 @@ import dev.sui.social.SafeText;
 import java.awt.image.BufferedImage;
 
 /**
- * Reads the media session of the system.
+ * Reads and controls the media session of the system.
  *
  * <p>One worker owns the session, and the game only sees immutable snapshots.
  */
@@ -16,6 +16,7 @@ public final class MediaSession {
     public final boolean playing;
     public final double rate;
     public final BufferedImage artwork;
+    public final boolean canPrevious, canNext, canSeek;
 
     /**
      * The artwork for a recording, or null while nothing is recorded.
@@ -28,6 +29,9 @@ public final class MediaSession {
 
     private Song(WindowsMedia.Track track, String cover) {
       this.cover = cover;
+      canPrevious = track.previous;
+      canNext = track.next;
+      canSeek = track.seek && track.durationMs > 0;
       title = SafeText.safeText(track.title, 160);
       artist = SafeText.safeText(track.artist, 120);
       position = track.positionMs;
@@ -51,6 +55,22 @@ public final class MediaSession {
       this.artwork = artwork;
       cover = null;
       sampled = 0;
+      canPrevious = canNext = canSeek = false;
+    }
+
+    private Song(Song song, boolean playing, long position) {
+      title = song.title;
+      artist = song.artist;
+      duration = song.duration;
+      rate = song.rate;
+      artwork = song.artwork;
+      cover = song.cover;
+      canPrevious = song.canPrevious;
+      canNext = song.canNext;
+      canSeek = song.canSeek;
+      this.playing = playing;
+      this.position = position;
+      sampled = System.nanoTime();
     }
 
     public long elapsed(long now) {
@@ -68,6 +88,46 @@ public final class MediaSession {
   private volatile boolean artwork;
   private volatile Thread worker;
   private volatile long requested, retry;
+
+  /**
+   * The time between two reads, and how soon and how often the song is read again after it was controlled.
+   */
+  private static final long POLL_MS = 1000, SOON_MS = 250;
+  private static final int SOON = 5;
+
+  private static final class Order {
+    final MediaReader.Control control;
+    final long position;
+
+    Order(MediaReader.Control control, long position) {
+      this.control = control;
+      this.position = position;
+    }
+  }
+
+  private final java.util.concurrent.LinkedBlockingQueue<Order> orders = new java.util.concurrent.LinkedBlockingQueue<>();
+
+  public void previous() { order(MediaReader.Control.PREVIOUS, 0); }
+  public void next() { order(MediaReader.Control.NEXT, 0); }
+
+  public synchronized void toggle() {
+    Song song = current();
+    if (song == null) return;
+    order(MediaReader.Control.TOGGLE, 0);
+    // shown at once, as the player takes a moment
+    current = new Song(song, !song.playing, song.elapsed(System.nanoTime()));
+  }
+
+  public synchronized void seek(long position) {
+    Song song = current();
+    if (song == null || !song.canSeek) return;
+    order(MediaReader.Control.SEEK, position);
+    current = new Song(song, song.playing, position);
+  }
+
+  private void order(MediaReader.Control control, long position) {
+    if (worker != null && orders.size() < 8) orders.add(new Order(control, position));
+  }
 
   public Song current() {
     Song song = current;
@@ -87,12 +147,14 @@ public final class MediaSession {
     if (worker != null) worker.interrupt();
     worker = null;
     current = null;
+    orders.clear();
   }
 
   private void poll() {
     Thread owner = Thread.currentThread();
     BufferedImage written = null;
     String cover = null;
+    int soon = 0;
     try (MediaReader reader = MediaReader.open()) {
       while (owner == worker && System.nanoTime() - requested < 2_500_000_000L) {
         WindowsMedia.Track track = reader.read(artwork);
@@ -105,7 +167,17 @@ public final class MediaSession {
           if (worker != owner) return;
           current = next == null || next.title.isEmpty() ? null : next;
         }
-        Thread.sleep(1000);
+        Order order = orders.poll(soon > 0 ? SOON_MS : POLL_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
+        soon--;
+        while (order != null) {
+          soon = SOON;
+          try {
+            reader.control(order.control, order.position);
+          } catch (RuntimeException refused) {
+            // the player may just have closed, which the next read finds out
+          }
+          order = orders.poll(SOON_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
+        }
       }
     } catch (InterruptedException stopped) {
       owner.interrupt();

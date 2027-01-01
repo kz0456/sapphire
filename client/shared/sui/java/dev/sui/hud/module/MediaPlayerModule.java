@@ -1,21 +1,30 @@
 package dev.sui.hud.module;
 
 import dev.sapphire.replay.HudValues;
+import dev.sapphire.replay.ReplayState;
 import dev.sapphire.text.T;
 import dev.sui.hud.AbstractHudModule;
 import dev.sui.font.Fonts;
 import dev.sui.font.SapphireFontRenderer;
+import dev.sui.gui.Glyphs;
 import dev.sui.hud.Anchor;
+import dev.sui.hud.HudCache;
+import dev.sui.hud.HudSpace;
+import dev.sui.hud.LayoutMath;
 import dev.sui.hud.Setting;
 import dev.sui.media.CoverText;
 import dev.sui.media.MediaSession;
 import dev.sui.media.MediaSession.Song;
 import dev.sui.media.WindowsMedia;
 import dev.sui.render.Draw;
+import dev.sui.render.Shapes;
 import dev.sui.sapphire.Gfx;
 import java.awt.image.BufferedImage;
+import net.minecraft.client.gui.GuiChat;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.util.ResourceLocation;
+import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
 
 /**
  * Shows the track that is playing on the system.
@@ -31,13 +40,37 @@ public final class MediaPlayerModule extends AbstractHudModule {
   private final Setting.Toggle artwork = add(new Setting.Toggle("Show artwork", true, "Use cover art from the media app"));
   private final Setting.Toggle paused = add(new Setting.Toggle("Show when paused", true));
   private final Setting.Color progress = add(new Setting.Color("Progress color", 0xFF55AEFF));
+  private final Setting.Toggle shadow = grouped("Shadow", add(new Setting.Toggle("Drop shadow", false, "A soft shadow around the box")));
+  private final Setting.Color shadowColor = grouped("Shadow", adv(new Setting.Color("Shadow color", 0xA0000000, "Color and strength of the shadow")));
+  private final Setting.Slider shadowSize = grouped("Shadow", adv(new Setting.Slider("Shadow size", 7, 2, 12, .5f, "How far the shadow reaches")));
+  private final Setting.Toggle buttons = add(new Setting.Toggle("Song buttons", true, "Skip, pause and seek with the mouse while chat is open"));
+  private final Setting.Key previousKey = grouped("Keys", add(new Setting.Key("Previous song key", 0, "Goes back to the previous song")));
+  private final Setting.Key toggleKey = grouped("Keys", add(new Setting.Key("Play or pause key", 0, "Pauses or resumes the song")));
+  private final Setting.Key nextKey = grouped("Keys", add(new Setting.Key("Next song key", 0, "Skips to the next song")));
   private final MediaSession session = new MediaSession();
   private BufferedImage lastCover;
   private DynamicTexture texture;
   private Song displayed;
   private String title, artist, time;
   private long lastSecond;
-  private boolean hadCover, blockFont;
+  private boolean hadCover, blockFont, hadButtons;
+
+  /**
+   * What the mouse can press, in the order the buttons are drawn.
+   */
+  private static final int NONE = -1, PREVIOUS = 0, TOGGLE = 1, NEXT = 2, BAR = 3;
+
+  /**
+   * The width of a button's area and the size of its icon.
+   */
+  private static final float BUTTON = 12, ICON = 9;
+  private int hovered = NONE;
+  private boolean usable;
+
+  /**
+   * The position of the mouse in the content of the box.
+   */
+  private float pointerX, pointerY;
 
   public MediaPlayerModule() {
     super("Media player", false, Anchor.TOP_RIGHT, 0, 52, 132, 27);
@@ -132,9 +165,101 @@ public final class MediaPlayerModule extends AbstractHudModule {
     }
   }
 
+  private boolean hasShadow() { return shadow.get() && frameBackground(); }
+
+  @Override protected void drawBehind(float w, float h) {
+    if (hasShadow()) Shapes.shadow(w, h, radius.get(), shadowSize.get(), shadowColor.get());
+  }
+
+  @Override protected float reach() { return hasShadow() ? Shapes.shadowReach(shadowSize.get()) : 0; }
+
   @Override protected boolean nothingToShow() {
     Song song = song();
-    return song == null || (!song.playing && !paused.get());
+    return song == null || (!song.playing && !paused.get() && !usable);
+  }
+
+  /**
+   * Finds what the mouse is on.
+   *
+   * @return Whether the box looks different now.
+   */
+  public boolean pointerMoved(HudSpace space) {
+    boolean now = enabled() && buttons.get() && !ReplayState.active && mc.currentScreen instanceof GuiChat && shownOnHud() && session.current() != null;
+    int at = NONE;
+    if (now) {
+      LayoutMath.Box box = box(space);
+      pointerX = (space.units(Mouse.getX()) - box.screenX(space)) / box.scale - pad();
+      pointerY = (space.units(mc.displayHeight - 1 - Mouse.getY()) - box.screenY(space)) / box.scale - pad();
+      at = at(session.current(), pointerX, pointerY);
+    }
+    boolean changed = now != usable || at != hovered;
+    usable = now;
+    hovered = at;
+    return changed;
+  }
+
+  /**
+   * Returns the left edge of the buttons, whose last icon ends where the time below it does.
+   */
+  private float firstButton() {
+    return contentWidth() - 3 * BUTTON + Math.min(3, pad());
+  }
+
+  private int at(Song song, float x, float y) {
+    float first = firstButton();
+    if (y >= -pad() && y < 10 && x >= first && x < contentWidth() + pad()) {
+      int button = Math.min(NEXT, (int) ((x - first) / BUTTON));
+      return can(song, button) ? button : NONE;
+    }
+    return song.canSeek && y >= 20 && y < 27 + pad() && x >= barLeft(song) - 1 && x <= contentWidth() + 1 ? BAR : NONE;
+  }
+
+  private static boolean can(Song song, int button) {
+    return button == PREVIOUS ? song.canPrevious : button != NEXT || song.canNext;
+  }
+
+  private float barLeft(Song song) {
+    return artwork.get() && song.artwork != null ? 31 : 0;
+  }
+
+  /**
+   * Handles a left click while chat is open.
+   */
+  public boolean click() {
+    Song song = session.current();
+    if (!usable || song == null || hovered == NONE) return false;
+    if (hovered == BAR) {
+      float left = barLeft(song), part = (pointerX - left) / (contentWidth() - left);
+      session.seek((long) (Math.max(0, Math.min(1, part)) * song.duration));
+    } else press(hovered);
+    HudCache.dirty = true;
+    return true;
+  }
+
+  /**
+   * Handles a key or mouse button pressed in the game.
+   */
+  public void key(int code) {
+    if (code == 0 || !enabled() || ReplayState.active) return;
+    if (code == previousKey.code()) press(PREVIOUS);
+    else if (code == toggleKey.code()) press(TOGGLE);
+    else if (code == nextKey.code()) press(NEXT);
+  }
+
+  private void press(int button) {
+    if (button == PREVIOUS) session.previous();
+    else if (button == NEXT) session.next();
+    else session.toggle();
+  }
+
+  private void drawButtons(Song song) {
+    float pixels = SapphireFontRenderer.hudPixels, x = firstButton();
+    String[] icons = {"skip-back", song.playing ? "pause" : "play", "skip-forward"};
+    for (int i = PREVIOUS; i <= NEXT; i++) {
+      float left = x + i * BUTTON;
+      if (hovered == i) Draw.rounded(left, -2, left + BUTTON, 10, 3, 0x30FFFFFF);
+      Glyphs.draw(icons[i], left + (BUTTON - ICON) / 2, 4 - ICON / 2, ICON, !can(song, i) ? 0x50FFFFFF : hovered == i ? 0xFFFFFFFF : 0xFFDAE1ED, pixels);
+    }
   }
 
   @Override protected void draw(float partialTicks, boolean editor) {
@@ -144,9 +269,13 @@ public final class MediaPlayerModule extends AbstractHudModule {
     long position = editor ? song.position
         : song == recorded ? song.after(HudValues.exactAge(HudValues.SONG) * 50) : song.elapsed(System.nanoTime());
     float left = cover ? 31 : 0, width = contentWidth();
-    float titleX = left + (song.playing ? 0 : 8);
+    boolean pressable = usable && !editor && song != recorded;
+    // the play button already tells that the song is paused
+    boolean mark = !song.playing && !pressable;
+    float titleX = left + (mark ? 8 : 0);
     boolean block = minecraftFont.get() || SapphireFontRenderer.minecraft;
-    if (song != displayed || position / 1000 != lastSecond || cover != hadCover || blockFont != block) {
+    if (song != displayed || position / 1000 != lastSecond || cover != hadCover || blockFont != block || pressable != hadButtons) {
+      hadButtons = pressable;
       displayed = song;
       lastSecond = position / 1000;
       hadCover = cover;
@@ -154,11 +283,12 @@ public final class MediaPlayerModule extends AbstractHudModule {
       time = song.duration > 0 ? clock(position) + " / " + clock(song.duration) : "";
       if (measure(TIME, time) > width - left) time = clock(position);
       if (measure(TIME, time) > width - left) time = "";
-      title = fit(TITLE, song == SAMPLE ? T.t(song.title) : song.title, width - titleX);
+      title = fit(TITLE, song == SAMPLE ? T.t(song.title) : song.title, (pressable ? firstButton() : width) - titleX);
       artist = fit(ARTIST, song == SAMPLE ? T.t(song.artist) : song.artist, width - left - measure(TIME, time) - 4);
     }
     if (cover) drawCover(song.artwork);
-    if (!song.playing) {
+    if (pressable) drawButtons(song);
+    if (mark) {
       Draw.rounded(left, 1, left + 1.5f, 7, 0, 0xFF98C8FF);
       Draw.rounded(left + 3, 1, left + 4.5f, 7, 0, 0xFF98C8FF);
     }
@@ -166,9 +296,10 @@ public final class MediaPlayerModule extends AbstractHudModule {
     line(ARTIST, artist, left, 11, 0xFFC8CED6);
     if (song.duration > 0) {
       line(TIME, time, width - measure(TIME, time), 11, 0xFFDAE1ED);
-      Draw.rounded(left, 24, width, 26, 1, 0xFF4E545D);
+      float thick = pressable && hovered == BAR ? 1 : 0;
+      Draw.rounded(left, 24 - thick, width, 26 + thick, 1 + thick, 0xFF4E545D);
       float end = left + Math.round(2 * (width - left) * position / song.duration) * .5f;
-      if (end > left) Draw.rounded(left, 24, end, 26, Math.min(1, (end - left) / 2),
+      if (end > left) Draw.rounded(left, 24 - thick, end, 26 + thick, Math.min(1 + thick, (end - left) / 2),
           song.playing ? progress.get() : 0xFFAEBBC9);
     }
   }
@@ -181,6 +312,9 @@ public final class MediaPlayerModule extends AbstractHudModule {
       }
       cover.getRGB(0, 0, 52, 52, texture.getTextureData(), 0, 52);
       texture.updateDynamicTexture();
+      // the upload leaves the texture bound and its pixels hard, which looks rough at most sizes
+      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
+      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
       lastCover = cover;
     }
     Gfx.texture(COVER, 0, 0, 26, 26, 0xFFFFFFFF);

@@ -28,6 +28,7 @@ public final class HudManager {
   private ComboModule combo;
   private ReachModule reach;
   private ToggleSprintModule sprint;
+  private final MediaPlayerModule media = new MediaPlayerModule();
 
   /**
    * Whether the time spent on the HUD is logged every 600 frames, which is when config/sui-hudprofile exists.
@@ -42,7 +43,7 @@ public final class HudManager {
     keystrokes = new KeystrokesModule(cps, KeyBinding::getIsKeyPressed);
     modules.add(keystrokes); modules.add(cps); modules.add(new FpsModule()); modules.add(new CoordinatesModule());
     modules.add(new ArmourModule()); modules.add(new PotionModule()); modules.add(direction); modules.add(new ToggleSprintModule()); modules.add(new PotionCounterModule()); modules.add(new PearlCooldownModule()); modules.add(new ResourcePacksModule()); modules.add(new PingModule()); modules.add(new ComboModule()); modules.add(new ReachModule()); modules.add(new CooldownsModule()); modules.add(new ScoreboardModule()); modules.add(new BossBarModule()); modules.add(new GuiBlurModule()); modules.add(new TeamHudModule()); modules.add(new dev.sui.feature.duelinfo.DuelInfoModule());
-    modules.add(new MediaPlayerModule());
+    modules.add(media);
     try { modules.addAll(dev.sui.feature.Features.create()); } catch (Throwable error) { Sui.reportOnce("feature modules", error); }
     for (AbstractHudModule module : modules) {
       if (module instanceof ComboModule) combo = (ComboModule) module;
@@ -57,6 +58,7 @@ public final class HudManager {
   public void keyPress(int keyCode) {
     followReplay();
     cps.press(keyCode);
+    media.key(keyCode);
   }
 
   /**
@@ -66,6 +68,16 @@ public final class HudManager {
     cps.click();
     if (combo != null && (combo.enabled() || combo.onlyRecorded())) combo.click();
     if (reach != null && (reach.enabled() || reach.onlyRecorded())) reach.click();
+  }
+
+  /**
+   * Handles a left click while chat is open.
+   *
+   * @return Whether a box used it.
+   */
+  public boolean chatClick() {
+    try { return media.click(); }
+    catch (Throwable error) { Sui.reportOnce("media buttons", error); return false; }
   }
 
   public void tick() {
@@ -200,6 +212,7 @@ public final class HudManager {
     if (mc.gameSettings.showDebugInfo && !editor) return;
     if (mc.displayWidth <= 0 || mc.displayHeight <= 0) return;
     ScaledResolution resolution = dev.sapphire.compat.Compat.scaled(mc);
+    if (!editor && media.pointerMoved(space(resolution))) HudCache.dirty = true;
     if (!editor && HudCache.active()) {
       HudCache.draw(resolution, cachedPaint);
       // the compass follows the camera every frame, even when the other widgets reuse a cached image

@@ -788,6 +788,14 @@ Show through own model | Mostrar sobre el modelo | Afficher par-dessus le modèl
 Show time | Mostrar tiempo | Afficher le temps | Pokaż czas | 時間を表示 | 시간 표시 | 显示时间
 Show version | Mostrar versión | Afficher la version | Pokaż wersję | バージョンを表示 | 버전 표시 | 显示版本
 Show when paused | Mostrar en pausa | Afficher en pause | Pokaż po wstrzymaniu | 一時停止中も表示 | 일시정지 중에도 표시 | 暂停时显示
+Song buttons | Botones de canción | Boutons de musique | Przyciski utworu | 曲の操作ボタン | 노래 버튼 | 歌曲按钮
+Previous song key | Tecla de canción anterior | Touche du titre précédent | Klawisz poprzedniego utworu | 前の曲キー | 이전 곡 키 | 上一首按键
+Play or pause key | Tecla de reproducir o pausar | Touche lecture ou pause | Klawisz odtwarzania i pauzy | 再生・一時停止キー | 재생/일시정지 키 | 播放或暂停按键
+Next song key | Tecla de canción siguiente | Touche du titre suivant | Klawisz następnego utworu | 次の曲キー | 다음 곡 키 | 下一首按键
+Drop shadow | Sombra exterior | Ombre portée | Cień pola | ドロップシャドウ | 그림자 효과 | 外框阴影
+Shadow | Sombra | Ombre | Cień | 影 | 그림자 | 阴影
+Shadow color | Color de la sombra | Couleur de l'ombre | Kolor cienia | 影の色 | 그림자 색 | 阴影颜色
+Shadow size | Tamaño de la sombra | Taille de l'ombre | Rozmiar cienia | 影の大きさ | 그림자 크기 | 阴影大小
 Show while typing | Mostrar al escribir | Afficher pendant la saisie | Pokaż podczas pisania | 入力中も表示 | 입력 중에도 표시 | 输入时显示
 Show with player list | Mostrar con la lista de jugadores | Afficher avec la liste des joueurs | Pokaż przy liście graczy | リスト表示中も表示 | 플레이어 목록과 함께 표시 | 打开玩家列表时显示
 Levels | Niveles | Niveaux | Poziomy | レベル | 레벨 | 等级
