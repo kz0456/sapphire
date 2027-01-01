@@ -1,5 +1,24 @@
 [
   {
+    "version": "2027.01.01.3-release",
+    "date": "2027-01-01",
+    "notes": [
+      "Fix an issue where text had no colors on 1.8.9",
+      "Fix an issue where the screen flashed when leaving the clip editor",
+      "Fix an issue where the animation between Clips and the editor looked jagged",
+      "Add a smooth opening animation when the game starts"
+    ],
+    "full": [
+      "Fix an issue where text had no colors on 1.8.9",
+      "Fix an issue where the screen flashed when leaving the clip editor",
+      "Fix an issue where the animation between Clips and the editor looked jagged",
+      "Fix an issue where the saturation outline did not follow a clip's resource pack",
+      "Fix an issue where outlines were cut off in the skin and cape lists",
+      "Fix an issue where the game opened with a lower frame rate",
+      "Add a smooth opening animation when the game starts"
+    ]
+  },
+  {
     "version": "2027.01.01.2-release",
     "date": "2027-01-01",
     "notes": [
