@@ -1,6 +1,8 @@
 package dev.replay.ui;
 
+import dev.sui.gui.Emblem;
 import dev.sui.gui.ScreenFade;
+import dev.sui.gui.Swell;
 import dev.sapphire.text.T;
 import dev.replay.api.Edits;
 import dev.replay.api.EngineListener;
@@ -207,7 +209,8 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
   protected void paint() {
     // the previous screen melts away over this one, so everything is already drawn underneath. the background would
     // shine through otherwise
-    if (openedAt == 0) openedAt = ui.began - (cameFrom == null && ScreenFade.running() ? 2_000_000_000L : 0);
+    boolean arrives = openedAt == 0;
+    if (arrives) openedAt = ui.began - (cameFrom == null && ScreenFade.running() ? 2_000_000_000L : 0);
     // it is scrolled out of view
     if (ui.focus() != rename) renaming = null;
     if (closingAt != 0 && ui.since(closingAt, Look.CLOSE) >= 1) {
@@ -220,23 +223,52 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     }
     float open = Look.settle(ui.since(openedAt, Look.OPEN)), leave = closingAt == 0 ? 0 : ui.since(closingAt, Look.CLOSE);
     float seen = open * (1 - leave);
-    if (cameFrom != null && open >= 1) cameFrom = null;
+    double unit = 1 / ui.px;
+    double[] whole = {MARGIN * unit, MARGIN * unit, (ui.w - MARGIN) * unit, (ui.h - MARGIN) * unit};
+    if (closingAt != 0) Emblem.at("closed", Emblem.Kind.NONE, mc.displayWidth / 2.0, mc.displayHeight / 2.0, 0, false);
+    else if (arrives || ScreenFade.running()) emblem();
+    if (arrives) {
+      arrives = false;
+      swells = cameFrom == null && Emblem.flying();
+      if (swells) swell.open(whole, unit / 1.867);
+      else if (cameFrom != null)
+        swell.follow(new double[] {cameFrom[0] * unit, cameFrom[1] * unit, (cameFrom[0] + cameFrom[2]) * unit, (cameFrom[1] + cameFrom[3]) * unit}, whole, unit / 1.867);
+    }
+    boolean moves = swell.moving() && (swells || cameFrom != null);
+    if (cameFrom != null && !moves) cameFrom = null;
     float[] before = cameFrom;
-    float solid = before == null ? seen : 1 - leave;
-    ui.rect(0, 0, ui.w, ui.h, Math.round(0xA8 * solid) << 24 | 0x08090C);
+    ui.rect(0, 0, ui.w, ui.h, Math.round(0xA8 * (before == null ? seen : 1 - leave)) << 24 | 0x08090C);
+    // the last screen stays behind a panel that swells out of the logo
+    boolean shaped = swells && swell.shaped();
+    if (shaped) shaped = behind();
+    float solid = before != null ? 1 - leave : swells ? swell.shown() * (1 - leave) : seen;
+    if (swells) seen = solid;
     ui.fade = solid;
     ui.live = closingAt == 0;
-    float x = MARGIN, y = MARGIN + ui.snap((before == null ? (1 - open) * 8 : 0) + leave * 4), w = ui.w - 2 * MARGIN, h = ui.h - 2 * MARGIN;
+    float x = MARGIN, y = MARGIN + ui.snap((before == null && !swells ? (1 - open) * 8 : 0) + leave * 4), w = ui.w - 2 * MARGIN, h = ui.h - 2 * MARGIN;
     ui.zone("page", 0, 0, ui.w, ui.h).click(() -> marked = null);
     // when coming from the menu, the panel grows out of the menu's
     float[] at = {x, y, w, h};
-    if (before != null) for (int i = 0; i < 4; i++) at[i] = ui.snap(before[i] + (at[i] - before[i]) * open);
+    double[] edges = swell.edges(whole);
+    if (moves) {
+      // it may bounce past its place, and what it has not reached yet is cut off below
+      float[] to = {x, y, x + w, y + h};
+      for (int i = 0; i < 4; i++) {
+        at[i] = (float) edges[i] * ui.px;
+        if (shaped) at[i] = i < 2 ? Math.min(at[i], to[i]) : Math.max(at[i], to[i]);
+        at[i] = ui.snap(at[i]) - (i > 1 ? at[i - 2] : 0);
+      }
+    }
     ui.fill(at[0], at[1], at[2], at[3], 12, Look.PANEL);
     ui.fill(at[0], at[1], at[2], HEADER, 12, Look.HEADER);
     ui.rect(at[0], at[1] + HEADER - 12, at[2], 12, Look.HEADER);
     ui.outline(at[0], at[1], at[2], at[3], 12, Look.OUTLINE);
     ui.rect(at[0] + 1, at[1] + HEADER - 1, at[2] - 2, 1, Look.LINE);
-    if (before != null) ui.clip(at[0] + 1, at[1] + 1, at[2] - 2, at[3] - 2);
+    if (before != null) {
+      double[] last = {before[0] * unit, before[1] * unit, (before[0] + before[2]) * unit, (before[1] + before[3]) * unit};
+      seen *= ScreenFade.within(this, Swell.shared(edges, last));
+      ui.clip(at[0] + 1, at[1] + 1, at[2] - 2, at[3] - 2);
+    }
     ui.fade = seen;
     header(x, y, w);
     float left = x + MARGIN, wide = w - 2 * MARGIN, top = y + HEADER;
@@ -248,6 +280,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       export.draw(ui, x + w - MARGIN - 212, listBottom);
       ui.fade = seen;
       if (before != null) ui.unclip();
+      rim(shaped, edges, solid);
       return;
     }
     bar(left, top + 10, wide);
@@ -261,11 +294,36 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     export.draw(ui, x + w - MARGIN, listBottom - bar * 38);
     ui.fade = seen;
     if (before != null) ui.unclip();
+    rim(shaped, edges, solid);
+  }
+
+  /**
+   * The edges of the panel while it opens, and whether it comes out of the logo.
+   */
+  private final Swell swell = new Swell(22.4);
+  private boolean swells;
+
+  private void rim(boolean shaped, double[] edges, float solid) {
+    if (shaped) swell.trim(edges, Look.OUTLINE & 0xFFFFFF, solid * (Look.OUTLINE >>> 24) / 255F);
+    if (swell.moving()) swell.light(edges);
+  }
+
+  /**
+   * Tell the logo that it is the camera in the header here.
+   *
+   * @return Whether it rests there.
+   */
+  private boolean emblem() {
+    double unit = 1 / ui.px;
+    return Emblem.at("clips", Emblem.Kind.CAMERA, (MARGIN + 22) * unit, (MARGIN + HEADER / 2) * unit, 18 * unit, false);
   }
 
   private void header(float x, float y, float w) {
     float middle = y + HEADER / 2, at = x + 13;
-    ui.icon("video", at, middle - 9, 18, Look.ACCENT_SOFT);
+    if (closingAt == 0 && emblem()) {
+      Emblem.beneath();
+      ui.icon("video", at, middle - 9, 18, Look.ACCENT_SOFT);
+    }
     ui.text("§lClips", at + 25, middle, 13, -1);
     at += 25 + ui.width("§lClips", 13) + 14;
     float[] left = new float[TABS.length], wide = new float[TABS.length];

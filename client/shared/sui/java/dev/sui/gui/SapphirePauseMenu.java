@@ -83,7 +83,20 @@ public final class SapphirePauseMenu extends GuiIngameMenu {
     @Override public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         super.drawScreen(mouseX, mouseY, partialTicks);
         if (clips != null) clips.draw(mouseX, mouseY);
+        logo();
         ScreenFade.draw(this);
+    }
+
+    /**
+     * The button the logo goes back into, as x, y, width and height, or null before the first frame.
+     */
+    private int[] target;
+
+    private void logo() {
+        boolean camera = Emblem.kind() == Emblem.Kind.CAMERA && clips != null;
+        if (target == null) target = camera ? clips.libraryButton() : modsSlot(this.width, this.height);
+        int dots = dev.sui.sapphire.Gfx.guiScale();
+        Emblem.at("pause", Emblem.Kind.NONE, (target[0] + target[2] / 2.0) * dots, (target[1] + target[3] / 2.0) * dots, 0, false);
     }
 
     @Override protected void mouseClicked(int mouseX, int mouseY, int button) {
@@ -101,6 +114,7 @@ public final class SapphirePauseMenu extends GuiIngameMenu {
     @Override public void onGuiClosed() {
         super.onGuiClosed();
         ScreenFade.left(null);
+        target = null;
         if (clips != null) clips.closed();
         clips = null;
     }

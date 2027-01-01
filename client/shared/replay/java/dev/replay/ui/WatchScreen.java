@@ -1,5 +1,6 @@
 package dev.replay.ui;
 
+import dev.sui.gui.Emblem;
 import dev.sui.gui.ScreenFade;
 import dev.sapphire.text.T;
 import dev.replay.api.EngineListener;
@@ -140,9 +141,10 @@ final class WatchScreen extends ClipsScreen implements EngineListener {
     float shape = details == null || details.recordedHeight <= 0 ? 16 / 9F : details.recordedWidth / (float) details.recordedHeight;
     float[] at = Picture.fit(ui, shape, 0, 0, ui.w, ui.h);
     float[] grown = at.clone();
-    if (origin != null && open < 1) {
+    if (origin != null && !ui.sprung(openedAt)) {
       float[] start = {origin[0] * ui.w, origin[1] * ui.h, origin[2] * ui.w, origin[3] * ui.w};
-      for (int i = 0; i < 4; i++) grown[i] = start[i] + (at[i] - start[i]) * open;
+      float grow = ui.spring(openedAt, 24, 12, Math.abs(at[2] - start[2]));
+      for (int i = 0; i < 4; i++) grown[i] = start[i] + (at[i] - start[i]) * grow;
     }
     float ready = session == null ? 0 : ui.since(readyAt, Look.PAGE);
     ui.fade = 1 - leave;
@@ -156,6 +158,13 @@ final class WatchScreen extends ClipsScreen implements EngineListener {
     else if (session == null || !session.settled()) waiting(session == null ? opening == null ? 0 : (float) opening.progress() : (float) session.seekProgress());
     boolean still = session != null && session.playing() && !dragging && !popupOpen() && (ui.now - movedAt) / 1.0e9F > HIDE;
     float bar = ui.ease("bar", 4, still ? 0 : 1, Look.GLIDE, 0) * open * (1 - leave);
+    playHere = false;
+    if (!leaving) {
+      double unit = 1 / ui.px;
+      Emblem.playing(session != null && session.playing());
+      playHere = Emblem.at("player", Emblem.Kind.PLAY, ui.w / 2 * unit, (ui.h - BAR + 32) * unit, 22 * unit, false);
+      Emblem.hidden(bar < 0.5F);
+    }
     if (bar > 0.01F) bar(bar, details);
   }
 
@@ -201,6 +210,7 @@ final class WatchScreen extends ClipsScreen implements EngineListener {
     ui.button("edit", "Edit", "scissors", ui.w - 12 - edit, top - 11, edit, 22, Ui.PRIMARY, true,
         () -> leave(() -> mc.displayGuiScreen(EditorScreen.of(from, item, new float[] {0, 0, 1, ui.h / ui.w})))).tip("Open it in the editor", "E");
     if (session == null) {
+      playButton(ui.h - BAR + slide + 32);
       ui.fade = keep;
       return;
     }
@@ -237,9 +247,7 @@ final class WatchScreen extends ClipsScreen implements EngineListener {
     ui.digits(Words.time(time) + " / " + Words.time(length), x, row, 10, Look.SOFT);
     ui.iconButton("last mark", "chevron-first", middle - 53, row - 11, 22, false, true, Look.SOFT, () -> jump(-1)).tip("Previous highlight", "Up");
     ui.iconButton("step back", "skip-back", middle - 32, row - 11, 22, false, true, Look.SOFT, () -> step(-20)).tip("1 second back", "Shift+Left");
-    float hot = ui.hot("play");
-    ui.fill(middle - 11, row - 11, 22, 22, 7, Look.mix(Look.ACCENT, Look.ACCENT_SOFT, hot));
-    ui.icon(session.playing() ? "pause" : "play", middle - 6, row - 6, 12, Look.INK);
+    playButton(row);
     ui.zone("play", middle - 11, row - 11, 22, 22).tip(session.playing() ? "Pause" : "Play", "Space").click(this::toggle);
     ui.iconButton("step on", "skip-forward", middle + 10, row - 11, 22, false, true, Look.SOFT, () -> step(20)).tip("1 second on", "Shift+Right");
     ui.iconButton("next mark", "chevron-last", middle + 31, row - 11, 22, false, true, Look.SOFT, () -> jump(1)).tip("Next highlight", "Down");
@@ -249,6 +257,19 @@ final class WatchScreen extends ClipsScreen implements EngineListener {
     String[] rates = {".25x", ".5x", "1x", "2x", "4x"};
     ui.segments("rate", rates, rateIndex(), right - 28 - 150, row - 9, 150, 18, i -> session.rate(RATES[i]));
     ui.fade = keep;
+  }
+
+  /**
+   * Whether the logo has become the play button and lies still.
+   */
+  private boolean playHere;
+
+  private void playButton(float row) {
+    if (!playHere) return;
+    float middle = ui.w / 2;
+    Emblem.beneath();
+    ui.fill(middle - 11, row - 11, 22, 22, 7, Look.mix(Look.ACCENT, Look.ACCENT_SOFT, ui.hot("play")));
+    ui.icon(session != null && session.playing() ? "pause" : "play", middle - 6, row - 6, 12, Look.INK);
   }
 
   private static final double[] RATES = {0.25, 0.5, 1, 2, 4};

@@ -7,6 +7,7 @@ import dev.sui.gui.UiWidgets;
 import dev.sui.sapphire.Gfx;
 import dev.sui.sapphire.Motion;
 import dev.sui.sapphire.Soft;
+import dev.sui.sapphire.Spring;
 import dev.sui.sapphire.Type;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -193,6 +194,24 @@ public final class Ui {
     float t = (now - start) / 1.0e9F / seconds;
     if (t < 1) moving(0.05F);
     return Math.max(0, Math.min(1, t));
+  }
+
+  /**
+   * Returns how far something that started at {@code start} got on a spring, from 0 to 1 and slightly past it.
+   *
+   * @param past How far it may shoot past its place on a way of {@code far}, in canvas units.
+   */
+  public float spring(long start, double rate, double past, double far) {
+    if (sprung(start)) return 1;
+    moving(0.05F);
+    return (float) new Spring(0, rate, Spring.damping(past, far)).to(1, 0).at((now - start) / 1.0e9);
+  }
+
+  /**
+   * Whether anything that started at {@code start} on a spring has come to rest.
+   */
+  public boolean sprung(long start) {
+    return start == 0 || now - start > 700_000_000L;
   }
 
   public Zone zone(Object id, float x, float y, float zw, float zh) {

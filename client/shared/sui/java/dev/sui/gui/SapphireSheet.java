@@ -253,6 +253,34 @@ public final class SapphireSheet {
   }
 
   /**
+   * The edges of the panel while it opens and closes.
+   */
+  private final Swell swell = new Swell(22.4);
+
+  /**
+   * Whether the panel only fades in, as the logo did not fly here.
+   */
+  private boolean plain;
+
+  /**
+   * Returns a box of canvas units as its left, top, right and bottom edge in device pixels.
+   */
+  private double[] pixels(float x, float y, float bw, float bh) {
+    double unit = 1 / px;
+    return new double[] {x * unit, y * unit, (x + bw) * unit, (y + bh) * unit};
+  }
+
+  /**
+   * Tell the logo where its place in the header is.
+   *
+   * @return Whether it rests there.
+   */
+  private boolean emblem() {
+    double unit = 1 / px;
+    return Emblem.at("sheet", Emblem.Kind.LOGO, (panelX + 22) * unit, (panelY + HEADER / 2) * unit, 18 * unit, false);
+  }
+
+  /**
    * Runs an action once the panel has faded out, or immediately when the panel is not on screen.
    */
   void closeThen(Runnable then) {
@@ -263,6 +291,8 @@ public final class SapphireSheet {
     if (closingAt != 0) return;
     closingAt = UiClock.nanos();
     afterClose = then;
+    Minecraft mc = Minecraft.getMinecraft();
+    swell.close(mc.displayWidth / 2.0, mc.displayHeight / 2.0);
   }
 
   boolean closing() {
@@ -650,7 +680,20 @@ public final class SapphireSheet {
       layout(menu.width, menu.height);
       frameAt = now;
     }
-    if (openedAt == 0) openedAt = began;
+    Minecraft mc = Minecraft.getMinecraft();
+    double[] whole = pixels(panelX, panelY, panelW, panelH);
+    if (closingAt != 0) Emblem.at("game", Emblem.Kind.NONE, mc.displayWidth / 2.0, mc.displayHeight / 2.0, 0, false);
+    else if (openedAt == 0 || ScreenFade.running()) emblem();
+    if (openedAt == 0) {
+      openedAt = began;
+      plain = cameFrom == null && !Emblem.flying();
+      if (plain) {
+        swell.rest();
+        // the last screen melts away over the panel, so that is already there
+        if (ScreenFade.running()) openedAt -= 2_000_000_000L;
+      } else if (cameFrom == null) swell.open(whole, 1 / px / 1.867);
+      else swell.follow(pixels(cameFrom[0], cameFrom[1], cameFrom[2], cameFrom[3]), whole, 1 / px / 1.867);
+    }
     float mx = guiX / k, my = guiY / k;
     boolean modal = menu.profileField != null;
     if (menu.view != ModuleMenu.View.CARDS || menu.search != null && menu.search.isFocused()) profilesOpen = false;
@@ -671,20 +714,38 @@ public final class SapphireSheet {
     float shown = open * (1 - leave);
     // the shade behind the panel. when the panel comes from the hub, the hub's shade is the starting point
     int full = Math.round(glide("dim", coloring() ? 0x38 : 0xA8)), base = leave == 0 && overlayIn ? Math.min(full, 0x30) : 0;
-    if (cameFrom != null && open >= 1) cameFrom = null;
+    if (cameFrom != null && !swell.moving()) cameFrom = null;
     float[] from = cameFrom;
-    float solid = from == null ? shown : 1 - leave;
-    Soft.rect(0, 0, w * k, h * k, Math.round(base + (full - base) * solid) << 24 | 0x08090C);
-    originY = snap((from == null ? (1 - open) * 8 : 0) + leave * 4);
+    Soft.rect(0, 0, w * k, h * k, Math.round(base + (full - base) * (from == null ? shown : 1 - leave)) << 24 | 0x08090C);
+    // the last screen stays behind a panel that swells out of the logo
+    boolean shaped = swell.shaped();
+    if (shaped) shaped = ScreenFade.behindPanel(menu);
+    float solid = (from == null ? plain ? open : swell.shown() : 1) * (1 - leave);
+    if (from == null) shown = solid;
     fade = solid;
     Gfx.push();
     Gfx.translate(0, originY * k);
     ColorGradingModule.menuPanel(true);
     try {
+      double[] edges = swell.edges(whole);
       float[] at = {panelX, panelY, panelW, panelH};
-      if (from != null) for (int i = 0; i < 4; i++) at[i] = snap(from[i] + (at[i] - from[i]) * open);
+      if (swell.moving()) {
+        // it may bounce past its place, and what it has not reached yet is cut off below
+        at[0] = (float) edges[0] * px;
+        at[1] = (float) edges[1] * px;
+        at[2] = (float) edges[2] * px;
+        at[3] = (float) edges[3] * px;
+        if (shaped) {
+          at[0] = Math.min(at[0], panelX);
+          at[1] = Math.min(at[1], panelY);
+          at[2] = Math.max(at[2], panelX + panelW);
+          at[3] = Math.max(at[3], panelY + panelH);
+        }
+        for (int i = 0; i < 4; i++) at[i] = snap(at[i]) - (i > 1 ? at[i - 2] : 0);
+      }
       panel(at[0], at[1], at[2], at[3]);
       rect(at[0] + 1, at[1] + HEADER - 1, at[2] - 2, 1, 0xFF262B33);
+      if (from != null) shown *= ScreenFade.within(menu, Swell.shared(edges, pixels(from[0], from[1], from[2], from[3])));
       fade = shown;
       turnPage();
       header(mx, my);
@@ -713,7 +774,9 @@ public final class SapphireSheet {
       if (menu.paletteTarget != null) palette(guiX / k, guiY / k);
       tooltip(popup && !profilesOpen ? "" : hint, pointerX, pointerY);
       if (modal) modal(guiX / k, guiY / k);
-      keepColors(shown);
+      if (shaped) swell.trim(edges, 0x303640, solid);
+      if (swell.moving()) swell.light(edges);
+      keepColors(solid);
     } finally {
       ColorGradingModule.menuPanel(false);
       Gfx.pop();
@@ -768,7 +831,8 @@ public final class SapphireSheet {
     if (!paged) {
       paged = true;
       pageAt = 0;
-      gridAt = began;
+      // the cards are already there when the panel swells over them
+      gridAt = began - (swell.moving() || plain ? 1_000_000_000L : 0);
       if (card != null && !selfOpened) clearSearch();
     } else if (view != pageView || card != pageCard || tab != pageTab) {
       pageDir = place(view, card, tab) >= place(pageView, pageCard, pageTab) ? 1 : -1;
@@ -919,7 +983,10 @@ public final class SapphireSheet {
 
   private void header(float mx, float my) {
     float middle = panelY + HEADER / 2;
-    dev.sui.sapphire.Images.draw(LOGO, (panelX + 13) * k, (middle - 9) * k, 18 * k, scale, a(-1));
+    if (closingAt == 0 && emblem()) {
+      Emblem.beneath();
+      dev.sui.sapphire.Images.draw(LOGO, (panelX + 13) * k, (middle - 9) * k, 18 * k, scale, a(-1));
+    }
     // a single plate glides between the tabs
     int active = activeNav();
     float on = lit("nav", active >= 0);

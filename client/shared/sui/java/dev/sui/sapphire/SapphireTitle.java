@@ -1,5 +1,6 @@
 package dev.sui.sapphire;
 
+import dev.sui.gui.Emblem;
 import dev.sapphire.text.T;
 import dev.sui.gui.Glyphs;
 import java.util.ArrayList;
@@ -192,12 +193,25 @@ public final class SapphireTitle {
     dev.sui.gui.SapphireCosmetics.prepare();
 
     float unit = 1F / Gfx.guiScale();
+    boolean resting = false;
+    if (firstTitleFrame != 0 && now - firstTitleFrame >= 750000000L) {
+      float dots = Gfx.guiScale();
+      resting = Emblem.at("title", Emblem.Kind.LOGO, (logoLeft() + GEM / 2) * dots, logoY() * dots, GEM * dots, true);
+    }
+    float away = (float) Emblem.away(30, .6) * .13F;
     for (Button button : buttons) {
       if (button.id == SEND_LOGS) continue;
+      // the buttons spring out of the logo when it comes back
+      boolean apart = away != 0;
+      if (apart) {
+        Gfx.push();
+        Gfx.translate((width / 2F - button.x - button.w / 2) * away, (logoY() - button.y - button.h / 2) * away);
+      }
       float inset = plate(button, mx, my, now);
       if (button.id == LANGUAGE || button.id == BACKGROUND)
         Images.draw(button.id == LANGUAGE ? LANGUAGE_ICON : BACKGROUND_ICON, button.x + 4 + inset, button.y + 4 + inset, 12, 1 / unit, -1);
       else Type.label(button.label, button.x + button.w / 2, button.y + button.h / 2 + inset, LABEL, -1);
+      if (apart) Gfx.pop();
     }
     drawNote(mx, my, now);
     placeAccount(username);
@@ -210,11 +224,13 @@ public final class SapphireTitle {
     Type.shadow("Sapphire " + Gfx.VERSION, 5, height - 12, FOOT, 0xB0FFFFFF);
     Type.shadow(COPYRIGHT, width - 5 - Type.width(COPYRIGHT, FOOT), height - 12, FOOT, 0xB0FFFFFF);
 
-    logoShadow(Theme.ease((now - firstTitleFrame) / 750000000F));
+    boolean intro = firstTitleFrame == 0 || now - firstTitleFrame < 750000000L;
+    if (resting) Emblem.beneath();
+    if (intro || resting) logoShadow(Theme.ease((now - firstTitleFrame) / 750000000F));
     // during the intro, the cover of the splash screen fades while its logo settles in its place
     Gfx.push();
     Gfx.scale(scale);
-    float title = placeLogo(now);
+    float title = placeLogo(now, intro || resting);
     Gfx.pop();
     float progress = title * (float) reveal.update(accountsOpen ? 1 : 0, .18, now);
     listTop = listBase - (1 - progress) * 3;
@@ -569,9 +585,10 @@ public final class SapphireTitle {
   /**
    * Draw the cover, the light and the logo of the intro.
    *
+   * @param here Whether the logo is in its place, and not on its way from another screen.
    * @return The progress of the logo, from 0 to 1.
    */
-  private float placeLogo(long now) {
+  private float placeLogo(long now, boolean here) {
     Minecraft mc = Minecraft.getMinecraft();
     if (firstTitleFrame == 0) firstTitleFrame = now;
     float progress = Theme.ease((now - firstTitleFrame) / 750000000F);
@@ -587,7 +604,7 @@ public final class SapphireTitle {
     // while the logo moves, its texture is resampled in steps of 8 device pixels, and at its final size afterwards
     float devicePx = size * pixels;
     if (held > 0) devicePx = Math.max(8, Math.round(devicePx / 8) * 8);
-    Images.draw(LOGO, cx - size / 2, cy - size / 2, size, devicePx / size, -1);
+    if (here) Images.draw(LOGO, cx - size / 2, cy - size / 2, size, devicePx / size, -1);
     return progress;
   }
 

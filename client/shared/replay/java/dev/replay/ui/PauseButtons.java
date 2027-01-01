@@ -11,6 +11,7 @@ import dev.replay.ui.kit.Look;
 import dev.replay.ui.kit.TextBox;
 import dev.replay.ui.kit.Ui;
 import dev.sui.feature.clips.ClipsModule;
+import dev.sui.gui.Emblem;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -85,9 +86,16 @@ final class PauseButtons implements ClipsModule.PauseMenu, EngineListener {
   }
 
   @Override
+  public int[] libraryButton() {
+    return new int[] {open.xPosition, open.yPosition, 20, 20};
+  }
+
+  @Override
   public boolean pressed(GuiButton button) {
     switch (button.id) {
       case OPEN:
+        int dots = dev.sui.sapphire.Gfx.guiScale();
+        Emblem.from(Emblem.Kind.CAMERA, (open.xPosition + 10) * dots, (open.yPosition + 10) * dots, 12 * dots);
         part.openLibrary(screen);
         return true;
       case STOP:

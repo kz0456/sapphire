@@ -1,5 +1,6 @@
 package dev.replay.ui;
 
+import dev.sui.gui.Emblem;
 import dev.sui.gui.ScreenFade;
 import dev.sapphire.text.T;
 import dev.replay.api.Edits;
@@ -352,6 +353,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     if (desk == null) {
       if (error != null) failed(ui.w / 2, ui.h / 2);
       else if (origin != null && (first != null || cover != null)) grown(new float[] {0, 0, 0, 0}, 0);
+      if (!leaving) Emblem.at("editor", Emblem.Kind.PLAY, ui.w / 2 / ui.px, (ui.h - lineHeight() - BAR / 2) / ui.px, 24 / ui.px, false);
       ui.fade = seen * open;
       if (error != null) ui.iconButton("back", "chevron-left", 8, 7, 22, false, true, Look.SOFT, this::leave).tip("Back", "Esc");
       return;
@@ -380,7 +382,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     ui.live = !leaving;
 
     // the lower part slides in from below, and out for the export
-    float slide = (1 - arrive) * 26 + (lineHigh + BAR) * away;
+    float slide = (1 - ui.spring(openedAt, 24, 3, 26)) * 26 + (lineHigh + BAR) * away;
     if (away < 0.99F) {
       ui.fade = seen * arrive * (1 - away);
       ui.live = !leaving && !out;
@@ -474,10 +476,13 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     LibraryItem item = first != null ? first : clip == null ? cover : Sources.item(clip.source);
     if (item == null) return;
     float[] now = at.clone();
-    if (origin != null && open < 1) {
+    if (origin != null && !ui.sprung(openedAt)) {
       float[] start = {origin[0] * ui.w, origin[1] * ui.h, origin[2] * ui.w, origin[3] * ui.w};
       if (desk == null) now = start;
-      else for (int i = 0; i < 4; i++) now[i] = start[i] + (at[i] - start[i]) * open;
+      else {
+        float grow = ui.spring(openedAt, 23, 7, Math.abs(at[2] - start[2]));
+        for (int i = 0; i < 4; i++) now[i] = start[i] + (at[i] - start[i]) * grow;
+      }
     }
     Sources.picture(ui, item.id, item.thumbnailTick, now[0], now[1], now[2], now[3], 7 * (1 - open), -1);
   }
@@ -788,10 +793,17 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     if (!small) ui.iconButton("mark back", "chevron-first", mid - 59, top, size, false, marks, () -> mark(-1)).tip("Previous highlight", "PgUp");
     ui.iconButton("tick back", "skip-back", mid - 36, top, size, false, any, () -> step(-1)).tip("One tick back", "Left");
     float hot = ui.hot("play");
-    ui.fill(mid - 12, cy - 12, 24, 24, 8, any ? Look.mix(Look.ACCENT, Look.ACCENT_SOFT, hot) : 0xFF252A33);
+    double unit = 1 / ui.px;
+    boolean here = leaving;
+    if (!leaving) {
+      Emblem.playing(playing);
+      here = Emblem.at("editor", Emblem.Kind.PLAY, mid * unit, cy * unit, 24 * unit, false);
+      if (here) Emblem.beneath();
+    }
+    if (here) ui.fill(mid - 12, cy - 12, 24, 24, 8, any ? Look.mix(Look.ACCENT, Look.ACCENT_SOFT, hot) : 0xFF252A33);
     float turn = ui.ease("play", 4, playing ? 1 : 0, Look.SWITCH);
-    if (turn < 1) ui.icon("play", mid - 6, cy - 6.5F, 13, Look.alpha(Look.INK, 1 - turn));
-    if (turn > 0) ui.icon("pause", mid - 6.5F, cy - 6.5F, 13, Look.alpha(Look.INK, turn));
+    if (here && turn < 1) ui.icon("play", mid - 6, cy - 6.5F, 13, Look.alpha(Look.INK, 1 - turn));
+    if (here && turn > 0) ui.icon("pause", mid - 6.5F, cy - 6.5F, 13, Look.alpha(Look.INK, turn));
     ui.zone("play", mid - 12, cy - 12, 24, 24).enabled(session).tip(playing ? "Pause" : "Play", "Space").click(this::togglePlay);
     ui.iconButton("tick on", "skip-forward", mid + 14, top, size, false, any, () -> step(1)).tip("One tick on", "Right");
     if (!small) ui.iconButton("mark on", "chevron-last", mid + 37, top, size, false, marks, () -> mark(1)).tip("Next highlight", "PgDn");

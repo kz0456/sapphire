@@ -79,6 +79,11 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
     boolean pressed(GuiButton button);
 
     /**
+     * Returns the button that opens the library, as x, y, width and height.
+     */
+    int[] libraryButton();
+
+    /**
      * Invoked when the mouse is clicked.
      *
      * @return Whether the click was handled, in which case the menu does not see it.

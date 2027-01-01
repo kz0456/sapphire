@@ -76,6 +76,8 @@ public final class FpsContexts {
     int hz = 0;
     try {
       hz = org.lwjgl.opengl.Display.getDesktopDisplayMode().getFrequency();
+      // that one cuts off the fraction, so at 143.98 Hz the animations would miss a frame every second
+      if (org.lwjgl.opengl.Display.getDisplayMode().getFrequency() == hz + 1) hz++;
     } catch (Throwable ignored) {
       // no display mode, use the fallback below
     }

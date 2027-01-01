@@ -1,5 +1,6 @@
 package dev.replay.ui.kit;
 
+import dev.sui.gui.Emblem;
 import dev.sui.gui.PacedScreen;
 import dev.sui.gui.ScreenFade;
 import dev.sui.input.Letters;
@@ -141,6 +142,15 @@ public abstract class ClipsScreen extends GuiScreen implements PacedScreen {
     down.clear();
     modifiers();
     ui.drop();
+  }
+
+  /**
+   * Draw the last screen now, behind the panel that follows.
+   *
+   * @return Whether what shows could be kept, which allows to cut the panel to a shape.
+   */
+  protected final boolean behind() {
+    return ScreenFade.behindPanel(this);
   }
 
   private void popups() {
@@ -402,7 +412,7 @@ public abstract class ClipsScreen extends GuiScreen implements PacedScreen {
 
   @Override
   public int framesPerSecond() {
-    return ui.k == 0 || animating() || ui.busy() || ScreenFade.running() ? 0 : IDLE;
+    return ui.k == 0 || animating() || ui.busy() || ScreenFade.running() || Emblem.moving() ? 0 : IDLE;
   }
 
   @Override

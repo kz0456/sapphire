@@ -39,6 +39,7 @@ public class ModuleMenu extends GuiScreen {
   static final ResourceLocation PROFILE_ICON =
       new ResourceLocation("sapphire", "ui/icons/profiles.png");
   static final ResourceLocation LOGO = SapphireTheme.LOGO;
+  private static final ResourceLocation LOGO_SHADOW = new ResourceLocation("sapphire", "ui/logo-shadow.png");
   static final ResourceLocation COG_ICON = new ResourceLocation("sapphire", "ui/icons/settings.png");
 
   /**
@@ -1292,6 +1293,7 @@ public class ModuleMenu extends GuiScreen {
   void drawHudEditor(int mx, int my, float partial) {
     // holding right click shows the real HUD without guides or buttons
     boolean peek = Mouse.isButtonDown(1);
+    Emblem.still();
     drawGradientRect(0, 0, width, height, shade(peek ? 0x18 : 0x38) << 24, shade(peek ? 0x28 : 0x58) << 24);
     List<HudElement> elements = Sui.hud().editorElements();
     if (Mouse.isButtonDown(0)) moveGrabbed(Mouse.getX(), Mouse.getY(), elements);
@@ -2294,7 +2296,7 @@ public class ModuleMenu extends GuiScreen {
 
   void drawHub(int mx, int my, float partial) {
     drawGradientRect(0, 0, width, height, shade(41) << 24 | 0x08090C, shade(82) << 24 | 0x0B0C10);
-    drawHubControls(mx, my, partial, UiClock.millis() - hubEnteredAt);
+    drawHubControls(mx, my, partial);
   }
 
   private float veil = 1;
@@ -2342,24 +2344,35 @@ public class ModuleMenu extends GuiScreen {
 
   private boolean fromSheet;
 
-  private void drawHubControls(int mx, int my, float partial, float elapsed) {
+  private void drawHubControls(int mx, int my, float partial) {
     drawHudGhost(mx, my, partial);
     float cx = width / 2f, cy = height / 2f, row = cy - HUB_ROW / 2f;
     hubW = 156;
     hubH = 62;
     hubX = cx + HUB_STAR_X;
     hubY = cy - 50;
-    // the logo settles over 320 ms, fading in as it rises 4 units
-    float reveal = dev.sui.sapphire.Theme.ease(elapsed / 320F);
-    float size = 30 + 4 * reveal, logoY = cy - 33 + 4 * (1 - reveal);
-    dev.sui.sapphire.Images.draw(LOGO, cx - size / 2, logoY - size / 2, size, sf, Math.round(255 * reveal) << 24 | 0xFFFFFF);
+    float size = 34, logoY = cy - 33;
+    boolean logo = false;
+    if (exitAt != 0) Emblem.at("game", Emblem.Kind.NONE, mc.displayWidth / 2.0, mc.displayHeight / 2.0, 0, false);
+    else logo = Emblem.at("hub", Emblem.Kind.LOGO, cx * sf, logoY * sf, size * sf, true);
+    // the small buttons slide out from under Mods
+    float away = (float) Emblem.away(18.5, .55), aside = 19 * away, above = -7 * away;
     long now = UiClock.nanos();
-    hubAction(0, cx - 50, row, 100, HUB_ROW, mx, my, now);
-    hubAction(1, cx + HUB_STAR_X, row, HUB_ROW, HUB_ROW, mx, my, now);
-    hubAction(2, cx + HUB_PROFILES_X, row, HUB_ROW, HUB_ROW, mx, my, now);
-    dev.sui.sapphire.Images.draw(HUB_STAR, cx + HUB_STAR_X + 6, row + 6, 12, sf, -1);
-    dev.sui.sapphire.Images.draw(PROFILE_ICON, cx + HUB_PROFILES_X + 6, row + 6, 12, sf, -1);
-    dev.sui.sapphire.Type.label("Mods", cx, cy + hubInset(0, cx - 50, row, 100, mx, my), 10, -1);
+    hubAction(1, cx + HUB_STAR_X + aside, row, HUB_ROW, HUB_ROW, mx, my, now);
+    hubAction(2, cx + HUB_PROFILES_X - aside, row, HUB_ROW, HUB_ROW, mx, my, now);
+    dev.sui.sapphire.Images.draw(HUB_STAR, cx + HUB_STAR_X + 6 + aside, row + 6, 12, sf, -1);
+    dev.sui.sapphire.Images.draw(PROFILE_ICON, cx + HUB_PROFILES_X + 6 - aside, row + 6, 12, sf, -1);
+    hubAction(0, cx - 50, row + above, 100, HUB_ROW, mx, my, now);
+    dev.sui.sapphire.Type.label("Mods", cx, cy + above + hubInset(0, cx - 50, row, 100, mx, my), 10, -1);
+    if (logo) {
+      Emblem.beneath();
+      float wide = size * 1.5F;
+      // the game discards anything fainter than a tenth, which is most of a soft shadow
+      org.lwjgl.opengl.GL11.glAlphaFunc(516, 0);
+      dev.sui.sapphire.Images.draw(LOGO_SHADOW, cx - wide / 2, logoY - wide / 2, wide, sf, -1);
+      org.lwjgl.opengl.GL11.glAlphaFunc(516, .1F);
+      dev.sui.sapphire.Images.draw(LOGO, cx - size / 2, logoY - size / 2, size, sf, -1);
+    }
     // help, undo and redo at the bottom left
     float ty = height - 30;
     hubAction(3, 6, ty, 24, 24, mx, my, now);

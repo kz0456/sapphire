@@ -29,17 +29,27 @@ public final class ScreenFade {
   private static float[] panel;
 
   /**
-   * The slots for the picture of the last screen and the two of {@link #layer}.
+   * The slots for the picture of the last screen, the two of {@link #layer} and what is under the logo.
    */
-  private static final int LAST = 0, CLEAN = 1, LIVE = 2;
+  private static final int LAST = 0, CLEAN = 1, LIVE = 2, UNDER = 3, LAST_UNDER = 4;
 
   /**
    * The textures of the pictures.
    *
    * <p>These are reused, as a picture created right after another was deleted could still show the old content.
    */
-  private static final int[] textures = new int[3], wides = new int[3], talls = new int[3];
-  private static boolean showing, held;
+  private static final int[] textures = new int[5], wides = new int[5], talls = new int[5];
+  private static boolean showing, held, early, apart;
+
+  /**
+   * Where the pictures of what is under the logo belong, as x, y, width and height from the bottom left.
+   */
+  private static int[] under, lastUnder;
+
+  /**
+   * The part of the window that pictures are cut to, as its left, bottom, right and top edge from 0 to 1, or null.
+   */
+  private static float[] bounds;
 
   private ScreenFade() {}
 
@@ -68,8 +78,14 @@ public final class ScreenFade {
     }
     leaving = false;
     shown = new java.lang.ref.WeakReference<>(screen);
-    drop();
-    showing = take(LAST);
+    Minecraft mc = Minecraft.getMinecraft();
+    if (held && showing && wides[LAST] == mc.displayWidth && talls[LAST] == mc.displayHeight) {
+      // the held picture is complete, while the window may be in the middle of its next frame
+      held = false;
+    } else {
+      drop();
+      showing = last();
+    }
     float[] box = panel;
     panel = null;
     return box;
@@ -83,7 +99,119 @@ public final class ScreenFade {
   public static void melt(GuiScreen screen) {
     if (shown.get() != screen) return;
     drop();
-    showing = take(LAST);
+    showing = last();
+  }
+
+  private static boolean last() {
+    lastUnder = null;
+    if (!take(LAST)) return false;
+    if (under == null || !Emblem.shown()) return true;
+    // the logo leaves this place on its own, so the picture needs what was under it
+    lastUnder = under;
+    under = null;
+    for (int[] list : new int[][] {textures, wides, talls}) {
+      int one = list[UNDER];
+      list[UNDER] = list[LAST_UNDER];
+      list[LAST_UNDER] = one;
+    }
+    return true;
+  }
+
+  /**
+   * Say that the logo is not on screen.
+   */
+  static void nothingUnder() {
+    under = null;
+  }
+
+  /**
+   * Remember what is in a box before the logo is drawn over it.
+   *
+   * @param box The left, top, right and bottom edge in device pixels.
+   */
+  static void under(double[] box) {
+    Minecraft mc = Minecraft.getMinecraft();
+    int x = Math.max(0, (int) Math.floor(box[0])), y = Math.max(0, (int) Math.floor(box[1]));
+    int w = Math.min(mc.displayWidth, (int) Math.ceil(box[2])) - x, h = Math.min(mc.displayHeight, (int) Math.ceil(box[3])) - y;
+    nothingUnder();
+    if (w <= 0 || h <= 0) return;
+    int[] part = {x, mc.displayHeight - y - h, w, h};
+    if (take(UNDER, part)) under = part;
+  }
+
+  /**
+   * Draw the picture of the last screen now, so that what follows in this frame is in front of it.
+   *
+   * @return Whether what shows now could be kept for {@link #outside}.
+   */
+  public static boolean behindPanel(GuiScreen screen) {
+    fade(screen);
+    early = true;
+    return take(CLEAN);
+  }
+
+  /**
+   * Draw the last screen only where its panel was, on top of the empty panel that takes over from it.
+   *
+   * <p>What was on the old panel is gone before what is on the new one shows, as both at once look like a mistake.
+   *
+   * @param edges The left, top, right and bottom edge in device pixels.
+   * @return The opacity of what is on the new panel.
+   */
+  public static float within(GuiScreen screen, double[] edges) {
+    early = true;
+    if (!showing || held || shown.get() != screen) return 1;
+    float t = progress();
+    if (t >= 1) {
+      drop();
+      return 1;
+    }
+    float w = wides[LAST], h = talls[LAST];
+    bounds = new float[] {Math.round(edges[0]) / w, 1 - Math.round(edges[3]) / h, Math.round(edges[2]) / w, 1 - Math.round(edges[1]) / h};
+    apart = Emblem.expected();
+    over(LAST, 1 - smooth(t / 0.5F));
+    bounds = null;
+    return smooth((t - 0.3F) / 0.7F);
+  }
+
+  private static float progress() {
+    long now = UiClock.nanos();
+    if (startedAt == 0) startedAt = now;
+    return Math.max(0, Math.min(1, (now - startedAt) / 1.0e9F / SECONDS));
+  }
+
+  private static float smooth(float t) {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  }
+
+  /**
+   * Put back what {@link #behindPanel} saw everywhere outside a shape, which cuts what was drawn since to it.
+   *
+   * @param shape A shape without inward corners, as points in device pixels.
+   */
+  static void outside(double[][] shape) {
+    double mx = 0, my = 0;
+    for (double[] p : shape) {
+      mx += p[0] / shape.length;
+      my += p[1] / shape.length;
+    }
+    double cx = mx, cy = my, far = 4.0 * (wides[CLEAN] + talls[CLEAN]);
+    draw(CLEAN, 1, () -> {
+      for (int i = 0; i < shape.length; i++) {
+        double[] a = shape[i], b = shape[(i + 1) % shape.length];
+        double al = Math.max(1, Math.hypot(a[0] - cx, a[1] - cy)), bl = Math.max(1, Math.hypot(b[0] - cx, b[1] - cy));
+        double ax = (a[0] - cx) / al, ay = (a[1] - cy) / al, bx = (b[0] - cx) / bl, by = (b[1] - cy) / bl;
+        spot(CLEAN, a[0], a[1]);
+        spot(CLEAN, b[0], b[1]);
+        spot(CLEAN, b[0] + bx * far, b[1] + by * far);
+        spot(CLEAN, a[0] + ax * far, a[1] + ay * far);
+      }
+    });
+  }
+
+  private static void spot(int slot, double x, double y) {
+    corner((float) (x / wides[slot]), (float) (1 - y / talls[slot]));
   }
 
   /**
@@ -118,19 +246,24 @@ public final class ScreenFade {
    * Invoked at the end of {@code drawScreen}.
    */
   public static void draw(GuiScreen screen) {
+    if (!early) fade(screen);
+    early = false;
+    Emblem.finish(showing && held);
+  }
+
+  private static void fade(GuiScreen screen) {
     if (!showing || shown.get() != screen) return;
+    apart = held && Emblem.shown() || Emblem.expected();
     if (held) {
       over(LAST, 1);
       return;
     }
-    long now = UiClock.nanos();
-    if (startedAt == 0) startedAt = now;
-    float t = Math.max(0, Math.min(1, (now - startedAt) / 1.0e9F / SECONDS));
+    float t = progress();
     if (t >= 1) {
       drop();
       return;
     }
-    over(LAST, 1 - t * t * (3 - 2 * t));
+    over(LAST, 1 - smooth(t));
   }
 
   /**
@@ -139,7 +272,9 @@ public final class ScreenFade {
    * <p>Used when the next screen only starts drawing in the frame after.
    */
   public static void stay() {
+    apart = Emblem.shown();
     if (showing) over(LAST, 1);
+    Emblem.finish(showing);
   }
 
   /**
@@ -158,6 +293,13 @@ public final class ScreenFade {
    * Copy what the window shows.
    */
   private static boolean take(int slot) {
+    return take(slot, null);
+  }
+
+  /**
+   * Copy a part of what the window shows, as x, y, width and height from the bottom left, or all of it.
+   */
+  private static boolean take(int slot, int[] part) {
     if (broken) return false;
     try {
       Minecraft mc = Minecraft.getMinecraft();
@@ -170,24 +312,23 @@ public final class ScreenFade {
       if (target != 0 && target != window.framebufferObject) return false;
       if (target == 0) window.bindFramebuffer(false);
       try {
-        // the opacity of the window is left over from blending and would leave holes in the picture
-        GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_SCISSOR_BIT);
-        GL11.glDisable(GL11.GL_SCISSOR_TEST);
-        GL11.glColorMask(false, false, false, true);
-        GL11.glClearColor(0, 0, 0, 1);
-        GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
-        GL11.glPopAttrib();
+        if (part == null) opaque();
+        else solid(part, w, h);
         if (textures[slot] == 0) textures[slot] = GL11.glGenTextures();
         GL11.glBindTexture(GL11.GL_TEXTURE_2D, textures[slot]);
-        if (w != wides[slot] || h != talls[slot])
-          GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGB8, w, h, 0, GL11.GL_RGB, GL11.GL_UNSIGNED_BYTE, (ByteBuffer) null);
-        wides[slot] = w;
-        talls[slot] = h;
+        int left = part == null ? 0 : part[0], bottom = part == null ? 0 : part[1], wide = part == null ? w : part[2], tall = part == null ? h : part[3];
+        // a part changes its size with every frame, so its texture only grows
+        if (part == null ? w != wides[slot] || h != talls[slot] : wide > wides[slot] || tall > talls[slot]) {
+          wides[slot] = part == null ? w : Math.max(wides[slot], (wide + 63) / 64 * 64);
+          talls[slot] = part == null ? h : Math.max(talls[slot], (tall + 63) / 64 * 64);
+          GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGB8, wides[slot], talls[slot], 0, GL11.GL_RGB, GL11.GL_UNSIGNED_BYTE,
+              (ByteBuffer) null);
+        }
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
-        GL11.glCopyTexSubImage2D(GL11.GL_TEXTURE_2D, 0, 0, 0, 0, 0, w, h);
+        GL11.glCopyTexSubImage2D(GL11.GL_TEXTURE_2D, 0, 0, 0, left, bottom, wide, tall);
         return true;
       } finally {
         GL11.glBindTexture(GL11.GL_TEXTURE_2D, bound);
@@ -200,11 +341,95 @@ public final class ScreenFade {
   }
 
   /**
-   * Draw a picture over the whole window.
+   * Make the window solid, as its opacity is left over from blending and would leave holes in the picture.
+   */
+  private static void opaque() {
+    GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_SCISSOR_BIT);
+    GL11.glDisable(GL11.GL_SCISSOR_TEST);
+    GL11.glColorMask(false, false, false, true);
+    GL11.glClearColor(0, 0, 0, 1);
+    GL11.glClear(GL11.GL_COLOR_BUFFER_BIT);
+    GL11.glPopAttrib();
+  }
+
+  /**
+   * Make a part of the window solid, which a clear cannot do as the clip box would not be restored.
+   */
+  private static void solid(int[] part, float w, float h) {
+    float x0 = part[0] / w, y0 = part[1] / h, x1 = (part[0] + part[2]) / w, y1 = (part[1] + part[3]) / h;
+    plain(() -> {
+      GL11.glDisable(GL11.GL_BLEND);
+      GL11.glDisable(GL11.GL_TEXTURE_2D);
+      GL11.glColorMask(false, false, false, true);
+      GL11.glColor4f(0, 0, 0, 1);
+      GL11.glBegin(GL11.GL_QUADS);
+      box(x0, y0, x1, y1, 0, 0, 1, 1);
+      GL11.glEnd();
+    });
+  }
+
+  /**
+   * Draw a picture over the whole window, without the logo if that is drawn by itself.
+   */
+  private static void over(int slot, float opacity) {
+    int[] hole = slot == LAST && apart ? lastUnder : null;
+    if (hole == null) {
+      draw(slot, opacity, () -> box(0, 0, 1, 1, 0, 0, 1, 1));
+      return;
+    }
+    float w = wides[LAST], h = talls[LAST], x0 = hole[0] / w, y0 = hole[1] / h, x1 = (hole[0] + hole[2]) / w, y1 = (hole[1] + hole[3]) / h;
+    draw(LAST, opacity, () -> {
+      box(0, 0, 1, y0, 0, 0, 1, y0);
+      box(0, y1, 1, 1, 0, y1, 1, 1);
+      box(0, y0, x0, y1, 0, y0, x0, y1);
+      box(x1, y0, 1, y1, x1, y0, 1, y1);
+    });
+    draw(LAST_UNDER, opacity, () -> box(x0, y0, x1, y1, 0, 0, hole[2] / (float) wides[LAST_UNDER], hole[3] / (float) talls[LAST_UNDER]));
+  }
+
+  private static void box(float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1) {
+    if (bounds != null) {
+      float w = (u1 - u0) / (x1 - x0), h = (v1 - v0) / (y1 - y0), l = Math.max(x0, bounds[0]), b = Math.max(y0, bounds[1]);
+      float r = Math.min(x1, bounds[2]), t = Math.min(y1, bounds[3]);
+      if (r <= l || t <= b) return;
+      u1 = u0 + (r - x0) * w;
+      v1 = v0 + (t - y0) * h;
+      u0 += (l - x0) * w;
+      v0 += (b - y0) * h;
+      x0 = l;
+      y0 = b;
+      x1 = r;
+      y1 = t;
+    }
+    float[][] corners = {{x0, y0, u0, v0}, {x1, y0, u1, v0}, {x1, y1, u1, v1}, {x0, y1, u0, v1}};
+    for (float[] c : corners) {
+      GL11.glTexCoord2f(c[2], c[3]);
+      GL11.glVertex2f(c[0] * 2 - 1, c[1] * 2 - 1);
+    }
+  }
+
+  /**
+   * Draw parts of a picture.
+   */
+  private static void draw(int slot, float opacity, Runnable quads) {
+    plain(() -> {
+      GL11.glEnable(GL11.GL_BLEND);
+      GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+      GL11.glEnable(GL11.GL_TEXTURE_2D);
+      GL11.glBindTexture(GL11.GL_TEXTURE_2D, textures[slot]);
+      GL11.glColor4f(1, 1, 1, opacity);
+      GL11.glBegin(GL11.GL_QUADS);
+      quads.run();
+      GL11.glEnd();
+    });
+  }
+
+  /**
+   * Draw over the window, where the corners are at -1 and 1.
    *
    * <p>This is plain OpenGL that restores every state, so the game's own record stays right.
    */
-  private static void over(int slot, float opacity) {
+  private static void plain(Runnable quads) {
     try {
       GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT | GL11.GL_TEXTURE_BIT
           | GL11.GL_CURRENT_BIT | GL11.GL_TRANSFORM_BIT);
@@ -222,17 +447,7 @@ public final class ScreenFade {
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_FOG);
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
-        GL11.glEnable(GL11.GL_BLEND);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        GL11.glEnable(GL11.GL_TEXTURE_2D);
-        GL11.glBindTexture(GL11.GL_TEXTURE_2D, textures[slot]);
-        GL11.glColor4f(1, 1, 1, opacity);
-        GL11.glBegin(GL11.GL_QUADS);
-        corner(0, 0);
-        corner(1, 0);
-        corner(1, 1);
-        corner(0, 1);
-        GL11.glEnd();
+        quads.run();
       } finally {
         GL11.glPopMatrix();
         GL11.glMatrixMode(GL11.GL_PROJECTION);

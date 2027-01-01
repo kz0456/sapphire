@@ -211,6 +211,28 @@ public final class Soft {
     Gfx.endColor();
   }
 
+  /**
+   * Draw a round glow that fades out towards its edge.
+   */
+  public static void glow(float cx, float cy, float r, int rgb, float opacity) {
+    float red = (rgb >> 16 & 255) / 255F, green = (rgb >> 8 & 255) / 255F, blue = (rgb & 255) / 255F;
+    int around = 40, rings = 8;
+    Gfx.beginColor();
+    for (int ring = 0; ring < rings; ring++) {
+      float in = ring / (float) rings, out = (ring + 1) / (float) rings;
+      float ai = opacity * (float) Math.pow(1 - in * in, 3), ao = opacity * (float) Math.pow(1 - out * out, 3);
+      for (int i = 0; i < around; i++) {
+        double a = 2 * Math.PI * i / around, b = 2 * Math.PI * (i + 1) / around;
+        float ax = (float) Math.cos(a) * r, ay = (float) Math.sin(a) * r, bx = (float) Math.cos(b) * r, by = (float) Math.sin(b) * r;
+        Gfx.vertex(cx + ax * in, cy + ay * in, red, green, blue, ai);
+        Gfx.vertex(cx + bx * in, cy + by * in, red, green, blue, ai);
+        Gfx.vertex(cx + bx * out, cy + by * out, red, green, blue, ao);
+        Gfx.vertex(cx + ax * out, cy + ay * out, red, green, blue, ao);
+      }
+    }
+    Gfx.endColor();
+  }
+
   public static void rect(float x, float y, float w, float h, int argb) {
     float a = (argb >>> 24) / 255F;
     if (a <= 0 || w <= 0 || h <= 0) return;
