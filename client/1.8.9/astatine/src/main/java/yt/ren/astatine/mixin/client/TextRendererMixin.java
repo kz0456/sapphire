@@ -131,11 +131,14 @@ public abstract class TextRendererMixin {
 		return text;
 	}
 
-	@Redirect(method = "drawLayer(Ljava/lang/String;Z)V", at = @At(value = "INVOKE", target = "Ljava/lang/String;indexOf(I)I"))
+	/**
+	 * Finds a glyph's cell. The game searches the whole sheet for every letter, but ASCII is in its own place there.
+	 */
+	@Redirect(method = {"drawGlyph", "drawLayer(Ljava/lang/String;Z)V"}, at = @At(value = "INVOKE", target = "Ljava/lang/String;indexOf(I)I"))
 	private int astatine$indexOf(String table, int character) {
 		if (table == FORMATTING_CODES) {
 			return table.indexOf(Character.toLowerCase((char) character));
 		}
-		return table.indexOf(character);
+		return character >= ' ' && character < 127 ? character : table.indexOf(character);
 	}
 }

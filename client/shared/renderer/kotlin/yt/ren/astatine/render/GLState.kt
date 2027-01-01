@@ -41,6 +41,33 @@ object GLState {
         }
     }
 
+    /**
+     * The sines and cosines of the latest angles.
+     *
+     * A player's armor turns like the limbs under it, and all names face the camera.
+     */
+    private class Angles(private val radians: Double) {
+        private val keys = IntArray(256)
+        val sines = FloatArray(256)
+        val cosines = FloatArray(256) { 1f }
+
+        /**
+         * Returns where both are kept for an angle, until the next call.
+         */
+        fun find(angle: Float): Int {
+            val bits = angle.toRawBits()
+            val index = bits * -0x61c88647 ushr 24
+            if (keys[index] != bits) {
+                keys[index] = bits
+                sines[index] = sin(angle * radians).toFloat()
+                cosines[index] = cos(angle * radians).toFloat()
+            }
+            return index
+        }
+    }
+
+    private val degrees = Angles(Math.PI / 180.0)
+    private val radians = Angles(1.0)
     private val modelView = Stack(32)
     private val projection = Stack(4)
     private val textures = Array(UNITS) { Stack(10) }
@@ -105,9 +132,9 @@ object GLState {
     }
 
     fun rotate(angle: Float, x: Float, y: Float, z: Float) {
-        val radians = angle * (Math.PI / 180.0)
-        val c = cos(radians).toFloat()
-        val s = sin(radians).toFloat()
+        val index = degrees.find(angle)
+        val c = degrees.cosines[index]
+        val s = degrees.sines[index]
         // player models and labels turn around one axis at a time
         if (angle.isFinite()) {
             if (abs(x) == 1f && y == 0f && z == 0f) return rotatePlane(4, 8, 0, c, x * s)
@@ -154,12 +181,15 @@ object GLState {
         val m = stack.data
         val o = stack.offset
         for (row in 0 until 4) m[o + 12 + row] += m[o + row] * x + m[o + 4 + row] * y + m[o + 8 + row] * z
-        val sa = sin(rotationZ).toFloat()
-        val ca = cos(rotationZ).toFloat()
-        val sb = sin(rotationY).toFloat()
-        val cb = cos(rotationY).toFloat()
-        val sc = sin(rotationX).toFloat()
-        val cc = cos(rotationX).toFloat()
+        var index = radians.find(rotationZ)
+        val sa = radians.sines[index]
+        val ca = radians.cosines[index]
+        index = radians.find(rotationY)
+        val sb = radians.sines[index]
+        val cb = radians.cosines[index]
+        index = radians.find(rotationX)
+        val sc = radians.sines[index]
+        val cc = radians.cosines[index]
         val r00 = ca * cb
         val r10 = sa * cb
         val r20 = -sb

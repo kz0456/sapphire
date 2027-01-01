@@ -25,13 +25,14 @@ public abstract class ModelPartMixin {
 	private boolean astatine$needsVanillaRender(ModelPart part, float scale) {
 		if (!part.visible || !this.compiled) return part.visible;
 		if (part.rotationX == 0.0F && part.rotationY == 0.0F && part.rotationZ == 0.0F) return true;
-		GL11.glTranslatef(part.translateX, part.translateY, part.translateZ);
+		boolean moved = part.translateX != 0.0F || part.translateY != 0.0F || part.translateZ != 0.0F;
+		if (moved) GL11.glTranslatef(part.translateX, part.translateY, part.translateZ);
 		GL11.glPushMatrix();
 		GL.partTransform(part.x * scale, part.y * scale, part.z * scale, part.rotationZ, part.rotationY, part.rotationX);
 		GL11.glCallList(this.glList);
 		if (part.children != null) for (int i = 0; i < part.children.size(); i++) ((ModelPart) part.children.get(i)).render(scale);
 		GL11.glPopMatrix();
-		GL11.glTranslatef(-part.translateX, -part.translateY, -part.translateZ);
+		if (moved) GL11.glTranslatef(-part.translateX, -part.translateY, -part.translateZ);
 		return false;
 	}
 }

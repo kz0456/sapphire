@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import yt.ren.astatine.compat.GLCompat;
+import yt.ren.astatine.memory.Memory;
 
 /**
  * Batches consecutive glyphs into one draw, as 1.7.10 draws every one with its own glBegin and glEnd.
@@ -26,13 +27,22 @@ public abstract class TextRendererMixin {
 	private static final int STRIDE = 20;
 
 	@Unique
-	private ByteBuffer astatine$batch = ByteBuffer.allocateDirect(STRIDE * 4 * 256).order(ByteOrder.nativeOrder());
+	private static final int CAPACITY = 4 * 256;
+
+	/**
+	 * The place of each corner, as a letter is drawn from left to right and a quad goes around.
+	 */
+	@Unique
+	private static final int[] CORNERS = {0, STRIDE, 3 * STRIDE, 2 * STRIDE};
+
+	@Unique
+	private ByteBuffer astatine$batch;
+
+	@Unique
+	private long astatine$address;
 
 	@Unique
 	private int astatine$vertices;
-
-	@Unique
-	private final float[] astatine$corners = new float[20];
 
 	@Unique
 	private int astatine$corner;
@@ -52,7 +62,6 @@ public abstract class TextRendererMixin {
 			}
 			GLCompat.drawPositionTex(this.astatine$batch, this.astatine$vertices);
 			this.astatine$vertices = 0;
-			this.astatine$batch.clear();
 		}
 	}
 
@@ -68,41 +77,32 @@ public abstract class TextRendererMixin {
 
 	@Redirect(method = {"drawBasicGlyph", "drawUnicodeGlyph"}, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glBegin(I)V"))
 	private void astatine$begin(int mode) {
+		if (this.astatine$batch == null) {
+			this.astatine$batch = ByteBuffer.allocateDirect(STRIDE * CAPACITY).order(ByteOrder.nativeOrder());
+			this.astatine$address = Memory.INSTANCE.address(this.astatine$batch);
+		}
+		if (this.astatine$vertices == CAPACITY) this.astatine$flush();
 		this.astatine$corner = 0;
 	}
 
 	@Redirect(method = {"drawBasicGlyph", "drawUnicodeGlyph"}, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glTexCoord2f(FF)V"))
 	private void astatine$texCoord(float u, float v) {
-		int at = this.astatine$corner * 5;
-		this.astatine$corners[at + 3] = u;
-		this.astatine$corners[at + 4] = v;
+		long at = this.astatine$address + this.astatine$vertices * STRIDE + CORNERS[this.astatine$corner];
+		Memory.INSTANCE.putFloat(at + 12, u);
+		Memory.INSTANCE.putFloat(at + 16, v);
 	}
 
 	@Redirect(method = {"drawBasicGlyph", "drawUnicodeGlyph"}, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glVertex3f(FFF)V"))
 	private void astatine$vertex(float x, float y, float z) {
-		int at = this.astatine$corner++ * 5;
-		this.astatine$corners[at] = x;
-		this.astatine$corners[at + 1] = y;
-		this.astatine$corners[at + 2] = z;
+		long at = this.astatine$address + this.astatine$vertices * STRIDE + CORNERS[this.astatine$corner++];
+		Memory.INSTANCE.putFloat(at, x);
+		Memory.INSTANCE.putFloat(at + 4, y);
+		Memory.INSTANCE.putFloat(at + 8, z);
 	}
 
 	@Redirect(method = {"drawBasicGlyph", "drawUnicodeGlyph"}, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glEnd()V"))
 	private void astatine$end() {
-		if (this.astatine$batch.remaining() < STRIDE * 4) {
-			this.astatine$flush();
-		}
-		this.astatine$emit(0);
-		this.astatine$emit(1);
-		this.astatine$emit(3);
-		this.astatine$emit(2);
 		this.astatine$vertices += 4;
-	}
-
-	@Unique
-	private void astatine$emit(int corner) {
-		float[] corners = this.astatine$corners;
-		int at = corner * 5;
-		this.astatine$batch.putFloat(corners[at]).putFloat(corners[at + 1]).putFloat(corners[at + 2]).putFloat(corners[at + 3]).putFloat(corners[at + 4]);
 	}
 
 	@Redirect(method = "drawLayer(Ljava/lang/String;Z)V", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glColor4f(FFFF)V"))
@@ -115,6 +115,14 @@ public abstract class TextRendererMixin {
 	private void astatine$disable(int capability) {
 		this.astatine$flush();
 		GL11.glDisable(capability);
+	}
+
+	/**
+	 * Finds a glyph's cell. The game searches the whole sheet for every letter, but ASCII is in its own place there.
+	 */
+	@Redirect(method = {"drawGlyph", "drawLayer(Ljava/lang/String;Z)V"}, at = @At(value = "INVOKE", target = "Ljava/lang/String;indexOf(I)I"))
+	private int astatine$cell(String sheet, int letter) {
+		return letter >= ' ' && letter < 127 && sheet.length() > 127 ? letter : sheet.indexOf(letter);
 	}
 
 	@Inject(method = "drawLayer(Ljava/lang/String;Z)V", at = @At("RETURN"))
