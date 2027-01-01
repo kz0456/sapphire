@@ -100,6 +100,7 @@ public final class DuelInfoModule extends AbstractHudModule {
 
   @Override protected boolean offInReplay() { return true; }
   @Override protected int recordedAs() { return HudValues.DUEL; }
+  @Override protected boolean alwaysRecorded() { return true; }
 
   /**
    * Create the setting for how a row reads. The menu shows it by the name of the row, under the heading "Format".

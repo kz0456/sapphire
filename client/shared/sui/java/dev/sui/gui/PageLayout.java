@@ -211,7 +211,7 @@ public final class PageLayout {
     page("Nametags").view("Hide all nametags", "Show my own name", "Size", "Draw range", "Shadow under letters", "Box behind name", "Box colour",
         "Blocked by walls").fold("Name box", "{Label box}").fold("?Server tags", "{Server tags (Apollo)*}")
         .dims("Box behind name", "{Label box}").dims("Round box corners", "Corner roundness");
-    page("Clips").boxInAdvanced().view("Your clips and recordings", "Save clip key", "Record key", "Clip length", "Highlights", "Record microphone")
+    page("Clips").boxInAdvanced().view("Your clips and recordings", "Clips folder", "Save clip key", "Record key", "Clip length", "Highlights", "Record microphone")
         .fold("Highlight options", "{Highlights}").fold("Recording", "{Recording}").fold("More keys", "{Keys}")
         .dims("Clip combos", "Combo hits").dims("Highlights", "{Highlights}");
     page("Coordinates").chips("Show facing=Facing", "Show biome=Biome", "Show chunk count=Chunks").view("Layout").dims("Show biome", "Biome color");

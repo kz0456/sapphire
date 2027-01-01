@@ -104,15 +104,125 @@ final class Form {
   }
 
   void choice(Object id, String text, String[] labels, int chosen, String tip, Ui.Pick pick) {
+    choice(id, text, labels, chosen, null, tip, pick);
+  }
+
+  /**
+   * Add choices, of which some cannot be chosen.
+   *
+   * @param why Why each choice has no effect right now, or null if it has one.
+   */
+  void choice(Object id, String text, String[] labels, int chosen, String[] why, String tip, Ui.Pick pick) {
     if (text != null) label(id, text, null, tip);
-    ui.segments(own(id), labels, chosen, x, y, w, 19, pick);
+    ui.segments(own(id), labels, chosen, why, x, y, w, 19, pick);
     y += 26;
+  }
+
+  private final Map<Object, Float> heights = new HashMap<>();
+  private Object card, shown;
+  private float cardTop, cardFade, cardTurn;
+  private boolean cardAlive;
+  private long shownAt;
+
+  /**
+   * Add the line of a part that opens in place, and begin with its rows.
+   *
+   * @param value What the part is set to.
+   * @param on Whether the part changes the picture, which colors its value.
+   * @return Whether its rows are visible, in which case {@link #endCard} has to follow.
+   */
+  boolean card(Object id, String name, String value, boolean on, boolean open, Runnable flip) {
+    Object own = own(Ui.key("card", id)), row = Ui.key(own, "row");
+    float t = ui.hot(row), turn = ui.ease(own, 4, open ? 1 : 0, Look.GLIDE), cy = y + 13.5F;
+    place(Ui.key("card", id), 27).click(() -> {
+      dev.sui.sapphire.Gfx.click();
+      flip.run();
+      shown = open ? null : id;
+      shownAt = ui.now;
+    });
+    float nw = ui.width(name);
+    ui.text(name, x, cy, Look.mix(Look.SOFT, -1, t));
+    ui.arrow(x + w - 4, cy, turn, Look.mix(Look.DIM, Look.TEXT, t));
+    String shows = ui.trim(value, w - nw - 24);
+    ui.text(shows, x + w - 14 - ui.width(shows), cy, Look.mix(Look.DIM, Look.ACCENT_SOFT, ui.lit(own, on)));
+    y += 27;
+    if (turn <= 0.001F) {
+      hair();
+      return false;
+    }
+    card = id;
+    cardTop = y;
+    cardTurn = turn;
+    float high = heights.containsKey(id) ? heights.get(id) * turn : 0;
+    if (id.equals(shown) && ui.since(shownAt, 0.4F) < 1) scroll.show(y - 27 - top + scroll.at, y + high - top + scroll.at + 8, height);
+    ui.clip(x - 12, y, w + 24, high);
+    cardFade = ui.fade;
+    cardAlive = ui.live;
+    ui.fade *= turn;
+    ui.live &= open;
+    return true;
+  }
+
+  void endCard() {
+    float now = y + 5 - cardTop;
+    Object own = own(Ui.key("card", card));
+    // what a choice adds or removes glides as well
+    float high = ui.ease(own, 5, now, Look.GLIDE);
+    heights.put(card, high);
+    ui.unclip();
+    ui.fade = cardFade;
+    ui.live = cardAlive;
+    y = cardTop + high * cardTurn;
+    hair();
+  }
+
+  /**
+   * Add a line over the first {@link #card}.
+   */
+  void rule() {
+    y += 4;
+    hair();
+  }
+
+  private void hair() {
+    ui.rect(x, y, w, ui.px, 0x14FFFFFF);
+  }
+
+  /**
+   * Add a slider without a label.
+   */
+  void slide(Object id, float fraction, Ui.Slide slide) {
+    ui.slider(own(id), x + 1, y + 5, w - 2, fraction, slide);
+    y += 16;
+  }
+
+  void slider(Object id, String text, String value, float fraction, int[] colors, String tip, Ui.Slide slide) {
+    label(id, text, value, tip);
+    ui.slider(own(id), x + 1, y + 5, w - 2, fraction, colors, slide);
+    y += 16;
   }
 
   void slider(Object id, String text, String value, float fraction, String tip, Ui.Slide slide) {
     label(id, text, value, tip);
     ui.slider(own(id), x + 1, y + 5, w - 2, fraction, slide);
     y += 16;
+  }
+
+  /**
+   * Add a switch that has no effect right now.
+   *
+   * @param why What is shown instead of the switch.
+   */
+  void toggleOff(Object id, String text, String why) {
+    float ww = ui.width(why, 9.5F);
+    ui.text(ui.trim(text, w - ww - 8), x, y + 9.5F, 0xFF5D6472);
+    ui.text(why, x + w - ww, y + 9.5F, 9.5F, 0xFF5D6472);
+    y += 20;
+  }
+
+  void button(Object id, String text, String icon, boolean on, String tip, Runnable action) {
+    ui.button(own(id), text, icon, x, y, w, 20, on ? Ui.PRIMARY : Ui.RAISED, true, action).tip(tip);
+    y += 27;
   }
 
   void toggle(Object id, String text, boolean on, String tip, Runnable flip) {

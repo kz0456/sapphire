@@ -65,19 +65,27 @@ public final class HudManager {
    */
   public void leftClick() {
     cps.click();
-    if (combo != null && combo.enabled()) combo.click();
-    if (reach != null && reach.enabled()) reach.click();
+    if (combo != null && (combo.enabled() || combo.onlyRecorded())) combo.click();
+    if (reach != null && (reach.enabled() || reach.onlyRecorded())) reach.click();
   }
 
   public void tick() {
     followReplay();
     if (ReplayState.active) GameClock.replayTick();
+    if (recording != HudValues.recording) {
+      recording = HudValues.recording;
+      // what only worked for the recording stops
+      if (!recording) for (AbstractHudModule module : modules) if (module.alwaysRecorded() && !module.enabled()) module.enabled(module.userEnabled());
+    }
     try { FontReloads.listen(mc); } catch (Throwable error) { Sui.reportOnce("font reloads", error); }
     for (int i = 0, n = modules.size(); i < n; i++) {
       AbstractHudModule module = modules.get(i);
       if (module.enabled())
         try { module.tick(); }
         catch (Throwable error) { module.enabled(false); Sui.reportOnce("module tick: " + module.name(), error); }
+      else if (module.onlyRecorded())
+        try { module.tickForRecording(); }
+        catch (Throwable error) { Sui.reportOnce("module tick for a recording: " + module.name(), error); }
       else if (module == sprint && !module.fromRecording()) sprint.releaseInputs();
     }
     if (ReplayState.active) showRecorded(true);
@@ -93,11 +101,12 @@ public final class HudManager {
     for (int i = 0, n = modules.size(); i < n; i++) {
       AbstractHudModule module = modules.get(i);
       if (module.held()) (flipped == null ? flipped = new StringBuilder() : flipped.append('\n')).append(module.name());
-      if (module.hasHud() && module.enabled()) boxes.append(module.shownMark()).append(module.name()).append('\n');
+      if (module.hasHud()) module.mark(boxes);
       if (module.recordedAs() < 0) continue;
       boolean shown = false;
       try {
-        shown = module.enabled() && module.shownOnHud() && !module.nothingToShow();
+        shown = (module.enabled() ? module.shownOnHud() || module.alwaysRecorded() && !module.serverBlocked() : module.onlyRecorded())
+            && !module.nothingToShow();
         // the keystrokes show the clicks too
         if (module == cps) shown |= keystrokes.enabled() && keystrokes.shownOnHud();
         module.record(shown);
@@ -134,10 +143,21 @@ public final class HudManager {
       AbstractHudModule module = modules.get(i);
       if (module.recordedAs() >= 0) module.readRecorded();
       if (module.inReplay()) ReplayMods.add(module.name(), false);
+      else if (module.hasHud() && (module.recordedAs() >= 0 || !module.offInReplay())) ReplayMods.off(module.name(), module.couldBeInReplay());
     }
     if (!always) HudCache.dirty = true;
   }
 
+  /**
+   * The HUD's units in the picture of a replay, or null if it was not drawn yet.
+   */
+  private HudSpace sceneSpace;
+
+  public HudSpace sceneSpace() { return sceneSpace; }
+
+  private int lookRevision;
+
+  private boolean recording;
   private int replayGeneration;
 
   private void followReplay() {
@@ -165,6 +185,10 @@ public final class HudManager {
     HudManager.partialTicks = partialTicks;
     followReplay();
     if (ReplayState.active) showRecorded(false);
+    if (lookRevision != ReplayMods.revision) {
+      lookRevision = ReplayMods.revision;
+      HudCache.dirty = true;
+    }
     if (!editor) {
       updateHolds();
       // right clicks are read here once per frame, as the game repeats its own handling while the button is held
@@ -197,6 +221,11 @@ public final class HudManager {
   private void paintModule(AbstractHudModule module, ScaledResolution resolution, float partialTicks, boolean editor, boolean cached) {
     try {
       module.render(resolution, partialTicks, editor);
+      if (ReplayState.scene && !editor) {
+        sceneSpace = space(resolution);
+        float[] at = module.box(sceneSpace).drawnBounds(sceneSpace);
+        if (at[2] > 0 && at[3] > 0 && module.shownOnHud() && !module.nothingToShow()) ReplayMods.drawn(module.name(), at);
+      }
       if (cached) HudCache.mark(module.bounds(resolution), resolution);
     } catch (Throwable error) {
       // the content of a file must not switch off the player's module
@@ -209,6 +238,7 @@ public final class HudManager {
   private void paintModules(ScaledResolution resolution, float partialTicks, boolean editor, boolean cached) {
     long started = profile ? System.nanoTime() : 0L;
     int drawn = 0;
+    if (ReplayState.scene && !editor) ReplayMods.drawn().clear();
     for (int i = 0, n = modules.size(); i < n; i++) {
       AbstractHudModule module = modules.get(i);
       if (cached && module.everyFrame()) continue;

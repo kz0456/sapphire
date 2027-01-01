@@ -43,8 +43,8 @@ public final class FakeProjects implements Projects {
     Clip third = clip(3, usable.get(3)).withFadeOut(40);
     put(new Project("Best of December", Arrays.asList(first, second, third), Arrays.asList(
         new Title(4, 20, 100, "Best of December", 0.5F, 0.4F, 0.1F, 0xFFFFFFFF, Title.Back.NONE, 10),
-        new Title(5, 640, 760, "7 hit combo\nand the final kill", 0.5F, 0.85F, 0.05F, 0xFFFFAA00, Title.Back.ROUNDED, 6)), null, 6), 2);
-    put(new Project("Missing file", Arrays.asList(clip(1, usable.get(4)), clip(2, usable.get(5)).withSource(GONE)), null, null, 3), 30);
+        new Title(5, 640, 760, "7 hit combo\nand the final kill", 0.5F, 0.85F, 0.05F, 0xFFFFAA00, Title.Back.ROUNDED, 6)), null, 6, null), 2);
+    put(new Project("Missing file", Arrays.asList(clip(1, usable.get(4)), clip(2, usable.get(5)).withSource(GONE)), null, null, 3, null), 30);
     put(Project.empty("Untitled"), 60);
     if (Fake.is("project", "damaged")) put(Project.empty(BROKEN), 1);
     last = "Best of December";

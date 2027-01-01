@@ -14,35 +14,76 @@ import java.nio.file.Path;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * The folders of recordings and clips.
+ *
+ * <p>New files go to the chosen folder, but files which were saved before it was chosen are still found.
  */
 final class LibraryFolders {
   static final String END = ".srpl", KEPT = ".bak";
 
   private final EngineContext context;
+  private final LibraryState state;
 
-  LibraryFolders(EngineContext context) {
+  LibraryFolders(EngineContext context, LibraryState state) {
     this.context = context;
+    this.state = state;
   }
 
+  /**
+   * Returns the folder for new files.
+   */
   File folder(Kind kind) {
-    if (kind == Kind.RECORDING) return new File(context.folder(), "recordings");
-    String chosen = context.settings().clipFolder.trim();
-    if (!chosen.isEmpty()) {
-      try {
-        File folder = new File(chosen);
-        folder.toPath();
-        if (folder.isAbsolute()) return folder;
-        return new File(context.folder().getAbsoluteFile().getParentFile(), chosen);
-      } catch (InvalidPathException e) {
-        // use the usual folder
-      }
+    return places(kind).iterator().next().toFile();
+  }
+
+  /**
+   * Returns every folder that can have files of this kind, with the one for new files first.
+   */
+  Set<Path> places(Kind kind) {
+    Set<Path> places = new LinkedHashSet<>();
+    List<String> chosen = new ArrayList<>();
+    chosen.add(context.settings().clipFolder);
+    // the usual folder
+    chosen.add("");
+    chosen.addAll(state.folders());
+    for (String one : chosen) {
+      Path place = place(kind, one.trim());
+      if (place != null) places.add(place);
     }
-    return new File(context.folder(), "clips");
+    return places;
+  }
+
+  private Path place(Kind kind, String chosen) {
+    File usual = context.folder().getAbsoluteFile();
+    try {
+      File folder = chosen.isEmpty() ? new File(usual, "clips") : new File(chosen);
+      if (!folder.isAbsolute()) folder = new File(usual.getParentFile(), chosen);
+      if (kind == Kind.RECORDING) folder = new File(chosen.isEmpty() ? usual : folder, "recordings");
+      return folder.toPath().normalize();
+    } catch (InvalidPathException e) {
+      return null;
+    }
+  }
+
+  /**
+   * Returns what kind of file is saved there, or null if it is not in any of the folders.
+   */
+  Kind kind(Path file) {
+    Path folder = file.toAbsolutePath().normalize().getParent();
+    for (Kind kind : Kind.values()) if (places(kind).contains(folder)) return kind;
+    return null;
+  }
+
+  private List<File> all() {
+    List<File> all = new ArrayList<>();
+    for (Kind kind : Kind.values()) for (Path place : places(kind)) all.add(place.toFile());
+    return all;
   }
 
   /**
@@ -52,8 +93,8 @@ final class LibraryFolders {
    */
   File find(SourceId id) {
     if (!plain(id.value)) return null;
-    for (Kind kind : Kind.values()) {
-      File file = new File(folder(kind), id.value);
+    for (File folder : all()) {
+      File file = new File(folder, id.value);
       if (file.isFile()) return file;
     }
     return null;
@@ -67,12 +108,13 @@ final class LibraryFolders {
 
   List<Path> files(Kind kind) throws IOException {
     List<Path> found = new ArrayList<>();
-    Path folder = folder(kind).toPath();
-    if (!Files.isDirectory(folder)) return found;
-    try (DirectoryStream<Path> files = Files.newDirectoryStream(folder)) {
-      for (Path file : files) if (plain(file.getFileName().toString()) && Files.isRegularFile(file)) found.add(file);
-    } catch (java.nio.file.DirectoryIteratorException e) {
-      throw e.getCause();
+    for (Path folder : places(kind)) {
+      if (!Files.isDirectory(folder)) continue;
+      try (DirectoryStream<Path> files = Files.newDirectoryStream(folder)) {
+        for (Path file : files) if (plain(file.getFileName().toString()) && Files.isRegularFile(file)) found.add(file);
+      } catch (java.nio.file.DirectoryIteratorException e) {
+        throw e.getCause();
+      }
     }
     return found;
   }
@@ -95,8 +137,8 @@ final class LibraryFolders {
    * <p>A game that crashed while repairing a file can have left only the original.
    */
   void restore() {
-    for (Kind kind : Kind.values()) {
-      File[] files = folder(kind).listFiles((folder, name) -> name.endsWith(END + KEPT));
+    for (File place : all()) {
+      File[] files = place.listFiles((folder, name) -> name.endsWith(END + KEPT));
       if (files != null) for (File file : files) {
         Path real = file.toPath().resolveSibling(file.getName().substring(0, file.getName().length() - KEPT.length()));
         if (Files.exists(real)) continue;
@@ -115,8 +157,8 @@ final class LibraryFolders {
    */
   void dropLeftovers() {
     long old = System.currentTimeMillis() - 3_600_000;
-    for (Kind kind : Kind.values()) {
-      File[] files = folder(kind).listFiles((folder, name) -> name.endsWith(END + ".tmp"));
+    for (File place : all()) {
+      File[] files = place.listFiles((folder, name) -> name.endsWith(END + ".tmp"));
       if (files != null) for (File file : files) if (file.lastModified() < old && !ReplayReader.inUse(file.toPath())) file.delete();
     }
   }
@@ -125,7 +167,7 @@ final class LibraryFolders {
    * Whether another game is writing a clip with this name.
    */
   private boolean started(String name) {
-    for (Kind kind : Kind.values()) if (new File(folder(kind), name + ".tmp").exists()) return true;
+    for (File folder : all()) if (new File(folder, name + ".tmp").exists()) return true;
     return false;
   }
 

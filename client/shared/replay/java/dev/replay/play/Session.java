@@ -3,6 +3,7 @@ package dev.replay.play;
 import dev.replay.adapter.Adapters;
 import dev.replay.adapter.RenderAdapter;
 import dev.replay.adapter.SavedView;
+import dev.replay.adapter.ViewSample;
 import dev.replay.api.CameraPose;
 import dev.replay.api.Clip;
 import dev.replay.api.Edits;
@@ -947,6 +948,16 @@ final class Session implements PlayerSession, FrameSource {
   @Override
   public CameraPose pose() {
     return pose;
+  }
+
+  @Override
+  public CameraPose ears() {
+    if (pose != null) return pose;
+    if (!game.worldReady()) return playerPose();
+    ViewSample head = new ViewSample();
+    head.yaw = PlayScene.view.yaw;
+    head.pitch = PlayScene.view.pitch;
+    return game.eye(head, (float) partial);
   }
 
   @Override

@@ -32,6 +32,13 @@ final class JavaMixer implements Mixer {
     boolean ended;
   }
 
+  /**
+   * How far to a side a sound can go, where 1 makes it silent in the other ear.
+   *
+   * <p>This leaves it 10 dB quieter there, about as much as OpenAL does for headphones.
+   */
+  private static final double WIDTH = 0.61;
+
   private final List<Source> sources = new ArrayList<>();
   private float[] rightHand = {-1, 0, 0};
 
@@ -59,7 +66,7 @@ final class JavaMixer implements Mixer {
       double length = Math.sqrt(place[0] * place[0] + place[1] * place[1] + place[2] * place[2]);
       if (length > 1e-4) side = (place[0] * rightHand[0] + place[1] * rightHand[1] + place[2] * rightHand[2]) / length;
     }
-    double angle = (Math.max(-1, Math.min(1, side)) + 1) * Math.PI / 4;
+    double angle = (Math.max(-1, Math.min(1, side)) * WIDTH + 1) * Math.PI / 4;
     float both = s.pcm.channels == 2 ? (float) Math.sqrt(2) : 1;
     s.nextLeft = (float) (gain * Math.cos(angle) * both);
     s.nextRight = (float) (gain * Math.sin(angle) * both);

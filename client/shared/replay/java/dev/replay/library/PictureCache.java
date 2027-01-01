@@ -91,7 +91,18 @@ final class PictureCache implements Thumbnails {
 
   @Override
   public Thumbnail get(SourceId id, int tick) {
-    if (id == null) return Thumbnail.NOT_READY;
+    PictureTexture t = find(id, tick);
+    return t == null ? Thumbnail.NOT_READY : new Thumbnail(true, t.id(), t.width, t.height, 1, 1);
+  }
+
+  @Override
+  public int[] pixels(SourceId id, int tick) {
+    PictureTexture t = find(id, tick);
+    return t == null ? null : t.pixels();
+  }
+
+  private PictureTexture find(SourceId id, int tick) {
+    if (id == null) return null;
     Source source = sources.get(id);
     if (source == null) {
       sources.put(id, source = new Source(id));
@@ -100,7 +111,7 @@ final class PictureCache implements Thumbnails {
       context.files().execute(() -> readTicks(reading));
     }
     int[] ticks = source.ticks;
-    if (ticks == null || ticks.length == 0) return Thumbnail.NOT_READY;
+    if (ticks == null || ticks.length == 0) return null;
     Source from = source;
     Picture best = source.pictures.computeIfAbsent(nearest(ticks, tick), t -> new Picture(from, t));
     if (best.texture == null) {
@@ -109,14 +120,13 @@ final class PictureCache implements Thumbnails {
       Picture other = null;
       for (Picture p : source.pictures.values())
         if (p.texture != null && (other == null || Math.abs(p.tick - tick) < Math.abs(other.tick - tick))) other = p;
-      if (other == null) return Thumbnail.NOT_READY;
+      if (other == null) return null;
       best = other;
     }
     best.used = System.nanoTime();
     // this makes it the most recently used
     textures.get(best);
-    PictureTexture t = best.texture;
-    return new Thumbnail(true, t.id(), t.width, t.height, 1, 1);
+    return best.texture;
   }
 
   static int nearest(int[] ticks, int tick) {

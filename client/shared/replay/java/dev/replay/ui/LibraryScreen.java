@@ -45,7 +45,8 @@ import org.lwjgl.input.Keyboard;
  */
 public final class LibraryScreen extends ClipsScreen implements EngineListener {
   private static final float MARGIN = 13, HEADER = 46, GAP = 8, INFO = 36, ROW = 42, HEADING = 26;
-  private static final String[] TABS = {"All", "Recordings", "Clips", "Favorites"};
+  private static final String[] TABS = {"All", "Recordings", "Clips", "Favorites", "Edits"};
+  private static final int EDITS = 4;
   private static final String[] FILTERS = {"Combos", "Kills", "Beds", "Manual"};
 
   private final GuiScreen from;
@@ -69,10 +70,19 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
   private long pageAt, closingAt;
   private GuiScreen next;
   private final QuickExport export = new QuickExport(this);
+  private final SavedEdits edits = new SavedEdits(this);
+
+  /**
+   * The page that makes several videos, or null while the list is shown.
+   */
+  private RenderPage render;
 
   LibraryScreen(GuiScreen from) {
     this.from = from;
-    search.typing = text -> stale();
+    search.typing = text -> {
+      if (!making()) render = null;
+      stale();
+    };
     rename.commit = text -> endRename(text);
     rename.cancel = () -> renaming = null;
   }
@@ -107,6 +117,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     // it animates in again when returning from the editor or the player
     openedAt = 0;
     Replays.engine().removeListener(this);
+    if (render != null) render.release();
   }
 
   @Override
@@ -115,7 +126,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     stale();
   }
 
-  private void stale() {
+  void stale() {
     stale = true;
     ui.moving(0.3F);
   }
@@ -150,6 +161,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       sort(fitting);
       matching = fitting;
       picked.removeIf(id -> library.find(id) == null);
+      edits.update(search.text());
     }
     stale = false;
     placedWidth = width;
@@ -228,11 +240,20 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     ui.fade = seen;
     header(x, y, w);
     float left = x + MARGIN, wide = w - 2 * MARGIN, top = y + HEADER;
-    bar(left, top + 10, wide);
     float listTop = top + 43, listHeight = y + h - MARGIN - listTop, listBottom = listTop + listHeight;
+    if (render != null) {
+      ui.fade = seen * Look.settle(ui.since(pageAt, Look.PAGE));
+      render.draw(ui, left, top + 10, wide, y + h - MARGIN - top - 10, x + w);
+      ui.fade = seen;
+      export.draw(ui, x + w - MARGIN - 212, listBottom);
+      ui.fade = seen;
+      if (before != null) ui.unclip();
+      return;
+    }
+    bar(left, top + 10, wide);
     float arrive = Look.settle(ui.since(pageAt, Look.PAGE)), slide = ui.snap((1 - arrive) * 10 * Integer.signum(tab - tabFrom));
     ui.fade = seen * arrive;
-    float bar = ui.ease("pick bar", 4, picked.isEmpty() ? 0 : 1, Look.GLIDE);
+    float bar = ui.ease("pick bar", 4, picks() == 0 ? 0 : 1, Look.GLIDE);
     list(left + slide, listTop, wide, listHeight, bar * 38);
     ui.fade = seen;
     if (bar > 0.01F) pickBar(left, listBottom, wide, bar);
@@ -260,7 +281,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       float hover = ui.hot(id), t = Math.max(hover, ui.lit(id, i == tab));
       if (i != tab) ui.fill(left[i], middle - 10, wide[i], 20, 5, Look.mix(Look.CLEAR, 0x0DFFFFFF, hover));
       ui.centered("§l" + TABS[i], left[i] + wide[i] / 2, middle, 11, Look.mix(0xFFAFB9CC, -1, t));
-      ui.zone(id, left[i], middle - 12, wide[i], 24).click(() -> tab(index));
+      ui.zone(id, left[i], middle - 12, wide[i], 24).enabled(!making()).click(() -> tab(index));
     }
     float right = x + w - 34;
     float t = ui.hot("close");
@@ -276,29 +297,76 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       String label = ui.width(T.f("Rejoin %s", away)) + 34 > room - 30 ? "Rejoin" : T.f("Rejoin %s", away);
       float bw = ui.buttonWidth(label, "log-out");
       right -= bw + 6;
-      ui.button("rejoin", label, "log-out", right, middle - 12, bw, 24, Ui.PRIMARY, !export.running(), Away::rejoin).tip(T.f("Join %s again", away));
+      ui.button("rejoin", label, "log-out", right, middle - 12, bw, 24, Ui.PRIMARY, !working(), Away::rejoin).tip(T.f("Join %s again", away));
     }
     boolean narrow = right - at < 74;
     float bw = narrow ? 24 : ui.buttonWidth("Editor", "scissors");
     right -= bw + 6;
-    ui.button("editor", narrow ? "" : "Editor", "scissors", right, middle - 12, bw, 24, Ui.RAISED, !export.running(),
+    ui.button("editor", narrow ? "" : "Editor", "scissors", right, middle - 12, bw, 24, Ui.RAISED, !working(),
         () -> Away.leaveTo(this, "edit", () -> go(EditorScreen.last(this)))).tip("Open the editor with your last project");
   }
 
   private void tab(int index) {
-    if (index == tab) return;
+    if (index == tab && render == null) return;
     Gfx.click();
+    render = null;
     tabFrom = tab;
     tab = index;
     pageAt = ui.now;
     picked.clear();
+    edits.picked.clear();
+    edits.toTop();
     scroll.jump(0);
     stale();
   }
 
+  private boolean making() {
+    return render != null && render.batch.busy();
+  }
+
+  private int picks() {
+    return tab == EDITS ? edits.picked.size() : picked.size();
+  }
+
+  /**
+   * Show the tab with everything that was edited, when this opens the next time.
+   */
+  void showEdits() {
+    tab = tabFrom = EDITS;
+    picked.clear();
+    render = null;
+  }
+
+  /**
+   * Open the page that makes a video of each edit, or one of all.
+   */
+  void render(List<ProjectInfo> some) {
+    Batch batch = new Batch(this);
+    for (ProjectInfo one : some) {
+      LibraryItem item = Sources.item(one.cover);
+      batch.add(one.name, one.cover, item == null ? one.coverTick : item.thumbnailTick);
+    }
+    render(batch);
+  }
+
+  private void render(Batch batch) {
+    if (batch.entries.isEmpty()) return;
+    if (working()) {
+      warn("Wait for the export, or cancel it");
+      return;
+    }
+    render = new RenderPage(this, batch, () -> {
+      render = null;
+      pageAt = ui.now;
+      tabFrom = tab;
+      stale();
+    });
+    pageAt = ui.now;
+  }
+
   private void bar(float x, float y, float w) {
     float at = x, h = 24;
-    if (tab != 1) {
+    if (tab != 1 && tab != EDITS) {
       at -= 7;
       for (int i = 0; i < FILTERS.length; i++) {
         final int index = i;
@@ -336,8 +404,11 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
         stale();
       });
     }
-    right -= 53;
-    String sort = Prefs.data.sort.equals("LONG") ? "Longest" : Prefs.data.sort.equals("LARGE") ? "Largest" : "Newest";
+    right -= 75;
+    float folders = right;
+    ui.iconButton("folders", "folder", folders + 2, y + 2, 20, false, true, () -> open(Folders.clipsMenu(this).underRight(x + w, y, y + h))).tip("Where clips and recordings are saved");
+    right -= 4;
+    String sort = Prefs.data.sort.equals("LONG") ? "Longest" : Prefs.data.sort.equals("LARGE") && tab != EDITS ? "Largest" : "Newest";
     float sortWide = 78;
     for (String way : new String[] {"Newest", "Longest", "Largest"}) sortWide = Math.max(sortWide, (float) Math.ceil(ui.width(way)) + 25);
     right -= sortWide;
@@ -345,7 +416,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     ui.picker("sort", sort, left, y, sortWide, h, () -> {
       Menu menu = new Menu(this).least(96);
       String[][] ways = {{"NEW", "Newest"}, {"LONG", "Longest"}, {"LARGE", "Largest"}};
-      for (String[] way : ways) menu.pick(way[1], Prefs.data.sort.equals(way[0]), () -> {
+      for (String[] way : ways) if (tab != EDITS || !way[0].equals("LARGE")) menu.pick(way[1], Prefs.data.sort.equals(way[0]), () -> {
         Prefs.data.sort = way[0];
         Prefs.save();
         scroll.jump(0);
@@ -355,7 +426,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     });
     TreeSet<String> servers = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
     for (LibraryItem item : library.items()) servers.add(Words.server(item.server));
-    if (servers.size() > 1 || server != null) {
+    if (tab != EDITS && (servers.size() > 1 || server != null)) {
       float bw = Math.min(130, Math.max(80, right - at - 100));
       right -= bw + 5;
       float serverLeft = right;
@@ -366,7 +437,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
         open(menu.under(serverLeft, y, y + h));
       });
     }
-    String total = matching.isEmpty() ? "" : T.n(matching.size(), "%d item / %d items") + ", " + Words.bytes(bytes(matching));
+    String total = tab == EDITS ? edits.count() == 0 ? "" : T.n(edits.count(), "%d edit / %d edits") : matching.isEmpty() ? "" : T.n(matching.size(), "%d item / %d items") + ", " + Words.bytes(bytes(matching));
     if (right - at > ui.width(total, 9.5F) + 8) ui.text(total, at, y + h / 2, 9.5F, Look.DIM);
   }
 
@@ -384,6 +455,11 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
 
   private void list(float x, float y, float w, float h, float below) {
     arrange(w);
+    if (tab == EDITS) {
+      if (edits.count() == 0) empty(x, y, w, h);
+      else edits.list(ui, x, y, w, h, below);
+      return;
+    }
     float keep = ui.fade, view = h - below;
     scroll.step(ui, content, view);
     ui.zone("list area", x, y, w, h).wheel(n -> scroll.by(-n * (Prefs.data.list ? 90 : 120))).click(() -> marked = null);
@@ -562,13 +638,15 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
   }
 
   private void tick(LibraryItem item, float x, float y, boolean pick) {
-    Object box = Ui.key(item.id, "pick");
-    if (ui.fade < 0.02F) return;
+    if (ui.fade >= 0.02F) box(ui, Ui.key(item.id, "pick"), x, y, pick, () -> pick(item, ui.shift));
+  }
+
+  static void box(Ui ui, Object box, float x, float y, boolean pick, Runnable flip) {
     float on = ui.lit(box, pick), t = ui.hot(box);
     ui.fill(x, y, 15, 15, 4, Look.mix(0xB808090C, Look.ACCENT, on));
     ui.outline(x, y, 15, 15, 4, Look.mix(Look.mix(0x70FFFFFF, 0xC0FFFFFF, t), Look.ACCENT_SOFT, on));
     if (on > 0.02F) ui.icon("check", x + 2.5F, y + 2.5F, 10, Look.alpha(Look.INK, on));
-    ui.zone(box, x - 2, y - 2, 19, 19).click(() -> pick(item, ui.shift)).tip("Select, Ctrl+click also works");
+    ui.zone(box, x - 2, y - 2, 19, 19).click(flip).tip("Select, Ctrl+click also works");
   }
 
   private void round(Object id, String icon, float x, float y, int color) {
@@ -679,7 +757,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     ClipsModule module = Features.get(ClipsModule.class);
     String title, text = "", button = null, icon = "film";
     Runnable action = null;
-    boolean none = library.items().isEmpty(), off = module != null && !module.enabled();
+    boolean none = library.items().isEmpty() && tab != EDITS, off = module != null && !module.enabled();
     if (none && reading) {
       title = "Reading your clips";
     } else if (none) {
@@ -699,6 +777,10 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
         };
       }
       icon = "video";
+    } else if (tab == EDITS && search.text().trim().isEmpty()) {
+      title = "No edits yet";
+      text = "What you cut, title or color in the editor is kept here.";
+      icon = "scissors";
     } else if (tab == 3 && filter < 0 && server == null && search.text().trim().isEmpty()) {
       title = "No favorites yet";
       text = "Star a clip or recording to keep it here.";
@@ -735,16 +817,26 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
   private void pickBar(float x, float bottom, float w, float shown) {
     float h = 32, y = ui.snap(bottom - h * shown), keep = ui.fade;
     ui.fade *= shown;
-    ui.live = !picked.isEmpty() && closingAt == 0;
+    ui.live = picks() > 0 && closingAt == 0;
     ui.zone("pick bar", x, y, w, h);
     ui.fill(x, y, w, h, 8, 0xFF17233A);
     ui.outline(x, y, w, h, 8, 0xFF2B477A);
-    int count = Math.max(1, picked.size());
+    int count = Math.max(1, picks());
     ui.text("§l" + T.f("%d selected", count), x + 12, y + h / 2, 10, 0xFFD6E5FF);
     float right = x + w - 6;
-    ui.iconButton("unpick", "x", right - 20, y + 6, 20, false, true, picked::clear).tip("Clear the selection", "Esc");
+    ui.iconButton("unpick", "x", right - 20, y + 6, 20, false, true, this::unpick).tip("Clear the selection", "Esc");
     right -= 26;
-    String[] labels = {"Delete", "Favorite", "Add to timeline"}, icons = {"trash-2", "star", "plus"};
+    if (tab == EDITS) {
+      float bw = ui.buttonWidth("Delete", "trash-2");
+      ui.button("delete edits", "Delete", "trash-2", right - bw, y + 6, bw, 20, Ui.DANGEROUS, true, () -> edits.delete(edits.chosen()));
+      right -= bw + 5;
+      bw = ui.buttonWidth("Render", "film");
+      ui.button("render edits", "Render", "film", right - bw, y + 6, bw, 20, Ui.PRIMARY, true, () -> render(edits.chosen()));
+      ui.live = closingAt == 0;
+      ui.fade = keep;
+      return;
+    }
+    String[] labels = {"Delete", "Favorite", "Render", "Add to timeline"}, icons = {"trash-2", "star", "film", "plus"};
     boolean all = !picked.isEmpty(), playable = false;
     for (SourceId id : picked) {
       LibraryItem item = library.find(id);
@@ -752,7 +844,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       playable |= item != null && item.playable();
     }
     boolean starred = all;
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 4; i++) {
       String label = i == 1 && starred ? "Unfavorite" : labels[i];
       float bw = ui.buttonWidth(label, icons[i]);
       right -= bw;
@@ -760,12 +852,21 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       Runnable action = i == 0 ? () -> delete(new ArrayList<>(picked)) : i == 1 ? () -> {
         for (SourceId id : picked) library.favourite(id, !starred);
         stale();
+      } : i == 2 ? () -> {
+        Batch batch = new Batch(this);
+        for (LibraryItem item : chosen()) batch.add(item);
+        render(batch);
       } : () -> timelineMenu(left, y);
-      ui.button(labels[i], label, icons[i], right, y + 6, bw, 20, i == 2 ? Ui.PRIMARY : i == 0 ? Ui.DANGEROUS : Ui.RAISED, i != 2 || playable, action);
+      ui.button(labels[i], label, icons[i], right, y + 6, bw, 20, i == 3 ? Ui.PRIMARY : i == 0 ? Ui.DANGEROUS : Ui.RAISED, i < 2 || playable, action);
       right -= 5;
     }
     ui.live = closingAt == 0;
     ui.fade = keep;
+  }
+
+  private void unpick() {
+    picked.clear();
+    edits.picked.clear();
   }
 
   private void pick(LibraryItem item, boolean range) {
@@ -914,8 +1015,12 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
 
   @Override
   protected void key(char typed, int key, boolean repeat) {
+    if (render != null) {
+      if (key == Keyboard.KEY_ESCAPE && !repeat) render.back();
+      return;
+    }
     if (key == Keyboard.KEY_ESCAPE) {
-      if (!picked.isEmpty()) picked.clear();
+      if (picks() > 0) unpick();
       else if (!search.text().isEmpty()) {
         search.text("");
         stale();
@@ -923,6 +1028,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       return;
     }
     if (ui.ctrl && key == Keyboard.KEY_F) ui.focus(search);
+    else if (tab == EDITS && edits.key(key)) return;
     else if (ui.ctrl && key == Keyboard.KEY_A) for (LibraryItem item : matching) picked.add(item.id);
     else if (key == Keyboard.KEY_DELETE) {
       if (!picked.isEmpty()) delete(new ArrayList<>(picked));
@@ -995,6 +1101,18 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
     mc.displayGuiScreen(screen);
   }
 
+  /**
+   * Open a saved edit, which grows out of its picture.
+   */
+  void edit(String project, LibraryItem cover, float x, float y, float w, float h) {
+    if (working()) {
+      warn("Wait for the export, or cancel it");
+      return;
+    }
+    float[] at = {x / ui.w, y / ui.h, w / ui.w, h / ui.h};
+    Away.leaveTo(this, "edit", () -> go(EditorScreen.saved(this, project, cover, at)));
+  }
+
   void edit(LibraryItem item) {
     act(item, true, ui.w / 2 - 80, ui.h / 2 - 45, 160, 90).run();
   }
@@ -1009,6 +1127,10 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
       askToStop(this::leave);
       return;
     }
+    if (making()) {
+      render.back();
+      return;
+    }
     // a pause menu of a world that was left leads nowhere
     next = Away.inWorld() ? from : from instanceof GuiMainMenu || from instanceof dev.sui.gui.ModuleMenu ? from : null;
     // it melts into the menu and the pause menu. there is nothing to melt into in the game, so it fades out first
@@ -1018,12 +1140,12 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
 
   @Override
   protected boolean animating() {
-    return export.running() || reading;
+    return working() || reading;
   }
 
   @Override
   public boolean working() {
-    return export.running();
+    return export.running() || making();
   }
 
   @Override
@@ -1035,7 +1157,7 @@ public final class LibraryScreen extends ClipsScreen implements EngineListener {
    * Create a project that only contains this item.
    */
   static Project alone(LibraryItem item) {
-    return Edits.addClip(new Project(fileName(Sources.title(item)), null, null, null, 1), -1, item);
+    return Edits.addClip(new Project(fileName(Sources.title(item)), null, null, null, 1, null), -1, item);
   }
 
   /**

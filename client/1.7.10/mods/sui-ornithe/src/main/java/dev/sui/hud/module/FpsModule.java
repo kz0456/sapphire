@@ -11,6 +11,7 @@ public final class FpsModule extends ValueModule {
    */
   @Override protected boolean offInReplay() { return true; }
   @Override protected int recordedAs() { return HudValues.FPS; }
+  @Override protected boolean alwaysRecorded() { return true; }
   @Override protected void record(boolean shown) { recordWhole(shown); }
   @Override protected void showRecorded(String fps) { value(Integer.parseInt(fps)); }
 

@@ -17,6 +17,7 @@ import dev.replay.api.ReplayError;
 import dev.replay.api.ReplayError.Code;
 import dev.replay.api.SceneFrame;
 import dev.replay.api.TitlePainter;
+import dev.replay.api.ViewOptions;
 import dev.replay.engine.EngineContext;
 import dev.replay.engine.EngineImpl;
 import dev.replay.engine.WorkJob;
@@ -514,7 +515,7 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
         // pictures of one frame share its time, or that of the shutter
         ReplayState.frameSeconds = 1 / settings.fps() / samples;
         source.advanceTo(timeline.source(clip, moment));
-        if (soundOn && sample == 0) sound.frame(timeline.sample(frame), clip, ears());
+        if (soundOn && sample == 0) sound.frame(timeline.sample(frame), clip, source.ears());
         placed = true;
         tried = false;
         if (sample == 0) terrain.newPicture();
@@ -541,25 +542,21 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
     return true;
   }
 
-  private CameraPose ears() {
-    CameraPose pose = source.pose();
-    return pose != null ? pose : context.find(Player.class).session().playerPose();
-  }
-
   private boolean drawSample(Clip c, double tick, boolean last, int stored, int storedCount, int before, boolean under)
       throws IOException {
     CameraPose pose = source.pose();
     Scene.fixedHud = !settings.scaleGui;
     Scene.oversize = oversize();
     int width = picture.scene.framebufferWidth, height = picture.scene.framebufferHeight;
-    int guiScale = Scene.guiScale(settings.view, settings.height) * Scene.oversize;
+    ViewOptions view = settings.view(clip);
+    int guiScale = Scene.guiScale(view, settings.height) * Scene.oversize;
     ReplayState.scene = true;
-    SavedView saved = adapter.beginScene(picture.scene, guiScale, settings.view);
+    SavedView saved = adapter.beginScene(picture.scene, guiScale, view);
     try {
       if (Minecraft.getMinecraft().theWorld == null) {
         picture.fill(0);
       } else {
-        picture.grading.begin(settings.grade);
+        picture.grading.begin(settings.grade(clip));
         boolean smear = blur && settings.unity > 0 && !c.skipBlur && Foreign.unity(settings.unity, tried, !glows);
         adapter.renderWorld(source.partial(), pose, false);
         if (smear) Foreign.unityDone();
@@ -611,8 +608,8 @@ final class ExportRun extends WorkJob<File> implements ExportJob {
    */
   private void overlay(CameraPose pose) {
     if (Minecraft.getMinecraft().theWorld == null) return;
-    if (pose == null || settings.view.hudInFreeCamera) adapter.renderOverlay(source.partial());
-    picture.grading.finish(picture.scene, settings.grade);
+    if (pose == null || settings.view(clip).hudInFreeCamera) adapter.renderOverlay(source.partial());
+    picture.grading.finish(picture.scene, settings.grade(clip));
   }
 
   /**

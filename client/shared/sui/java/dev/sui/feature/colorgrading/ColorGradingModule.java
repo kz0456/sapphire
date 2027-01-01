@@ -20,6 +20,13 @@ public final class ColorGradingModule extends FeatureModule implements Features.
       {"Soft", 82, 104, 88, 110, 0, 6}, {"Warm", 112, 100, 102, 104, 0, 50}, {"Cold", 106, 100, 104, 104, 0, -50},
       {"Retro", 62, 100, 92, 118, 0, 40}, {"Mono", 0, 102, 118, 110, 0, 0}};
 
+  /**
+   * The colors the track of each slider runs through, in the order of {@link #LOOKS}.
+   */
+  public static final int[][] TRACKS = {{0xFF7D7D7D, 0xFF7C6FA8, 0xFF7A3DFF}, {0xFF1C2028, 0xFFFFFFFF}, {0xFF6E7480, 0xFF6E7480, 0xFFFFFFFF},
+      {0xFF1C2028, 0xFF8792A6, 0xFFD5DCE8}, {0xFF22D3D3, 0xFF3B62FF, 0xFFE23BE2, 0xFFFF4444, 0xFFE8D834, 0xFF35D04A, 0xFF22D3D3},
+      {0xFF4F9BFF, 0xFFE6E9EF, 0xFFFF9A3D}};
+
   private final Setting.Slider saturation = add(new Setting.Slider("Saturation (%)", 100, 0, 200, 1,
       "How strong colors are. 0 is black and white"));
   private final Setting.Slider brightness = add(new Setting.Slider("Brightness (%)", 100, 50, 150, 1,
@@ -76,12 +83,7 @@ public final class ColorGradingModule extends FeatureModule implements Features.
   public static int[] track(Setting<?> setting) {
     ColorGradingModule m = Features.get(ColorGradingModule.class);
     if (m == null) return null;
-    if (setting == m.saturation) return new int[] {0xFF7D7D7D, 0xFF7C6FA8, 0xFF7A3DFF};
-    if (setting == m.brightness) return new int[] {0xFF1C2028, 0xFFFFFFFF};
-    if (setting == m.contrast) return new int[] {0xFF6E7480, 0xFF6E7480, 0xFFFFFFFF};
-    if (setting == m.gamma) return new int[] {0xFF1C2028, 0xFF8792A6, 0xFFD5DCE8};
-    if (setting == m.hue) return new int[] {0xFF22D3D3, 0xFF3B62FF, 0xFFE23BE2, 0xFFFF4444, 0xFFE8D834, 0xFF35D04A, 0xFF22D3D3};
-    if (setting == m.temperature) return new int[] {0xFF4F9BFF, 0xFFE6E9EF, 0xFFFF9A3D};
+    for (int i = 0; i < m.sliders.length; i++) if (setting == m.sliders[i]) return TRACKS[i];
     return null;
   }
 

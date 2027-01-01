@@ -4,6 +4,7 @@ import dev.replay.api.EncoderInfo;
 import dev.replay.api.ExportSettings;
 import dev.replay.api.ExportSettings.Codec;
 import dev.replay.api.ExportSettings.Colour;
+import dev.replay.api.ExportSettings.Rate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -88,7 +89,7 @@ final class Encoder {
     List<Encoder> found = new ArrayList<>();
     for (Encoder encoder : ALL)
       if (encoder.codec == settings.codec && encoder.formats.containsKey(settings.colour)
-          && !(softwareOnly && encoder.hardware)) found.add(encoder.name.equals(settings.encoder) ? 0 : found.size(), encoder);
+          && !(softwareOnly && encoder.hardware) && (!lossless(settings) || encoder.canBeLossless())) found.add(encoder.name.equals(settings.encoder) ? 0 : found.size(), encoder);
     return found;
   }
 
@@ -98,6 +99,17 @@ final class Encoder {
 
   Colour firstColour() {
     return formats.keySet().iterator().next();
+  }
+
+  /**
+   * Whether the settings ask the encoder to keep every pixel.
+   */
+  private static boolean lossless(ExportSettings settings) {
+    return settings.rate == Rate.LOSSLESS && settings.targetBytes == 0 && settings.codec.canTargetSize();
+  }
+
+  private boolean canBeLossless() {
+    return codec.canBeLossless() && (kind == Kind.NVENC || kind == Kind.X264 || kind == Kind.X265 || kind == Kind.VPX);
   }
 
   /**
@@ -115,36 +127,42 @@ final class Encoder {
     if (kind != Kind.FFV1 && kind != Kind.PRORES)
       add(a, "-g", String.valueOf(Math.max(1, Math.round(settings.keyframeSeconds * settings.fps()))));
     String q = String.valueOf(quality(settings));
-    boolean size = bitRate > 0;
+    boolean size = bitRate > 0, lossless = lossless(settings), exact = settings.rate == Rate.CQP && !size;
+    boolean even = size && settings.targetBytes == 0 && settings.rate == Rate.CBR;
     switch (kind) {
       case NVENC:
-        add(a, "-preset", "p5", "-tune", "hq", "-rc", "vbr");
-        if (size) limits(a, bitRate);
+        add(a, "-preset", "p5", "-tune", lossless ? "lossless" : "hq", "-rc", even ? "cbr" : lossless || exact ? "constqp" : "vbr");
+        if (size) limits(a, settings, bitRate);
+        else if (lossless || exact) add(a, "-qp", lossless ? "0" : q);
         else add(a, "-cq", q, "-b:v", "0");
-        if (codec == Codec.H264) add(a, "-bf", "2", "-spatial-aq", "1");
+        if (codec == Codec.H264 && !lossless) add(a, "-bf", "2");
+        if (codec == Codec.H264 && !lossless && !exact) add(a, "-spatial-aq", "1");
         break;
       case AMF:
-        add(a, "-quality", "quality", "-rc", size ? "vbr_peak" : "cqp");
-        if (size) limits(a, bitRate);
+        add(a, "-quality", "quality", "-rc", even ? "cbr" : size ? "vbr_peak" : "cqp");
+        if (size) limits(a, settings, bitRate);
         else add(a, "-qp_i", q, "-qp_p", q);
         if (!size && codec == Codec.H264) add(a, "-qp_b", q);
         break;
       case QSV:
         add(a, "-preset", "slow");
-        if (size) limits(a, bitRate);
+        if (size) limits(a, settings, bitRate);
+        else if (exact) add(a, "-q:v", q);
         else add(a, "-global_quality", q);
         break;
       case VAAPI:
-        add(a, "-rc_mode", size ? "VBR" : "CQP");
-        if (size) limits(a, bitRate);
+        add(a, "-rc_mode", even ? "CBR" : size ? "VBR" : "CQP");
+        if (size) limits(a, settings, bitRate);
         else add(a, "-global_quality", q);
         break;
       case X264:
       case X265:
         add(a, "-preset", kind == Kind.X264 ? "medium" : "fast");
-        if (size) limits(a, bitRate);
-        else add(a, "-crf", q);
-        if (kind == Kind.X265) add(a, "-x265-params", "log-level=error");
+        if (size) limits(a, settings, bitRate);
+        else if (kind == Kind.X264 && lossless) add(a, "-qp", "0");
+        else if (!lossless) add(a, exact ? "-qp" : "-crf", q);
+        if (kind == Kind.X264 && even) add(a, "-x264-params", "nal-hrd=cbr:force-cfr=1");
+        if (kind == Kind.X265) add(a, "-x265-params", "log-level=error" + (lossless ? ":lossless=1" : even ? ":strict-cbr=1" : ""));
         break;
       case OPENH264:
         add(a, "-profile:v", "high");
@@ -153,12 +171,15 @@ final class Encoder {
         break;
       case SVT:
         // this encoder refuses -maxrate next to a bit rate
-        add(a, "-preset", "8", size ? "-b:v" : "-crf", size ? String.valueOf(bitRate) : q);
+        add(a, "-preset", "8", size ? "-b:v" : exact ? "-qp" : "-crf", size ? String.valueOf(bitRate) : q);
+        if (even) add(a, "-svtav1-params", "rc=2:pred-struct=1");
         break;
       case VPX:
         add(a, "-row-mt", "1", "-deadline", "good", "-cpu-used", "4");
-        if (size) limits(a, bitRate);
+        if (size) limits(a, settings, bitRate);
+        else if (lossless) add(a, "-lossless", "1");
         else add(a, "-crf", q, "-b:v", "0");
+        if (exact) add(a, "-qmin", q, "-qmax", q);
         break;
       case PRORES:
         add(a, "-profile:v", settings.colour == Colour.YUV444_10 ? "4" : "3");
@@ -171,9 +192,11 @@ final class Encoder {
     return a;
   }
 
-  private static void limits(List<String> a, long bitRate) {
-    add(a, "-b:v", String.valueOf(bitRate), "-maxrate", String.valueOf(bitRate * 3 / 2), "-bufsize",
-        String.valueOf(bitRate * 2));
+  private static void limits(List<String> a, ExportSettings settings, long bitRate) {
+    boolean fits = settings.targetBytes > 0, even = !fits && settings.rate == Rate.CBR;
+    long peak = fits ? bitRate * 3 / 2 : even ? bitRate : Math.max(bitRate, settings.peakKbps * 1000L);
+    if (even) add(a, "-minrate", String.valueOf(bitRate));
+    add(a, "-b:v", String.valueOf(bitRate), "-maxrate", String.valueOf(peak), "-bufsize", String.valueOf(even ? bitRate : Math.max(peak, bitRate * 2)));
   }
 
   private static void add(List<String> list, String... values) {
@@ -182,7 +205,7 @@ final class Encoder {
 
   private int quality(ExportSettings settings) {
     int q = settings.customQuality;
-    if (q < 0) {
+    if (settings.rate != Rate.CQP) {
       int[] by = codec == Codec.H264 ? new int[] {28, 23, 18, 12}
           : codec == Codec.HEVC ? new int[] {30, 25, 20, 14}
           : codec == Codec.AV1 ? new int[] {40, 32, 26, 18} : new int[] {40, 34, 28, 18};

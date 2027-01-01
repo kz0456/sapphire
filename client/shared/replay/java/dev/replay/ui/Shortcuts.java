@@ -16,7 +16,7 @@ final class Shortcuts extends Dialog {
       {{"Timeline"}, {"Zoom", "+, -"}, {"Zoom at the mouse", "Ctrl+Wheel"}, {"See everything", "\\, Shift+Z"}, {"Move the view", "Wheel, middle drag"},
           {"Snapping", "N"}, {"No snapping", "hold Shift"}, {"Pick several", "Shift+Click, drag"}, {"Video start, end", "Shift+I, Shift+O"}, {"Whole project", "Shift+X"}},
       {{"Editing"}, {"Split", "S, Ctrl+K, Ctrl+B"}, {"Blade", "B, C"}, {"Select", "V, A"}, {"Trim start, end", "Q, W"}, {"Delete", "Del"}, {"Copy, cut, paste", "Ctrl+C, X, V"},
-          {"Duplicate", "Ctrl+D"}, {"Undo, redo", "Ctrl+Z, Ctrl+Y"}, {"Select all", "Ctrl+A"}, {"Clear the timeline", "Ctrl+Del"}, {"Add title", "T"}, {"Export", "Ctrl+E"}, {"Side panel", "Tab"}},
+          {"Duplicate", "Ctrl+D"}, {"Undo, redo", "Ctrl+Z, Ctrl+Y"}, {"Select all", "Ctrl+A"}, {"Clear the timeline", "Ctrl+Del"}, {"Add title", "T"}, {"Save", "Ctrl+S"}, {"Export", "Ctrl+E"}, {"Side panel", "Tab"}},
       {{"Camera"}, {"Free camera", "F"}, {"Add key", "I"}, {"Previous, next key", "[, ]"}, {"Fly", "W A S D"}, {"Up, down", "Space, Shift"}, {"Faster", "Ctrl"},
           {"Tilt", "Q, E, Alt+Wheel"}, {"Zoom", "Z, X, Ctrl+Wheel"}, {"Level", "R"}, {"Speed", "Wheel"}, {"Free the mouse", "Esc"}}};
   private float row = 15.5F;

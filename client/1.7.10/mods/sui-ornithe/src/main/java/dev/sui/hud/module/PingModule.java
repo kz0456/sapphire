@@ -103,6 +103,7 @@ public final class PingModule extends ValueModule {
 
   @Override protected boolean offInReplay() { return true; }
   @Override protected int recordedAs() { return HudValues.PING; }
+  @Override protected boolean alwaysRecorded() { return true; }
 
   /**
    * Records the ping, and the jump while one is shown: "48" or "48 35".
@@ -164,6 +165,16 @@ public final class PingModule extends ValueModule {
     }
     spike = tracker.spike();
     present(tracker.shown(AVERAGE.equals(mode.get())), tracker.spiked(clock) && spikes.get());
+  }
+
+  /**
+   * Reads the tab list, as the server is only asked for a module that is on.
+   */
+  @Override protected void tickForRecording() {
+    ServerData current = mc.theWorld == null ? null : mc.getCurrentServerData();
+    address = current == null ? null : current.serverIP;
+    spike = 0;
+    if (address != null) present(tabPing(), false);
   }
 
   @Override public void enabled(boolean value) {

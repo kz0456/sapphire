@@ -138,8 +138,8 @@ final class Inspector {
         "As recorded, sunrise, noon, sunset or midnight", i -> set(clip.withTimeOfDay(i == 0 ? null : TIMES[i - 1]), true));
     form.slider("clock", "Clock", day < 0 ? T.t("As recorded") : clock(day), Math.max(0, day) / 23750F, null,
         (f, done) -> set(clip.withTimeOfDay(Math.round(f * 95) * 250), done));
-    if (Prefs.data.export.blur)
-      form.toggle("blur", "Motion blur", !clip.skipBlur, "Only for this clip. Motion blur is on in the export", () -> set(clip.withSkipBlur(!clip.skipBlur), true));
+    if (Prefs.data.export.blur || Prefs.data.export.resamples())
+      form.toggle("blur", Prefs.data.export.resamples() ? "Resample" : "Motion blur", !clip.skipBlur, "Only for this clip. The export has it on", () -> set(clip.withSkipBlur(!clip.skipBlur), true));
     form.gap(8);
     float w = form.cell(2);
     form.ui.button("duplicate", "Duplicate", "copy", form.x, form.y, w, 21, Ui.RAISED, true, () -> desk.duplicate(clip.id));

@@ -256,7 +256,6 @@ Time of day | Hora del día | Heure du jour | Pora dnia | 時刻 | 시간대 | �
 As recorded, sunrise, noon, sunset or midnight | Original, amanecer, mediodía, atardecer o medianoche | D'origine, lever du soleil, midi, coucher ou minuit | Oryginalna, świt, południe, zachód lub północ | 録画どおり、日の出、正午、日没、真夜中 | 녹화 그대로, 일출, 정오, 일몰, 자정 | 与录制时相同、日出、正午、日落或午夜
 As recorded | Original | D'origine | Oryginalna | 録画どおり | 녹화 그대로 | 与录制时相同
 Clock | Reloj | Horloge | Zegar | 時計 | 시계 | 时钟
-Only for this clip. Motion blur is on in the export | Solo para este clip. El desenfoque está activo en la exportación | Seulement pour ce clip. Le flou est activé dans l'export | Tylko dla tego klipu. Rozmycie jest włączone w eksporcie | このクリップのみ。書き出しではモーションブラーがオンです | 이 클립에만 적용됩니다. 내보내기에서 모션 블러가 켜져 있습니다 | 仅此片段。导出中已开启动态模糊
 Goes on with the camera path of the clip beside it. To stop it, add a camera key here and turn on Player's view from here. | Sigue la cámara del clip de al lado. Para pararla, añade aquí un punto de cámara y activa "Vista del jugador desde aquí". | Prolonge la caméra du clip voisin. Pour l'arrêter, ajoutez ici un point de caméra et activez «~Vue du joueur à partir d'ici~». | Kontynuuje ruch kamery z sąsiedniego klipu. Aby go zatrzymać, dodaj tu punkt kamery i włącz "Widok gracza od tego miejsca". | 隣のクリップのカメラの動きを引き継ぎます。止めるには、ここにカメラキーを追加して「ここからプレイヤー視点」をオンにします。 | 옆 클립의 카메라 경로를 이어받습니다. 멈추려면 여기에 카메라 키를 추가하고 "여기부터 플레이어 시점"을 켜세요. | 延续相邻片段的镜头路径。要停止，请在此添加镜头关键帧并开启“从此处起为玩家视角”。
 Shows what the player saw. Press F to fly, then I to add a camera key. | Muestra lo que vio el jugador. Presiona F para volar y luego I para añadir un punto de cámara. | Montre ce que voyait le joueur. Appuyez sur F pour voler, puis sur I pour ajouter un point de caméra. | Pokazuje to, co widział gracz. Naciśnij F, by latać, potem I, by dodać punkt kamery. | プレイヤーが見ていた映像です。Fで飛行し、Iでカメラキーを追加します。 | 플레이어가 본 화면입니다. F로 비행하고 I로 카메라 키를 추가하세요. | 显示玩家看到的画面。按F飞行，再按I添加镜头关键帧。
 One camera key: its view is held for the whole clip. | Un punto de cámara: su vista se mantiene todo el clip. | Un seul point de caméra~: sa vue est gardée tout le clip. | Jeden punkt kamery: jego widok trwa przez cały klip. | カメラキーが1つ：クリップ全体でその視点になります。 | 카메라 키 하나: 클립 내내 그 시점을 유지합니다. | 只有一个镜头关键帧：整个片段保持该视角。
@@ -295,11 +294,6 @@ Player's view from here | Vista del jugador desde aquí | Vue du joueur à parti
 Delete key | Eliminar punto | Supprimer le point | Usuń punkt | キーを削除 | 키 삭제 | 删除关键帧
 
 # export panel
-Best quality | Máxima calidad | Qualité maximale | Najlepsza jakość | 最高画質 | 최고 품질 | 最佳质量
-20 MB, Discord | 20 MB, Discord | 20 Mo, Discord | 20 MB, Discord | 20 MB、Discord | 20 MB, Discord | 20 MB，Discord
-50 MB, Nitro Basic | 50 MB, Nitro Basic | 50 Mo, Nitro Basic | 50 MB, Nitro Basic | 50 MB、Nitro Basic | 50 MB, Nitro Basic | 50 MB，Nitro Basic
-100 MB, boosted server | 100 MB, servidor mejorado | 100 Mo, serveur boosté | 100 MB, ulepszony serwer | 100 MB、ブースト済みサーバー | 100 MB, 부스트 서버 | 100 MB，已助力服务器
-1 GB, Nitro | 1 GB, Nitro | 1 Go, Nitro | 1 GB, Nitro | 1 GB、Nitro | 1 GB, Nitro | 1 GB，Nitro
 4:2:0, 10 bit | 4:2:0, 10 bits | 4:2:0, 10 bits | 4:2:0, 10 bitów | 4:2:0、10 bit | 4:2:0, 10비트 | 4:2:0，10位
 4:2:2, 10 bit | 4:2:2, 10 bits | 4:2:2, 10 bits | 4:2:2, 10 bitów | 4:2:2、10 bit | 4:2:2, 10비트 | 4:2:2，10位
 4:4:4, 10 bit | 4:4:4, 10 bits | 4:4:4, 10 bits | 4:4:4, 10 bitów | 4:4:4、10 bit | 4:4:4, 10비트 | 4:4:4，10位
@@ -314,18 +308,11 @@ The short side of the video | El lado corto del vídeo | Le petit côté de la v
 Most players show 60. More makes the file larger. | La mayoría de reproductores muestra 60. Más hace el archivo más grande. | La plupart des lecteurs affichent 60. Plus alourdit le fichier. | Większość odtwarzaczy pokazuje 60. Więcej powiększa plik. | 多くのプレーヤーは60まで表示します。増やすとファイルが大きくなります。 | 대부분의 영상 재생기는 60까지 보여 줍니다. 높이면 파일이 커집니다. | 多数播放器显示60帧。更高会使文件更大。
 Frame rate{clips} | Fotogramas/s | Images/s | Klatki/s | フレームレート | 프레임 속도 | 帧率
 File size | Tamaño del archivo | Taille du fichier | Rozmiar pliku | ファイルサイズ | 파일 크기 | 文件大小
-The video is made to fit | El vídeo se ajusta a ese tamaño | La vidéo est ajustée à cette taille | Film zostanie dopasowany | 収まるように動画を作ります | 크기에 맞춰 영상을 만듭니다 | 视频会按此大小生成
 Motion blur | Desenfoque de movimiento | Flou de mouvement | Rozmycie ruchu | モーションブラー | 모션 블러 | 动态模糊
-Blends several frames into one. Takes longer | Mezcla varios fotogramas en uno. Tarda más | Fusionne plusieurs images en une. Plus long | Łączy kilka klatek w jedną. Trwa dłużej | 複数のフレームを1つに重ねます。時間がかかります | 여러 프레임을 하나로 섞습니다. 시간이 더 걸립니다 | 将多帧混合为一帧。耗时更长
 Strength{clips} | Intensidad | Intensité | Siła | 強さ | 강도 | 强度
 The trails of Sapphire's Phosphor. 10 is the longest | Las estelas de Phosphor de Sapphire. 10 es la más larga | Les traînées de Phosphor de Sapphire. 10 est la plus longue | Smugi z trybu Phosphor. 10 to najdłuższe | SapphireのPhosphorの残像。10が最も長くなります | Sapphire Phosphor의 잔상입니다. 10이 가장 깁니다 | Sapphire的Phosphor拖影。10为最长
 Smears the world while the camera moves. 10 is the longest | Difumina el mundo cuando se mueve la cámara. 10 es lo más largo | Étale le monde quand la caméra bouge. 10 est le plus long | Rozmywa świat, gdy kamera się porusza. 10 to najdłuższe | カメラが動くと世界が流れます。10が最も長くなります | 카메라가 움직이면 세상이 번집니다. 10이 가장 깁니다 | 镜头移动时画面会拖动。10为最长
 Resample | Resample | Resample | Resample | リサンプル | 리샘플 | 重采样
-Resample from | FPS de origen | FPS d'origine | Źródłowe FPS | 元のFPS | 원본 FPS | 源FPS
-The FPS before blending. More is smoother and slower | Los FPS antes de mezclar. Más es más fluido y más lento | Les FPS avant la fusion. Plus, c'est plus fluide et plus lent | FPS przed łączeniem. Więcej: płynniej, ale wolniej | 重ねる前のFPS。多いほど滑らかで遅くなります | 섞기 전 FPS입니다. 많을수록 부드럽지만 느립니다 | 混合前的FPS。越多越平滑，但越慢
-Nothing to blend. Pick a lower frame rate for the video. | No hay nada que mezclar. Elige menos fotogramas/s para el vídeo. | Rien à fusionner. Choisis moins d'images/s pour la vidéo. | Nie ma czego łączyć. Wybierz mniej klatek/s dla filmu. | 重ねるフレームがありません。動画のフレームレートを下げてください。 | 섞을 프레임이 없습니다. 영상의 프레임 속도를 낮추세요. | 没有可混合的帧。请降低视频帧率。
-The colors of a look over the whole video | Los colores de un estilo en todo el vídeo | Les couleurs d'un style sur toute la vidéo | Kolory wybranego stylu w całym filmie | 動画全体にプリセットの色を付けます | 영상 전체에 스타일의 색을 적용합니다 | 为整个视频应用一种风格的颜色
-My colors | Mis colores | Mes couleurs | Moje kolory | 自分の色 | 내 색상 | 我的颜色
 Sound | Sonido | Son | Dźwięk | 音 | 소리 | 声音
 More options | Más opciones | Plus d'options | Więcej opcji | その他の設定 | 추가 옵션 | 更多选项
 Hearts, hotbar, chat and everything else on the screen | Corazones, barra rápida, chat y todo lo demás en pantalla | Cœurs, barre d'accès, tchat et tout le reste à l'écran | Serca, pasek, czat i wszystko inne na ekranie | ハート、ホットバー、チャットなど画面上のすべて | 하트, 핫바, 채팅 등 화면의 모든 것 | 生命、快捷栏、聊天等屏幕上的所有内容
@@ -350,8 +337,6 @@ File type | Tipo de archivo | Type de fichier | Typ pliku | ファイル形式 |
 Good | Buena | Bonne | Dobra | 標準 | 좋음 | 良好
 High{clips} | Alta | Élevée | Wysoka | 高 | 높음 | 高
 Master | Máster | Master | Master | マスター | 원본급 | 母版
-Own value | Valor propio | Valeur au choix | Własna wartość | 数値を指定 | 직접 입력 | 自定义数值
-0 to 63, lower is better and larger | De 0 a 63; menos es mejor y pesa más | De 0 à 63~; plus bas, c'est mieux et plus lourd | Od 0 do 63; mniej to lepiej i większy plik | 0～63。小さいほど高画質でサイズも大きくなります | 0-63, 낮을수록 품질과 용량이 커집니다 | 0到63，越低质量越好、文件越大
 Keyframe every | Fotograma clave cada | Image clé toutes les | Klatka kluczowa co | キーフレーム間隔 | 키프레임 간격 | 关键帧间隔
 Shorter is easier to edit and larger | Más corto se edita mejor y pesa más | Plus court~: montage facile, fichier plus lourd | Krócej: łatwiejszy montaż, większy plik | 短いほど編集しやすく、サイズは大きくなります | 짧을수록 편집하기 쉽고 용량이 커집니다 | 越短越便于编辑，但文件更大
 Sound quality | Calidad del sonido | Qualité du son | Jakość dźwięku | 音質 | 음질 | 音质
@@ -362,6 +347,8 @@ Where videos are saved | Dónde se guardan los vídeos | Où sont enregistrées 
 Save videos in | Guardar vídeos en | Enregistrer les vidéos dans | Zapisuj filmy w | 動画の保存先 | 영상 저장 위치 | 视频保存到
 Choose a folder | Elegir una carpeta | Choisir un dossier | Wybierz folder | フォルダーを選択 | 폴더 선택 | 选择文件夹
 Open the folder | Abrir la carpeta | Ouvrir le dossier | Otwórz folder | フォルダーを開く | 폴더 열기 | 打开文件夹
+Save clips and recordings in | Guardar clips y grabaciones en | Enregistrer les clips et enregistrements dans | Zapisuj klipy i nagrania w | クリップと録画の保存先 | 클립과 녹화를 저장할 폴더 | 片段和录像保存到
+Nothing can be saved in that folder, choose another one | No se puede guardar nada en esa carpeta, elige otra | Impossible d'enregistrer dans ce dossier, en choisir un autre | W tym folderze nie można zapisywać, wybierz inny | そのフォルダーには保存できません。別のフォルダーを選択してください | 그 폴더에는 저장할 수 없습니다. 다른 폴더를 선택하세요 | 无法保存到该文件夹，请选择其他文件夹
 Use the usual folder | Usar la carpeta habitual | Reprendre le dossier habituel | Użyj zwykłego folderu | 標準のフォルダーに戻す | 기본 폴더 사용 | 使用默认文件夹
 Own ffmpeg | ffmpeg propio | Mon ffmpeg | Własny ffmpeg | 自分のffmpeg | 내 ffmpeg | 自己的ffmpeg
 This ffmpeg works | Este ffmpeg funciona | Ce ffmpeg fonctionne | Ten ffmpeg działa | このffmpegは使えます | 이 ffmpeg는 작동합니다 | 此ffmpeg可用
@@ -375,7 +362,7 @@ Export video | Exportar vídeo | Exporter la vidéo | Eksportuj film | 動画を
 %s of %s long | %s de %s | %s sur %s | %s z %s | %s／全体%s | 전체 %2$s 중 %1$s | %s，共%s
 , needs %s | , necesita %s | , nécessite %s | , potrzeba %s | 、%s必要 | , %s 필요 | ，需要%s
 %s to %s | de %s a %s | de %s à %s | od %s do %s | %s～%s | %s-%s | %s到%s
-, takes %s | , tarda %s | , prend %s | , zajmie %s | 、所要時間%s | , %s 걸림 | ，耗时%s
+, takes %s | , tarda %s | , %s | , %s | 、所要時間%s | , %s 걸림 | ，耗时%s
 
 # making the video
 Making videos needs ffmpeg, a free program. Choose the one on your PC. | Para crear vídeos se necesita ffmpeg, un programa gratuito. Elige el de tu PC. | Il faut ffmpeg, un logiciel gratuit, pour créer des vidéos. Choisissez celui de votre PC. | Do tworzenia filmów potrzebny jest ffmpeg, darmowy program. Wskaż ten na swoim komputerze. | 動画の作成には無料ソフトのffmpegが必要です。PCにあるものを選んでください。 | 영상을 만들려면 무료 프로그램 ffmpeg가 필요합니다. PC에 있는 것을 고르세요. | 制作视频需要免费程序ffmpeg。请选择电脑上的ffmpeg。
@@ -586,3 +573,62 @@ Space, Shift | Espacio, Shift | Espace, Maj | Spacja, Shift | Space, Shift | Spa
 Q, E, Alt+Wheel | Q, E, Alt+Rueda | Q, E, Alt+Molette | Q, E, Alt+Kółko | Q, E, Alt+ホイール | Q, E, Alt+휠 | Q, E, Alt+滚轮
 Z, X, Ctrl+Wheel | Z, X, Ctrl+Rueda | Z, X, Ctrl+Molette | Z, X, Ctrl+Kółko | Z, X, Ctrl+ホイール | Z, X, Ctrl+휠 | Z, X, Ctrl+滚轮
 Wheel | Rueda | Molette | Kółko | ホイール | 휠 | 滚轮
+
+# saved edits and rendering many
+Edits | Ediciones | Montages | Montaże | 編集 | 편집본 | 剪辑
+%d edit / %d edits | %d edición / %d ediciones | %d montage / %d montages | %d montaż / %d montaże / %d montaży | 編集%d件 | 편집본 %d개 | %d个剪辑
+No edits yet | Aún no hay ediciones | Aucun montage | Brak montaży | 編集はまだありません | 아직 편집본이 없습니다 | 还没有剪辑
+What you cut, title or color in the editor is kept here. | Aquí se guarda lo que cortas, titulas o coloreas en el editor. | Ce que vous coupez, titrez ou étalonnez dans l'éditeur est gardé ici. | Tu trafia to, co przytniesz, podpiszesz lub pokolorujesz w edytorze. | エディターでカット、タイトル、色調補正したものがここに残ります。 | 편집기에서 자르거나 자막, 색을 넣은 결과가 여기에 보관됩니다. | 你在编辑器中剪切、加标题或调色的内容会保存在这里。
+Keep it among your edits | Guardar en tus ediciones | Garder dans vos montages | Zachowaj w montażach | 編集に保存 | 편집본에 보관 | 保存到你的剪辑
+Save edit | Guardar edición | Enregistrer le montage | Zapisz montaż | 編集を保存 | 편집본 저장 | 保存剪辑
+Saved in your edits | Guardado en tus ediciones | Enregistré dans vos montages | Zapisano w montażach | 編集に保存しました | 편집본에 저장했습니다 | 已保存到你的剪辑
+The file of a clip is gone | Falta el archivo de un clip | Le fichier d'un clip a disparu | Brakuje pliku klipu | クリップのファイルがありません | 클립 파일이 없습니다 | 有片段的文件已丢失
+Delete %d edit? / Delete %d edits? | ¿Eliminar %d edición? / ¿Eliminar %d ediciones? | Supprimer %d montage~? / Supprimer %d montages~? | Usunąć %d montaż? / Usunąć %d montaże? / Usunąć %d montaży? | 編集%d件を削除しますか？ | 편집본 %d개를 삭제할까요? | 删除%d个剪辑？
+Your clips and recordings stay. | Tus clips y grabaciones se quedan. | Vos clips et enregistrements restent. | Klipy i nagrania zostają. | クリップと録画は残ります。 | 클립과 녹화는 남습니다. | 你的片段和录像会保留。
+Render | Renderizar | Exporter | Renderuj | レンダリング | 렌더링 | 渲染
+Separate videos | Vídeos separados | Vidéos séparées | Osobne filmy | 別々の動画 | 각각의 영상 | 分开的视频
+One video | Un solo vídeo | Une seule vidéo | Jeden film | 1つの動画 | 영상 하나 | 一个视频
+Leave it out | Quitar | Retirer | Pomiń | 外す | 빼기 | 移出
+%d video / %d videos | %d vídeo / %d vídeos | %d vidéo / %d vidéos | %d film / %d filmy / %d filmów | 動画%d本 | 영상 %d개 | %d个视频
+Render one video | Renderizar un vídeo | Exporter une seule vidéo | Renderuj jeden film | 1つの動画にする | 영상 하나로 렌더링 | 渲染成一个视频
+Render %d video / Render %d videos | Renderizar %d vídeo / Renderizar %d vídeos | Exporter %d vidéo / Exporter %d vidéos | Renderuj %d film / Renderuj %d filmy / Renderuj %d filmów | 動画%d本をレンダリング | 영상 %d개 렌더링 | 渲染%d个视频
+Video %d of %d | Vídeo %d de %d | Vidéo %d sur %d | Film %d z %d | 動画 %d / %d | 영상 %d / %d | 视频 %d / %d
+%d video saved / %d videos saved | %d vídeo guardado / %d vídeos guardados | %d vidéo enregistrée / %d vidéos enregistrées | Zapisano %d film / Zapisano %d filmy / Zapisano %d filmów | 動画%d本を保存しました | 영상 %d개 저장됨 | 已保存%d个视频
+%d failed / %d failed | %d falló / %d fallaron | %d échec / %d échecs | %d nieudany / %d nieudane / %d nieudanych | %d本は失敗 | %d개 실패 | %d个失败
+
+# export cards
+Draw at | Dibujar a | Dessiner à | Rysuj w | 描画 | 그리기 | 绘制
+Video at | Vídeo a | Vidéo à | Film w | 動画 | 영상 | 视频
+Frames per second before blending. More is smoother and slower | Fotogramas por segundo antes de mezclar. Más es más suave y más lento | Images par seconde avant le mélange. Plus il y en a, plus c'est fluide et lent | Klatki na sekundę przed połączeniem. Więcej daje płynniej, ale wolniej | 合成前のフレームレート。多いほど滑らかで、時間がかかります | 합치기 전의 초당 프레임. 많을수록 부드럽고 느립니다 | 混合前的每秒帧数，越多越流畅，也越慢
+The video has as many frames | El vídeo ya tiene esos fotogramas | La vidéo a déjà autant d'images | Film ma już tyle klatek | 動画のフレーム数と同じか、それ以下です | 영상의 프레임이 이미 그만큼입니다 | 视频的帧数已经有这么多
+There would be nothing to blend | No habría nada que mezclar | Il n'y aurait rien à mélanger | Nie byłoby czego łączyć | 合成するフレームがなくなります | 합칠 프레임이 없습니다 | 没有可混合的帧
+1 video frame | 1 fotograma de vídeo | 1 image de la vidéo | 1 klatka filmu | 動画の1フレーム | 영상 1프레임 | 1个视频帧
+%d drawn frame / %d drawn frames | %d fotograma dibujado / %d fotogramas dibujados | %d image dessinée / %d images dessinées | %d klatka / %d klatki / %d klatek | 描画%dフレーム | 그린 %d프레임 | %d个绘制帧
+Own{colors} | Propio | Perso | Własne | カスタム | 직접 설정 | 自定义
+Hold to compare | Mantén para comparar | Maintenir pour comparer | Przytrzymaj i porównaj | 押している間 比較 | 누르고 있으면 비교 | 按住对比
+Contrast | Contraste | Contraste | Kontrast | コントラスト | 대비 | 对比度
+Gamma | Gamma | Gamma | Gamma | ガンマ | 감마 | 伽马
+Hue | Tono | Teinte | Odcień | 色相 | 색조 | 色相
+%d mod / %d mods | %d mod / %d mods | %d mod / %d mods | %d mod / %d mody / %d modów | %d個のMod | 모드 %d개 | %d个模组
+Move on the picture | Mover sobre la imagen | Déplacer sur l'image | Przesuwaj na obrazie | 画面上で動かす | 화면에서 옮기기 | 在画面上移动
+Drag to move, scroll to resize, right-click to reset | Arrastra para mover, rueda para el tamaño, clic derecho para restablecer | Glisser pour déplacer, molette pour la taille, clic droit pour réinitialiser | Przeciągnij, by przesunąć, kółko zmienia rozmiar, prawy przycisk resetuje | ドラッグで移動、ホイールで大きさ、右クリックでリセット | 끌어서 이동, 휠로 크기 조절, 우클릭으로 초기화 | 拖动移动，滚轮调整大小，右键重置
+The HUD is hidden | El HUD está oculto | Le HUD est masqué | HUD jest ukryty | HUDは非表示です | HUD가 숨겨져 있습니다 | HUD已隐藏
+Not recorded | No se grabó | Non enregistré | Nie nagrano | 記録されていません | 기록되지 않음 | 未记录
+Custom{clips} | A medida | Perso | Własna | カスタム | 직접 설정 | 自定义
+Under %s | Menos de %s | Moins de %s | Poniżej %s | %s未満 | %s 미만 | 低于%s
+%s Mbps | %s Mbps | %s Mbit/s | %s Mb/s | %s Mbps | %s Mbps | %s Mbps
+FFV1 keeps every pixel. | FFV1 conserva cada píxel. | FFV1 garde chaque pixel. | FFV1 zachowuje każdy piksel. | FFV1はすべてのピクセルを残します。 | FFV1은 모든 픽셀을 보존합니다. | FFV1会保留每个像素。
+%s only has the four levels | %s solo tiene los cuatro niveles | %s n'a que les quatre niveaux | %s ma tylko cztery poziomy | %sは4段階だけです | %s에는 네 단계만 있습니다 | %s只有四个等级
+Largest size (MB) | Tamaño máximo (MB) | Taille max. (Mo) | Limit rozmiaru (MB) | 最大サイズ (MB) | 최대 크기 (MB) | 最大大小 (MB)
+Fits Discord without Nitro | Cabe en Discord sin Nitro | Passe sur Discord sans Nitro | Mieści się na Discordzie bez Nitro | NitroなしのDiscordに送れます | Nitro 없이 Discord에 올릴 수 있습니다 | 无Nitro也能发到Discord
+Fits Discord with Nitro Basic | Cabe en Discord con Nitro Basic | Passe sur Discord avec Nitro Basic | Mieści się na Discordzie z Nitro Basic | Nitro BasicのDiscordに送れます | Nitro Basic으로 Discord에 올릴 수 있습니다 | 有Nitro Basic可发到Discord
+Fits a boosted Discord server | Cabe en un servidor de Discord mejorado | Passe sur un serveur Discord boosté | Mieści się na ulepszonym serwerze Discord | ブーストされたDiscordサーバーに送れます | 부스트된 Discord 서버에 올릴 수 있습니다 | 可发到已助力的Discord服务器
+Fits Discord with Nitro | Cabe en Discord con Nitro | Passe sur Discord avec Nitro | Mieści się na Discordzie z Nitro | NitroのDiscordに送れます | Nitro로 Discord에 올릴 수 있습니다 | 有Nitro可发到Discord
+Rate control | Control de tasa | Contrôle du débit | Kontrola przepływności | レート制御 | 비트레이트 제어 | 码率控制
+How the encoder spends its bits, as in OBS | Cómo reparte los bits el codificador, como en OBS | La façon dont l'encodeur répartit le débit, comme dans OBS | Jak koder rozdziela bity, tak samo jak w OBS | ビットの配分方法です。OBSと同じです | 인코더가 비트를 나누는 방식. OBS와 같습니다 | 编码器分配码率的方式，与OBS相同
+Lossless | Sin pérdida | Sans perte | Bezstratna | 可逆 | 무손실 | 无损
+%s cannot be lossless | %s no puede ser sin pérdida | %s ne peut pas être sans perte | %s nie może być bezstratny | %sは可逆にできません | %s은(는) 무손실이 안 됩니다 | %s不支持无损
+CQ level, lower is better | Nivel CQ, menos es mejor | Niveau CQ, plus bas est mieux | Poziom CQ, mniej to lepiej | CQ値 低いほど高画質 | CQ 값, 낮을수록 좋음 | CQ值，越低越好
+Bitrate (Mbps) | Tasa (Mbps) | Débit (Mbit/s) | Przepływność (Mb/s) | ビットレート (Mbps) | 비트레이트 (Mbps) | 码率 (Mbps)
+Highest (Mbps) | Máxima (Mbps) | Maximum (Mbit/s) | Najwyższa (Mb/s) | 最大 (Mbps) | 최고 (Mbps) | 最高 (Mbps)
+Only for this clip. The export has it on | Solo para este clip. La exportación lo tiene activado | Seulement pour ce clip. L'export l'a activé | Tylko dla tego klipu. W eksporcie jest włączone | このクリップだけの設定です。書き出しではオンです | 이 클립에만 적용됩니다. 내보내기에서는 켜져 있습니다 | 仅对此片段有效，导出设置中已开启

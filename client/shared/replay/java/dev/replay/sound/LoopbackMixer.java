@@ -23,7 +23,7 @@ final class LoopbackMixer implements Mixer {
     0x1007, RATE,                                // ALC_FREQUENCY
     0x1010, 1024,                                // ALC_MONO_SOURCES
     0x1011, 64,                                  // ALC_STEREO_SOURCES
-    0x1992, 0,                                   // ALC_HRTF_SOFT
+    0x1992, 1,                                   // ALC_HRTF_SOFT, or a sound beside the head is silent in the other ear
     0x199A, 0,                                   // ALC_OUTPUT_LIMITER_SOFT
     0
   };

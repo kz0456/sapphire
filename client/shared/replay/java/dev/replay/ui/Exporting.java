@@ -13,7 +13,6 @@ import dev.replay.api.ReplayError;
 import dev.replay.api.Replays;
 import dev.replay.ui.kit.ClipsScreen;
 import dev.replay.ui.kit.Dialog;
-import dev.replay.ui.kit.Menu;
 import dev.replay.ui.kit.Ui;
 import java.io.File;
 import java.util.Collections;
@@ -210,22 +209,6 @@ final class Exporting {
 
   void show() {
     Desktop.show(file);
-  }
-
-  /**
-   * Create the menu for the folder of finished videos.
-   */
-  static Menu folderMenu(ClipsScreen screen) {
-    File folder = Replays.engine().exporter().folder();
-    Menu menu = new Menu(screen).item("Choose a folder", "folder", null, true, () -> Desktop.pickFolder(T.t("Save videos in"), folder, picked -> {
-      if (picked != null) into(picked.getAbsolutePath());
-    })).item("Open the folder", "eye", null, true, () -> Desktop.open(folder));
-    if (!Replays.engine().settings().exportFolder.isEmpty()) menu.item("Use the usual folder", "rotate-ccw", null, true, () -> into(""));
-    return menu;
-  }
-
-  private static void into(String folder) {
-    Replays.engine().settings(Replays.engine().settings().withExportFolder(folder));
   }
 
   /**

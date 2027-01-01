@@ -47,7 +47,7 @@ final class QuickExport {
     item = what;
     name = Sources.title(what);
     Project project = LibraryScreen.alone(what);
-    work.start(project, ExportSettings.share(project, LIMIT, Prefs.export()));
+    work.start(project, ExportSettings.share(project, LIMIT, Prefs.export(Prefs.style(project))));
   }
 
   boolean running() {
@@ -105,7 +105,7 @@ final class QuickExport {
       ui.button("export show", "Show in folder", "folder", x + 10, top, bw, 20, Ui.PRIMARY, true, work::show);
       ui.button("export copy", work.copied == 2 ? "Copied" : "Copy file", work.copied == 2 ? "check" : "copy", x + 15 + bw, top, copies + spare, 20, Ui.RAISED,
           work.copied != 1, work::copy).tip("Paste it into Discord with Ctrl+V");
-      ui.iconButton("export folder", "settings", gear, top, 20, false, true, () -> screen.open(Exporting.folderMenu(screen).under(gear, top, top + 20)))
+      ui.iconButton("export folder", "settings", gear, top, 20, false, true, () -> screen.open(Folders.videosMenu(screen).under(gear, top, top + 20)))
           .tip("Where videos are saved");
     } else if (failed && work.error != null && work.error.code == ReplayError.Code.LIMIT_TOO_SMALL) {
       ui.button("export cut", "Cut it in the editor", "scissors", x + 10, y + h - 28, ui.buttonWidth("Cut it in the editor", "scissors", 130), 20, Ui.RAISED, true, () -> {

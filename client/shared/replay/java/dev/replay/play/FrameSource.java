@@ -38,6 +38,13 @@ public interface FrameSource {
   CameraPose pose();
 
   /**
+   * Returns where the sound is heard from: the camera, or the player's own head for the player's view.
+   *
+   * <p>As in the game, third person and freelook only move the picture.
+   */
+  CameraPose ears();
+
+  /**
    * Restore the project, playhead and view of the session.
    */
   void end();

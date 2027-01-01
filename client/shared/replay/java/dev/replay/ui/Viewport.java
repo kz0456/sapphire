@@ -8,10 +8,20 @@ import dev.replay.api.Edits;
 import dev.replay.api.FreeCamera;
 import dev.replay.api.PlayerSession;
 import dev.replay.api.Project;
+import dev.replay.api.Spot;
+import dev.replay.api.Style;
 import dev.replay.api.Title;
 import dev.replay.ui.kit.Look;
 import dev.replay.ui.kit.Ui;
+import dev.sapphire.replay.ReplayMods;
+import dev.sui.Sui;
+import dev.sui.hud.AbstractHudModule;
+import dev.sui.hud.HudManager;
+import dev.sui.hud.HudSpace;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
@@ -57,8 +67,46 @@ final class Viewport {
     if (Prefs.data.guides) guides();
     if (!session.playing() && session.settled() && (flying || desk.keyClip != 0)) path(session);
     guideX = guideY = -1;
-    if (!flying) titles();
+    if (screen.exportPanel().moving) boxes();
+    else if (!flying) titles();
     if (flying) hint(session.freeCamera());
+  }
+
+  /**
+   * Draw a frame over each box of the HUD, which can be dragged and resized.
+   */
+  private void boxes() {
+    HudManager hud = Sui.hud();
+    HudSpace space = hud == null ? null : hud.sceneSpace();
+    if (space == null) return;
+    List<AbstractHudModule> there = new ArrayList<>();
+    for (AbstractHudModule module : hud.modules()) if (module.movable() && ReplayMods.drawn().containsKey(module.name())) there.add(module);
+    float unit = (float) (at[2] / space.width);
+    for (AbstractHudModule module : there) {
+      float[] b = ReplayMods.drawn().get(module.name());
+      float x = at[0] + b[0] * unit, y = at[1] + b[1] * unit, w = b[2] * unit, h = b[3] * unit;
+      Object id = Ui.key("hud box", module.name());
+      float t = Math.max(ui.hot(id), ui.pressing(id) ? 1 : 0);
+      ui.fill(x, y, w, h, 2, Look.alpha(Look.ACCENT, 0.16F * t));
+      ui.outline(x - 1, y - 1, w + 2, h + 2, 2, Look.mix(0xB04F8DFF, Look.ACCENT_SOFT, t));
+      ui.zone(id, x - 1, y - 1, w + 2, h + 2).tip("Drag to move, scroll to resize, right-click to reset")
+          .press(() -> {
+            grabX = ui.pressX() - x;
+            grabY = ui.pressY() - y;
+          })
+          .drag((dx, dy, done) -> spot(module.name(), module.dragged(space, (dx - grabX - at[0]) / unit, (dy - grabY - at[1]) / unit, !ui.shift,
+              (dx - at[0]) / unit, (dy - at[1]) / unit, there), done))
+          .wheel(n -> spot(module.name(), module.resized(space, n > 0), true))
+          .right(() -> spot(module.name(), null, true));
+    }
+  }
+
+  private void spot(String name, float[] to, boolean done) {
+    Style style = Prefs.style(desk.now());
+    Map<String, Spot> spots = new HashMap<>(style.view.spots);
+    if (to == null) spots.remove(name);
+    else spots.put(name, new Spot((int) to[0], to[1], to[2], to[3]));
+    screen.exportPanel().look(style.withView(style.view.withSpots(spots)), "spot " + name, done);
   }
 
   private void guides() {

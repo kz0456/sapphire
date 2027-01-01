@@ -1,6 +1,7 @@
 package dev.sui.hud;
 
 import dev.sapphire.replay.HudValues;
+import dev.sapphire.replay.ReplayMods;
 import dev.sapphire.replay.ReplayState;
 import dev.sui.font.Fonts;
 import dev.sui.font.SapphireFontRenderer;
@@ -333,6 +334,10 @@ public abstract class AbstractHudModule {
   }
 
   private float drawnScale(HudSpace space) {
+    return drawnScale(space, scale);
+  }
+
+  private float drawnScale(HudSpace space, float scale) {
     return LayoutMath.crisp(guiScaled() ? scale / space.ratio : scale, space.density);
   }
 
@@ -352,12 +357,72 @@ public abstract class AbstractHudModule {
    * Returns this box for the layout calculations: HUD units, the scale it is drawn at and the screen it anchors to.
    */
   public LayoutMath.Box box(HudSpace space) {
+    float[] spot = ReplayMods.spot(name);
+    return spot == null ? box(space, anchor, offsetX, offsetY, scale)
+        : box(space, Anchor.values()[(int) spot[0]], spot[1], spot[2], spot[3]);
+  }
+
+  private LayoutMath.Box box(HudSpace space, Anchor anchor, float offsetX, float offsetY, float scale) {
     boolean gui = guiScaled();
-    LayoutMath.Box box = new LayoutMath.Box(anchor, offsetX, offsetY, width(), height(), drawnScale(space),
+    LayoutMath.Box box = new LayoutMath.Box(anchor, offsetX, offsetY, width(), height(), drawnScale(space, scale),
         space.areaWidth(gui), space.areaHeight(gui));
     box.whole = gui;
     if (gui) box.shiftY = rowShift(box.scale);
     return box;
+  }
+
+  /**
+   * Returns where a replay shows the box, as its anchor, offset and scale for {@link ReplayMods}.
+   */
+  private float[] spot() {
+    float[] spot = ReplayMods.spot(name);
+    return spot != null ? spot : new float[] {anchor.ordinal(), offsetX, offsetY, scale};
+  }
+
+  /**
+   * Returns the place in a replay after the box was dragged, which snaps like in the HUD editor.
+   *
+   * @param x The wanted left edge in HUD units.
+   * @param snap Whether it snaps to the middle and to other boxes.
+   * @param pointerX The position of the pointer in HUD units.
+   */
+  public float[] dragged(HudSpace space, float x, float y, boolean snap, float pointerX, float pointerY, List<AbstractHudModule> others) {
+    float[] spot = spot();
+    LayoutMath.Box box = box(space);
+    List<LayoutMath.Box> near = new ArrayList<>();
+    if (snap) for (AbstractHudModule other : others) if (other != this) near.add(other.box(space));
+    LayoutMath.drag(box, box.offsetX + x - box.x(), box.offsetY + y - box.y(), (float) space.width, (float) space.height,
+        snap ? LayoutMath.region(pointerX, pointerY, space.width, space.height) : null, near);
+    LayoutMath.reanchor(box, space.width, space.height);
+    return new float[] {box.anchor.ordinal(), box.offsetX, box.offsetY, spot[3]};
+  }
+
+  /**
+   * Returns the place in a replay with the box a step larger or smaller, which keeps its center.
+   */
+  public float[] resized(HudSpace space, boolean up) {
+    float[] spot = spot();
+    LayoutMath.Box from = box(space);
+    float next = Math.max(minScale(), Math.min(maxScale(), Math.round((spot[3] + (up ? .1f : -.1f)) * 20) / 20f));
+    LayoutMath.Box box = box(space, Anchor.values()[(int) spot[0]], spot[1], spot[2], next);
+    float x = from.x() + (from.w() - box.w()) / 2, y = from.y() + (from.h() - box.h()) / 2;
+    LayoutMath.drag(box, box.offsetX + x - box.x(), box.offsetY + y - box.y(), (float) space.width, (float) space.height, null, Collections.<LayoutMath.Box>emptyList());
+    LayoutMath.reanchor(box, space.width, space.height);
+    return new float[] {box.anchor.ordinal(), box.offsetX, box.offsetY, next};
+  }
+
+  /**
+   * Whether the player can put the box somewhere else in a replay.
+   */
+  public boolean movable() {
+    return hasHud() && !layoutLocked();
+  }
+
+  /**
+   * Returns where the box would be drawn as {x, y, width, height} in HUD units.
+   */
+  public float[] bounds(HudSpace space) {
+    return box(space).drawnBounds(space);
   }
 
   /**
@@ -434,11 +499,20 @@ public abstract class AbstractHudModule {
    * The characters that a recording puts in front of each box's name.
    */
   private static final char SHOWN = '+', HIDDEN = '-', HIDDEN_WITH_KEY = '~', OFF = 0;
+
+  /**
+   * What a recording puts in front of a box that was not on the screen but is recorded anyway.
+   *
+   * <p>The two characters keep older versions from taking it for one that is on.
+   */
+  private static final String KEPT = "*:";
   private String recordedBoxes;
   private char recordedMark;
+  private boolean recordedAnyway;
 
-  final char shownMark() {
-    return hudVisible ? SHOWN : holdKeyCode() == 0 ? HIDDEN : HIDDEN_WITH_KEY;
+  final void mark(StringBuilder boxes) {
+    if (enabled()) boxes.append(hudVisible ? SHOWN : holdKeyCode() == 0 ? HIDDEN : HIDDEN_WITH_KEY).append(name).append('\n');
+    if (alwaysRecorded() && !serverBlocked() && !(enabled() && hudVisible)) boxes.append(KEPT).append(name).append('\n');
   }
 
   /**
@@ -452,8 +526,10 @@ public abstract class AbstractHudModule {
     if (all != recordedBoxes) {
       recordedBoxes = all;
       recordedMark = OFF;
+      recordedAnyway = false;
       for (String line : all.split("\n"))
         if (line.length() == name.length() + 1 && line.endsWith(name)) recordedMark = line.charAt(0);
+        else if (line.length() == name.length() + 2 && line.startsWith(KEPT) && line.endsWith(name)) recordedAnyway = true;
     }
     return true;
   }
@@ -462,12 +538,46 @@ public abstract class AbstractHudModule {
    * Whether the open replay can have this box on the screen.
    */
   final boolean inReplay() {
-    if (!hasHud() || !switchedOn()) return false;
+    if (!hasHud() || !switchedOnThen()) return false;
     if (recorded()) return recordedMark != HIDDEN && (recordedAs() >= 0 || !offInReplay());
     return hudVisible && (offInReplay() ? fromRecording() : true);
   }
 
+  /**
+   * Whether the open replay can show this box although it was not on the screen.
+   */
+  final boolean couldBeInReplay() {
+    return !offInReplay() || recordedAs() >= 0 && recorded() && recordedAnyway;
+  }
+
+  /**
+   * Whether the box is one that a recording keeps even when it is not on the screen.
+   *
+   * <p>A player can then show it in the replay.
+   */
+  protected boolean alwaysRecorded() {
+    return false;
+  }
+
+  /**
+   * Whether the module works only for the recording right now.
+   */
+  public final boolean onlyRecorded() {
+    return alwaysRecorded() && HudValues.recording && !ReplayState.active && !enabled() && !serverBlocked();
+  }
+
+  /**
+   * Invoked instead of {@link #tick} while the module is off and only works for the recording.
+   */
+  protected void tickForRecording() {
+    tick();
+  }
+
   private boolean switchedOn() {
+    return ReplayMods.added(name) || switchedOnThen();
+  }
+
+  private boolean switchedOnThen() {
     if (ReplayState.active && hasHud() && recorded()) return recordedMark != OFF;
     boolean blockedNow = serverBlocked();
     return (enabledOverride == null ? enabled : enabledOverride.booleanValue()) && !blockedNow;
@@ -558,7 +668,7 @@ public abstract class AbstractHudModule {
    * Whether the box is drawn right now, which is the saved visibility, flipped while the hold key is down.
    */
   public boolean shownOnHud() {
-    return (ReplayState.active && recorded() ? recordedMark == SHOWN : hudVisible) != held;
+    return ReplayMods.added(name) || (ReplayState.active && recorded() ? recordedMark == SHOWN : hudVisible) != held;
   }
 
   /**

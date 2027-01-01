@@ -231,6 +231,13 @@ public final class Ui {
     return held != null && dragged && held.id.equals(id);
   }
 
+  /**
+   * Whether the button is down on something, even before it is dragged.
+   */
+  public boolean pressing(Object id) {
+    return held != null && held.id.equals(id);
+  }
+
   public boolean holding() {
     return held != null;
   }
@@ -514,6 +521,17 @@ public final class Ui {
     quad(x1 - nx * in, y1 - ny * in, argb, x1 + nx * in, y1 + ny * in, argb, x2 + nx * in, y2 + ny * in, argb, x2 - nx * in, y2 - ny * in, argb);
     quad(x1 + nx * in, y1 + ny * in, argb, x1 + nx * out, y1 + ny * out, clear, x2 + nx * out, y2 + ny * out, clear, x2 + nx * in, y2 + ny * in, argb);
     quad(x1 - nx * out, y1 - ny * out, clear, x1 - nx * in, y1 - ny * in, argb, x2 - nx * in, y2 - ny * in, argb, x2 - nx * out, y2 - ny * out, clear);
+  }
+
+  /**
+   * Draw the sign of something that opens in place, which points right while {@code turn} is 0 and down at 1.
+   */
+  public void arrow(float cx, float cy, float turn, int argb) {
+    double angle = Math.PI / 2 * turn;
+    float cos = (float) Math.cos(angle), sin = (float) Math.sin(angle), tx = cx + 1.5F * cos, ty = cy + 1.5F * sin;
+    beginShapes();
+    for (int side = -1; side <= 1; side += 2) line(tx, ty, cx - 1.5F * cos - 3 * side * sin, cy - 1.5F * sin + 3 * side * cos, 1.15F, argb);
+    endShapes();
   }
 
   private static final int ARC = 6;
@@ -818,6 +836,15 @@ public final class Ui {
    * @param chosen The chosen index, or -1 for none.
    */
   public void segments(Object id, String[] labels, int chosen, float x, float y, float sw, float sh, Pick pick) {
+    segments(id, labels, chosen, null, x, y, sw, sh, pick);
+  }
+
+  /**
+   * Draw choices side by side, of which some cannot be chosen.
+   *
+   * @param why Why each choice has no effect right now, or null if it has one. Can be null if all have.
+   */
+  public void segments(Object id, String[] labels, int chosen, String[] why, float x, float y, float sw, float sh, Pick pick) {
     float[] edges = cells(labels, sw);
     fill(x, y, sw, sh, 5, 0xFF0C0E12);
     outline(x, y, sw, sh, 5, 0xFF242932);
@@ -831,11 +858,15 @@ public final class Ui {
       Object part = key(id, i);
       float t = hot(part), on = lit(part, i == chosen);
       float cell = edges[i + 1] - edges[i];
-      zone(part, x + edges[i], y, cell, sh).click(() -> {
+      String no = why == null ? null : why[i];
+      float can = ease(part, KNOB, no == null ? 1 : 0, Look.SWITCH), keep = fade;
+      zone(part, x + edges[i], y, cell, sh).enabled(no == null).tip(no).click(() -> {
         Gfx.click();
         pick.at(index);
       });
-      centered(trim(labels[i], cell - 4, 9.5F), x + edges[i] + cell / 2, y + sh / 2, 9.5F, Look.mix(Look.mix(Look.MUTED, Look.TEXT, t), 0xFFA9CEFF, on));
+      fade *= 0.35F + 0.65F * can;
+      centered(trim(labels[i], cell - 4, 9.5F), x + edges[i] + cell / 2, y + sh / 2, 9.5F, Look.mix(Look.mix(Look.MUTED, Look.TEXT, t * can), 0xFFA9CEFF, on));
+      fade = keep;
     }
   }
 
@@ -903,13 +934,33 @@ public final class Ui {
   }
 
   public Zone slider(Object id, float x, float y, float sw, float fraction, Slide slide) {
+    return slider(id, x, y, sw, fraction, null, slide);
+  }
+
+  /**
+   * Draw a slider.
+   *
+   * @param colors What the track runs through from left to right, or null to fill it up to the value.
+   */
+  public Zone slider(Object id, float x, float y, float sw, float fraction, int[] colors, Slide slide) {
     fraction = Math.max(0, Math.min(1, fraction));
     boolean held = holding(id);
     if (held) set(id, KNOB, fraction);
     float at = held ? fraction : ease(id, KNOB, fraction, Look.SWITCH), grip = hot(id);
     float cy = snap(y);
-    fill(x, cy - 1.5F, sw, 3, 1.5F, 0x24FFFFFF);
-    if (at > 0.001F) fill(x, cy - 1.5F, Math.max(3, sw * at), 3, 1.5F, Look.ACCENT);
+    if (colors == null) fill(x, cy - 1.5F, sw, 3, 1.5F, 0x24FFFFFF);
+    else {
+      int parts = colors.length - 1;
+      fill(x, cy - 1.5F, 6, 3, 1.5F, colors[0]);
+      fill(x + sw - 6, cy - 1.5F, 6, 3, 1.5F, colors[parts]);
+      beginShapes();
+      for (int i = 0; i < parts; i++) {
+        float from = Math.max(x + 1.5F, x + sw * i / parts), to = Math.min(x + sw - 1.5F, x + sw * (i + 1) / parts);
+        quad(from, cy - 1.5F, colors[i], from, cy + 1.5F, colors[i], to, cy + 1.5F, colors[i + 1], to, cy - 1.5F, colors[i + 1]);
+      }
+      endShapes();
+    }
+    if (colors == null && at > 0.001F) fill(x, cy - 1.5F, Math.max(3, sw * at), 3, 1.5F, Look.ACCENT);
     fill(x + sw * at - 2.5F - grip / 2, cy - 4.5F - grip / 2, 5 + grip, 9 + grip, 2, -1);
     float left = x;
     return zone(id, x - 5, y - 8, sw + 10, 16).click(() -> slide.to(Math.max(0, Math.min(1, (mx - left) / sw)), true))

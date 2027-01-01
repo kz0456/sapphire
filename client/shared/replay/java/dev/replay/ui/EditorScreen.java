@@ -46,7 +46,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
    */
   private String wanted, wished;
   private List<LibraryItem> bring = Collections.emptyList();
-  private LibraryItem first;
+  private LibraryItem first, cover;
   private float[] origin;
 
   private Desk desk;
@@ -97,6 +97,21 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     screen.wished = LibraryScreen.fileName(Sources.title(item));
     if (Replays.engine().library().usedBy(item.id).contains(screen.wished)) screen.wanted = screen.wished;
     else screen.bring = Collections.singletonList(item);
+    return screen;
+  }
+
+  /**
+   * Create an editor with a saved project.
+   *
+   * @param cover What its card in the library shows, or null.
+   * @param origin Where that is, as fractions of the screen.
+   */
+  static EditorScreen saved(GuiScreen from, String project, LibraryItem cover, float[] origin) {
+    EditorScreen screen = new EditorScreen(from);
+    screen.wanted = project;
+    screen.wished = "Untitled";
+    screen.cover = cover;
+    screen.origin = cover == null ? null : origin;
     return screen;
   }
 
@@ -167,6 +182,8 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
         break;
       }
     projects.last(project.name);
+    // it keeps the look it is shown with from now on
+    if (project.style == null) project = project.withStyle(Prefs.style());
     Project next = project;
     int before = project.duration();
     for (LibraryItem item : bring) next = Edits.addClip(next, -1, item);
@@ -179,13 +196,18 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     view = new Viewport(this, desk);
     inspector = new Inspector(this, desk);
     shelf = new Shelf(this, desk, line);
-    panel = new ExportPanel(this, desk);
+    if (panel != null) panel.release();
+    Desk opened = desk;
+    panel = new ExportPanel(this, exporting, desk, opened::now);
+    panel.close = () -> exportPanel(false);
+    panel.export = this::export;
     shelved = Prefs.data.shelf && first == null || desk.now().clips.isEmpty();
     askedAt = ui.now;
     looped = null;
     if (session == null) return;
     desk.session = session;
     session.project(desk.now());
+    panel.shown();
     session.seek(0);
   }
 
@@ -226,8 +248,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       // show the title being changed in full, or a new one would be invisible at the start of its fade
       session.titlePainter((title, w, h, opacity) ->
           Titles.PAINTER.paint(title, w, h, !session.playing() && desk.titles.contains(title.id) ? 1 : opacity));
-      session.view(Prefs.view());
-      session.style(panel.settings());
+      panel.shown();
       session.muted(Prefs.data.muted);
       session.project(desk.now());
       if (Math.abs(desk.time() - session.time()) > 0.5) session.seek(desk.time());
@@ -274,6 +295,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     Replays.engine().removeListener(this);
     Replays.engine().resourcePacks().release();
     if (opening != null) opening.cancel();
+    if (panel != null) panel.release();
     if (desk != null) {
       if (fresh && !desk.touched) projects.discard(desk.now().name);
       else desk.save();
@@ -329,7 +351,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     ui.fade = seen;
     if (desk == null) {
       if (error != null) failed(ui.w / 2, ui.h / 2);
-      else if (origin != null && first != null) grown(new float[] {0, 0, 0, 0}, 0);
+      else if (origin != null && (first != null || cover != null)) grown(new float[] {0, 0, 0, 0}, 0);
       ui.fade = seen * open;
       if (error != null) ui.iconButton("back", "chevron-left", 8, 7, 22, false, true, Look.SOFT, this::leave).tip("Back", "Esc");
       return;
@@ -338,6 +360,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     desk.saveWhenQuiet();
     if (desk.session != null && looped != desk.now()) loop();
     view.steer(ui.dt);
+    panel.compare(ui);
 
     boolean out = exporting.stage == Exporting.Stage.RUNNING || exporting.stage == Exporting.Stage.DONE || exporting.stage == Exporting.Stage.DOWNLOADING
         || exporting.stage == Exporting.Stage.FAILED;
@@ -448,7 +471,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
    */
   private void grown(float[] at, float open) {
     dev.replay.api.Clip clip = desk == null || desk.now().clips.isEmpty() ? null : desk.now().clips.get(0);
-    LibraryItem item = first != null ? first : clip == null ? null : Sources.item(clip.source);
+    LibraryItem item = first != null ? first : clip == null ? cover : Sources.item(clip.source);
     if (item == null) return;
     float[] now = at.clone();
     if (origin != null && open < 1) {
@@ -561,7 +584,8 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       float nw2 = Math.max(48, ui.width("Not saved", 9.5F));
       ui.zone("unsaved", at - 2, cy - 10, nw2 + 16, 20).tip(Words.error(unsaved)).click(() -> projects.save(desk.settled()));
       at += nw2 + 20;
-    } else if (ui.w > 640) {
+    } else if (ui.w > 640 && (!fresh || desk.touched)) {
+      // one that was only opened is not kept
       ui.text(desk.dirty() ? "Saving" : "Saved", at, cy, 9.5F, Look.mix(Look.MUTED, 0xFF5D6573, saved));
       at += Math.max(38, Math.max(ui.width("Saving", 9.5F), ui.width("Saved", 9.5F)) + 8);
     }
@@ -575,6 +599,9 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     float ew = ui.buttonWidth("Export", "film") + 6;
     right -= ew;
     ui.button("export", "Export", "film", right, cy - 11, ew, 22, exportOpen ? Ui.RAISED : Ui.PRIMARY, !desk.now().clips.isEmpty(), () -> exportPanel(!exportOpen)).tip("Video settings and export");
+    float sw = ui.buttonWidth("Save", "check");
+    right -= sw + 5;
+    ui.button("save", "Save", "check", right, cy - 11, sw, 22, Ui.RAISED, !desk.now().clips.isEmpty(), this::save).tip("Keep it among your edits", "Ctrl+S");
     right -= 30;
     ui.iconButton("toggle side", "panel-right", right, cy - 11, 22, inspecting && !exportOpen, true, () -> {
       if (exportOpen) exportPanel(false);
@@ -589,6 +616,62 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     ui.iconButton("redo", "redo-2", right, cy - 11, 22, false, desk.canRedo(), () -> desk.undo(true)).tip("Redo", "Ctrl+Y");
     right -= 24;
     ui.iconButton("undo", "undo-2", right, cy - 11, 22, false, desk.canUndo(), () -> desk.undo(false)).tip("Undo", "Ctrl+Z");
+  }
+
+  /**
+   * Keep the project among the edits.
+   *
+   * <p>Changes are saved on their own too, so this is for a name and for knowing where it is.
+   */
+  private void save() {
+    if (desk.now().clips.isEmpty()) return;
+    if (!desk.now().name.matches("Untitled( \\d+)?")) {
+      saved();
+      return;
+    }
+    TextBox box = new TextBox(64).placeholder("Name");
+    LibraryItem item = Sources.item(desk.now().clips.get(0).source);
+    box.text(item == null ? desk.now().name : LibraryScreen.fileName(Sources.title(item)));
+    ask(new Dialog(this, "Save edit", "").input(box).answer("Cancel", Ui.RAISED, null).answer("Save", Ui.PRIMARY, () -> {
+      if (!box.text().trim().isEmpty() && !named(LibraryScreen.fileName(box.text()), 0)) return;
+      saved();
+    }));
+  }
+
+  private void saved() {
+    desk.touched = true;
+    fresh = false;
+    desk.save();
+    projects.save(desk.settled());
+    if (!(from instanceof LibraryScreen)) {
+      say("Saved in your edits");
+      return;
+    }
+    say("Saved in your edits", "check", Look.GOOD, "Show", () -> {
+      ((LibraryScreen) from).showEdits();
+      leave();
+    });
+  }
+
+  /**
+   * Give the project another name.
+   *
+   * @param number The number behind it, as it may be taken.
+   * @return Whether it has the name now.
+   */
+  private boolean named(String name, int number) {
+    String next = number == 0 ? name : name.substring(0, Math.min(name.length(), 60)) + " " + number;
+    if (next.equals(desk.now().name)) return true;
+    desk.save();
+    ReplayError why = projects.rename(desk.now().name, next);
+    if (why != null && why.code == ReplayError.Code.NAME_TAKEN && number < 99) return named(name, number == 0 ? 2 : number + 1);
+    if (why != null) {
+      warn(T.f("Not renamed: %s", Words.error(why)));
+      return false;
+    }
+    projects.last(next);
+    desk.rename(next);
+    return true;
   }
 
   private void projectMenu() {
@@ -629,7 +712,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     view.fly(false);
     startTick = 0;
     first = null;
-    exportOpen = false;
+    exportPanel(false);
     if (name == null) create("Untitled");
     else load(name);
   }
@@ -752,25 +835,18 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
   private Menu viewMenu() {
     String[] names = {"HUD", "Hand", "Chat", "Scoreboard", "Name tags", "Particles", "Crosshair", "Open menus"};
     int[] at = {0, 11, 2, 3, 9, 10, 8, 12};
-    boolean[] shown = Prefs.data.export.view;
     Menu menu = new Menu(this).least(130);
     for (int i = 0; i < at.length; i++) {
       int index = at[i];
-      menu.tick(names[i], () -> shown[index], () -> index == 0 || !ExportPanel.partOfHud(index) || shown[0], () -> {
-        shown[index] = !shown[index];
-        Prefs.save();
-        if (desk.session != null) desk.session.view(Prefs.view());
-      });
+      menu.tick(names[i], () -> panel.shows(index), () -> index == 0 || !ExportPanel.partOfHud(index) || panel.shows(0), () -> panel.flip(index));
     }
     menu.line();
     menu.tick("Motion blur", () -> Prefs.data.export.blur, () -> true, () -> {
       Prefs.data.export.blur = !Prefs.data.export.blur;
+      if (Prefs.data.export.blur) Prefs.data.export.resampling = false;
       panel.changed();
     });
-    menu.tick("Color Grading", Prefs::graded, () -> true, () -> {
-      Prefs.graded(!Prefs.graded());
-      panel.changed();
-    });
+    menu.tick("Color Grading", panel::graded, () -> true, panel::flipColors);
     return menu;
   }
 
@@ -844,7 +920,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
 
   void showInspector() {
     inspecting = true;
-    exportOpen = false;
+    exportPanel(false);
     Prefs.data.inspector = true;
     Prefs.save();
   }
@@ -868,6 +944,18 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
 
   void exportPanel(boolean open) {
     exportOpen = open;
+    if (!open && panel != null) panel.moving = false;
+  }
+
+  /**
+   * Invoked when the look of the project may have changed.
+   */
+  void styled() {
+    if (panel != null) panel.shown();
+  }
+
+  ExportPanel exportPanel() {
+    return panel;
   }
 
   Exporting exporting() {
@@ -896,7 +984,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
         if (desk.edit(Edits.relink(desk.now(), missing, item))) say("The clip uses this file now");
       });
     menu.line();
-    menu.item("Open the clips folder", "folder", null, true, () -> Desktop.show(Replays.engine().library().folder(LibraryItem.Kind.CLIP)));
+    menu.item("Open the clips folder", "folder", null, true, () -> Desktop.open(Folders.clips()));
     open(menu.at(x, y));
   }
 
@@ -1020,6 +1108,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     else if (Viewport.grabbed()) view.grab(false);
     else if (desk != null && desk.flying()) view.fly(false);
     else if (line != null && line.blade) line.blade = false;
+    else if (panel != null && panel.moving) panel.moving = false;
     else if (exportOpen) exportPanel(false);
     else if (desk != null && !desk.empty()) desk.nothing();
     else leave();
@@ -1073,10 +1162,11 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
         break;
       case Keyboard.KEY_K: case Keyboard.KEY_B: desk.split(desk.tick()); break;
       case Keyboard.KEY_E: case Keyboard.KEY_M: export(); break;
+      case Keyboard.KEY_S: save(); break;
       case Keyboard.KEY_EQUALS: case Keyboard.KEY_ADD: line.zoom(2, -1); break;
       case Keyboard.KEY_MINUS: case Keyboard.KEY_SUBTRACT: line.zoom(0.5F, -1); break;
       case Keyboard.KEY_DELETE: case Keyboard.KEY_BACK:
-        if (desk.edit(new Project(desk.now().name, null, null, null, desk.now().nextId))) say("Timeline cleared", "trash-2", Look.MUTED, "Undo", () -> desk.undo(false));
+        if (desk.edit(new Project(desk.now().name, null, null, null, desk.now().nextId, desk.now().style))) say("Timeline cleared", "trash-2", Look.MUTED, "Undo", () -> desk.undo(false));
         break;
       default:
     }

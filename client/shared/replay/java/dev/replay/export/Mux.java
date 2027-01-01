@@ -74,7 +74,7 @@ final class Mux {
           "[1:a][2:a]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.891:level=0:latency=1[mixed]");
     }
     Collections.addAll(a, "-map", "0:v:0");
-    if (hasVoice) Collections.addAll(a, "-map", "[mixed]", "-map", "1:a:0", "-map", "2:a:0");
+    if (hasVoice) Collections.addAll(a, "-map", "1:a:0", "-map", "[mixed]", "-map", "2:a:0");
     else if (hasSound) Collections.addAll(a, "-map", "1:a:0");
     Collections.addAll(a, "-c:v", "copy");
     if (hasSound) {
@@ -82,7 +82,8 @@ final class Mux {
           settings.audioKbps + "k");
     }
     if (hasVoice) {
-      String[] names = {"Mixed", "Game", "Microphone"};
+      // players only play the first track, and editors put it on top
+      String[] names = {"Game", "Mixed", "Microphone"};
       for (int i = 0; i < names.length; i++)
         Collections.addAll(a, "-metadata:s:a:" + i, "title=" + names[i], "-metadata:s:a:" + i,
             "handler_name=" + names[i], "-disposition:a:" + i, i == 0 ? "default" : "0");

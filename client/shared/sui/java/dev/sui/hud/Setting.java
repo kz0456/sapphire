@@ -131,13 +131,30 @@ public abstract class Setting<T> {
         public Toggle(String name, boolean value, String tooltip) { super(name, value, tooltip); }
     }
 
-    public static final class Text extends Setting<String> {
+    public static class Text extends Setting<String> {
         public Text(String name, String value) { this(name, value, ""); }
         public Text(String name, String value, String tooltip) { super(name, value, tooltip); }
         @Override public void set(String value) { super.set(value == null ? "" : value); }
     }
 
-    public static final class Slider extends Setting<Float> {
+    /**
+   * A folder, which the player chooses in a window of the system. Empty uses the default.
+   */
+  public static final class Folder extends Text {
+    private final Supplier<String> shown;
+    private final Runnable choose;
+    public Folder(String name, String tooltip, Supplier<String> shown, Runnable choose) {
+      super(name, "", tooltip); this.shown = shown; this.choose = choose;
+    }
+
+    /**
+     * Returns the end of the path that is used now.
+     */
+    public String shownPath() { return shown.get(); }
+    public void choose() { choose.run(); }
+  }
+
+  public static final class Slider extends Setting<Float> {
         private final float min, max, step;
         public Slider(String name, float value, float min, float max, float step) { this(name, value, min, max, step, ""); }
         public Slider(String name, float value, float min, float max, float step, String tooltip) {

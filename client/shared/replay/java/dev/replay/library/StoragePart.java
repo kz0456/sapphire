@@ -15,11 +15,12 @@ import dev.replay.project.ProjectStore;
  * The part for files, which are the format, the library, the projects and the thumbnails.
  */
 public final class StoragePart implements Part {
+  private LibraryState state;
   private LibraryStore library;
 
   @Override
   public void start(EngineContext context) {
-    LibraryState state = new LibraryState(context);
+    state = new LibraryState(context);
     Bin bin = new RecycleBin();
     library = new LibraryStore(context, state, bin, Adapters.wire == null ? 0 : Adapters.wire.protocol());
     ProjectStore projects = new ProjectStore(context, state, bin, id -> library.locate(id) != null);
@@ -34,6 +35,7 @@ public final class StoragePart implements Part {
 
   @Override
   public void settingsChanged(EngineSettings before, EngineSettings now) {
+    if (!before.clipFolder.equals(now.clipFolder)) state.folder(before.clipFolder);
     if (!before.clipFolder.equals(now.clipFolder) || before.clipFolderLimitBytes != now.clipFolderLimitBytes) library.refresh();
   }
 }

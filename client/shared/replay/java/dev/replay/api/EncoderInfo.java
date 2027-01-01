@@ -25,6 +25,13 @@ public final class EncoderInfo extends Value {
    */
   public final Set<ExportSettings.Colour> colours;
 
+  /**
+   * Whether it can keep every pixel.
+   */
+  public boolean canBeLossless() {
+    return codec.canBeLossless() && (name.startsWith("lib") || name.endsWith("_nvenc"));
+  }
+
   public EncoderInfo(String name, ExportSettings.Codec codec, boolean hardware, boolean works, int maxWidth,
       int maxFps1080, Set<ExportSettings.Colour> colours) {
     this.name = name;

@@ -142,7 +142,10 @@ final class Desk {
   }
 
   private void show() {
-    if (session != null) session.project(now());
+    if (session != null) {
+      session.project(now());
+      screen.styled();
+    }
     prune();
   }
 

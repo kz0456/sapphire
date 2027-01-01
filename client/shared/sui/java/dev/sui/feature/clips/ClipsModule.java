@@ -40,6 +40,16 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
     float boxOpacity(boolean editor);
     void drawBox(ClipsModule module, boolean editor);
     void openLibrary(GuiScreen from);
+
+    /**
+     * Returns the end of the path of the folder for clips.
+     */
+    String folder();
+
+    /**
+     * Asks the player for another folder, in a window of the system.
+     */
+    void chooseFolder();
     PauseMenu pauseMenu(GuiScreen screen, List<GuiButton> buttons);
 
     /**
@@ -87,6 +97,11 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
   public final Setting.Key clipKey = key("Save clip key", "Saves the last seconds. While a highlight is offered, saves that");
   public final Setting.Key recordKey = key("Record key", "Starts and stops recording a whole match");
 
+  public final Setting.Folder folder = add(new Setting.Folder("Clips folder", "Where clips and recordings are saved",
+      () -> host == null ? "" : host.folder(), () -> {
+        if (host != null) host.chooseFolder();
+      }));
+
   public final Setting.Slider tail =
       grouped("Highlights", adv(new Setting.Slider("Seconds after a highlight", 3, 0, 15, 1, "How long a highlight's clip goes on after it")));
   public final Setting.Toggle combos = grouped("Highlights", adv(new Setting.Toggle("Clip combos", true, "Offer a clip of long combos")));
@@ -105,8 +120,6 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
       grouped("Recording", adv(new Setting.Toggle("Record microphone", false, "Your own voice, as a separate sound in the editor")));
   public final Setting.Slider buffer =
       grouped("Recording", adv(new Setting.Slider("Buffer memory (MB)", 48, 16, 256, 16, "Memory for the last minutes. Long clips on busy servers need more")));
-  public final Setting.Text folder =
-      grouped("Recording", adv(new Setting.Text("Clips folder", "", "Where clips are saved. Empty: the game's replays folder")));
   public final Setting.Toggle collision =
       grouped("Editor", adv(new Setting.Toggle("Free camera collision", false, "The editor's free camera stops at blocks")));
 

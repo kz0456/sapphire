@@ -320,7 +320,26 @@ public final class Edits {
     List<Title> titles = new ArrayList<>();
     for (Title t : p.titles)
       if (t.end > start && t.start < end) titles.add(place(t, Math.max(0, t.start - start), Math.min(end, t.end) - start));
-    return new Project(p.name, next, titles, null, p.nextId);
+    return new Project(p.name, next, titles, null, p.nextId, p.style);
+  }
+
+  /**
+   * Put projects one after another into a new one, each without what is outside of its range.
+   */
+  public static Project join(String name, List<Project> all) {
+    List<Clip> clips = new ArrayList<>();
+    List<Title> titles = new ArrayList<>();
+    int id = 1, at = 0;
+    for (Project one : all) {
+      Project p = cropToRange(one);
+      for (int i = 0; i < p.clips.size(); i++) {
+        Clip clip = p.clips.get(i).withId(id++);
+        clips.add(i == p.clips.size() - 1 ? clip.withCrossfade(0) : clip);
+      }
+      for (Title t : p.titles) titles.add(t.withId(id++).withEnd(t.end + at).withStart(t.start + at));
+      at += p.duration();
+    }
+    return new Project(name, clips, titles, null, id, null);
   }
 
   /**
@@ -383,7 +402,7 @@ public final class Edits {
       if (end <= start && moves.kept(p.range.start)) end = start + p.range.length();
       range = range(next, start, end);
     }
-    return new Project(p.name, clips, titles, range, next.nextId);
+    return new Project(p.name, clips, titles, range, next.nextId, p.style);
   }
 
   /**

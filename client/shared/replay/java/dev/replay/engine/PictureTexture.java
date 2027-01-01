@@ -26,6 +26,13 @@ public final class PictureTexture {
     texture.updateDynamicTexture();
   }
 
+  /**
+   * Returns the pixels, which must not be changed.
+   */
+  public int[] pixels() {
+    return texture.getTextureData();
+  }
+
   public int id() {
     return texture.getGlTextureId();
   }

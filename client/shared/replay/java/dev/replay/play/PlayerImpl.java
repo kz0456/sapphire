@@ -121,7 +121,7 @@ final class PlayerImpl implements Player, FrameSource {
     if (!item.playable()) return context.failed(refusal(item));
     Clip clip = new Clip(1, item.id, item.startTick, item.endTick, item.startTick, item.endTick, Speed.NORMAL, 0, 0, 0, 1, null, null,
         null, false, null, null);
-    return open(new Project(item.name, Collections.singletonList(clip), null, null, 2), 0);
+    return open(new Project(item.name, Collections.singletonList(clip), null, null, 2, null), 0);
   }
 
   private static ReplayError refusal(LibraryItem item) {
@@ -177,6 +177,11 @@ final class PlayerImpl implements Player, FrameSource {
   @Override
   public CameraPose pose() {
     return open().pose();
+  }
+
+  @Override
+  public CameraPose ears() {
+    return open().ears();
   }
 
   @Override

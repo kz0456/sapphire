@@ -54,6 +54,16 @@ public final class UiPart implements Part, ClipsModule.Host, EngineListener {
   }
 
   @Override
+  public String folder() {
+    return Words.folder(Folders.clips());
+  }
+
+  @Override
+  public void chooseFolder() {
+    Folders.chooseClips();
+  }
+
+  @Override
   public void tick(ClipsModule module) {
     apply(module);
     keys(module);

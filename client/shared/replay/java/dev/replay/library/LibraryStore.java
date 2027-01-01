@@ -70,7 +70,7 @@ public final class LibraryStore implements Library, LibraryIntake {
     this.state = state;
     this.bin = bin;
     this.protocol = protocol;
-    folders = new LibraryFolders(context);
+    folders = new LibraryFolders(context, state);
   }
 
   void connect(ProjectStore projects, PictureCache pictures) {
@@ -143,7 +143,7 @@ public final class LibraryStore implements Library, LibraryIntake {
     synchronized (this) {
       for (Known k : known.values()) k.item = k.item.withName(state.name(k.item.id)).withFavourite(state.favourite(k.item.id));
       known.keySet().removeIf(id -> !found.containsKey(id) && !Files.exists(known.get(id).file));
-      known.keySet().removeIf(id -> !known.get(id).file.getParent().equals(folders.folder(known.get(id).item.kind).toPath()));
+      known.keySet().removeIf(id -> folders.kind(known.get(id).file) != known.get(id).item.kind);
     }
     publish();
   }
@@ -343,8 +343,7 @@ public final class LibraryStore implements Library, LibraryIntake {
       } finally {
         Files.deleteIfExists(next);
       }
-      Kind kind = old.getParent().equals(folders.folder(Kind.CLIP).toPath()) ? Kind.CLIP : Kind.RECORDING;
-      Known fixed = look(kind, old);
+      Known fixed = look(folders.kind(old), old);
       publish();
       if (fixed == null) throw new FormatException(ReplayError.Code.IN_USE, id.value, 0);
       return fixed.item;
@@ -380,7 +379,7 @@ public final class LibraryStore implements Library, LibraryIntake {
     synchronized (this) {
       writing.remove(file.getName());
     }
-    Kind kind = file.getParentFile().equals(folders.folder(Kind.RECORDING)) ? Kind.RECORDING : Kind.CLIP;
+    Kind kind = folders.kind(file.toPath());
     Known added = look(kind, file.toPath());
     if (added == null) throw new IOException(file + " is still being written");
     publish();

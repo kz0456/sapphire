@@ -46,7 +46,7 @@ public final class FakePlayer implements Player {
     if (!item.playable()) return context.failed(ReplayError.of(FakeLibrary.reason(item.health)));
     Clip clip = new Clip(1, item.id, item.startTick, item.endTick, item.startTick, item.endTick, Speed.NORMAL, 0, 0, 0, 1, null, null,
         null, false, null, null);
-    return open(new Project(item.name, Collections.singletonList(clip), null, null, 2), 0);
+    return open(new Project(item.name, Collections.singletonList(clip), null, null, 2, null), 0);
   }
 
   @Override

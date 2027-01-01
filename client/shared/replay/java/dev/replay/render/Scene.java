@@ -1,10 +1,15 @@
 package dev.replay.render;
 
 import dev.replay.api.CameraPose;
+import dev.replay.api.Spot;
 import dev.replay.api.ViewOptions;
 import dev.replay.play.PlayScene;
+import dev.sapphire.replay.ReplayMods;
 import dev.sapphire.replay.ReplayState;
 import dev.sui.hud.AbstractHudModule;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
 
 /**
@@ -34,6 +39,25 @@ public final class Scene {
   public static int oversize = 1;
 
   private Scene() {}
+
+  private static Map<String, Spot> spots;
+  private static Map<String, float[]> places = Collections.emptyMap();
+
+  /**
+   * Tell Sapphire's HUD which boxes to show and where.
+   */
+  public static void arrange(ViewOptions view) {
+    if (view.spots != spots) {
+      spots = view.spots;
+      places = new HashMap<>();
+      for (Map.Entry<String, Spot> one : spots.entrySet()) {
+        Spot spot = one.getValue();
+        places.put(one.getKey(), new float[] {spot.anchor, spot.x, spot.y, spot.scale});
+      }
+    }
+    ReplayMods.hide(view.hiddenMods);
+    ReplayMods.arrange(view.addedMods, places);
+  }
 
   public static boolean hides(boolean shown) {
     return view != null && !shown;

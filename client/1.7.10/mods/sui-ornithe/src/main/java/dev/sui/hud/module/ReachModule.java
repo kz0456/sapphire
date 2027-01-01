@@ -29,6 +29,7 @@ public final class ReachModule extends ValueModule {
 
     @Override protected boolean offInReplay() { return true; }
     @Override protected int recordedAs() { return HudValues.REACH; }
+    @Override protected boolean alwaysRecorded() { return true; }
     @Override protected void record(boolean seen) { HudValues.show(HudValues.REACH, seen ? hits.reachText() : null); }
     @Override protected void replayJumped() { shown = -1; }
 

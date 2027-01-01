@@ -11,7 +11,6 @@ import dev.replay.render.Cursor;
 import dev.replay.render.Foreign;
 import dev.replay.render.Scene;
 import dev.replay.render.TerrainLine;
-import dev.sapphire.replay.ReplayMods;
 import dev.sapphire.replay.ReplayState;
 import java.lang.ref.WeakReference;
 import java.nio.IntBuffer;
@@ -99,7 +98,7 @@ public final class RenderAdapterImpl implements RenderAdapter {
     mc.displayHeight = target.framebufferHeight;
     options.guiScale = Math.max(1, guiScale);
     Scene.view = view;
-    ReplayMods.hide(view.hiddenMods);
+    Scene.arrange(view);
     Scene.pose = null;
     if (ReplayState.active) {
       ReplayState.scene = true;

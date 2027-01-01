@@ -30,17 +30,23 @@ public final class Project extends Value {
   public final int nextId;
 
   /**
+   * How the picture looks, or null as long as the player has not chosen anything.
+   */
+  public final Style style;
+
+  /**
    * The start of each clip, followed by the end of the last one.
    */
   private final int[] starts;
 
-  public Project(String name, List<Clip> clips, List<Title> titles, Span range, int nextId) {
+  public Project(String name, List<Clip> clips, List<Title> titles, Span range, int nextId, Style style) {
     this.name = Limits.text(name, 64);
     this.clips = Limits.list(clips);
     List<Title> sorted = new ArrayList<>(Limits.list(titles));
     sorted.sort(Comparator.comparingInt(t -> t.start));
     this.titles = Collections.unmodifiableList(sorted);
     this.range = range;
+    this.style = style;
     int next = Math.max(1, nextId);
     for (Clip c : this.clips) next = Math.max(next, c.id + 1);
     for (Title t : this.titles) next = Math.max(next, t.id + 1);
@@ -51,27 +57,31 @@ public final class Project extends Value {
   }
 
   public static Project empty(String name) {
-    return new Project(name, null, null, null, 1);
+    return new Project(name, null, null, null, 1, null);
   }
 
   public Project withName(String name) {
-    return new Project(name, clips, titles, range, nextId);
+    return new Project(name, clips, titles, range, nextId, style);
   }
 
   public Project withClips(List<Clip> clips) {
-    return new Project(name, clips, titles, range, nextId);
+    return new Project(name, clips, titles, range, nextId, style);
   }
 
   public Project withTitles(List<Title> titles) {
-    return new Project(name, clips, titles, range, nextId);
+    return new Project(name, clips, titles, range, nextId, style);
   }
 
   public Project withRange(Span range) {
-    return new Project(name, clips, titles, range, nextId);
+    return new Project(name, clips, titles, range, nextId, style);
   }
 
   public Project withNextId(int nextId) {
-    return new Project(name, clips, titles, range, nextId);
+    return new Project(name, clips, titles, range, nextId, style);
+  }
+
+  public Project withStyle(Style style) {
+    return new Project(name, clips, titles, range, nextId, style);
   }
 
   /**
@@ -146,6 +156,6 @@ public final class Project extends Value {
 
   @Override
   Object[] values() {
-    return new Object[] {name, clips, titles, range, nextId};
+    return new Object[] {name, clips, titles, range, nextId, style};
   }
 }

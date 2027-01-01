@@ -7,6 +7,7 @@ import com.google.gson.JsonPrimitive;
 import dev.replay.api.CameraKey;
 import dev.replay.api.CameraPose;
 import dev.replay.api.Clip;
+import dev.replay.api.Grade;
 import dev.replay.api.PathStyle;
 import dev.replay.api.Project;
 import dev.replay.api.ReplayError;
@@ -14,13 +15,17 @@ import dev.replay.api.SoundGroup;
 import dev.replay.api.SourceId;
 import dev.replay.api.Span;
 import dev.replay.api.Speed;
+import dev.replay.api.Spot;
+import dev.replay.api.Style;
 import dev.replay.api.Title;
+import dev.replay.api.ViewOptions;
 import dev.replay.format.FormatException;
 import dev.replay.format.Json;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -50,7 +55,81 @@ final class ProjectCodec {
     JsonArray titles = new JsonArray();
     for (Title title : p.titles) titles.add(write(title));
     o.add("titles", titles);
+    if (p.style != null) o.add("style", write(p.style));
     return o.toString().getBytes(StandardCharsets.UTF_8);
+  }
+
+  /**
+   * The names of the parts of the picture, in the order of {@link #parts}.
+   */
+  private static final String[] PARTS = {"hud", "sapphireHud", "chat", "scoreboard", "bossBar", "titles", "actionBar", "hotbar",
+      "crosshair", "nameTags", "particles", "hand", "screens", "cursor", "hudInFreeCamera"};
+
+  private static boolean[] parts(ViewOptions v) {
+    return new boolean[] {v.hud, v.sapphireHud, v.chat, v.scoreboard, v.bossBar, v.titles, v.actionBar, v.hotbar, v.crosshair,
+        v.nameTags, v.particles, v.hand, v.screens, v.cursor, v.hudInFreeCamera};
+  }
+
+  private static JsonObject write(Style style) {
+    JsonObject o = new JsonObject();
+    Grade g = style.grade;
+    if (g != null) {
+      JsonArray colors = new JsonArray();
+      for (int value : g.sliders()) colors.add(new JsonPrimitive(value));
+      o.add("colors", colors);
+    }
+    boolean[] parts = parts(style.view);
+    for (int i = 0; i < PARTS.length; i++) o.addProperty(PARTS[i], parts[i]);
+    o.addProperty("ownFov", style.view.fov == ViewOptions.Fov.VIEWER);
+    o.add("hiddenMods", names(style.view.hiddenMods));
+    o.add("addedMods", names(style.view.addedMods));
+    JsonObject spots = new JsonObject();
+    for (Map.Entry<String, Spot> one : style.view.spots.entrySet()) {
+      JsonObject spot = new JsonObject();
+      spot.addProperty("anchor", one.getValue().anchor);
+      spot.addProperty("x", one.getValue().x);
+      spot.addProperty("y", one.getValue().y);
+      spot.addProperty("scale", one.getValue().scale);
+      spots.add(one.getKey(), spot);
+    }
+    o.add("spots", spots);
+    return o;
+  }
+
+  private static JsonArray names(Iterable<String> names) {
+    JsonArray out = new JsonArray();
+    for (String name : names) out.add(new JsonPrimitive(name));
+    return out;
+  }
+
+  private static Style style(JsonObject o) {
+    Grade grade = null;
+    JsonElement colors = o.get("colors");
+    if (colors != null && colors.isJsonArray() && colors.getAsJsonArray().size() == 6) {
+      int[] v = new int[6];
+      for (int i = 0; i < 6; i++) {
+        JsonElement e = colors.getAsJsonArray().get(i);
+        v[i] = e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber() ? e.getAsInt() : i < 4 ? 100 : 0;
+      }
+      grade = new Grade(v[0], v[1], v[2], v[3], v[4], v[5], false, false);
+    }
+    boolean[] v = parts(ViewOptions.defaults());
+    for (int i = 0; i < PARTS.length; i++) v[i] = Json.flag(o, PARTS[i], v[i]);
+    Map<String, Spot> spots = new HashMap<>();
+    for (Map.Entry<String, JsonElement> one : Json.object(o, "spots").entrySet()) {
+      if (!one.getValue().isJsonObject()) continue;
+      JsonObject spot = one.getValue().getAsJsonObject();
+      spots.put(one.getKey(), new Spot(Json.whole(spot, "anchor", 0), Json.real(spot, "x", 0), Json.real(spot, "y", 0), Json.real(spot, "scale", 1)));
+    }
+    return new Style(grade, new ViewOptions(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13], v[14],
+        Json.flag(o, "ownFov", false) ? ViewOptions.Fov.VIEWER : ViewOptions.Fov.RECORDED, 0, strings(o.get("hiddenMods")), strings(o.get("addedMods")), spots));
+  }
+
+  private static List<String> strings(JsonElement array) {
+    List<String> out = new ArrayList<>();
+    if (array != null && array.isJsonArray()) for (JsonElement e : array.getAsJsonArray())
+      if (e.isJsonPrimitive() && e.getAsJsonPrimitive().isString()) out.add(e.getAsString());
+    return out;
   }
 
   private static JsonObject write(Clip c) {
@@ -126,7 +205,8 @@ final class ProjectCodec {
     java.util.Set<Integer> ids = new java.util.HashSet<>();
     for (Clip clip : clips) if (clip.id < 0 || !ids.add(clip.id)) throw damaged("clip id " + clip.id);
     for (Title title : titles) if (title.id < 0 || !ids.add(title.id)) throw damaged("title id " + title.id);
-    Project p = new Project(name, clips, titles, null, Json.whole(o, "nextId", 1));
+    Project p = new Project(name, clips, titles, null, Json.whole(o, "nextId", 1),
+        o.has("style") && o.get("style").isJsonObject() ? style(o.getAsJsonObject("style")) : null);
     int start = Math.max(0, Json.whole(o, "rangeStart", 0)), end = Math.min(p.duration(), Json.whole(o, "rangeEnd", 0));
     return end <= start || end - start == p.duration() ? p : p.withRange(new Span(start, end));
   }

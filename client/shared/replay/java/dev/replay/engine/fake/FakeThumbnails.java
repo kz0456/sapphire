@@ -39,6 +39,12 @@ public final class FakeThumbnails implements Thumbnails {
     return Thumbnail.NOT_READY;
   }
 
+  @Override
+  public int[] pixels(SourceId source, int tick) {
+    Object found = loaded.get(source.value + "@" + Math.max(0, tick) / 100 * 100);
+    return found instanceof PictureTexture ? ((PictureTexture) found).pixels() : null;
+  }
+
   private static Thumbnail thumbnail(PictureTexture t) {
     return new Thumbnail(true, t.id(), WIDTH, HEIGHT, 1, 1);
   }

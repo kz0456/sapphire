@@ -1,7 +1,9 @@
 package dev.replay.library;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import dev.replay.api.SourceId;
 import dev.replay.engine.EngineContext;
 import dev.replay.engine.EngineImpl;
@@ -11,13 +13,17 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * What the player decided about the files, which are names, favorites and the last project. Stored in library.json.
+ * What the player decided about the files, which are names, favorites, earlier folders and the last project. Stored in
+ * library.json.
  *
  * <p>Can be used from any thread. Two games can share the folder, so saving only changes what was changed here.
  */
@@ -25,6 +31,11 @@ public final class LibraryState {
   private final EngineContext context;
   private final Path file;
   private final Map<String, Entry> entries = new HashMap<>();
+
+  /**
+   * The folders which were chosen for clips before the current one.
+   */
+  private final Set<String> folders = new LinkedHashSet<>();
   private String lastProject;
   private boolean loaded, saving, projectChanged;
 
@@ -84,6 +95,9 @@ public final class LibraryState {
     try {
       JsonObject json = Json.parse(Files.readAllBytes(file), 16 << 20);
       lastProject = Json.text(json, "lastProject", null, 64);
+      JsonElement earlier = json.get("folders");
+      if (earlier != null && earlier.isJsonArray())
+        for (JsonElement one : earlier.getAsJsonArray()) if (one.isJsonPrimitive()) folders.add(one.getAsString());
       for (Map.Entry<String, JsonElement> e : Json.object(json, "files").entrySet()) {
         if (!e.getValue().isJsonObject()) continue;
         Entry entry = entry(e.getKey());
@@ -139,6 +153,19 @@ public final class LibraryState {
     save();
   }
 
+  synchronized List<String> folders() {
+    load();
+    return new ArrayList<>(folders);
+  }
+
+  /**
+   * Remember a folder, as its clips stay there when another is chosen.
+   */
+  synchronized void folder(String folder) {
+    load();
+    if (!folder.trim().isEmpty() && folders.add(folder.trim())) save();
+  }
+
   public synchronized String lastProject() {
     load();
     return lastProject;
@@ -177,6 +204,11 @@ public final class LibraryState {
     JsonObject json = new JsonObject();
     json.addProperty("format", 1);
     if (lastProject != null) json.addProperty("lastProject", lastProject);
+    if (!folders.isEmpty()) {
+      JsonArray earlier = new JsonArray();
+      for (String folder : folders) earlier.add(new JsonPrimitive(folder));
+      json.add("folders", earlier);
+    }
     JsonObject files = new JsonObject();
     entries.forEach((id, entry) -> {
       if (entry.name.isEmpty() && !entry.favourite) return;

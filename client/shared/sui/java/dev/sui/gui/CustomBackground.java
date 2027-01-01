@@ -3,6 +3,7 @@ package dev.sui.gui;
 import dev.sapphire.desktop.LinuxDialogs;
 import dev.sapphire.text.T;
 import dev.sui.Sui;
+import dev.sui.sapphire.SystemDialog;
 import dev.sui.feature.clips.ClipsModule;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -37,15 +38,9 @@ public final class CustomBackground {
    */
   private static final long FAILURE = 6_000_000_000L;
 
-  /**
-   * The owner of the dialog. This is a window without a size, so that the dialog opens in front of the game.
-   */
-  private static final String OWNER = "$ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "
-      + "Add-Type -AssemblyName System.Windows.Forms; $o=New-Object Windows.Forms.Form -Property "
-      + "@{TopMost=$true;ShowInTaskbar=$false;Opacity=0;WindowState='Minimized'}; $o.Show(); $o.Activate(); ";
-  private static final String PICK = OWNER + "$d=New-Object Windows.Forms.OpenFileDialog; $d.Title=$env:SAPPHIRE_TITLE; "
+  private static final String PICK = SystemDialog.OWNER + "$d=New-Object Windows.Forms.OpenFileDialog; $d.Title=$env:SAPPHIRE_TITLE; "
       + "$d.Filter=$env:SAPPHIRE_FILTER; if ($d.ShowDialog($o) -eq 'OK') {[Console]::Write($d.FileName)}; $o.Close()";
-  private static final String ASK = OWNER + "[Console]::Write([Windows.Forms.MessageBox]::Show($o,$env:SAPPHIRE_TITLE,'Sapphire','YesNo','Question')); $o.Close()";
+  private static final String ASK = SystemDialog.OWNER + "[Console]::Write([Windows.Forms.MessageBox]::Show($o,$env:SAPPHIRE_TITLE,'Sapphire','YesNo','Question')); $o.Close()";
 
   private static final ConcurrentLinkedQueue<Runnable> LATER = new ConcurrentLinkedQueue<>();
   private static MenuMedia media;
@@ -265,6 +260,7 @@ public final class CustomBackground {
   private static String windows(String script, String title, String filter) {
     try {
       ProcessBuilder builder = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-WindowStyle", "Hidden", "-Command", script);
+      SystemDialog.icon(builder.environment());
       builder.environment().put("SAPPHIRE_TITLE", title);
       builder.environment().put("SAPPHIRE_FILTER", filter);
       builder.redirectErrorStream(true);

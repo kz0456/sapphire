@@ -1925,6 +1925,10 @@ public final class SapphireSheet {
       value.clash = () -> KeyClash.with(key.code(), key);
       return value;
     }
+    if (s instanceof Setting.Folder) {
+      final Setting.Folder folder = (Setting.Folder) s;
+      return new Value(label, s.tooltip(), folder::shownPath, null, (right, rowY) -> folder.choose());
+    }
     if (s instanceof Setting.Text) {
       final Setting.Text t = (Setting.Text) s;
       return new Value(label, s.tooltip(), t::get, null, (right, rowY) -> menu.beginNativeTextEdit(t, boxX(right), rowY * k));

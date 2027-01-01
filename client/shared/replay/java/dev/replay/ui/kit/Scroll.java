@@ -24,11 +24,11 @@ public final class Scroll {
   }
 
   /**
-   * Scroll the range from {@code from} to {@code to} into view.
+   * Scroll the range from {@code from} to {@code to} into view, or its start if it does not fit.
    */
   public void show(float from, float to, float view) {
     if (from < target) target = Math.max(0, from);
-    else if (to > target + view) target = to - view;
+    else if (to > target + view) target = Math.min(from, to - view);
   }
 
   public void jump(float to) {

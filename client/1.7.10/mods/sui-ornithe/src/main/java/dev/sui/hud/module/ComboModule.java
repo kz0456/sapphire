@@ -49,6 +49,7 @@ public final class ComboModule extends ValueModule {
 
     @Override protected boolean offInReplay() { return true; }
     @Override protected int recordedAs() { return HudValues.COMBO; }
+    @Override protected boolean alwaysRecorded() { return true; }
     @Override protected void record(boolean seen) { recordWhole(seen); }
     @Override protected void showRecorded(String combo) { show(Integer.parseInt(combo)); }
     @Override protected void replayJumped() { shown = -1; }
