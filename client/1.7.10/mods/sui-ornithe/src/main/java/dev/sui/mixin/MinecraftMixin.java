@@ -80,4 +80,12 @@ public abstract class MinecraftMixin {
      */
     @org.spongepowered.asm.mixin.injection.Inject(method="runGameLoop", at=@At("HEAD"), require=0)
     private void sui$debugFrame(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) { dev.sui.report.DebugRecorder.frame(); }
+
+    /**
+     * Keeps Sapphire's opening on screen instead of the game's white picture.
+     */
+    @org.spongepowered.asm.mixin.injection.Inject(method="loadScreen", at=@org.spongepowered.asm.mixin.injection.At("HEAD"), cancellable=true, require=0)
+    private void sui$keepOpening(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        if (dev.sui.sapphire.Opening.shown()) ci.cancel();
+    }
 }

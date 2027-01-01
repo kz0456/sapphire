@@ -1,11 +1,9 @@
 package dev.sui.sapphire;
 
 /**
- * The light behind the splash screen, which is a low glow rising from the bottom edge.
+ * The light behind the logo while the game opens, which is a low glow rising from the bottom edge.
  */
 public final class Prism {
-  public static final float LOGO_RADIUS = 52, LOGO_LIFT = 22;
-  private static final long ORIGIN = System.nanoTime();
   private static final int STEPS = 64;
   private static final float[] SX = new float[STEPS + 1], SY = new float[STEPS + 1];
   static {
@@ -18,14 +16,8 @@ public final class Prism {
 
   private Prism() {}
 
-  public static float splashScale(float width, float height) {
-    return Math.max(1, Math.min(width / 640F, height / 360F));
-  }
-
   public static void draw(float x, float y, float w, float h, float opacity) {
-    double time = (System.nanoTime() - ORIGIN) / 1e9;
-    glow(x, y, w, h, .5F + .10F * (float) Math.sin(time * .45), 1.12F, .72F, .62F, Theme.ACCENT,
-        (.13F + .03F * (float) Math.sin(time * .7)) * opacity);
+    glow(x, y, w, h, .5F, 1.12F, .72F, .62F, Theme.ACCENT, .13F * opacity);
   }
 
   /**

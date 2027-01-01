@@ -15,7 +15,7 @@ import org.lwjgl.input.Keyboard;
  * The title screen, with every button where the game has it.
  *
  * <p>Mods and the Wardrobe replace Realms, the current account is shown at the top and Sapphire's logo is where the game's
- * would be. The gem of the splash screen settles there when the game opens. The game screen that hosts this draws the
+ * would be. It leaps there from the {@link Opening} when the game opens. The game screen that hosts this draws the
  * panorama and passes the input. The buttons and the account list are laid out in GUI units, and the sign-in panel in
  * menu units, which are {@link #scale} GUI units.
  */
@@ -63,7 +63,6 @@ public final class SapphireTitle {
    */
   private static final float GEM = 56, LOGO_LIFT = 45, LABEL = 9.5F, FOOT = 8;
   private static final String COPYRIGHT = "Copyright Mojang AB. Do not distribute!";
-  private static long firstTitleFrame;
 
   public interface Actions {
     void run(int id);
@@ -91,7 +90,6 @@ public final class SapphireTitle {
   private final List<Button> buttons = new ArrayList<>();
   private final Motion[] hover = new Motion[16];
   private final Actions actions;
-  private long opened;
   private final Motion reveal = new Motion(0), linkReveal = new Motion(0), noteReveal = new Motion(0);
 
   /**
@@ -131,8 +129,6 @@ public final class SapphireTitle {
    */
   public void init(int width, int height) {
     Minecraft mc = Minecraft.getMinecraft();
-    // this fades in from black once, and is simply there when returning from another screen
-    if (opened == 0) opened = System.nanoTime();
     focus = pressed = mouseButton = -1;
     accountsOpen = keyboardList = false;
     accountPressed = -1;
@@ -189,19 +185,22 @@ public final class SapphireTitle {
     // the buttons do not react under the code panel or the open account list
     boolean covered = linking || accountsOpen && overList(pointerX, pointerY);
     int mx = covered ? -1000 : mouseX, my = covered ? -1000 : mouseY;
-    backdrop(now);
+    backdrop();
     dev.sui.gui.SapphireCosmetics.prepare();
 
-    float unit = 1F / Gfx.guiScale();
-    boolean resting = false;
-    if (firstTitleFrame != 0 && now - firstTitleFrame >= 750000000L) {
-      float dots = Gfx.guiScale();
-      resting = Emblem.at("title", Emblem.Kind.LOGO, (logoLeft() + GEM / 2) * dots, logoY() * dots, GEM * dots, true);
-    }
-    float away = (float) Emblem.away(30, .6) * .13F;
+    float dots = Gfx.guiScale(), unit = 1F / dots;
+    Opening.frame();
+    boolean closed = Opening.covered(), opening = Opening.running(), resting;
+    if (closed) resting = Emblem.at("opening", Emblem.Kind.LOGO, Opening.x(), Opening.y(), Opening.side(), false);
+    else resting = Emblem.at("title", Emblem.Kind.LOGO, (logoLeft() + GEM / 2) * dots, logoY() * dots, GEM * dots, true);
+    float back = (float) Emblem.away(30, .6) * .13F;
     for (Button button : buttons) {
       if (button.id == SEND_LOGS) continue;
-      // the buttons spring out of the logo when it comes back
+      // the buttons spring out of the logo when it arrives
+      int row = Math.round((button.y - buttons.get(0).y) / 24);
+      float away = opening ? .15F * Opening.away(row) : back;
+      Gfx.veil = opening && !closed ? Opening.in(row) : 1;
+      if (Gfx.veil < .01F) continue;
       boolean apart = away != 0;
       if (apart) {
         Gfx.push();
@@ -213,6 +212,7 @@ public final class SapphireTitle {
       else Type.label(button.label, button.x + button.w / 2, button.y + button.h / 2 + inset, LABEL, -1);
       if (apart) Gfx.pop();
     }
+    Gfx.veil = 1;
     drawNote(mx, my, now);
     placeAccount(username);
     plate(accountButton, mx, my, now);
@@ -224,14 +224,17 @@ public final class SapphireTitle {
     Type.shadow("Sapphire " + Gfx.VERSION, 5, height - 12, FOOT, 0xB0FFFFFF);
     Type.shadow(COPYRIGHT, width - 5 - Type.width(COPYRIGHT, FOOT), height - 12, FOOT, 0xB0FFFFFF);
 
-    boolean intro = firstTitleFrame == 0 || now - firstTitleFrame < 750000000L;
-    if (resting) Emblem.beneath();
-    if (intro || resting) logoShadow(Theme.ease((now - firstTitleFrame) / 750000000F));
-    // during the intro, the cover of the splash screen fades while its logo settles in its place
-    Gfx.push();
-    Gfx.scale(scale);
-    float title = placeLogo(now, intro || resting);
-    Gfx.pop();
+    if (closed) Emblem.rehearse((logoLeft() + GEM / 2) * dots, logoY() * dots, GEM * dots);
+    float title = opening ? 1 - Opening.cover() : 1;
+    Opening.cover(width, height, 1 - title);
+    if (resting) {
+      Emblem.beneath();
+      if (closed) Images.draw(LOGO, (Opening.x() - Opening.side() / 2) * unit, (Opening.y() - Opening.side() / 2) * unit, Opening.side() * unit, dots, -1);
+      else {
+        logoShadow();
+        Images.draw(LOGO, logoLeft(), logoY() - GEM / 2, GEM, dots, -1);
+      }
+    }
     float progress = title * (float) reveal.update(accountsOpen ? 1 : 0, .18, now);
     listTop = listBase - (1 - progress) * 3;
     if (progress > .01F) drawAccounts(progress);
@@ -280,12 +283,11 @@ public final class SapphireTitle {
   /**
    * Draw a soft shadow under the logo, which makes it stand out from a bright sky.
    */
-  private void logoShadow(float strength) {
-    if (firstTitleFrame == 0 || strength <= 0) return;
+  private void logoShadow() {
     float size = GEM * 1.5F;
     // the game discards anything fainter than a tenth, which is most of a soft shadow
     org.lwjgl.opengl.GL11.glAlphaFunc(516, 0);
-    Images.draw(SHADOW, logoLeft() - GEM / 4, logoY() - size / 2, size, Gfx.guiScale(), tint(0xFFFFFF, strength));
+    Images.draw(SHADOW, logoLeft() - GEM / 4, logoY() - size / 2, size, Gfx.guiScale(), -1);
     org.lwjgl.opengl.GL11.glAlphaFunc(516, .1F);
   }
 
@@ -574,39 +576,10 @@ public final class SapphireTitle {
 
   /**
    * Darken the panorama, mostly at the bottom, to keep the text on it readable.
-   *
-   * <p>It fades in from black.
    */
-  private void backdrop(long now) {
-    float progress = Theme.out((now - opened) / 520000000F);
-    Soft.rect(0, 0, width, height, tint(0x000000, 1 - .8F * progress));
+  private void backdrop() {
+    Soft.rect(0, 0, width, height, tint(0x000000, .2F));
     Soft.gradient(0, height - 40, width, 40, 0x00000000, 0x50000000);
-  }
-
-  /**
-   * Draw the cover, the light and the logo of the intro.
-   *
-   * @param here Whether the logo is in its place, and not on its way from another screen.
-   * @return The progress of the logo, from 0 to 1.
-   */
-  private float placeLogo(long now, boolean here) {
-    Minecraft mc = Minecraft.getMinecraft();
-    if (firstTitleFrame == 0) firstTitleFrame = now;
-    float progress = Theme.ease((now - firstTitleFrame) / 750000000F);
-    float unit = Prism.splashScale(mc.displayWidth, mc.displayHeight) * menuWidth / mc.displayWidth;
-    float held = 1 - progress;
-    if (held > 0) {
-      Soft.rect(0, 0, menuWidth, menuHeight, Math.round(255 * held) << 24 | Theme.INK);
-      Prism.draw(0, 0, menuWidth, menuHeight, held);
-    }
-    float size = 2 * Prism.LOGO_RADIUS * unit * held + GEM / scale * progress;
-    float cx = menuWidth / 2 * held + (logoLeft() + GEM / 2) / scale * progress;
-    float cy = (menuHeight / 2 - Prism.LOGO_LIFT * unit) * held + logoY() / scale * progress;
-    // while the logo moves, its texture is resampled in steps of 8 device pixels, and at its final size afterwards
-    float devicePx = size * pixels;
-    if (held > 0) devicePx = Math.max(8, Math.round(devicePx / 8) * 8);
-    if (here) Images.draw(LOGO, cx - size / 2, cy - size / 2, size, devicePx / size, -1);
-    return progress;
   }
 
   /**
@@ -683,6 +656,7 @@ public final class SapphireTitle {
   }
 
   public void press(int mouseX, int mouseY, int button) {
+    if (Opening.covered()) return;
     if (mouseButton != -1 && mouseButton != button) return;
     float x = mouseX / scale, y = mouseY / scale;
     focus = pressed = mouseButton = -1;

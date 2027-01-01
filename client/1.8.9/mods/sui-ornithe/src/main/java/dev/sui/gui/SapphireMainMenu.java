@@ -38,6 +38,7 @@ public final class SapphireMainMenu extends GuiMainMenu {
 
     @Override public void onGuiClosed() {
         super.onGuiClosed();
+        dev.sui.sapphire.Opening.end();
         ScreenFade.left(null);
     }
 
@@ -70,6 +71,7 @@ public final class SapphireMainMenu extends GuiMainMenu {
 
     private void fallback(String area, Throwable error) {
         Sui.reportOnce("main-menu " + area, error);
+        dev.sui.sapphire.Gfx.veil = 1;
         Sui.openVanillaMenuOnce();
         mc.displayGuiScreen(new GuiMainMenu());
     }

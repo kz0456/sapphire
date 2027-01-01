@@ -75,9 +75,7 @@ public final class Images {
         SOURCES.put(image, source);
       }
       if (px >= source.getWidth()) return null;
-      BufferedImage current = source;
-      while (current.getWidth() >= px * 2) current = scale(current, current.getWidth() / 2, current.getHeight() / 2);
-      if (current.getWidth() != px) current = scale(current, px, Math.max(1, Math.round(px * current.getHeight() / (float) current.getWidth())));
+      BufferedImage current = fit(source, px);
       if (SIZED.size() > 96) SIZED.clear();
       done = Minecraft.getMinecraft().getTextureManager().getDynamicTextureLocation("sapphire_sized", new DynamicTexture(current));
       SIZED.put(key, done);
@@ -85,6 +83,16 @@ public final class Images {
     } catch (Exception error) {
       return null;
     }
+  }
+
+  /**
+   * Returns a picture resampled to a width of {@code px}, or the same one if it is not wider than that.
+   */
+  static BufferedImage fit(BufferedImage source, int px) {
+    BufferedImage current = source;
+    while (current.getWidth() >= px * 2) current = scale(current, current.getWidth() / 2, current.getHeight() / 2);
+    if (current.getWidth() > px) current = scale(current, px, Math.max(1, Math.round(px * current.getHeight() / (float) current.getWidth())));
+    return current;
   }
 
   private static BufferedImage scale(BufferedImage source, int w, int h) {

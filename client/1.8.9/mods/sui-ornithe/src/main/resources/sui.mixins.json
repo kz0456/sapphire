@@ -67,6 +67,7 @@
     "PylonMinecraftFullscreenMixin",
     "PylonMouseMixin",
     "StallLogMinecraftMixin",
+    "OpeningMixin",
     "StallLogProfilerMixin",
     "AnimationsGuiVideoSettingsMixin",
     "AnimationsParticleMixin",
