@@ -1,5 +1,29 @@
 [
   {
+    "version": "2027.01.01-release",
+    "date": "2027-01-01",
+    "notes": [
+      "Add song controls and a drop shadow to the media player",
+      "Add smooth HUD scaling, and chat that moves and scales like any other box",
+      "Add a redesigned export panel with bitrate control",
+      "Add saved edits that can be rendered together, as separate videos or one"
+    ],
+    "full": [
+      "Fix an issue where the creative search could not be typed in",
+      "Fix an issue where sound jumped between ears in exported videos",
+      "Fix an issue where \"Show in folder\" opened the wrong folder",
+      "Fix an issue where HUD backgrounds did not cover the whole text",
+      "Fix an issue where enchanted items looked washed out on the HUD",
+      "Add song controls and a drop shadow to the media player",
+      "Add smooth HUD scaling, and chat that moves and scales like any other box",
+      "Add a redesigned export panel with bitrate control",
+      "Add saved edits that can be rendered together, as separate videos or one",
+      "Add HUD mods that can be moved, added or hidden in replays",
+      "Add a choice of where clips and recordings are saved",
+      "Add a changeable bind for copying chat messages"
+    ]
+  },
+  {
     "version": "2026.12.31-release",
     "date": "2026-12-31",
     "notes": [
