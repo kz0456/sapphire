@@ -577,13 +577,13 @@ namespace at::terrain {
         float clip[16];
         std::memcpy(clip, renderer.state.projection.top(), 64);
         mat4::multiply(clip, renderer.state.modelView.top());
-        bool same = !listDirty && list == activeList && std::memcmp(clip, lastClip, sizeof(clip)) == 0 &&
-                    parameters.x == lastParameters.x && parameters.y == lastParameters.y &&
-                    parameters.z == lastParameters.z && parameters.eyeHeight == lastParameters.eyeHeight &&
-                    parameters.frustumCull == lastParameters.frustumCull;
-        if (same) return;
+        const bool cull = parameters.frustumCull;
+        const bool same = !listDirty && list == activeList && cull == lastParameters.frustumCull &&
+                          (!cull || keptView.covers(clip, cameraX, cameraY, cameraZ));
         std::memcpy(lastClip, clip, sizeof(clip));
         lastParameters = parameters;
+        if (same) return;
+        if (cull) keptView.keep(planes, clip, cameraX, cameraY, cameraZ);
         listDirty = false;
         activeList = list;
 
@@ -596,7 +596,7 @@ namespace at::terrain {
         visibleCoordinates.clear();
         for (auto &layerList: layerVisible) layerList.clear();
 
-        // the same test as frustumVisible, for all planes at once and reading only the Hot entries
+        // the same test as frustumVisible for the kept view, for all planes at once and reading only the Hot entries
         // per plane the box corner furthest along the normal is tested, where the +16 of that corner on x and z is
         // folded into `bias`
         constexpr float OUTSIDE_WORLD = 1.0e7f;
@@ -604,13 +604,13 @@ namespace at::terrain {
         float planeX[WIDE] = {}, planeUp[WIDE] = {}, planeDown[WIDE] = {}, planeZ[WIDE] = {}, bias[WIDE];
         for (int plane = 0; plane < WIDE; plane++) bias[plane] = 1.0f;
         for (int plane = 0; plane < 6; plane++) {
-            planeX[plane] = planes[plane][0];
-            planeUp[plane] = std::max(planes[plane][1], 0.0f);
-            planeDown[plane] = std::min(planes[plane][1], 0.0f);
-            planeZ[plane] = planes[plane][2];
-            bias[plane] = planes[plane][3] + 16.0f * (std::max(planes[plane][0], 0.0f) + std::max(planes[plane][2], 0.0f));
+            const float *wide = keptView.planes[plane];
+            planeX[plane] = wide[0];
+            planeUp[plane] = std::max(wide[1], 0.0f);
+            planeDown[plane] = std::min(wide[1], 0.0f);
+            planeZ[plane] = wide[2];
+            bias[plane] = wide[3] + 16.0f * (std::max(wide[0], 0.0f) + std::max(wide[2], 0.0f));
         }
-        const bool cull = parameters.frustumCull;
         Section *base = sections.data();
         prof::count(prof::PART + prof::N_LIST, list->size());
 #ifdef AT_TERRAIN_SSE
@@ -1246,7 +1246,7 @@ namespace at::terrain {
             std::memcpy(&drawRecord->modelView[12], adjusted, sizeof(adjusted));
         }
         bool facing = !translucent && !shadowView && renderer.state.cullsBack();
-        // the setup frustum intentionally extends the edge sections for entities
+        // the kept view is wider than the picture, and extends the edge sections for entities
         // limit only terrain draws, with the same camera and clip transform that produced those planes
         bool meshCull = !shadowView && arenaUnits == 1 && !renderer.externalPass &&
                         !renderer.state.customProgramValue && !renderer.state.programKind &&
@@ -1261,8 +1261,7 @@ namespace at::terrain {
         const bool tightFacing = meshCull && facing &&
                                  MeshBounds::perspective(renderer.state.projection.top(), renderer.state.modelView.top());
         auto outside = [&](const MeshBounds &bounds, i32 x, i32 y, i32 z) {
-            return meshCull && (y == 0 || y == 15) &&
-                   bounds.outside(planes, static_cast<float>(x * 16 - cameraX), static_cast<float>(y * 16 - cameraY),
+            return meshCull && bounds.outside(planes, static_cast<float>(x * 16 - cameraX), static_cast<float>(y * 16 - cameraY),
                                   static_cast<float>(z * 16 - cameraZ));
         };
 

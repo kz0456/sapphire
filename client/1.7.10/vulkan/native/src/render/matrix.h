@@ -102,26 +102,27 @@ namespace at {
             multiply(m, r);
         }
 
-        inline bool invert(const float *m, float *out) {
-            float a00 = m[0], a01 = m[1], a02 = m[2], a03 = m[3];
-            float a10 = m[4], a11 = m[5], a12 = m[6], a13 = m[7];
-            float a20 = m[8], a21 = m[9], a22 = m[10], a23 = m[11];
-            float a30 = m[12], a31 = m[13], a32 = m[14], a33 = m[15];
-            float b00 = a00 * a11 - a01 * a10;
-            float b01 = a00 * a12 - a02 * a10;
-            float b02 = a00 * a13 - a03 * a10;
-            float b03 = a01 * a12 - a02 * a11;
-            float b04 = a01 * a13 - a03 * a11;
-            float b05 = a02 * a13 - a03 * a12;
-            float b06 = a20 * a31 - a21 * a30;
-            float b07 = a20 * a32 - a22 * a30;
-            float b08 = a20 * a33 - a23 * a30;
-            float b09 = a21 * a32 - a22 * a31;
-            float b10 = a21 * a33 - a23 * a31;
-            float b11 = a22 * a33 - a23 * a32;
-            float determinant = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
-            if (determinant == 0.0f) return false;
-            float d = 1.0f / determinant;
+        template<class T>
+        bool invert(const T *m, T *out) {
+            T a00 = m[0], a01 = m[1], a02 = m[2], a03 = m[3];
+            T a10 = m[4], a11 = m[5], a12 = m[6], a13 = m[7];
+            T a20 = m[8], a21 = m[9], a22 = m[10], a23 = m[11];
+            T a30 = m[12], a31 = m[13], a32 = m[14], a33 = m[15];
+            T b00 = a00 * a11 - a01 * a10;
+            T b01 = a00 * a12 - a02 * a10;
+            T b02 = a00 * a13 - a03 * a10;
+            T b03 = a01 * a12 - a02 * a11;
+            T b04 = a01 * a13 - a03 * a11;
+            T b05 = a02 * a13 - a03 * a12;
+            T b06 = a20 * a31 - a21 * a30;
+            T b07 = a20 * a32 - a22 * a30;
+            T b08 = a20 * a33 - a23 * a30;
+            T b09 = a21 * a32 - a22 * a31;
+            T b10 = a21 * a33 - a23 * a31;
+            T b11 = a22 * a33 - a23 * a32;
+            T determinant = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+            if (determinant == T(0)) return false;
+            T d = T(1) / determinant;
             out[0] = (a11 * b11 - a12 * b10 + a13 * b09) * d;
             out[1] = (a02 * b10 - a01 * b11 - a03 * b09) * d;
             out[2] = (a31 * b05 - a32 * b04 + a33 * b03) * d;
@@ -192,6 +193,9 @@ namespace at {
 
         AT_INLINE float *top() { return data + offset; }
         [[nodiscard]] AT_INLINE const float *top() const { return data + offset; }
+
+        [[nodiscard]] int level() const { return offset / 16; }
+        [[nodiscard]] const float *at(int level) const { return data + level * 16; }
 
         bool push() {
             if (offset + 16 >= depth * 16) return false;

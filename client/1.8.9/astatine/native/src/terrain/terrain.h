@@ -2,6 +2,7 @@
 
 #include "core/common.h"
 #include "core/vk.h"
+#include "kept_view.h"
 #include "memory/range_allocator.h"
 #include "render/commands.h"
 #include "terrain/culling.h"
@@ -361,6 +362,7 @@ namespace at {
             const std::vector<u32> *activeList = nullptr;
             float lastClip[16] = {};
             SetupParameters lastParameters{};
+            KeptView keptView;
             Light lights[MAX_LIGHTS]{};
             u32 lightCount = 0;
 
