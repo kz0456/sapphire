@@ -243,6 +243,11 @@ public final class PingModule extends ValueModule {
     build(ping < 0 ? "..." : Integer.toString(ping), withJump ? " (" + (spike > 0 ? "+" : "") + spike + "%)" : "");
   }
 
+  @Override protected void restyled() {
+    if (sampled) build(SAMPLE, "");
+    else present(shownPing, !jump.isEmpty());
+  }
+
   private void build(String value, String jumpText) {
     String pattern = format == null || format.get().trim().isEmpty() ? DEFAULT_FORMAT : T.t(format.get());
     int at = pattern.indexOf("{value}");

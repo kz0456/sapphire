@@ -1295,6 +1295,7 @@ public class ModuleMenu extends GuiScreen {
     boolean peek = Mouse.isButtonDown(1);
     drawGradientRect(0, 0, width, height, shade(peek ? 0x18 : 0x38) << 24, shade(peek ? 0x28 : 0x58) << 24);
     List<HudElement> elements = Sui.hud().editorElements();
+    if (Mouse.isButtonDown(0)) moveGrabbed(Mouse.getX(), Mouse.getY(), elements);
     layoutHudControls(elements);
     HudElement hover = dragging != null ? dragging : resizing != null ? resizing : hoveredElement(elements, mx, my);
     updateHudControls(hover, mx, my);
@@ -1743,7 +1744,7 @@ public class ModuleMenu extends GuiScreen {
   private void clicked(int mx, int my, int button) {
     try {
       tapKey = -1;
-      if (button >= 2 && editing instanceof Setting.Key && editField == null) {
+      if (editing instanceof Setting.Key && button >= (((Setting.Key) editing).onScreen ? 1 : 2) && editField == null) {
         ((Setting.Key) editing).set(button - 100);
         editing = null;
         saveCurrent();
@@ -2498,6 +2499,7 @@ public class ModuleMenu extends GuiScreen {
     float z = zoom;
     int rx = (int) (mx * z), ry = (int) (my * z);
     List<HudElement> elements = Sui.hud().editorElements();
+    if (Mouse.isButtonDown(0)) moveGrabbed(Mouse.getX(), Mouse.getY(), elements);
     layoutHudControls(elements);
     boolean overPanel = overPanel(mx, my);
     HudElement hover = dragging != null ? dragging : resizing != null ? resizing : overPanel ? null : hoveredElement(elements, rx, ry);
@@ -2591,13 +2593,20 @@ public class ModuleMenu extends GuiScreen {
       paletteAlpha(mx);
       return;
     }
-    if (button != 0) return;
-    if ((view == View.HUD || view == View.HUB) && resizing != null) {
-      resizing.handlePull(pointerX(), pointerY());
-    } else if ((view == View.HUD || view == View.HUB) && dragging != null) {
-      // absolute, so the box keeps the grabbed point under the cursor even when it is held at an edge
-      dragging.dragTo(pointerX(), pointerY(), true, Sui.hud().editorElements());
-    }
+    if (button == 0) moveGrabbed(Mouse.getEventX(), Mouse.getEventY(), Sui.hud().editorElements());
+  }
+
+  /**
+   * Moves or resizes the grabbed box to the mouse.
+   *
+   * <p>Runs every frame, as mouse events only arrive once a tick.
+   */
+  private void moveGrabbed(int mouseX, int mouseY, List<HudElement> elements) {
+    if (view != View.HUD && view != View.HUB) return;
+    float y = mc.displayHeight - mouseY - 1;
+    if (resizing != null) resizing.handlePull(mouseX, y);
+    // absolute, so the box keeps the grabbed point under the cursor even when it is held at an edge
+    else if (dragging != null) dragging.dragTo(mouseX, y, true, elements);
   }
 
   @Override
@@ -2608,7 +2617,10 @@ public class ModuleMenu extends GuiScreen {
       if (paletteTarget != null) dev.sui.config.GlobalOptions.pushRecentColor(paletteTarget.get());
       return;
     }
-    if (state == 0 && finishHudDrag()) saveCurrent();
+    if (state != 0) return;
+    // the button may have been let go a few frames before this event arrived
+    moveGrabbed(Mouse.getEventX(), Mouse.getEventY(), Sui.hud().editorElements());
+    if (finishHudDrag()) saveCurrent();
   }
 
   private boolean finishHudDrag() {
@@ -3115,7 +3127,8 @@ public class ModuleMenu extends GuiScreen {
     try {
       if (value instanceof Number) {
         int key = ((Number) value).intValue();
-        // the game's own names for mouse buttons and the character keys without a code of their own (+ 256)
+        if (key >= -100 && key <= -98) return key == -100 ? "Left click" : key == -99 ? "Right click" : "Middle click";
+        // the game's own names for other mouse buttons and the character keys without a code of their own (+ 256)
         return key == 0 ? "None" : net.minecraft.client.settings.GameSettings.getKeyDisplayString(key);
       }
       Method getter = value.getClass().getMethod("getKeyCodes");

@@ -20,13 +20,17 @@ final class KeyClash {
     return key.twin != null && ("key:" + key.twin.getKeyDescription()).equals(self);
   }
 
+  private static boolean onScreen(Object key) {
+    return key instanceof Setting.Key && ((Setting.Key) key).onScreen;
+  }
+
   /**
    * Returns the name of something else bound to a key, or null.
    *
    * @param self The setting of the asking row, or its "key:" id.
    */
   static String with(int code, Object self) {
-    if (code == 0) return null;
+    if (code == 0 || onScreen(self)) return null;
     try {
       for (KeyBinding binding : Minecraft.getMinecraft().gameSettings.keyBindings)
         if (binding.getKeyCode() == code && !(self instanceof Setting.Key && ((Setting.Key) self).twin == binding) && !("key:" + binding.getKeyDescription()).equals(self))
@@ -35,7 +39,7 @@ final class KeyClash {
         for (AbstractHudModule m : Sui.hud().modules()) {
           if (m instanceof dev.sui.feature.FeatureModule && !((dev.sui.feature.FeatureModule) m).visible()) continue;
           for (Setting<?> s : m.settings())
-            if (s != self && s instanceof Setting.Key && ((Setting.Key) s).code() == code && !twins((Setting.Key) s, self)) return m.name();
+            if (s != self && s instanceof Setting.Key && !onScreen(s) && ((Setting.Key) s).code() == code && !twins((Setting.Key) s, self)) return m.name();
         }
     } catch (Throwable ignored) {
       // mark nothing rather than letting the row fail.

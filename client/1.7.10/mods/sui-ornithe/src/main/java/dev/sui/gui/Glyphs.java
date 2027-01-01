@@ -1,6 +1,7 @@
 package dev.sui.gui;
 
 import dev.sui.Sui;
+import dev.sui.sapphire.Gfx;
 import dev.sapphire.compat.DefaultVertexFormats;
 import dev.sapphire.compat.GlStateManager;
 import dev.sapphire.compat.VertexBuffer;
@@ -157,7 +158,7 @@ public final class Glyphs {
       Minecraft.getMinecraft().getTextureManager().bindTexture(sized.location);
       GlStateManager.enableTexture2D();
       GlStateManager.enableBlend();
-      GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+      Gfx.blendOver();
       GlStateManager.color((color >>> 16 & 255) / 255f, (color >>> 8 & 255) / 255f, (color & 255) / 255f,
           (color >>> 24 & 255) / 255f);
       VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;
@@ -167,6 +168,7 @@ public final class Glyphs {
       wr.pos(left + drawn, top, 0).tex(1, 0).endVertex();
       wr.pos(left, top, 0).tex(0, 0).endVertex();
       Tessellator.instance.draw();
+      Gfx.blend();
       GlStateManager.color(1, 1, 1, 1);
     } catch (Throwable error) {
       failed = true;

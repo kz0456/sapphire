@@ -100,6 +100,8 @@ public final class CooldownsModule extends AbstractHudModule {
   private int lastPearlId = -1, prevHurt, prevSlot = -1, prevSize;
   private boolean wasSwinging, prevUsing, prevGapple;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public CooldownsModule() {
     super("Cooldowns", false, Anchor.BOTTOM_CENTER_LEFT, -125, 0, 82, 42);
     background.makeDefault(false);
@@ -453,6 +455,7 @@ public final class CooldownsModule extends AbstractHudModule {
       RenderHelper.enableGUIStandardItemLighting();
       mc.getRenderItem().renderItemAndEffectIntoGUI(stack, 0, 0);
       RenderHelper.disableStandardItemLighting();
+      Gfx.solidItem(0, 0);
       GlStateManager.disableRescaleNormal();
     } finally {
       GlStateManager.popMatrix();

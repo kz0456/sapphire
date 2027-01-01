@@ -359,13 +359,13 @@ public final class LayoutMath {
             float roomX = left ? fixedX : (float) space.width - fixedX;
             float roomY = top ? fixedY : (float) space.height - fixedY;
             float fit = ownScale * Math.min(roomX / b[2], roomY / b[3]);
-            limit = Math.max(ownScale, (float) Math.floor(fit * 100 + 0.0001) / 100);
+            limit = Math.max(ownScale, (float) Math.floor(fit * 1000 + 0.001) / 1000);
         }
 
         public float scaleAt(float x, float y) {
             float delta = (left ? pixelX - x : x - pixelX) + (top ? pixelY - y : y - pixelY);
             if (delta == 0) return scale;
-            return Math.min(limit, Math.round(scale * (1 + delta / span) * 100) / 100f);
+            return Math.min(limit, Math.round(scale * (1 + delta / span) * 1000) / 1000f);
         }
 
         public void place(Box box, float ownScale) {
@@ -383,10 +383,8 @@ public final class LayoutMath {
     }
 
     /**
-     * Returns the nearest scale that makes every pixel of the text and icons a whole number of screen pixels, as uneven
-     * ones look rough.
-     *
-     * <p>A box shrunk below that is drawn as asked.
+     * Returns the scale that layouts older than version 6 were drawn at, where every pixel of the text and icons was a
+     * whole number of screen pixels unless the box was shrunk below that.
      */
     public static float crisp(float scale, int density) {
         float pixels = scale * density;
@@ -394,12 +392,12 @@ public final class LayoutMath {
     }
 
     /**
-     * Returns a scale as the HUD stores it, which is in hundredths.
+     * Returns a scale as the HUD stores it, which is in thousandths.
      *
-     * <p>This way, steps of 0.05 add up exactly.
+     * <p>A box as wide as the screen then grows by about a pixel at a time, and steps of 0.05 still add up exactly.
      */
     public static float scale(float value,float min,float max) {
-        return Math.round(clamp(value,min,max)*100)/100f;
+        return Math.round(clamp(value,min,max)*1000)/1000f;
     }
 
     /**

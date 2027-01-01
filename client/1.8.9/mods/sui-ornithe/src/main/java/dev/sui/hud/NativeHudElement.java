@@ -50,7 +50,7 @@ final class NativeHudElement implements HudElement {
 
   public float scale() { return module.scale(); }
   public void scale(float value) { module.scale(value); }
-  public void stepScale(boolean up) { module.stepScale(space(), up); }
+  public void stepScale(boolean up) { module.stepScale(up); }
   public float drawScale() { return module.scale(); }
   public boolean locked() { return module.layoutLocked(); }
 

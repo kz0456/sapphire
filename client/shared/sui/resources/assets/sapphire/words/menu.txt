@@ -185,6 +185,9 @@ Nothing to set here | Aquí no hay nada que ajustar | Rien à régler ici | Tu n
 No keys to set here | Aquí no hay teclas que asignar | Aucune touche à régler ici | Tu nie ma klawiszy do ustawienia | ここに設定できるキーはありません | 설정할 키가 없습니다 | 这里没有可设置的按键
 Press a key | Presiona una tecla | Appuyez sur une touche | Naciśnij klawisz | キーを押してください | 키를 누르세요 | 请按一个键
 Not set | Sin asignar | Non défini | Nie ustawiono | 未設定 | 설정 안 됨 | 未设置
+Left click | Clic izquierdo | Clic gauche | Lewy przycisk | 左クリック | 왼쪽 클릭 | 左键
+Right click | Clic derecho | Clic droit | Prawy przycisk | 右クリック | 오른쪽 클릭 | 右键
+Middle click | Clic central | Clic du milieu | Środkowy przycisk | 中クリック | 가운데 클릭 | 中键
 None | Ninguno | Aucun | Brak | なし | 없음 | 无
 Also used by %s | También la usa %s | Aussi utilisée par %s | Używa go też %s | %sでも使用中 | %s에서도 사용 중 | %s也在使用
 Turn on %s first | Primero activa %s | Activez d'abord %s | Najpierw włącz: %s | 先に「%s」をオンにしてください | 먼저 %s 설정을 켜세요 | 请先开启“%s”

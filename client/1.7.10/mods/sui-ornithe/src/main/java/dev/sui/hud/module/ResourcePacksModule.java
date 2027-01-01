@@ -32,6 +32,8 @@ public final class ResourcePacksModule extends AbstractHudModule {
   private boolean showIcon, showExtension;
   private int row;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public ResourcePacksModule() { super("Resource packs", false, Anchor.TOP_RIGHT, 0, 0, 80, 28); }
 
   @Override public void tick() {

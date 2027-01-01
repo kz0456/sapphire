@@ -1,7 +1,7 @@
 package dev.sui.chat;
 
 /**
- * Lets the chat screen ask which message is under the mouse.
+ * Gives the chat screen the message under the mouse, and the HUD editor the newest lines.
  *
  * <p>Implemented by the chat mixin.
  */
@@ -11,4 +11,9 @@ public interface ChatAccess {
    * line.
    */
   String sui$messageAt(int rawMouseX, int rawMouseY);
+
+  /**
+   * Returns the newest lines as they are drawn, newest first.
+   */
+  java.util.List<String> sui$newest(int count);
 }

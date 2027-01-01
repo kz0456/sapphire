@@ -2345,6 +2345,10 @@ public final class SapphireSheet {
     return card.nativeModule != null && card.nativeModule.hasHud();
   }
 
+  private static boolean placeable(ModuleMenu.Card card) {
+    return card.nativeModule != null && card.nativeModule.placeable();
+  }
+
   private float[] backButton() {
     return new float[] {contentX, contentY + 11, 24, 24};
   }
@@ -2370,9 +2374,9 @@ public final class SapphireSheet {
     float tint = lit(card, on);
     moduleGlyph(glyphName(card), contentX + 34, contentY + 14, 18, mix(0xFFA8AEBB, 0xFF8DB8FF, tint));
     float[] reset = resetButton(), edit = hudButton();
-    float titleRoom = (hud ? edit[0] : reset[0]) - contentX - 70;
+    float titleRoom = (placeable(card) ? edit[0] : reset[0]) - contentX - 70;
     text("§l" + trim(shown(card.name), titleRoom / 1.3F), contentX + 62, contentY + 10, 1.3F, -1);
-    if (hud) {
+    if (placeable(card)) {
       smallButton("Edit HUD", edit[0], edit[1], edit[2], edit[3], false, "page edit", mx, my);
     }
     boolean sure = armed("reset");
@@ -3540,8 +3544,7 @@ public final class SapphireSheet {
         back();
         return true;
       }
-      boolean hud = hasHud(menu.selected);
-      if (hud && over(hudButton(), mx, my)) {
+      if (placeable(menu.selected) && over(hudButton(), mx, my)) {
         Gfx.click();
         menu.editInHud(menu.selected.nativeModule);
         return true;

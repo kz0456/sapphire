@@ -401,7 +401,6 @@ Critical durability color | Color de durabilidad crítica | Couleur de durabilit
 Critical hit | Golpe crítico | Coup critique | Cios krytyczny | クリティカル | 치명타 | 暴击
 Critical hits (%) | Golpes críticos (%) | Coups critiques (%) | Ciosy krytyczne (%) | クリティカル（%） | 치명타 (%) | 暴击（%）
 Crits | Críticos | Critiques | Krytyki | クリティカル | 치명타 | 暴击
-Ctrl+click copies | Ctrl+clic copia | Ctrl+clic pour copier | Ctrl+klik kopiuje | Ctrl＋クリックでコピー | Ctrl+클릭으로 복사 | Ctrl+点击复制
 Curse flash size | Tamaño de la maldición | Taille de la malédiction | Rozmiar klątwy | 呪いの表示の大きさ | 저주 화면 크기 | 诅咒画面大小
 Curse flash strength | Intensidad de la maldición | Force de la malédiction | Siła klątwy | 呪いの表示の濃さ | 저주 화면 강도 | 诅咒画面强度
 Customize the game's crosshair | Personalizar la mira del juego | Personnaliser le viseur du jeu | Dostosuj celownik gry | ゲーム標準のクロスヘアを変更 | 게임 십자선 꾸미기 | 自定义游戏自带准星
@@ -435,6 +434,7 @@ Edge color, hit cooldown | Contorno tras un golpe | Contour après un coup | Kra
 Edge width | Grosor del contorno | Épaisseur du contour | Grubość krawędzi | 辺の太さ | 가장자리 굵기 | 边线粗细
 Enable HurtCam | Sacudida al recibir daño | Secousse de dégâts | Drżenie od obrażeń | 被ダメージ時の揺れ | 피격 흔들림 켜기 | 受伤抖动
 HurtCam multiplier | Intensidad de la sacudida | Force de la secousse | Siła drżenia | 揺れの倍率 | 흔들림 배율 | 抖动倍数
+Copy message | Copiar mensaje | Copier le message | Kopiuj wiadomość | メッセージをコピー | 메시지 복사 | 复制消息
 Shake direction | Dirección de la sacudida | Sens de la secousse | Kierunek drżenia | 揺れる向き | 흔들리는 방향 | 抖动方向
 Use OLD HurtCam type | Usar la sacudida antigua | Utiliser l'ancienne secousse | Użyj starego drżenia | 旧バージョンの揺れを使う | 옛날 흔들림 사용 | 使用旧版抖动
 Enchanted hits (%) | Golpes encantados (%) | Coups enchantés (%) | Zaklęte ciosy (%) | エンチャント攻撃（%） | 마법 부여 타격 (%) | 附魔攻击（%）
@@ -890,6 +890,7 @@ Equipment | Equipamiento | Équipement | Wyposażenie | 装備 | 장비 | 装备
 Enchants | Encantamientos | Enchantements | Zaklęcia | エンチャント | 마법 부여 | 附魔
 Tag size | Tamaño del nombre | Taille du pseudo | Rozmiar nazwy | タグの大きさ | 이름표 크기 | 标签大小
 Constant size | Tamaño constante | Taille constante | Stały rozmiar | 大きさを一定に | 크기 일정하게 | 固定大小
+Copy color codes | Copiar códigos de color | Copier les codes couleur | Kopiuj kody kolorów | カラーコードもコピー | 색 코드도 복사 | 复制颜色代码
 
 # keys
 Open Clips | Abrir Clips | Ouvrir Clips | Otwórz Klipy | クリップを開く | 클립 열기 | 打开片段

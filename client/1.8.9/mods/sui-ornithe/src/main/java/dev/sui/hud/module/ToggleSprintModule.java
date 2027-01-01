@@ -267,6 +267,11 @@ public final class ToggleSprintModule extends LabelModule {
     else if (contentWidth() <= 0) resize();
   }
 
+  @Override
+  protected void restyled() {
+    if (showLabel.get()) resize();
+  }
+
   /**
    * Multiplies the fly speed while flying in Creative or Spectator with the sprint key held, also when going up or
    * down.

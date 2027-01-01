@@ -52,7 +52,7 @@ final class HudHistory {
 
   static List<Entry> take(List<AbstractHudModule> modules) {
     List<Entry> out = new ArrayList<>(modules.size());
-    for (AbstractHudModule m : modules) if (m.hasHud() && m.rememberEnabled()) out.add(new Entry(m));
+    for (AbstractHudModule m : modules) if (m.placeable() && m.rememberEnabled()) out.add(new Entry(m));
     return out;
   }
 

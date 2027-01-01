@@ -17,7 +17,7 @@ public abstract class FeatureModule extends AbstractHudModule {
 
   @Override public final boolean hasHud() { return false; }
 
-  @Override protected final void draw(float partialTicks, boolean editor) { }
+  @Override protected void draw(float partialTicks, boolean editor) { }
 
   /**
    * Add a setting of another module to this card. This is used to merge cards.

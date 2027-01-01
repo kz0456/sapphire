@@ -59,6 +59,8 @@ public final class PotionModule extends AbstractHudModule {
   private boolean samples;
   private int blinkTick;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public PotionModule() {
     super("Potion status", false, Anchor.BOTTOM_RIGHT, -5, -84, 80, 16);
     padding.makeDefault((float) NORMAL_PADDING);

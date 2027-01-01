@@ -61,6 +61,11 @@ public final class ToggleSneakModule extends LabelModule {
   }
 
   @Override
+  protected void restyled() {
+    if (showLabel.get()) resize();
+  }
+
+  @Override
   public void enabled(boolean on) {
     super.enabled(on);
     if (!on) {

@@ -114,6 +114,7 @@
     "NickHiderSkinMixin",
     "TabListMixin",
     "ChatFeaturesMixin",
+    "ChatLineMixin",
     "AutoReconnectGuiDisconnectedMixin",
     "GuiChatMixin",
     "LivingLayersDistanceMixin",

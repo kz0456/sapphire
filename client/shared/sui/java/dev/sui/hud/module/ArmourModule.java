@@ -72,6 +72,8 @@ public final class ArmourModule extends AbstractHudModule {
   private boolean preparedVanilla;
   private int ticks, editorTick = -100;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public ArmourModule() {
     super("Armour status", true, Anchor.BOTTOM_RIGHT, 0, 0, ICON + 2 * EDGE, ICON + TOP + BOTTOM);
     background.makeDefault(false);

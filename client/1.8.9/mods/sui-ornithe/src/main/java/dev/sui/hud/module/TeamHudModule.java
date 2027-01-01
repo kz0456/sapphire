@@ -69,6 +69,8 @@ public final class TeamHudModule extends AbstractHudModule {
   private static Field vesperUuid, vesperX, vesperY, vesperZ;
   private static Method vesperLocation;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public TeamHudModule() {
     super("Team HUD", false, Anchor.CENTER_LEFT, 5, -40, 120, 40);
     background.set(true);

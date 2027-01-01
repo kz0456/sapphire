@@ -225,7 +225,7 @@ public final class HudManager {
         float[] at = module.box(sceneSpace).drawnBounds(sceneSpace);
         if (at[2] > 0 && at[3] > 0 && module.shownOnHud() && !module.nothingToShow()) ReplayMods.drawn(module.name(), at);
       }
-      if (cached) HudCache.mark(module.bounds(resolution), resolution);
+      if (cached) HudCache.mark(module.paintedBounds(resolution), resolution);
     } catch (Throwable error) {
       // the content of a file must not switch off the player's module
       if (module.fromRecording()) module.unreadable();
@@ -302,7 +302,11 @@ public final class HudManager {
   public static float partialTicks() { return partialTicks; }
 
   private static HudSpace space;
-  private static volatile boolean guiUnitOffsets;
+  private static volatile boolean guiUnitOffsets, wholeScales;
+
+  public static HudSpace space() {
+    return space(dev.sapphire.compat.Compat.scaled(Minecraft.getMinecraft()));
+  }
 
   /**
    * Returns the HUD's units for the current window.
@@ -318,6 +322,10 @@ public final class HudManager {
       guiUnitOffsets = false;
       for (AbstractHudModule module : Sui.hud().modules) module.offsetFromGuiUnits(s);
     }
+    if (wholeScales && Sui.hud() != null) {
+      wholeScales = false;
+      for (AbstractHudModule module : Sui.hud().modules) module.wholeScale(s);
+    }
     return s;
   }
 
@@ -327,9 +335,14 @@ public final class HudManager {
   public static void offsetsInGuiUnits(boolean old) { guiUnitOffsets = old; }
 
   /**
-   * Whether the loaded layout still has offsets in GUI units, which the first drawn frame converts.
+   * Sets whether the loaded layout has scales that were drawn rounded to whole pixels, as configs older than version 6 do.
    */
-  public static boolean offsetsInGuiUnits() { return guiUnitOffsets; }
+  public static void scalesInWholePixels(boolean old) { wholeScales = old; }
+
+  /**
+   * Returns the format version of the layout, which is an older one until the first drawn frame has converted it.
+   */
+  public static int layoutVersion() { return guiUnitOffsets ? 4 : wholeScales ? 5 : 6; }
 
   /**
    * Returns every box that the HUD editor can move.
@@ -337,7 +350,7 @@ public final class HudManager {
   public List<HudElement> editorElements() {
     List<HudElement> out = new ArrayList<>();
     for (AbstractHudModule module : modules) {
-      if (!module.hasHud() || !module.enabled()) continue;
+      if (!module.placeable() || !module.enabled()) continue;
       HudElement e = nativeElements.get(module);
       if (e == null) nativeElements.put(module, e = new NativeHudElement(module));
       out.add(e);

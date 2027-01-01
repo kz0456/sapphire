@@ -28,7 +28,7 @@ public interface HudElement {
   void scale(float value);
 
   /**
-   * Move to the next size the box is drawn at, for one step of the wheel.
+   * Scale the box by one step of the wheel.
    */
   void stepScale(boolean up);
 

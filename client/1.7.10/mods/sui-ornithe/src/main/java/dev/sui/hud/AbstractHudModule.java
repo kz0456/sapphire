@@ -5,6 +5,7 @@ import dev.sapphire.replay.ReplayMods;
 import dev.sapphire.replay.ReplayState;
 import dev.sui.font.Fonts;
 import dev.sui.font.SapphireFontRenderer;
+import dev.sui.render.WholePixels;
 import net.minecraft.client.gui.FontRenderer;
 import dev.sui.render.Draw;
 import dev.sui.render.Shapes;
@@ -174,11 +175,27 @@ public abstract class AbstractHudModule {
     LayoutMath.Box box = box(space);
     float x = box.screenX(space), y = box.screenY(space);
     if (!editor && (x >= space.width || y >= space.height || x + box.w() <= 0 || y + box.h() <= 0)) return;
+    float pixels = space.density * box.scale, factor = pixelArt() ? WholePixels.factor(pixels * pixelSize()) : 1;
+    if (factor == 1) {
+      renderIn(space, box, x, y, pixels, partialTicks, editor);
+      return;
+    }
+    if (!editor && (!shownOnHud() || nothingToShow())) return;
+    // a part of an icon or a letter can reach past the box
+    float over = Math.max(2, reach()) * box.scale, r = space.ratio;
+    WholePixels.draw((x - over) * r, (y - over) * r, (box.w() + 2 * over) * r, (box.h() + 2 * over) * r, x * r, y * r, factor,
+        () -> renderIn(space, box, x, y, pixels * factor, partialTicks, editor));
+  }
+
+  /**
+   * @param pixels The pixels per unit of the box in the picture it is drawn into.
+   */
+  private void renderIn(HudSpace space, LayoutMath.Box box, float x, float y, float pixels, float partialTicks, boolean editor) {
     float fontPixels = SapphireFontRenderer.hudPixels;
     GlStateManager.pushMatrix();
     try {
       if (space.ratio != 1f) GlStateManager.scale(space.ratio, space.ratio, 1);
-      SapphireFontRenderer.hudPixels = space.density * box.scale;
+      SapphireFontRenderer.hudPixels = pixels;
       // the compass can fit a narrower visible box without changing its configured width
       if (box.width == width()) {
         renderAt(x, y, box.scale, partialTicks, editor);
@@ -220,6 +237,7 @@ public abstract class AbstractHudModule {
     if (!editor && (!shownOnHud() || nothingToShow())) return;
     GlStateManager.color(1, 1, 1, 1);
     GlStateManager.enableBlend();
+    drawBehind(w, h);
     if (frameBackground()) Draw.rounded(0, 0, w, h, radius.get(), backgroundColor.get());
     float thickness = border.get() ? frameBorderThickness() : 0;
     if (thickness > 0)
@@ -243,6 +261,32 @@ public abstract class AbstractHudModule {
    * Draws the content, where (0, 0) is its top left corner inside the padding.
    */
   protected abstract void draw(float partialTicks, boolean editor);
+
+  /**
+   * Whether the box shows Minecraft's font or icons, whose pixels would be uneven at most scales.
+   */
+  protected boolean pixelArt() {
+    return useVanilla();
+  }
+
+  /**
+   * Returns how many units of the box one pixel of its font and icons takes.
+   */
+  protected float pixelSize() {
+    return 1;
+  }
+
+  /**
+   * Draws what is behind the box, which may reach past it as far as {@link #reach} says.
+   */
+  protected void drawBehind(float w, float h) {}
+
+  /**
+   * Returns how many units the module draws past its box.
+   */
+  protected float reach() {
+    return 0;
+  }
 
   protected boolean frameBackground() {
     return background.get();
@@ -300,6 +344,13 @@ public abstract class AbstractHudModule {
     return true;
   }
 
+  /**
+   * Whether the HUD editor can move and scale the module.
+   */
+  public boolean placeable() {
+    return hasHud();
+  }
+
   protected final float pad() {
     return padded() ? padding.get() : 0;
   }
@@ -333,24 +384,20 @@ public abstract class AbstractHudModule {
     return MAX_SCALE;
   }
 
-  private float drawnScale(HudSpace space) {
-    return drawnScale(space, scale);
+  private float drawnScale(HudSpace space, float scale) {
+    return guiScaled() ? scale / space.ratio : scale;
   }
 
-  private float drawnScale(HudSpace space, float scale) {
-    return LayoutMath.crisp(guiScaled() ? scale / space.ratio : scale, space.density);
+  void stepScale(boolean up) {
+    scale(Math.round((scale() + (up ? .05f : -.05f)) * 20) / 20f);
   }
 
   /**
-   * Scales the box to the next size it is drawn at.
+   * Sets the scale to the size the box had in a config older than version 6, when boxes were only drawn in whole pixels.
    */
-  void stepScale(HudSpace space, boolean up) {
-    float from = drawnScale(space), last;
-    do {
-      last = scale;
-      scale(scale + (up ? .05f : -.05f));
-    } while (scale != last && drawnScale(space) == from);
-    if (drawnScale(space) != from) scale(guiScaled() ? drawnScale(space) * space.ratio : drawnScale(space));
+  protected void wholeScale(HudSpace space) {
+    float drawn = LayoutMath.crisp(drawnScale(space, scale), space.density);
+    scale(guiScaled() ? drawn * space.ratio : drawn);
   }
 
   /**
@@ -432,6 +479,16 @@ public abstract class AbstractHudModule {
     HudSpace space = HudManager.space(r);
     LayoutMath.Box box = box(space);
     return guiUnits(box.drawnBounds(space), space);
+  }
+
+  /**
+   * Returns everything the module draws, in GUI units.
+   */
+  float[] paintedBounds(ScaledResolution r) {
+    float[] b = bounds(r);
+    HudSpace space = HudManager.space(r);
+    float over = reach() * box(space).scale * space.ratio;
+    return over == 0 ? b : new float[] {b[0] - over, b[1] - over, b[2] + 2 * over, b[3] + 2 * over};
   }
 
   /**
@@ -733,7 +790,7 @@ public abstract class AbstractHudModule {
    * <p>The box keeps its distance from its anchor and its size in pixels, so a layout of boxes next to each other stays as
    * it was. A box that follows the GUI scale keeps its own scale, and one at its default place stays there.
    */
-  void offsetFromGuiUnits(HudSpace space) {
+  protected void offsetFromGuiUnits(HudSpace space) {
     boolean moved = anchor != defaultAnchor || offsetX != defaultX || offsetY != defaultY;
     if (moved) {
       offsetX /= space.ratio;

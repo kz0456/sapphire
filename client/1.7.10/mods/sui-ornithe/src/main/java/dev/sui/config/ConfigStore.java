@@ -205,6 +205,7 @@ public final class ConfigStore {
       } else if (setting instanceof Setting.Color) setting.set(value.getAsInt());
       else if (setting instanceof Setting.Choice) setting.set(choiceValue(value, (Setting.Choice) setting));
       else if (setting instanceof Setting.Text) setting.set(value.getAsString());
+      else if (setting instanceof Setting.Key && !((Setting.Key) setting).bound()) setting.set(value.getAsInt());
     });
   }
 
@@ -267,8 +268,7 @@ public final class ConfigStore {
     }
     for (String name : names(absent)) if (!modules.has(name)) modules.add(name, absent.get(name));
     JsonObject root = new JsonObject();
-    // offsets still waiting for their conversion to HUD units are saved as version 4
-    root.addProperty("version", dev.sui.hud.HudManager.offsetsInGuiUnits() ? 4 : 5);
+    root.addProperty("version", dev.sui.hud.HudManager.layoutVersion());
     JsonObject options = new JsonObject();
     options.addProperty("hudScale", GlobalOptions.hudScale);
     options.addProperty("hideAchievements", GlobalOptions.hideAchievements);
@@ -450,6 +450,7 @@ public final class ConfigStore {
       migrateHeartFlashing(options, modules);
       resetRewrittenCards(version, modules);
       if (version < 4) dev.sui.feature.EarlierSettings.migrate(modules);
+      if (version < 6) dev.sui.feature.chat.ChatModule.placeByDefault(child(modules, "Chat"));
     } catch (RuntimeException error) {
       Sui.reportOnce("config migration", error);
     }
@@ -474,6 +475,7 @@ public final class ConfigStore {
       }
     }
     dev.sui.hud.HudManager.offsetsInGuiUnits(guiUnitOffsets);
+    dev.sui.hud.HudManager.scalesInWholePixels(version < 6 && modules.entrySet().size() > 0);
     try {
       JsonObject style = child(root, "hudStyle");
       if (style == null) {

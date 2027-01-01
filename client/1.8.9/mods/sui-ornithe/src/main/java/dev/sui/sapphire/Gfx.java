@@ -114,6 +114,55 @@ public final class Gfx {
   }
 
   /**
+   * Makes an item icon that was just drawn opaque again.
+   *
+   * <p>The enchantment glint clears the opacity, and what is behind a cached picture of the HUD would shine through.
+   */
+  public static void solidItem(float x, float y) {
+    GlStateManager.disableTexture2D();
+    GlStateManager.disableBlend();
+    GlStateManager.disableAlpha();
+    GlStateManager.colorMask(false, false, false, true);
+    // in front of the HUD and behind the icon, so only the pixels of the icon pass
+    GlStateManager.enableDepth();
+    GlStateManager.depthMask(false);
+    GlStateManager.depthFunc(516);
+    GlStateManager.color(1, 1, 1, 1);
+    WorldRenderer wr = Tessellator.getInstance().getWorldRenderer();
+    wr.begin(7, DefaultVertexFormats.POSITION);
+    wr.pos(x, y + 16, 25).endVertex();
+    wr.pos(x + 16, y + 16, 25).endVertex();
+    wr.pos(x + 16, y, 25).endVertex();
+    wr.pos(x, y, 25).endVertex();
+    Tessellator.getInstance().draw();
+    GlStateManager.depthFunc(515);
+    GlStateManager.depthMask(true);
+    GlStateManager.colorMask(true, true, true, true);
+    GlStateManager.enableAlpha();
+    GlStateManager.enableTexture2D();
+  }
+
+  /**
+   * Draws a part of the bound picture, whose colors are already multiplied by its alpha.
+   */
+  public static void picture(float x, float y, float w, float h, float u0, float v0, float u1, float v1) {
+    GlStateManager.enableTexture2D();
+    GlStateManager.enableBlend();
+    GlStateManager.disableAlpha();
+    GlStateManager.tryBlendFuncSeparate(1, 771, 1, 771);
+    GlStateManager.color(1, 1, 1, 1);
+    WorldRenderer wr = Tessellator.getInstance().getWorldRenderer();
+    wr.begin(7, DefaultVertexFormats.POSITION_TEX);
+    wr.pos(x, y + h, 0).tex(u0, v1).endVertex();
+    wr.pos(x + w, y + h, 0).tex(u1, v1).endVertex();
+    wr.pos(x + w, y, 0).tex(u1, v0).endVertex();
+    wr.pos(x, y, 0).tex(u0, v0).endVertex();
+    Tessellator.getInstance().draw();
+    blend();
+    GlStateManager.enableAlpha();
+  }
+
+  /**
    * Sets blending that adds to the opacity already there.
    *
    * <p>In the cached HUD picture (HudCache) the usual blending would replace it, and clear pixels would cut holes in a

@@ -34,6 +34,8 @@ public final class BossBarModule extends AbstractHudModule {
    */
   private boolean showing;
 
+  @Override protected boolean pixelArt() { return true; }
+
   public BossBarModule() {
     // the box starts one row under the name, so that at the default place the name is at y 2 and the bar at y 12 like
     // in the game

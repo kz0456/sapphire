@@ -1,5 +1,6 @@
 package dev.sui.hud.module;
 
+import dev.sui.sapphire.Gfx;
 import dev.sapphire.compat.Compat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound$AttenuationType;
@@ -34,6 +35,8 @@ final class ArmourPlatform {
     RenderHelper.enableGUIStandardItemLighting();
     try {
       Compat.renderItem(mc, stack, x, y);
+      RenderHelper.disableStandardItemLighting();
+      Gfx.solidItem(x, y);
     } finally {
       RenderHelper.disableStandardItemLighting();
       GlStateManager.disableRescaleNormal();

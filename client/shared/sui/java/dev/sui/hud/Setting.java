@@ -92,9 +92,9 @@ public abstract class Setting<T> {
     public final String label() { return label == null ? name : label.get(); }
 
     /**
-     * A key the game itself saves in options.txt, which can be changed from the card of a mod.
+     * A key which can be changed from the card of a mod.
      *
-     * <p>It is not stored in Sapphire's config.
+     * <p>One that is bound to something, such as a key the game saves in options.txt, is not stored in Sapphire's config.
      */
     public static final class Key extends Setting<Integer> {
         public interface Binding {
@@ -108,6 +108,12 @@ public abstract class Setting<T> {
          */
         public net.minecraft.client.settings.KeyBinding twin;
         public Key(String name, int value, String tooltip) { super(name, value, tooltip); }
+
+        /**
+         * Whether the key is only used on a screen, where the right mouse button is free and the game's keys do nothing.
+         */
+        public boolean onScreen;
+        public boolean bound() { return binding != null; }
         public void bind(Binding binding) { this.binding = binding; super.set(binding.get()); }
         public int code() { return binding == null ? get() : binding.get(); }
         @Override public void set(Integer key) { super.set(key); if (binding != null) binding.set(key); }

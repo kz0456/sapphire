@@ -1,13 +1,24 @@
 package dev.sui.feature.chat;
 
+import com.google.gson.JsonObject;
 import dev.sapphire.replay.HudValues;
 import dev.sapphire.replay.ReplayState;
 import dev.sui.Sui;
+import dev.sui.chat.ChatAccess;
+import dev.sui.chat.ChatScale;
 import dev.sui.chat.Mentions;
 import dev.sui.feature.FeatureModule;
 import dev.sui.feature.Features;
+import dev.sui.hud.Anchor;
+import dev.sui.hud.HudManager;
+import dev.sui.hud.HudSpace;
+import dev.sui.hud.LayoutMath;
 import dev.sui.hud.Setting;
+import dev.sui.render.Draw;
+import dev.sui.sapphire.Gfx;
 import dev.sui.server.ServerRulesBridge;
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Pattern;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.settings.KeyBinding;
@@ -23,7 +34,7 @@ import net.minecraft.util.ResourceLocation;
  * server that blocks the mod gives plain vanilla chat.
  */
 public final class ChatModule extends FeatureModule implements Features.Synced {
-  public final Setting.Slider scale = grouped("Look", add(new Setting.Slider("Scale", 1, 0.5F, 2, 0.05F, "Make chat bigger or smaller")));
+  public final Setting.Slider scale = grouped("Look", add(new Setting.Slider("Scale", 1, 0.5F, 2, 0.001F, "Make chat bigger or smaller")));
   public final Setting.Toggle noBackground = grouped("Look", add(new Setting.Toggle("No chat background", true, "Remove the dark box behind chat lines")));
   public final Setting.Toggle shadow = grouped("Look", add(new Setting.Toggle("Chat text shadow", true, "Drop shadow on chat text")));
   public final Setting.Toggle smooth = grouped("Look", add(new Setting.Toggle("Smooth chat", true, "New messages slide in instead of jumping into place")));
@@ -32,7 +43,8 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
   public final Setting.Toggle stack = grouped("Messages", add(new Setting.Toggle("Stack repeated messages", false, "Identical messages in a row become one line with a count")));
   public final Setting.Toggle timestamps = grouped("Messages", add(new Setting.Toggle("Timestamps", false, "A grey [HH:mm] in front of every new message")));
   public final Setting.Toggle longHistory = grouped("Messages", add(new Setting.Toggle("Long chat history", true, "Remember 8192 lines instead of 100")));
-  public final Setting.Toggle copy = grouped("Messages", add(new Setting.Toggle("Ctrl+click copies", false, "Hold Ctrl and click a message to copy it")));
+  public final Setting.Key copy = grouped("Messages", add(new Setting.Key("Copy message", -99, "Press this on a message in the open chat to copy its text")));
+  public final Setting.Toggle copyCodes = grouped("Messages", adv(new Setting.Toggle("Copy color codes", false, "Keep codes like \u00a7c in copied messages")));
 
   private final Setting.Key toggleKey = grouped("Key", add(new Setting.Key("Show or hide chat", 0,
       "Press this key in game to show or hide chat")));
@@ -47,6 +59,8 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
 
   public ChatModule() {
     super("Chat", true);
+    defaultLayout(Anchor.BOTTOM_LEFT, 0, DEFAULT_Y);
+    copy.onScreen = true;
     toggleKey.bind(new Setting.Key.Binding() {
       @Override public int get() {
         KeyBinding key = Sui.chatKey();
@@ -64,6 +78,124 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
   }
 
   @Override public String category() { return "UTILITY"; }
+
+  /**
+   * Together with the bottom left anchor, this stands for the place the game gives the chat.
+   */
+  private static final float DEFAULT_Y = 2 - ChatScale.UNDER;
+
+  @Override public boolean placeable() { return true; }
+  @Override public float scale() { return scale.get(); }
+  @Override public void scale(float value) { scale.set(value); }
+  @Override public float minScale() { return scale.min(); }
+  @Override public float maxScale() { return scale.max(); }
+  @Override protected boolean padded() { return false; }
+  @Override protected boolean frameBackground() { return false; }
+  @Override protected float frameBorderThickness() { return 0; }
+  @Override protected boolean pixelArt() { return true; }
+  @Override protected float pixelSize() { return vanillaScale(); }
+  @Override protected void offsetFromGuiUnits(HudSpace space) {}
+
+  @Override protected void wholeScale(HudSpace space) {
+    if (scale() != 1) scale(LayoutMath.crisp(vanillaScale() * scale(), space.guiScale) / vanillaScale());
+  }
+
+  @Override public void resetLayout() {
+    super.resetLayout();
+    scale.reset();
+  }
+
+  /**
+   * Gives the chat its default place in a config from before it could be moved.
+   */
+  public static void placeByDefault(JsonObject saved) {
+    if (saved == null) return;
+    saved.addProperty("anchor", Anchor.BOTTOM_LEFT.name());
+    saved.addProperty("x", 0);
+    saved.addProperty("y", DEFAULT_Y);
+    saved.addProperty("hudVisible", true);
+  }
+
+  private boolean moved() {
+    return anchor() != Anchor.BOTTOM_LEFT || offsetX() != 0 || offsetY() != DEFAULT_Y;
+  }
+
+  private float vanillaScale() {
+    return Math.max(0.1F, mc.gameSettings.chatScale);
+  }
+
+  private static int guiUnits(int pixels) {
+    int gui = Gfx.guiScale();
+    return (pixels + gui - 1) / gui;
+  }
+
+  /**
+   * Returns the width in GUI units at a scale of 1, like the game draws it.
+   */
+  @Override public float width() {
+    float vanilla = vanillaScale(), drawn = vanilla * scale();
+    float line = ChatScale.exactWidth(ChatScale.vanillaWidth(mc.gameSettings.chatWidth), vanilla, drawn, guiUnits(mc.displayWidth));
+    return (line / drawn + ChatScale.WIDER) * vanilla;
+  }
+
+  /**
+   * Returns the height while the chat is closed. An open chat reaches further up.
+   */
+  @Override public float height() {
+    float vanilla = vanillaScale();
+    int lines = ChatScale.vanillaLines(mc.gameSettings.chatHeightUnfocused);
+    return ChatScale.lines(lines, vanilla * scale(), guiUnits(mc.displayHeight) - ChatScale.FREE) * ChatScale.LINE * vanilla;
+  }
+
+  @Override public LayoutMath.Box box(HudSpace space) {
+    LayoutMath.Box box = new LayoutMath.Box(anchor(), offsetX(), offsetY(), width(), height(), scale() / space.ratio, space.width, space.height);
+    if (!moved()) {
+      box.offsetX = box.offsetY = 0;
+      box.offsetX = ChatScale.LEFT / space.ratio - box.x();
+      box.offsetY = (float) space.areaHeight(true) - ChatScale.UNDER / space.ratio - box.h() - box.y();
+    }
+    return box;
+  }
+
+  @Override public void reanchor(HudSpace space) {
+    if (moved()) super.reanchor(space);
+  }
+
+  /**
+   * Returns the left and bottom edge of the chat in GUI units, or null where the game puts it.
+   *
+   * @param open Whether the text field is on the screen, which the chat stays above.
+   */
+  public float[] place(boolean open) {
+    if (!moved()) return null;
+    HudSpace space = HudManager.space();
+    LayoutMath.Box box = box(space);
+    float left = box.screenX(space) * space.ratio, bottom = (box.screenY(space) + box.h()) * space.ratio;
+    if (open) bottom = Math.min(bottom, guiUnits(mc.displayHeight) - ChatScale.TYPING);
+    return new float[] {left, Math.round(bottom * space.guiScale) / (float) space.guiScale};
+  }
+
+  private static final List<String> SAMPLE = Arrays.asList("<Steve> rematch?", "<Alex> gg", "<Steve> gg");
+
+  /**
+   * Draws the newest messages for the HUD editor.
+   */
+  @Override protected void draw(float partialTicks, boolean editor) {
+    float vanilla = vanillaScale();
+    int lines = Math.round(height() / vanilla / ChatScale.LINE), wide = Math.round(width() / vanilla);
+    List<String> newest = mc.ingameGUI == null ? SAMPLE : ((ChatAccess) mc.ingameGUI.getChatGUI()).sui$newest(lines);
+    if (newest.isEmpty()) newest = SAMPLE;
+    net.minecraft.client.renderer.GlStateManager.pushMatrix();
+    net.minecraft.client.renderer.GlStateManager.translate(0, height(), 0);
+    net.minecraft.client.renderer.GlStateManager.scale(vanilla, vanilla, 1);
+    for (int i = 0; i < newest.size() && i < lines; i++) {
+      int y = -ChatScale.LINE * (i + 1);
+      if (!noBackground.get()) Draw.rect(0, y, wide, y + ChatScale.LINE, 0x7F000000);
+      String line = newest.get(i);
+      mc.fontRendererObj.drawString(line, 0, y + 1, 0xFFFFFFFF, shadow.get());
+    }
+    net.minecraft.client.renderer.GlStateManager.popMatrix();
+  }
 
   /**
    * Returns the module, or null when a server wants vanilla chat.
@@ -85,7 +217,7 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
     String then = HudValues.replayed(HudValues.CHAT);
     if (then != null) return then.equals("0");
     ChatModule module = Features.get(ChatModule.class);
-    return module != null && !module.userEnabled();
+    return module != null && !(module.userEnabled() && module.hudVisible());
   }
 
   /**
@@ -111,7 +243,9 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
     boolean pressed = false;
     while (key.isPressed()) pressed = true;
     if (!pressed || key.getKeyCode() == 0 || mc.thePlayer == null || mc.currentScreen != null) return;
-    enabled(!userEnabled());
+    boolean show = hidden();
+    enabled(show);
+    if (show) hudVisible(true);
     if (Sui.config() != null && Sui.hud() != null) Sui.config().save(Sui.hud());
   }
 
@@ -147,7 +281,6 @@ public final class ChatModule extends FeatureModule implements Features.Synced {
         stack.set(false);
         timestamps.set(false);
         longHistory.set(false);
-        copy.set(false);
         enabled(true);
         if (Sui.config() != null && Sui.hud() != null) Sui.config().save(Sui.hud());
       }

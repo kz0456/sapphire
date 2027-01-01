@@ -1,7 +1,7 @@
 package dev.sui.render;
 
+import dev.sui.sapphire.Gfx;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import dev.sapphire.compat.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import dev.sapphire.compat.VertexBuffer;
@@ -11,7 +11,22 @@ import org.lwjgl.opengl.GL11;
 
 public final class Draw {
     public static void rect(float left, float top, float right, float bottom, int color) {
-        Gui.drawRect((int)left, (int)top, (int)Math.ceil(right), (int)Math.ceil(bottom), color);
+        float x0 = (int) Math.min(left, right), y0 = (int) Math.min(top, bottom);
+        float x1 = (int) Math.ceil(Math.max(left, right)), y1 = (int) Math.ceil(Math.max(top, bottom));
+        // like the game's own, which would cut holes in the cached HUD picture
+        GlStateManager.enableBlend();
+        GlStateManager.disableTexture2D();
+        Gfx.blendOver();
+        GlStateManager.color((color>>>16&255)/255f, (color>>>8&255)/255f, (color&255)/255f, (color>>>24&255)/255f);
+        VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;
+        wr.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION);
+        wr.pos(x0, y1, 0).endVertex();
+        wr.pos(x1, y1, 0).endVertex();
+        wr.pos(x1, y0, 0).endVertex();
+        wr.pos(x0, y0, 0).endVertex();
+        Tessellator.instance.draw();
+        GlStateManager.enableTexture2D();
+        GlStateManager.disableBlend();
     }
 
     public static void rounded(float left, float top, float right, float bottom, float radius, int color) {
@@ -19,12 +34,11 @@ public final class Draw {
         if (r < .75f) { rect(left, top, right, bottom, color); return; }
         // one convex triangle fan around the center of the box, in a single draw call
         // corners get more steps the larger a scaled HUD box shows them
-        float shown = r * Math.max(1f, dev.sui.font.SapphireFontRenderer.hudPixels / 2f);
-        int stride = shown <= 2.5f ? 3 : shown <= 5f ? 2 : 1;
+        int stride = stride(r);
         float cxl = left + r, cxr = right - r, cyt = top + r, cyb = bottom - r;
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+        Gfx.blendOver();
         GlStateManager.color((color>>>16&255)/255f, (color>>>8&255)/255f, (color&255)/255f, (color>>>24&255)/255f);
         if (listsOk) {
             try {
@@ -59,6 +73,14 @@ public final class Draw {
         geometry(left, top, right, bottom, r, stride);
         GlStateManager.enableTexture2D();
         GlStateManager.color(1,1,1,1);
+    }
+
+    /**
+     * Returns how many of the steps of a corner {@link #rounded} skips at a time.
+     */
+    static int stride(float r) {
+        float shown = r * Math.max(1f, dev.sui.font.SapphireFontRenderer.hudPixels / 2f);
+        return shown <= 2.5f ? 3 : shown <= 5f ? 2 : 1;
     }
 
     private static boolean listsOk = true;
@@ -113,7 +135,7 @@ public final class Draw {
         ring(left + t, top + t, right - t, bottom - t, ri, INNER);
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+        Gfx.blendOver();
         GlStateManager.color((color>>>16&255)/255f, (color>>>8&255)/255f, (color&255)/255f, (color>>>24&255)/255f);
         VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;
         wr.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION);
@@ -155,7 +177,7 @@ public final class Draw {
     public static void texture(ResourceLocation texture, float x, float y, float w, float h, float alpha) {
         Minecraft.getMinecraft().getTextureManager().bindTexture(texture);
         GlStateManager.enableBlend();
-        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+        Gfx.blendOver();
         GlStateManager.color(1, 1, 1, alpha);
         Tessellator tessellator = Tessellator.instance;
         VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;
@@ -175,7 +197,7 @@ public final class Draw {
         GlStateManager.disableTexture2D();
         GlStateManager.enableBlend();
         GlStateManager.disableAlpha();
-        GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
+        Gfx.blendOver();
         GlStateManager.shadeModel(7425);
         Tessellator tessellator = Tessellator.instance;
         VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;

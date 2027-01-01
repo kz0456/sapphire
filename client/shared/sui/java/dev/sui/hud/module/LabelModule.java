@@ -168,19 +168,27 @@ public abstract class LabelModule extends AbstractHudModule {
   }
 
   /**
+   * Invoked when the look or font changed, to size the box again. Must be overridden by modules that do not size it for
+   * the label.
+   */
+  protected void restyled() {
+    resize();
+  }
+
+  /**
    * Returns the width.
    *
    * <p>If the look or font changed since the last draw, it is measured before the box is placed.
    */
   @Override
   public float width() {
-    if (style()) resize();
+    if (style()) restyled();
     return super.width();
   }
 
   @Override
   public float height() {
-    if (style()) resize();
+    if (style()) restyled();
     return super.height();
   }
 
