@@ -130,6 +130,8 @@ public abstract class ClipsScreen extends GuiScreen implements PacedScreen {
       ui.end();
     }
     if (mc.currentScreen == this) ScreenFade.draw(this);
+    // this screen made way for the next one while it was drawing itself, and has nothing to show anymore
+    else ScreenFade.stay();
   }
 
   /**

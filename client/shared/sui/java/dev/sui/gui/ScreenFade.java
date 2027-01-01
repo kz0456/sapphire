@@ -134,6 +134,15 @@ public final class ScreenFade {
   }
 
   /**
+   * Show the picture of the last screen for one more frame.
+   *
+   * <p>Used when the next screen only starts drawing in the frame after.
+   */
+  public static void stay() {
+    if (showing) over(LAST, 1);
+  }
+
+  /**
    * Whether the picture of the last screen is still visible.
    */
   public static boolean running() {

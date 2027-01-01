@@ -340,6 +340,11 @@ namespace at {
         if (requested == picture && target == surface.get()) switchTarget(picture);
     }
 
+    // between two frames the window has no image yet, so what needs the last picture has to use the game's own one
+    void Renderer::keepLastPicture() {
+        if (direct && requested == direct && surface->imageIndex < 0) detachDirect();
+    }
+
     // if a read arrives between frames, the private DXGI image still has exactly the last picture
     // acquire it again once, then finish the copy before any resize can retire that image
     // no back buffer is ever read this way
@@ -533,6 +538,7 @@ namespace at {
         if (externalPass) return;
         releaseHeld();
         u32 colorMask = state.colorMaskValue;
+        if ((mask & gl::COLOR_BUFFER_BIT) && colorMask != 0 && colorMask != 0xF) keepLastPicture();
         u32 attachments = 0;
         bool masked = false;
         if ((mask & gl::COLOR_BUFFER_BIT) && colorMask != 0 && !target->ignoresColorClear()) {
@@ -900,6 +906,7 @@ namespace at {
                                   u32 width, u32 height) {
         GpuImage *image = texture->image;
         if (!fitsTextureLevel(image, level, destinationX, destinationY, width, height)) return;
+        keepLastPicture();
         texture->finished = painting();
         ensureRecording();
         endPass();

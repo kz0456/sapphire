@@ -105,7 +105,7 @@ public final class SapphireSheet {
    * Whether the panel came from the hub or the HUD editor (whose shade is already on screen), and whether it returns to
    * one.
    */
-  private boolean paged, overlayIn, overlayOut, selfOpened, modalWas;
+  private boolean paged, overlayIn, selfOpened, modalWas;
   private ModuleMenu.View pageView;
   private ModuleMenu.Card pageCard;
   private final java.util.Map<Object, float[]> hovers = new java.util.HashMap<>(), switches = new java.util.HashMap<>(),
@@ -255,7 +255,7 @@ public final class SapphireSheet {
   /**
    * Runs an action once the panel has faded out, or immediately when the panel is not on screen.
    */
-  void closeThen(Runnable then, boolean toOverlay) {
+  void closeThen(Runnable then) {
     if (!sheetView(menu.view) || frameAt == 0) {
       then.run();
       return;
@@ -263,7 +263,6 @@ public final class SapphireSheet {
     if (closingAt != 0) return;
     closingAt = UiClock.nanos();
     afterClose = then;
-    overlayOut = toOverlay;
   }
 
   boolean closing() {
@@ -670,8 +669,8 @@ public final class SapphireSheet {
 
     float open = settle(since(openedAt, now, OPEN)), leave = closingAt == 0 ? 0 : since(closingAt, now, CLOSE);
     float shown = open * (1 - leave);
-    // the shade behind the panel. when the panel comes from the hub or returns to it, their shade is the starting point
-    int full = Math.round(glide("dim", coloring() ? 0x38 : 0xA8)), base = (leave > 0 ? overlayOut : overlayIn) ? Math.min(full, 0x30) : 0;
+    // the shade behind the panel. when the panel comes from the hub, the hub's shade is the starting point
+    int full = Math.round(glide("dim", coloring() ? 0x38 : 0xA8)), base = leave == 0 && overlayIn ? Math.min(full, 0x30) : 0;
     if (cameFrom != null && open >= 1) cameFrom = null;
     float[] from = cameFrom;
     float solid = from == null ? shown : 1 - leave;

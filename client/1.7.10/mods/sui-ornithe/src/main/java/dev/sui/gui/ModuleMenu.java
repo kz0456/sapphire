@@ -381,11 +381,6 @@ public class ModuleMenu extends GuiScreen {
       }
       // the panel draws its own value box, name box and color palette
       sheet.draw(mouseX, mouseY);
-      // the panel has just faded out into the hub or the editor, where a frame without either would flash
-      if (mc.currentScreen == this && (view == View.HUB || view == View.HUD)) {
-        applyZoom();
-        drawPixels(mouseX, mouseY, partialTicks);
-      }
     } catch (Throwable error) {
       fallback("drawing", error);
     }
@@ -446,6 +441,21 @@ public class ModuleMenu extends GuiScreen {
     // LWJGL 3 may report one unit per notch instead of 120
     if (w != 0 && Math.abs(w) < 120) w = w > 0 ? 120 : -120;
     return w;
+  }
+
+  @Override
+  public void handleInput() {
+    View before = view;
+    super.handleInput();
+    // the pages of the panel have their own motion, and everything else melts into what follows
+    if (view != before && (overlay(before) || overlay(view)) && mc.currentScreen == this) ScreenFade.melt(this);
+  }
+
+  /**
+   * Whether this view is drawn over the game, without the panel.
+   */
+  private static boolean overlay(View view) {
+    return view == View.HUB || view == View.HUD;
   }
 
   @Override
@@ -1724,13 +1734,6 @@ public class ModuleMenu extends GuiScreen {
   @Override
   protected void mouseClicked(int mx, int my, int button) {
     if (exitAt != 0) return;
-    View before = view;
-    clicked(mx, my, button);
-    // the panel comes out of the hub, whose contents fade out too
-    if (before == View.HUB && view != View.HUB && mc.currentScreen == this) ScreenFade.melt(this);
-  }
-
-  private void clicked(int mx, int my, int button) {
     try {
       tapKey = -1;
       // a keybind waiting for its key also takes the extra mouse buttons, stored as -100 + button like in Controls
@@ -2400,7 +2403,8 @@ public class ModuleMenu extends GuiScreen {
    * is entered.
    */
   void enterView(View next) {
-    long now = UiClock.millis();
+    // what melts in is already complete underneath, or it would fade twice
+    long now = UiClock.millis() - (drawnView != null && ScreenFade.running() ? 1000 : 0);
     sheet.viewChanged(drawnView, next);
     fromSheet = drawnView != null && drawnView != View.HUB && drawnView != View.HUD;
     if (next == View.HUB) {
@@ -2991,7 +2995,7 @@ public class ModuleMenu extends GuiScreen {
     if (parent != null || mc.theWorld == null) shut();
     else if (view == View.HUB || view == View.HUD) {
       if (exitAt == 0) exitAt = UiClock.nanos();
-    } else sheet.closeThen(this::shut, false);
+    } else sheet.closeThen(this::shut);
   }
 
   private void shut() {
@@ -3170,11 +3174,9 @@ public class ModuleMenu extends GuiScreen {
       close();
       return;
     }
-    sheet.closeThen(() -> {
-      selected = null;
-      returnToHud = false;
-      view = View.HUB;
-    }, true);
+    selected = null;
+    returnToHud = false;
+    view = View.HUB;
   }
 
   /**
@@ -3183,13 +3185,10 @@ public class ModuleMenu extends GuiScreen {
   void leaveModule() {
     fromCards = false;
     if (returnToHud) {
-      // opened with a widget's cog, so the panel fades out over the editor it came from
-      final View to = hudReturnView;
+      // opened with a widget's cog
       returnToHud = false;
-      sheet.closeThen(() -> {
-        selected = null;
-        view = to;
-      }, true);
+      selected = null;
+      view = hudReturnView;
       return;
     }
     selected = null;
@@ -3238,12 +3237,10 @@ public class ModuleMenu extends GuiScreen {
   }
 
   void openHudEditor() {
-    sheet.closeThen(() -> {
-      selected = null;
-      returnToHud = false;
-      view = View.HUD;
-      Sui.hud().editorOpen(true);
-    }, true);
+    selected = null;
+    returnToHud = false;
+    view = View.HUD;
+    Sui.hud().editorOpen(true);
   }
 
   /**

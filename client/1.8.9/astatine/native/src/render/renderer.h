@@ -275,6 +275,7 @@ namespace at {
         void copyDirectImage(VkImage source);
         void exposeFramebuffer(Framebuffer *framebuffer);
         void detachDirect();
+        void keepLastPicture();
 
         void forgetBindings();
 
