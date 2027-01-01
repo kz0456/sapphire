@@ -32,6 +32,11 @@ public final class GlobalOptions {
   public static volatile String menuBackground = "cherry";
 
   /**
+   * Where the player's own background is, as written by BackgroundPlace.
+   */
+  public static volatile String menuBackgroundPlace = "";
+
+  /**
    * The colors picked last, newest first.
    */
   public static final java.util.List<Integer> recentColors = new java.util.concurrent.CopyOnWriteArrayList<>();

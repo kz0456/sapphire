@@ -3,6 +3,7 @@ package dev.sui.gui;
 import dev.sapphire.desktop.LinuxDialogs;
 import dev.sapphire.text.T;
 import dev.sui.Sui;
+import dev.sui.config.GlobalOptions;
 import dev.sui.sapphire.SystemDialog;
 import dev.sui.feature.clips.ClipsModule;
 import java.io.ByteArrayOutputStream;
@@ -115,7 +116,20 @@ public final class CustomBackground {
 
   private static MenuMedia open(String name) {
     File still = new File(folder(), name + STILL);
-    return new MenuMedia(new File(folder(), name), VIDEOS.contains(MenuMedia.extension(new File(name))) ? still : null);
+    MenuMedia next = new MenuMedia(new File(folder(), name), VIDEOS.contains(MenuMedia.extension(new File(name))) ? still : null);
+    next.place = BackgroundPlace.read(GlobalOptions.menuBackgroundPlace);
+    return next;
+  }
+
+  /**
+   * Saves where the player moved the background to.
+   */
+  static void keepPlace() {
+    if (media == null) return;
+    String place = media.place.write();
+    if (place.equals(GlobalOptions.menuBackgroundPlace)) return;
+    GlobalOptions.menuBackgroundPlace = place;
+    MenuBackground.save();
   }
 
   /**
@@ -209,6 +223,7 @@ public final class CustomBackground {
           media = next;
           searched = true;
           busy = false;
+          GlobalOptions.menuBackgroundPlace = next.place.write();
           MenuBackground.chooseCustom();
           say(null);
           work(() -> clean(folder, name));

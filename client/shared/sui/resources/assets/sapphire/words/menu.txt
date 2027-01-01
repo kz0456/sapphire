@@ -307,6 +307,8 @@ Hidden | Oculto | Masqué | Ukryte | 非表示 | 숨김 | 隐藏
 # title screen, pause menu and accounts
 Choose a background | Elegir un fondo | Choisir un fond | Wybierz tło | 背景を選択 | 배경 선택 | 选择背景
 Pictures, GIFs and videos | Imágenes, GIF y vídeos | Images, GIF et vidéos | Obrazy, GIF-y i filmy | 画像、GIF、動画 | 사진, GIF, 영상 | 图片、GIF和视频
+Edit background | Editar el fondo | Modifier le fond | Edytuj tło | 背景を編集 | 배경 편집 | 编辑背景
+Drag to move, scroll to resize | Arrastra para mover, usa la rueda para cambiar el tamaño | Glisse pour déplacer, molette pour la taille | Przeciągnij, aby przesunąć, kółko zmienia rozmiar | ドラッグで移動、ホイールで大きさを変更 | 드래그로 이동, 휠로 크기 조절 | 拖动可移动，滚轮可缩放
 Loading background | Cargando el fondo | Chargement du fond | Wczytuję tło | 背景を読み込み中 | 배경 불러오는 중 | 正在加载背景
 Can't open that file | No se puede abrir ese archivo | Impossible d'ouvrir ce fichier | Nie można otworzyć tego pliku | そのファイルを開けません | 그 파일을 열 수 없습니다 | 无法打开该文件
 The file picker didn't open | No se abrió el selector de archivos | Le sélecteur de fichiers ne s'est pas ouvert | Okno wyboru pliku się nie otworzyło | ファイル選択画面を開けませんでした | 파일 선택 창이 열리지 않았습니다 | 文件选择窗口未能打开

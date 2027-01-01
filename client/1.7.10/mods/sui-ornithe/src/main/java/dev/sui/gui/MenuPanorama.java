@@ -152,19 +152,24 @@ public final class MenuPanorama {
     }
 
     /**
-     * Draws the player's own picture, which fills the screen and is cropped evenly.
+     * Draws the player's own picture where they put it, which fills the screen and is cropped evenly at first.
      */
     private static void media(MenuMedia media, int width, int height, float alpha) {
         if (!media.bind()) return;
-        float screen = (float) width / Math.max(1, height), picture = media.aspect();
-        float u = picture > screen ? (1 - screen / picture) / 2 : 0, v = picture < screen ? (1 - picture / screen) / 2 : 0;
-        quad(width, height, u, 1 - v, 1 - u, v, media.light(), alpha);
+        float[] box = media.place.box(media.aspect(), width, Math.max(1, height));
+        float left = box[0], top = box[1], right = left + box[2], bottom = top + box[3];
+        if (left > 0.01F || top > 0.01F || right < width - 0.01F || bottom < height - 0.01F) {
+            Gui.drawRect(0, 0, width, height, Math.round(255 * alpha) << 24 | 0x0E0F13);
+            media.bind();
+        }
+        quad(left, top, right, bottom, 0, 1, 1, 0, media.light(), alpha);
     }
 
     /**
-     * Draws the bound texture over the whole screen, from (left, bottom) to (right, top) of the picture.
+     * Draws the bound texture on a part of the screen, from (left, bottom) to (right, top) of the picture.
      */
-    private static void quad(int width, int height, float left, float bottom, float right, float top, float light, float alpha) {
+    private static void quad(float x0, float y0, float x1, float y1, float left, float bottom, float right, float top, float light,
+            float alpha) {
         if (alpha < 1) {
             GlStateManager.enableBlend();
             GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
@@ -173,10 +178,10 @@ public final class MenuPanorama {
         Tessellator tessellator = Tessellator.instance;
         VertexBuffer wr = dev.sapphire.compat.VertexBuffer.INSTANCE;
         wr.begin(7, DefaultVertexFormats.POSITION_TEX);
-        wr.pos(0, height, 0).tex(left, bottom).endVertex();
-        wr.pos(width, height, 0).tex(right, bottom).endVertex();
-        wr.pos(width, 0, 0).tex(right, top).endVertex();
-        wr.pos(0, 0, 0).tex(left, top).endVertex();
+        wr.pos(x0, y1, 0).tex(left, bottom).endVertex();
+        wr.pos(x1, y1, 0).tex(right, bottom).endVertex();
+        wr.pos(x1, y0, 0).tex(right, top).endVertex();
+        wr.pos(x0, y0, 0).tex(left, top).endVertex();
         tessellator.draw();
         GlStateManager.disableBlend();
         GlStateManager.color(1f, 1f, 1f, 1f);
@@ -198,7 +203,7 @@ public final class MenuPanorama {
         mc.getFramebuffer().bindFramebuffer(true);
         GlStateManager.viewport(0, 0, mc.displayWidth, mc.displayHeight);
         image.bindFramebufferTexture();
-        quad(width, height, 0, 0, 1, 1, 1, alpha);
+        quad(0, 0, width, height, 0, 0, 1, 1, 1, alpha);
         image.unbindFramebufferTexture();
     }
 

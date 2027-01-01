@@ -26,7 +26,7 @@ public final class SapphireTitle {
   /**
    * The picture button to the right of Quit.
    *
-   * <p>It picks a background from the PC, and a right click steps through the included ones.
+   * <p>It picks a background from the PC or adjusts the one picked before, and a right click steps through the included ones.
    */
   private static final int BACKGROUND = 6;
 
@@ -247,8 +247,9 @@ public final class SapphireTitle {
    */
   private void drawNote(int mx, int my, long now) {
     String text = dev.sui.gui.CustomBackground.status();
-    if (text == null && focused() == BACKGROUND) text = "Choose a background";
-    for (Button b : buttons) if (text == null && b.id == BACKGROUND && b.contains(mx, my)) text = "Choose a background";
+    boolean over = focused() == BACKGROUND;
+    for (Button b : buttons) over |= b.id == BACKGROUND && b.contains(mx, my);
+    if (text == null && over) text = dev.sui.gui.BackgroundScreen.adjustable() ? "Edit background" : "Choose a background";
     if (text != null) note = text;
     float shown = (float) noteReveal.update(text == null ? 0 : 1, .15, now);
     if (shown < .02F || note.isEmpty()) return;
@@ -745,7 +746,7 @@ public final class SapphireTitle {
         if (id == BACKGROUND) {
           Gfx.click();
           if (button == 1) dev.sui.gui.MenuBackground.step();
-          else dev.sui.gui.CustomBackground.pick();
+          else dev.sui.gui.BackgroundScreen.open();
         } else activate(b.id);
         return;
       }
@@ -835,7 +836,7 @@ public final class SapphireTitle {
 
   private void activate(int id) {
     Gfx.click();
-    if (id == BACKGROUND) dev.sui.gui.CustomBackground.pick();
+    if (id == BACKGROUND) dev.sui.gui.BackgroundScreen.open();
     else actions.run(id);
   }
 }

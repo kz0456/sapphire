@@ -109,7 +109,15 @@ public final class MenuBackground {
     save();
   }
 
-  private static void save() {
+  /**
+   * Goes back to the background everyone starts with. The player's own stays in the list.
+   */
+  static void reset() {
+    GlobalOptions.menuBackground = NAMES[0];
+    save();
+  }
+
+  static void save() {
     if (Sui.config() != null && Sui.hud() != null) Sui.config().save(Sui.hud());
   }
 }

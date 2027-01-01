@@ -276,6 +276,7 @@ public final class ConfigStore {
     options.addProperty("textShadow", GlobalOptions.textShadow);
     options.addProperty("heartFlashing", GlobalOptions.heartFlashing);
     options.addProperty("menuBackground", GlobalOptions.menuBackground);
+    options.addProperty("menuBackgroundPlace", GlobalOptions.menuBackgroundPlace);
     options.addProperty("borderless", GlobalOptions.borderless);
     options.addProperty("chunkPace", GlobalOptions.chunkPace);
     options.addProperty("preloadedChunks", GlobalOptions.preloadedChunks);
@@ -409,6 +410,7 @@ public final class ConfigStore {
     read(options, "textShadow", v -> GlobalOptions.textShadow = bool(v));
     read(options, "heartFlashing", v -> GlobalOptions.heartFlashing = Math.max(0, Math.min(2, v.getAsInt())));
     read(options, "menuBackground", v -> GlobalOptions.menuBackground = dev.sui.gui.MenuBackground.known(v.getAsString()));
+    read(options, "menuBackgroundPlace", v -> GlobalOptions.menuBackgroundPlace = v.getAsString());
     if (options.has("disabledAnimations") && options.get("disabledAnimations").isJsonArray()) {
       GlobalOptions.disabledAnimations.clear();
       for (JsonElement key : options.getAsJsonArray("disabledAnimations"))

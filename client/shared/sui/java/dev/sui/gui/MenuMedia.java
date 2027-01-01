@@ -53,6 +53,11 @@ final class MenuMedia {
   final File file;
 
   /**
+   * Where it is on the screen. Only accessed from the client thread.
+   */
+  BackgroundPlace place = new BackgroundPlace();
+
+  /**
    * The first frame of a video as a picture. This is null for pictures and GIFs.
    */
   private final File still;
