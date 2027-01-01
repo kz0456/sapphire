@@ -24,7 +24,7 @@ extern "C" {
 // recording of a game at 2,000 FPS had 513 different frames. spacing them evenly just below what the GPU can do gives
 // 593
 namespace at::pacer {
-    // "High FPS recording" in the menu, which holds back more for Desktop Capture and very high recording rates
+    // "Steady presentation" in the menu, which holds back more for Desktop Capture and very high recording rates
     inline std::atomic<bool> recording{false};
     // frames are drawn for a video file and the window only shows the progress, so never wait
     inline std::atomic<bool> offline{false};

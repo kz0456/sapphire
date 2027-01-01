@@ -27,7 +27,7 @@ public final class PerfOptions {
     list.add(grp("Frame rate", choice("Container FPS", FpsContexts.index(GlobalOptions.containerFps), FpsContexts.CHOICES, 0, "Frame rate cap while a chest, furnace, crafting table or your inventory is open. Off: the normal limit")));
     list.add(grp("Frame rate", choice("HUD editor FPS", FpsContexts.index(GlobalOptions.hudEditorFps), FpsContexts.CHOICES, 0, "Frame rate cap while the HUD editor is open. Off: the normal limit")));
     if (dev.sui.render.GamePriority.available()) list.add(grp("Frame rate", toggle("Above normal priority", GlobalOptions.highPriority, Defaults.HIGH_PRIORITY, "Asks Windows to favour the game over ordinary background programs. Removes nearly all stutter over 4 ms in a crowd. Voice chat and recording keep working")));
-    list.add(grp("Frame rate", toggle("High FPS recording", GlobalOptions.highFpsRecording, false, "For recording at 480 FPS or more. More of your frames reach the recording, for a slightly lower frame rate")));
+    list.add(grp("Frame rate", toggle("Steady presentation", GlobalOptions.highFpsRecording, false, "Shows every frame, at an even pace, so your FPS is what you really see. Also better for recordings. Can lower your FPS and cause lag spikes or input delay")));
     list.add(grp("Frame rate", slider("HUD refresh rate", GlobalOptions.hudRefresh, Defaults.HUD_REFRESH, 20, 250, 10, "Lower rates save work by reusing HUD frames. Set to 250 to redraw every frame. Direction always follows the camera.")));
     list.add(grp("World", slider("Block entity distance", GlobalOptions.tileDistance, Defaults.TILE_DISTANCE, 8, 256, 1, "How far away chests, portals, spawners and other block entities are still drawn, in blocks. Lower is faster")));
     list.add(grp("World", slider("Entity detail distance", GlobalOptions.layerDistance, Defaults.LAYER_DISTANCE, 16, 128, 8, "Players and mobs farther than this (in blocks) are drawn without armour, held items and capes. Their bodies stay. Lower is faster in crowds. 128 (default): no limit, armour shows as far as players are drawn")));
@@ -141,7 +141,7 @@ public final class PerfOptions {
     } else if (n.equals("Above normal priority")) {
       GlobalOptions.highPriority = (Boolean) s.get();
       dev.sui.render.GamePriority.apply(GlobalOptions.highPriority);
-    } else if (n.equals("High FPS recording")) {
+    } else if (n.equals("Steady presentation")) {
       GlobalOptions.highFpsRecording = (Boolean) s.get();
     } else if (n.equals("Limit FPS when unfocused")) GlobalOptions.unfocusedLimit = (Boolean) s.get();
     else if (n.equals("Main menu FPS")) GlobalOptions.menuFps = FpsContexts.value((String) s.get());

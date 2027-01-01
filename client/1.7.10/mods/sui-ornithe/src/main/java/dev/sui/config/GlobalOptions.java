@@ -97,7 +97,7 @@ public final class GlobalOptions {
   public static volatile boolean highPriority = true;
 
   /**
-   * Whether frames are held back a little to reach the screen evenly spaced, for recorders.
+   * Whether every frame is shown, evenly spaced, for the real frame rate and for recorders ("Steady presentation").
    */
   public static volatile boolean highFpsRecording;
 

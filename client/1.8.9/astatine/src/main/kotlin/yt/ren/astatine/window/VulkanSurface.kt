@@ -73,7 +73,7 @@ class VulkanSurface : GpuSurface {
     private var offline = false
 
     override fun swapBuffers() {
-        // "High FPS recording" in the mod menu
+        // "Steady presentation" in the mod menu
         val now = System.getProperty("sapphire.recording") == "true"
         if (now != recording) {
             recording = now

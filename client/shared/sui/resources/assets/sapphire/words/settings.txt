@@ -528,7 +528,6 @@ Hide red score numbers | Ocultar números rojos | Masquer les scores en rouge | 
 Hide when HUD is hidden | Ocultar con el HUD | Masquer avec le HUD | Ukryj razem z HUD | HUD非表示中は隠す | HUD와 함께 숨기기 | 随HUD一起隐藏
 Hide with the HUD | Ocultar con el HUD | Masquer avec le HUD | Ukryj razem z HUD | HUDと一緒に隠す | HUD와 함께 숨기기 | 随HUD一起隐藏
 Hide when ready | Ocultar cuando esté lista | Masquer quand elle est prête | Ukryj, gdy gotowa | 使えるときは隠す | 준비되면 숨기기 | 就绪时隐藏
-High FPS recording | Grabación con muchos FPS | Enregistrement à FPS élevés | Nagrywanie w wysokich FPS | 高FPS録画 | 고프레임 녹화 | 高帧率录制
 High durability color | Color de durabilidad alta | Couleur de durabilité élevée | Kolor wysokiej trwałości | 耐久値 高の色 | 내구도 높음 색 | 高耐久颜色
 High ping color | Color de ping alto | Couleur de ping élevé | Kolor wysokiego pingu | 高いPingの色 | 높은 핑 색 | 高延迟颜色
 Highlight color | Color de resaltado | Couleur de surbrillance | Kolor wyróżnienia | 強調の色 | 강조 색 | 高亮颜色
@@ -843,6 +842,7 @@ Splash potions only | Solo pociones arrojadizas | Potions jetables seulement | T
 Spread distance | Distancia de apertura | Distance d'écart | Wielkość rozsunięcia | 広がる距離 | 벌어지는 거리 | 扩散距离
 Stack repeated messages | Agrupar mensajes repetidos | Regrouper les messages répétés | Łącz powtórzone wiadomości | 同じメッセージをまとめる | 반복 메시지 묶기 | 合并重复消息
 Steady head-bob | Menos balanceo al caminar | Marche plus stable | Mniejsze kołysanie głowy | 歩行時の揺れを抑える | 걸을 때 흔들림 줄이기 | 减少行走摇晃
+Steady presentation | Presentación constante | Affichage régulier | Równe wyświetlanie | 安定した表示 | 일정한 화면 표시 | 稳定显示
 Step factor (%) | Factor por paso (%) | Facteur par cran (%) | Mnożnik kroku (%) | 1段階の倍率（%） | 단계별 배율 (%) | 每档倍数（%）
 Step glide speed | Suavidad entre pasos | Vitesse entre les crans | Szybkość przejścia kroku | 段階の切り替え速度 | 단계 전환 속도 | 档位过渡速度
 Stop at straight up/down | Parar en la vertical | Arrêter à la verticale | Zatrzymaj w pionie | 真上・真下で止める | 수직에서 멈추기 | 垂直方向时停止
