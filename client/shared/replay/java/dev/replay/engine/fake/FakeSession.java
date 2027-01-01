@@ -126,6 +126,11 @@ final class FakeSession implements PlayerSession {
   }
 
   @Override
+  public boolean loadsPacksOnClose() {
+    return false;
+  }
+
+  @Override
   public double seekProgress() {
     return settled() ? 1 : (Fake.seconds() - seekStart) / (seekEnd - seekStart);
   }

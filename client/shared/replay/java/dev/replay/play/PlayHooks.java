@@ -151,7 +151,7 @@ public final class PlayHooks {
   }
 
   /**
-   * Invoked before vanilla draws while a replay is open.
+   * Invoked before vanilla starts to draw a frame while a replay is open.
    */
   public static void frame() {
     Session current = session;

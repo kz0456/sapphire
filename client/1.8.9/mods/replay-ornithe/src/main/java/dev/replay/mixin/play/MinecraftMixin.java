@@ -24,6 +24,16 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MinecraftMixin {
   @Shadow private Framebuffer framebufferMc;
 
+  @WrapOperation(method = "runGameLoop", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GlStateManager;clear(I)V"))
+  private void play$betweenFrames(int mask, Operation<Void> original) {
+    if (ReplayState.active) {
+      // clicks and keys come before the clear like in vanilla, as a screen they close keeps its last picture
+      PlayHooks.frame();
+      framebufferMc.unbindFramebuffer();
+    }
+    original.call(mask);
+  }
+
   @WrapOperation(method = "runGameLoop", at = @At(value = "INVOKE",
       target = "Lnet/minecraft/client/renderer/EntityRenderer;updateCameraAndRender(FJ)V"))
   private void play$frame(EntityRenderer renderer, float partialTicks, long nanos, Operation<Void> original) {
@@ -31,11 +41,9 @@ public abstract class MinecraftMixin {
       original.call(renderer, partialTicks, nanos);
       return;
     }
-    PlayHooks.frame();
-    framebufferMc.bindFramebuffer(true);
-    PlayHooks.uiPass = ReplayState.active;
+    PlayHooks.uiPass = true;
     try {
-      original.call(renderer, PlayHooks.uiPass ? PlayHooks.uiPartial() : partialTicks, nanos);
+      original.call(renderer, PlayHooks.uiPartial(), nanos);
     } finally {
       PlayHooks.uiPass = false;
     }

@@ -367,10 +367,12 @@ namespace at {
             frame->await();
             beginRecording();
             if (target == surface.get()) pendingClear = savedClear;
-        } else {
+        } else if (surface->imageIndex >= 0) {
             endPass();
-            if (surface->imageIndex >= 0) copyDirectImage(surface->image());
+            copyDirectImage(surface->image());
         }
+        // between two frames, the picture already has what was last copied from the window
+        // ending the pass here would carry out the clear of the next frame and copy that instead
     }
 
     void Renderer::copyDirectImage(VkImage source) {

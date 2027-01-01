@@ -51,6 +51,11 @@ public interface PlayerSession {
    */
   boolean loadingPacks();
 
+  /**
+   * Whether closing it loads the player's own resource packs again, during which the game freezes as well.
+   */
+  boolean loadsPacksOnClose();
+
   boolean playing();
   void play();
   void pause();

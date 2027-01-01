@@ -69,6 +69,11 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
   private ReplayError error;
   private String errorTitle = "";
   private boolean begun, fresh, leaving, held, inspecting, shelved, exportOpen;
+
+  /**
+   * Whether it closes as soon as a frame has said that the player's own resource packs are loaded, and whether one has.
+   */
+  private boolean parting, told;
   private long openedAt, readyAt, askedAt, closingAt, seekAt;
   private double startTick;
   private double playRate = 1;
@@ -286,6 +291,10 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       return;
     }
     if (view != null) view.grab(false);
+    if (!told && desk != null && desk.session != null && desk.session.loadsPacksOnClose()) {
+      parting = true;
+      return;
+    }
     leaving = true;
     closingAt = ui.now;
     // it melts into the library instead of into black first
@@ -313,6 +322,11 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     leaving = true;
     exporting.cancel();
     gone(() -> { });
+  }
+
+  @Override
+  public void updateScreen() {
+    if (told) leave();
   }
 
   @Override
@@ -347,7 +361,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     }
     if (leaving && closingAt == 0) leave = 1;
     ui.rect(0, 0, ui.w, ui.h, Look.alpha(Look.INK, ScreenFade.running() ? 1 : open));
-    ui.live = !leaving;
+    ui.live = !leaving && !parting;
     float seen = 1 - leave;
     ui.fade = seen;
     if (desk == null) {
@@ -379,13 +393,13 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     ui.zone("stage", middleLeft, middleTop, middleRight - middleLeft, middleBottom - middleTop).click(desk::nothing);
     float[] at = Picture.fit(ui, panel.shape(), middleLeft + 8, middleTop + 8, middleRight - middleLeft - 16, middleBottom - middleTop - 16);
     preview(at, open, out);
-    ui.live = !leaving;
+    ui.live = !leaving && !parting;
 
     // the lower part slides in from below, and out for the export
     float slide = (1 - ui.spring(openedAt, 24, 3, 26)) * 26 + (lineHigh + BAR) * away;
     if (away < 0.99F) {
       ui.fade = seen * arrive * (1 - away);
-      ui.live = !leaving && !out;
+      ui.live = !leaving && !parting && !out;
       float y = ui.snap(ui.h - lineHigh - BAR + slide);
       ui.rect(0, y, ui.w, ui.h - y, Look.PANEL);
       ui.rect(0, y, ui.w, ui.px, Look.LINE);
@@ -395,10 +409,10 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       splitter("line split", 0, y - 3, wide, 6, true, v -> Prefs.data.timelineHeight = Math.max(MIN_LINE, Math.min(ui.h * 0.55F, ui.h - v - BAR)));
     }
     ui.fade = seen;
-    ui.live = !leaving && !out;
+    ui.live = !leaving && !parting && !out;
     if (shelfWide > 0.5F) pane(shelfWide - shelfWidth(), shelfWidth(), middleTop, ui.h - middleTop - (lineHigh + BAR), true);
     if (sideWide > 0.5F) pane(ui.w - sideWide, sideWidth(), middleTop, ui.h - middleTop - (lineHigh + BAR) * (1 - tall), false);
-    ui.live = !leaving;
+    ui.live = !leaving && !parting;
     if (away > 0.01F) {
       ui.fade = seen * away;
       if (out) exportView(ui.h - 78 + (1 - away) * 20);
@@ -407,6 +421,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
     top(out);
     ui.fade = 1;
     shelf.ghost(ui);
+    told = parting;
   }
 
   private float shelfWidth() {
@@ -521,7 +536,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       return;
     }
     boolean packs = !out && desk.session != null && desk.session.loadingPacks();
-    if (packs) {
+    if (packs || parting) {
       // show them at once, as the next picture comes when they are there
       float w = ui.width("Loading resource pack") + 28, y = at[1] + at[3] / 2;
       ui.fill(at[0] + (at[2] - w) / 2, y - 14, w, 28, 9, 0xD808090C);
@@ -800,7 +815,8 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       here = Emblem.at("editor", Emblem.Kind.PLAY, mid * unit, cy * unit, 24 * unit, false);
       if (here) Emblem.beneath();
     }
-    if (here) ui.fill(mid - 12, cy - 12, 24, 24, 8, any ? Look.mix(Look.ACCENT, Look.ACCENT_SOFT, hot) : 0xFF252A33);
+    // it turns gray after the logo has landed as a blue one
+    if (here) ui.fill(mid - 12, cy - 12, 24, 24, 8, Look.mix(0xFF252A33, Look.mix(Look.ACCENT, Look.ACCENT_SOFT, hot), ui.ease("play on", 4, any ? 1 : 0, Look.PAGE, 1)));
     float turn = ui.ease("play", 4, playing ? 1 : 0, Look.SWITCH);
     if (here && turn < 1) ui.icon("play", mid - 6, cy - 6.5F, 13, Look.alpha(Look.INK, 1 - turn));
     if (here && turn > 0) ui.icon("pause", mid - 6.5F, cy - 6.5F, 13, Look.alpha(Look.INK, turn));
@@ -1137,7 +1153,7 @@ final class EditorScreen extends ClipsScreen implements EngineListener {
       if (!repeat) escape();
       return;
     }
-    if (desk == null || leaving || exporting.stage != Exporting.Stage.IDLE) return;
+    if (desk == null || leaving || parting || exporting.stage != Exporting.Stage.IDLE) return;
     // a change now would be lost when the drag ends
     if (ui.dragging() && !line.scrubbing()) return;
     if (Viewport.grabbed()) {

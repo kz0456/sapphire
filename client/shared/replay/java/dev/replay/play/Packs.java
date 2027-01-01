@@ -263,6 +263,13 @@ public final class Packs implements ResourcePacks {
   }
 
   /**
+   * Whether other packs than the player's own are loaded.
+   */
+  boolean changed() {
+    return own != null;
+  }
+
+  /**
    * Load the player's own packs, unless they already are.
    */
   void restore() {

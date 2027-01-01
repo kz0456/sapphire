@@ -772,6 +772,11 @@ final class Session implements PlayerSession, FrameSource {
   }
 
   @Override
+  public boolean loadsPacksOnClose() {
+    return packs.changed();
+  }
+
+  @Override
   public boolean playing() {
     return playing;
   }
