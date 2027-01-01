@@ -1,5 +1,23 @@
 [
   {
+    "version": "2027.01.01.1-release",
+    "date": "2027-01-01",
+    "notes": [
+      "Fix an issue where nametags cut out players, water and glass behind them",
+      "Fix an issue where menus flashed black when switching between them",
+      "Add audio device selection to Music & Sounds",
+      "Add new menu animations with the Sapphire logo"
+    ],
+    "full": [
+      "Fix an issue where nametags cut out players, water and glass behind them",
+      "Fix an issue where sneaking players' nametags were drawn over",
+      "Fix an issue where menus flashed black when switching between them",
+      "Fix an issue where audio devices were not captured upon re-entry",
+      "Add audio device selection to Music & Sounds",
+      "Add new menu animations with the Sapphire logo"
+    ]
+  },
+  {
     "version": "2027.01.01-release",
     "date": "2027-01-01",
     "notes": [
