@@ -1,5 +1,22 @@
 [
   {
+    "version": "2027.01.01.2-release",
+    "date": "2027-01-01",
+    "notes": [
+      "Fix an issue where FPS dropped during fights and while moving",
+      "Add dynamic lights to the clip editor",
+      "Add a volume slider to the media player",
+      "Add moving, resizing and resetting of your home screen background"
+    ],
+    "full": [
+      "Fix an issue where FPS dropped during fights and while moving",
+      "Fix an issue where dynamic lights did not light up players in paused clips",
+      "Add dynamic lights to the clip editor",
+      "Add a volume slider to the media player",
+      "Add moving, resizing and resetting of your home screen background"
+    ]
+  },
+  {
     "version": "2027.01.01.1-release",
     "date": "2027-01-01",
     "notes": [
