@@ -3,7 +3,6 @@ package dev.sui.feature.labels;
 import dev.sui.social.RankIcon;
 import dev.sapphire.compat.Compat;
 import dev.sapphire.compat.GlStateManager;
-import java.nio.ByteBuffer;
 import java.util.regex.Pattern;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.Tessellator;
@@ -36,13 +35,6 @@ final class LabelPainter {
    */
   private static final Pattern COLOUR_CODE = Pattern.compile("Â?§[0-9a-fA-F]");
   private static final int ROUND_STEPS = 6;
-
-  /**
-   * The buffer for the color mask.
-   *
-   * <p>LWJGL 2 requires 16 bytes for glGetBoolean even when the query returns four.
-   */
-  private static final ByteBuffer COLOUR_MASK = ByteBuffer.allocateDirect(16);
 
   private LabelPainter() { }
 
@@ -78,8 +70,6 @@ final class LabelPainter {
       GlStateManager.translate(0f, (sneaking ? SNEAK_DROP : 0f) - card.shift.get(), 0f);
       GlStateManager.disableLighting();
       GlStateManager.depthMask(false);
-      // the background seen through walls covers every sample once, so it can be drawn in one pass
-      // the visible depth is written separately after the solid text below
       if (throughWalls) GlStateManager.disableDepth();
       else GlStateManager.enableDepth();
       GlStateManager.depthFunc(GL11.GL_LEQUAL);
@@ -104,21 +94,6 @@ final class LabelPainter {
         GlStateManager.enableDepth();
         if (badge) RankIcon.draw(badgeOwner, textX, lift, true);
         Compat.drawString(font, text, textX, lift, colour, card.shadow.get());
-
-        // the box, text and shadow share a plane, so depth is written after drawing them to keep them from fighting
-        // the depth must have the visible shape for glass and water drawn later, including rounded corners and tags
-        // without a box
-        GlStateManager.depthMask(true);
-        GL11.glGetBoolean(GL11.GL_COLOR_WRITEMASK, COLOUR_MASK);
-        GlStateManager.colorMask(false, false, false, false);
-        try {
-          if (hasBox) box(left, top, right, bottom, radius, boxColour);
-          else Compat.drawString(font, text, textX, lift, colour, false);
-          if (badge) RankIcon.draw(badgeOwner, textX, lift, true, false);
-        } finally {
-          GlStateManager.colorMask(COLOUR_MASK.get(0) != 0, COLOUR_MASK.get(1) != 0,
-              COLOUR_MASK.get(2) != 0, COLOUR_MASK.get(3) != 0);
-        }
       }
     } finally {
       GlStateManager.depthFunc(GL11.GL_LEQUAL);

@@ -52,7 +52,7 @@ public final class HologramRenderer {
     private static void enterTextSpace(RenderManager camera, RelativePoint point, boolean throughWalls) {
         GL11.glPushMatrix(); GL11.glTranslated(point.x, point.y, point.z); GL11.glNormal3f(0F, 1F, 0F);
         GL11.glRotatef(-camera.playerViewY, 0F, 1F, 0F); GL11.glRotatef(camera.playerViewX, 1F, 0F, 0F);
-        GL11.glScalef(-SCALE, -SCALE, SCALE); GL11.glDisable(GL11.GL_LIGHTING); GL11.glDepthMask(true);
+        GL11.glScalef(-SCALE, -SCALE, SCALE); GL11.glDisable(GL11.GL_LIGHTING); GL11.glDepthMask(false);
         GL11.glEnable(GL11.GL_BLEND); GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         if (throughWalls) { GL11.glEnable(GL11.GL_DEPTH_TEST); GlStateManager.depthFunc(GL11.GL_ALWAYS); }
     }

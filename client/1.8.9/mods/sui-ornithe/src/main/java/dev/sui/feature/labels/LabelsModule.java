@@ -178,7 +178,7 @@ public final class LabelsModule extends FeatureModule {
     FontRenderer font = renderer.getFontRendererFromRenderManager();
     if (font == null) return false;
     try {
-      LabelPainter.paint(this, font, manager.playerViewX, manager.playerViewY, owner, text, x, y, z);
+      LabelQueue.add(this, font, manager.playerViewX, manager.playerViewY, owner, text, x, y, z);
     } catch (Throwable error) {
       Sui.reportOnce("nametag draw", error);
     }

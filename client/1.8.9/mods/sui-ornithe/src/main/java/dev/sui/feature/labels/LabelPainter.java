@@ -66,7 +66,6 @@ final class LabelPainter {
       GlStateManager.translate(0f, -card.shift.get(), 0f);
       GlStateManager.disableLighting();
       GlStateManager.depthMask(false);
-      // the background seen through walls covers every pixel once, and the visible depth is written after the text
       if (throughWalls) GlStateManager.disableDepth();
       else GlStateManager.enableDepth();
       GlStateManager.depthFunc(GL11.GL_LEQUAL);
@@ -91,18 +90,6 @@ final class LabelPainter {
         GlStateManager.enableDepth();
         if (badge) RankIcon.draw(badgeOwner, textX, lift, true);
         font.drawString(text, textX, lift, colour, card.shadow.get());
-
-        // the box, text and shadow share a plane, so depth is written after them to keep them from fighting
-        // glass and water drawn later still stay behind the label
-        GlStateManager.depthMask(true);
-        GlStateManager.colorMask(false, false, false, false);
-        try {
-          if (hasBox) box(left, top, right, bottom, radius, boxColour);
-          else font.drawString(text, textX, lift, colour, false);
-          if (badge) RankIcon.draw(badgeOwner, textX, lift, true, false);
-        } finally {
-          GlStateManager.colorMask(true, true, true, true);
-        }
       }
     } finally {
       GlStateManager.depthFunc(GL11.GL_LEQUAL);

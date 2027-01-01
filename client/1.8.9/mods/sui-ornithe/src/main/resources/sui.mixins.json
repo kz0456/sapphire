@@ -169,6 +169,8 @@
     "LookAroundMinecraftMixin",
     "LookAroundNetHandlerMixin",
     "LookAroundRenderGlobalMixin",
+    "LabelsEntityRendererMixin",
+    "LabelsRenderGlobalMixin",
     "LabelsRenderMixin",
     "LabelsRenderInvoker",
     "LabelsRendererLivingEntityMixin",

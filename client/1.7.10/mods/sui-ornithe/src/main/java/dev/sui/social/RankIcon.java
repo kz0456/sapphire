@@ -93,16 +93,7 @@ public final class RankIcon {
   }
 
   public static void draw(Entity owner, float textX, float textY, boolean solid) {
-    draw(owner, textX, textY, solid, solid);
-  }
-
-  /**
-   * Draws the mark.
-   *
-   * @param effects Whether to add the glow and embers of a legacy badge, which must be off where only depth is written.
-   */
-  public static void draw(Entity owner, float textX, float textY, boolean solid, boolean effects) {
-    draw(owner, textX, textY, solid ? 1f : FAINT, effects);
+    draw(owner, textX, textY, solid ? 1f : FAINT, solid);
   }
 
   /**
