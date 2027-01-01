@@ -17,8 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(TextRenderer.class)
 public abstract class TextRendererMixin {
+	/**
+	 * The length of the game's list of formatting codes, as opposed to its sheet of 256 letters.
+	 */
 	@Unique
-	private static final String FORMATTING_CODES = "0123456789abcdefklmnor";
+	private static final int FORMATTING_CODES = 22;
 
 	@Unique
 	private final BufferBuilder astatine$glyphs = new BufferBuilder(16384);
@@ -136,7 +139,8 @@ public abstract class TextRendererMixin {
 	 */
 	@Redirect(method = {"drawGlyph", "drawLayer(Ljava/lang/String;Z)V"}, at = @At(value = "INVOKE", target = "Ljava/lang/String;indexOf(I)I"))
 	private int astatine$indexOf(String table, int character) {
-		if (table == FORMATTING_CODES) {
+		// the text itself cannot be compared by identity, as release builds do not share it with the game
+		if (table.length() == FORMATTING_CODES) {
 			return table.indexOf(Character.toLowerCase((char) character));
 		}
 		return character >= ' ' && character < 127 ? character : table.indexOf(character);
