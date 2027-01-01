@@ -121,3 +121,7 @@ COMMA{key} | , | , | , | , | , | ,
 PERIOD{key} | . | . | . | . | . | .
 SLASH{key} | / | / | / | / | / | /
 Video settings | Ajustes de vídeo | Options graphiques | Ustawienia graficzne | ビデオ設定 | 비디오 설정 | 视频设置
+
+# audio device
+Device: %s | Dispositivo: %s | Périphérique~: %s | Urządzenie: %s | デバイス：%s | 기기: %s | 设备：%s
+System Default | Predeterminado del sistema | Par défaut du système | Domyślne systemu | システムのデフォルト | 시스템 기본값 | 系统默认
