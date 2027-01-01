@@ -10,6 +10,11 @@ public final class Spring {
   private double target, rate, damping, since, gap, push;
 
   /**
+   * The seconds that {@link #ease} takes, or 0 while this is a spring.
+   */
+  private double span;
+
+  /**
    * @param rate How fast it swings, in radians per second.
    * @param damping The share of critical damping. It never overshoots at 1.
    */
@@ -22,6 +27,10 @@ public final class Spring {
   public double at(double time) {
     double d = Math.max(0, time - since);
     if (gap == 0 && push == 0) return target;
+    if (span > 0) {
+      double u = Math.min(1, d / span), cube = u * u * u;
+      return target + gap * (1 + cube * (-10 + u * (15 - 6 * u))) + push * (u + cube * (-6 + u * (8 - 3 * u)));
+    }
     if (damping >= 1) return target + Math.exp(-rate * d) * (gap + push * d);
     double turn = rate * Math.sqrt(1 - damping * damping);
     return target + Math.exp(-damping * rate * d) * (gap * Math.cos(turn * d) + push * Math.sin(turn * d));
@@ -30,6 +39,10 @@ public final class Spring {
   public double speed(double time) {
     double d = Math.max(0, time - since);
     if (gap == 0 && push == 0) return 0;
+    if (span > 0) {
+      double u = Math.min(1, d / span), square = u * u;
+      return (gap * 30 * square * (-1 + u * (2 - u)) + push * (1 + square * (-18 + u * (32 - 15 * u)))) / span;
+    }
     if (damping >= 1) return Math.exp(-rate * d) * (push - rate * (gap + push * d));
     double turn = rate * Math.sqrt(1 - damping * damping), cos = Math.cos(turn * d), sin = Math.sin(turn * d);
     return Math.exp(-damping * rate * d) * (turn * (push * cos - gap * sin) - damping * rate * (gap * cos + push * sin));
@@ -47,6 +60,7 @@ public final class Spring {
    */
   public Spring from(double value, double speed, double time) {
     since = time;
+    span = 0;
     gap = value - target;
     push = damping >= 1 ? speed + rate * gap : (speed + damping * rate * gap) / (rate * Math.sqrt(1 - damping * damping));
     return this;
@@ -62,6 +76,21 @@ public final class Spring {
 
   public Spring to(double next, double time) {
     return to(next, time, rate, damping);
+  }
+
+  /**
+   * Move to a target in a fixed time, with a soft start and end and without shooting past it.
+   *
+   * <p>This keeps the speed it has, like a spring does.
+   */
+  public Spring ease(double next, double time, double seconds) {
+    double value = at(time), speed = speed(time);
+    target = next;
+    since = time;
+    gap = value - next;
+    push = speed * seconds;
+    span = seconds;
+    return this;
   }
 
   public Spring kick(double speed, double time) {

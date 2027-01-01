@@ -43,6 +43,11 @@ public final class Mark {
   public double x, y, size, roll, gap, fuse, camera, stretchX, stretchY, alpha = 1;
   public boolean playing;
 
+  /**
+   * How far the camera has become the play button as one piece, from 0 to 1, or a negative value to draw the halves.
+   */
+  public double press = -1;
+
   private double cos, sin, along, across, lean, tilt, half;
 
   private static double[][] body() {
@@ -170,6 +175,10 @@ public final class Mark {
     across = 1 / along;
     cos = Math.cos(roll);
     sin = Math.sin(roll);
+    if (press >= 0) {
+      pressed(Math.min(1, press), px);
+      return;
+    }
     double solid = 1 - smooth(0.88, 1, fuse);
     if (solid > 0) halves(solid * alpha, px);
     double button = smooth(0.55, 0.9, fuse);
@@ -192,6 +201,48 @@ public final class Mark {
     }
   }
 
+  /**
+   * Draw the camera whose body fills and becomes the plate of the play button, while its lens slides in.
+   */
+  private void pressed(double t, float px) {
+    double side = BUTTON, curve = 0.41, stroke = size * CAMERA / 24, width = stroke * (1 - t);
+    int color = blend(Theme.ACCENT_SOFT, Theme.ACCENT, t);
+    double[][] body = new double[20][];
+    for (int i = 0; i < 20; i++) {
+      // the same corners in the same order as in body()
+      int corner = i / 5;
+      double angle = Math.PI * ((corner - 1) / 2.0 + i % 5 / 8.0), bx = corner < 2 ? 1 : -1, by = corner == 1 || corner == 2 ? 1 : -1;
+      body[i] = new double[] {mix(ICON[0][i][0], bx * (side - curve) + curve * Math.cos(angle), t),
+          mix(ICON[0][i][1], by * (side - curve) + curve * Math.sin(angle), t)};
+    }
+    double lens = 1 - smooth(0, 0.5, t), filled = smooth(0.05, 0.6, t);
+    if (lens > 0.02) {
+      double[][] line = new double[ICON[1].length][];
+      double anchor = ICON[1][0][0];
+      for (int i = 0; i < line.length; i++) line[i] = new double[] {anchor + (ICON[1][i][0] - anchor) * lens - 0.1 * (1 - lens), ICON[1][i][1] * lens};
+      stroke(place(line, 0, 0, false), stroke * lens, color, alpha, px);
+    }
+    double[][] at = place(body, 0, 0, false);
+    fill(at, width, color, alpha * filled, px);
+    if (filled < 1) stroke(at, width, color, alpha, px);
+    sign(smooth(0.45, 0.95, t), mix(0.6, 1, smooth(0.45, 1, t)), px);
+  }
+
+  /**
+   * Draw a line along an outline, {@code width} to either side of it.
+   */
+  private static void stroke(double[][] line, double width, int rgb, double opacity, float px) {
+    // one that is thinner than a pixel gets fainter instead
+    double reach = Math.max(width, px / 2);
+    opacity *= width / reach;
+    double[][] in = grown(line, px / 2 - reach), out = grown(line, reach - px / 2);
+    Gfx.beginColor();
+    band(grown(line, -reach - px / 2), in, rgb, 0, opacity);
+    band(in, out, rgb, opacity, opacity);
+    band(out, grown(line, reach + px / 2), rgb, opacity, 0);
+    Gfx.endColor();
+  }
+
   private void button(double shown, float px) {
     double side = BUTTON, curve = mix(0.07, 0.4, shown);
     double[][] box = new double[24][];
@@ -203,11 +254,23 @@ public final class Mark {
       box[i] = new double[] {(bx + by) * Math.sqrt(0.5), (by - bx) * Math.sqrt(0.5)};
     }
     fill(place(box, 0, 0, true), 0, Theme.ACCENT, alpha * shown, px);
-    double sign = alpha * smooth(0.7, 1, fuse);
+    sign(smooth(0.7, 1, fuse), 1, px);
+  }
+
+  /**
+   * Draw the sign for play or pause on the button.
+   */
+  private void sign(double shown, double scale, float px) {
     double[][][] parts = playing
         ? new double[][][] {{{-0.17, -0.19}, {-0.06, -0.19}, {-0.06, 0.19}, {-0.17, 0.19}}, {{0.06, -0.19}, {0.17, -0.19}, {0.17, 0.19}, {0.06, 0.19}}}
         : new double[][][] {{{-0.113, -0.162}, {0.181, 0}, {-0.113, 0.162}}};
-    for (double[][] part : parts) fill(place(part, 0, 0, false), playing ? 0 : half * 0.035, Theme.INK, sign, px);
+    for (double[][] part : parts) {
+      for (double[] p : part) {
+        p[0] *= scale;
+        p[1] *= scale;
+      }
+      fill(place(part, 0, 0, false), playing ? 0 : half * 0.035 * scale, Theme.INK, alpha * shown, px);
+    }
   }
 
   private static int blend(int from, int to, double t) {

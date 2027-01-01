@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Marks the start and end of frames and ticks for the stall log, and runs the client thread's work for the menu
- * background.
+ * background and the logo.
  */
 @Mixin(Minecraft.class)
 public abstract class StallLogMinecraftMixin {
@@ -19,6 +19,7 @@ public abstract class StallLogMinecraftMixin {
     StallLog.frame();
     Profiler.frame();
     dev.sui.gui.CustomBackground.frame();
+    dev.sui.gui.Emblem.frame();
   }
 
   @Inject(method = "runTick", at = @At("HEAD"), require = 0)

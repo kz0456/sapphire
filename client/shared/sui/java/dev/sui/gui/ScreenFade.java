@@ -18,6 +18,11 @@ public final class ScreenFade {
   private static final float SECONDS = 0.2F;
 
   /**
+   * The most that a single frame counts for, so a slow one does not skip the fade.
+   */
+  private static final long LONGEST = 35_000_000L;
+
+  /**
    * The longest time between two screens for one to count as following the other.
    */
   private static final long TOGETHER = 100_000_000L;
@@ -25,7 +30,12 @@ public final class ScreenFade {
 
   private static java.lang.ref.WeakReference<GuiScreen> shown = new java.lang.ref.WeakReference<>(null);
   private static boolean leaving, broken;
-  private static long leftAt, startedAt;
+  private static long leftAt;
+
+  /**
+   * When the fade was last drawn, or 0 before it starts, and how much of it has passed.
+   */
+  private static long drawnAt, faded;
   private static float[] panel;
 
   /**
@@ -176,8 +186,9 @@ public final class ScreenFade {
 
   private static float progress() {
     long now = UiClock.nanos();
-    if (startedAt == 0) startedAt = now;
-    return Math.max(0, Math.min(1, (now - startedAt) / 1.0e9F / SECONDS));
+    if (drawnAt != 0) faded += Math.max(0, Math.min(LONGEST, now - drawnAt));
+    drawnAt = now;
+    return Math.min(1, faded / 1.0e9F / SECONDS);
   }
 
   private static float smooth(float t) {
@@ -286,7 +297,7 @@ public final class ScreenFade {
 
   private static void drop() {
     showing = held = false;
-    startedAt = 0;
+    drawnAt = faded = 0;
   }
 
   /**

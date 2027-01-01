@@ -49,24 +49,42 @@ public final class Emblem {
   private static final double TURN = Math.PI * 2;
 
   /**
+   * How much of its square an icon fills, as the sheet of {@link Glyphs} has a small space around each.
+   */
+  private static final double ICON = 0.892;
+
+  /**
    * How many seconds of its way the trail shows.
    */
   private static final double TRAIL = 0.07;
 
   /**
-   * How long it remembers its place when nothing draws it.
+   * How long it remembers its place when nothing draws it, and the most that a single frame counts for.
    */
-  private static final long FORGOTTEN = 700_000_000L;
+  private static final long FORGOTTEN = 700_000_000L, FRAME = 50_000_000L;
 
   private static final Spring x = new Spring(0, 12, 0.8), y = new Spring(0, 12.5, 0.64), size = new Spring(0, 11, 0.66),
       stretchX = new Spring(0, 23, 0.42), stretchY = new Spring(0, 23, 0.42), roll = new Spring(0, 12, 0.72), gap = new Spring(0, 15, 0.7),
-      camera = new Spring(0, 15, 1), fuse = new Spring(0, 12, 1), shadow = new Spring(0, 22, 1), glow = new Spring(0, 9, 1);
+      camera = new Spring(0, 15, 1), fuse = new Spring(0, 12, 1), shadow = new Spring(0, 22, 1), glow = new Spring(0, 9, 1),
+      press = new Spring(0, 12, 1);
+
+  /**
+   * How many seconds the way between the camera and the play button takes, and how long it needs to become a whole one of
+   * them again when it has to go elsewhere.
+   */
+  private static final double GLIDE = 0.38, SETTLE = 0.09;
 
   /**
    * The place it is at or heading to, and the one before, which are null while no screen has one.
    */
   private static Place place, before;
   private static boolean landed = true, asked, still, playing, hidden;
+
+  /**
+   * Whether it is drawn in one piece, as the camera, the play button or something between them, and until when.
+   */
+  private static boolean gliding;
+  private static double glidesUntil;
   private static double turnBefore, landAt, hitAt = -9, leftAt = -1;
 
   /**
@@ -78,13 +96,23 @@ public final class Emblem {
    * The time of its own clock in seconds, which never skips more than 50 ms of a stall.
    */
   private static double time;
-  private static long frameAt;
+  private static long frameAt, beganAt, unseen;
   private static int turns;
   private static double scale = 1;
   private static final ArrayDeque<double[]> trail = new ArrayDeque<>();
   private static final Mark mark = new Mark();
 
   private Emblem() {}
+
+  /**
+   * Invoked at the start of every frame of the game.
+   */
+  public static void frame() {
+    long now = UiClock.nanos();
+    // nobody could miss it in a frame that only took long, such as one that loads resource packs
+    unseen += Math.max(0, Math.min(FRAME, now - beganAt));
+    beganAt = now;
+  }
 
   /**
    * Say where the logo belongs on this screen.
@@ -99,7 +127,7 @@ public final class Emblem {
     tick();
     ScreenFade.nothingUnder();
     scale = Math.max(0.2, Math.min(Minecraft.getMinecraft().displayWidth / 1920.0, Minecraft.getMinecraft().displayHeight / 1080.0));
-    double full = kind == Kind.CAMERA ? side / Mark.CAMERA : kind == Kind.PLAY ? side / Mark.BUTTON : side;
+    double full = kind == Kind.CAMERA ? side * ICON / Mark.CAMERA : kind == Kind.PLAY ? side / Mark.BUTTON : side;
     Place next = new Place(screen, kind, cx, cy, full, shaded);
     if (place == null) {
       if (Minecraft.getMinecraft().theWorld == null || still || kind == Kind.NONE) settle(next);
@@ -185,7 +213,7 @@ public final class Emblem {
    */
   public static void from(Kind kind, double cx, double cy, double side) {
     ScreenFade.nothingUnder();
-    settle(new Place("button", kind, cx, cy, kind == Kind.CAMERA ? side / Mark.CAMERA : side, false));
+    settle(new Place("button", kind, cx, cy, kind == Kind.CAMERA ? side * ICON / Mark.CAMERA : side, false));
   }
 
   /**
@@ -246,13 +274,14 @@ public final class Emblem {
     long now = UiClock.nanos();
     if (now == frameAt) return;
     // it has not been on screen for a while, so it does not come from there
-    if (now - frameAt > FORGOTTEN) {
+    if (unseen > FORGOTTEN) {
       place = null;
       landed = true;
       trail.clear();
     }
-    time += Math.max(0, Math.min(0.05, (now - frameAt) / 1.0e9));
+    time += Math.max(0, Math.min(FRAME, now - frameAt)) / 1.0e9;
     frameAt = now;
+    unseen = 0;
     if (!landed && time >= landAt) land(landAt);
   }
 
@@ -263,15 +292,57 @@ public final class Emblem {
     leftAt = -1;
     hidden = false;
     thrown = 0;
+    gliding = false;
     x.set(next.x);
     y.set(next.y);
     size.set(next.size);
-    roll.set(next.kind == Kind.PLAY ? Math.PI / 4 : 0);
-    camera.set(next.kind == Kind.CAMERA ? 1 : 0);
-    fuse.set(next.kind == Kind.PLAY ? 1 : 0);
-    shadow.set(next.shadow ? 1 : 0);
-    for (Spring s : new Spring[] {stretchX, stretchY, gap, glow}) s.set(0);
+    form(next);
     trail.clear();
+  }
+
+  /**
+   * Give the halves the form they have when they rest at a place.
+   */
+  private static void form(Place at) {
+    roll.set(at.kind == Kind.PLAY ? Math.PI / 4 : 0);
+    camera.set(at.kind == Kind.CAMERA ? 1 : 0);
+    fuse.set(at.kind == Kind.PLAY ? 1 : 0);
+    shadow.set(at.shadow ? 1 : 0);
+    for (Spring s : new Spring[] {stretchX, stretchY, gap, glow}) s.set(0);
+  }
+
+  /**
+   * Whether it is the camera or the play button and heads to the other one, which is a small step that is seen often.
+   */
+  private static boolean glides(Place next, double t) {
+    if (place.kind != Kind.PLAY && next.kind != Kind.PLAY) return false;
+    if (next.kind != Kind.PLAY && next.kind != Kind.CAMERA) return false;
+    if (whole(t)) return glidesUntil == Double.MAX_VALUE;
+    return place.kind == Kind.PLAY ? fuse.at(t) > 0.9 : place.kind == Kind.CAMERA && camera.at(t) > 0.9;
+  }
+
+  private static boolean whole(double t) {
+    return gliding && t < glidesUntil;
+  }
+
+  /**
+   * Slide to the next place in one piece, where all of it moves and changes together.
+   */
+  private static void glide(Place next) {
+    double t = time;
+    if (!whole(t)) press.set(place.kind == Kind.PLAY ? 1 : 0);
+    gliding = true;
+    glidesUntil = Double.MAX_VALUE;
+    x.ease(next.x, t, GLIDE);
+    y.ease(next.y, t, GLIDE);
+    size.ease(next.size, t, GLIDE);
+    press.ease(next.kind == Kind.PLAY ? 1 : 0, t, GLIDE);
+    form(next);
+    trail.clear();
+    before = place;
+    place = next;
+    landed = false;
+    landAt = t + GLIDE;
   }
 
   /**
@@ -330,7 +401,17 @@ public final class Emblem {
     leftAt = t;
     // the ring of the last place is over
     hitAt = t - 9;
-    camera.to(next.kind == Kind.CAMERA ? 1 : 0, t, gone ? 30 : 15, 1);
+    if (glides(next, t)) {
+      glide(next);
+      return;
+    }
+    // the halves take over as soon as it is a whole camera or play button again
+    double apart = t;
+    if (midway && whole(t)) {
+      apart = glidesUntil = Math.min(glidesUntil, t + SETTLE);
+      press.ease(was.kind == Kind.PLAY ? 1 : 0, t, Math.max(0.001, apart - t));
+    } else gliding = false;
+    camera.to(next.kind == Kind.CAMERA ? 1 : 0, apart, gone ? 30 : 15, 1);
 
     // one turn in its plane: along the way, with the halves wide apart, or against the way, each in its turn
     int style = midway || gone || popping || play ? 0 : turns++ % 3;
@@ -342,10 +423,10 @@ public final class Emblem {
     } else if (midway || gone) turn = nearest(angle + clamp(roll.speed(t) * 0.07, -1.6, 1.6));
     else turn = nearest(angle + (style == 2 ? -way : way) * TURN);
     turnBefore = turnWas;
-    roll.to(turn, t, gone ? 24 : popping ? 11 : 12, gone ? 1 : play ? 0.6 : 0.72);
-    fuse.to(play ? 1 : 0, t, play ? 11 : 26, 1);
+    roll.to(turn, apart, gone ? 24 : popping ? 11 : 12, gone ? 1 : play ? 0.6 : 0.72);
+    fuse.to(play ? 1 : 0, apart, play ? 11 : 26, 1);
     shadow.to(next.shadow ? 1 : 0, t);
-    gap.to(gone ? 0 : style == 1 ? 0.3 : 0.1, t, 15, 0.7);
+    gap.to(gone ? 0 : style == 1 ? 0.3 : 0.1, apart, 15, 0.7);
     boolean big = next.size > 80 * s;
     size.to(next.size, t, gone ? 34 : popping ? 17 : big ? 14 : 15, gone ? 1 : 0.62);
     landed = false;
@@ -446,6 +527,7 @@ public final class Emblem {
    */
   private static void land(double t) {
     landed = true;
+    if (gliding && glidesUntil == Double.MAX_VALUE) return;
     hitAt = t;
     if (gone(place)) {
       gap.to(0, t, 40, 1);
@@ -500,7 +582,7 @@ public final class Emblem {
     }
     asked = false;
     if (resting() || gone(place) && landed) return;
-    trail.addLast(new double[] {time, x.at(time), height(), Math.max(0, size.at(time))});
+    if (!whole(time)) trail.addLast(new double[] {time, x.at(time), height(), Math.max(0, size.at(time))});
     for (Iterator<double[]> all = trail.iterator(); all.hasNext() && all.next()[0] < time - TRAIL; ) all.remove();
     ScreenFade.under(box());
     boolean cull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
@@ -526,9 +608,9 @@ public final class Emblem {
     if (dark > 0.01F) {
       float wide = (float) full * 1.5F;
       GL11.glAlphaFunc(516, 0);
-      // in steps, as each size is a picture of its own
-      float step = Math.max(8, Math.round(wide / 12) * 12);
-      Images.draw(SHADOW, (float) cx - wide / 2, (float) cy - wide / 2, wide, landed && calm() ? 1 : step / wide, Math.round(255 * dark) << 24 | 0xFFFFFF);
+      // this stretches the picture of where it rests, as making one for each size on the way would take too long
+      double rests = place.shadow || before == null ? place.size : before.size;
+      if (wide > 0) Images.draw(SHADOW, (float) cx - wide / 2, (float) cy - wide / 2, wide, (float) Math.max(8, rests * 1.5) / wide, Math.round(255 * dark) << 24 | 0xFFFFFF);
       GL11.glAlphaFunc(516, 0.1F);
     }
     if (landed && calm() && place.kind == Kind.LOGO) {
@@ -545,9 +627,34 @@ public final class Emblem {
     mark.camera = clamp(camera.at(time), 0, 1);
     mark.stretchX = stretchX.at(time);
     mark.stretchY = stretchY.at(time);
+    mark.press = whole(time) ? press.at(time) : -1;
     mark.alpha = gone(place) ? clamp(full / (12 * scale), 0, 1) : 1;
     mark.playing = playing;
     mark.draw(1);
+  }
+
+  /**
+   * Fly to another place for a single picture that something covers, and rest here again.
+   *
+   * <p>The first real flight then finds all it needs ready and does not stutter.
+   *
+   * @param cx The middle of the other place in device pixels.
+   */
+  public static void rehearse(double cx, double cy, double side) {
+    Place here = place;
+    int turn = turns;
+    double now = time;
+    fly(new Place("rehearsal", Kind.LOGO, cx, cy, side, true));
+    for (; time < now + 0.1; time += 0.01) trail.addLast(new double[] {time, x.at(time), height(), size.at(time)});
+    Gfx.push();
+    Gfx.scale(1F / Gfx.guiScale());
+    draw();
+    land(time);
+    draw();
+    Gfx.pop();
+    time = now;
+    turns = turn;
+    settle(here);
   }
 
   /**
