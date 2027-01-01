@@ -13,7 +13,9 @@ import java.lang.reflect.Method;
  * <p>Any of them may be missing. Must be called on the client thread.
  */
 public final class Foreign {
-  private static final Field BLUR = blur();
+  private static final Field BLUR = flag("dev.motionblur.MotionBlurSettings", "enabled");
+  private static final Field LIGHTS = flag("dev.fullbright.DynamicLights", "enabled"), BRIGHT = flag("dev.fullbright.Fullbright", "enabled"),
+      RELIGHT = flag("dev.fullbright.Fullbright$LightmapRefresh", "request");
   private static final Method UNITY = unity("videoWorld", int.class, boolean.class, boolean.class);
   private static final Method UNITY_DONE = unity("videoWorldDone"), UNITY_OVER = unity("videoOver");
   private static final Method PAINT = renderer("paint", int[].class), UNPAINT = renderer("unpaint");
@@ -26,9 +28,9 @@ public final class Foreign {
 
   private Foreign() {}
 
-  private static Field blur() {
+  private static Field flag(String type, String name) {
     try {
-      Field field = Class.forName("dev.motionblur.MotionBlurSettings").getField("enabled");
+      Field field = Class.forName(type).getField(name);
       return field.getType() == boolean.class ? field : null;
     } catch (ReflectiveOperationException | LinkageError e) {
       return null;
@@ -108,14 +110,52 @@ public final class Foreign {
    * @return Whether it was on.
    */
   public static boolean motionBlur(boolean on) {
-    if (BLUR == null) return false;
+    return flip(BLUR, on);
+  }
+
+  private static boolean flip(Field flag, boolean on) {
+    if (flag == null) return false;
     try {
-      boolean before = BLUR.getBoolean(null);
-      if (before != on) BLUR.setBoolean(null, on);
+      boolean before = flag.getBoolean(null);
+      if (before != on) flag.setBoolean(null, on);
       return before;
     } catch (IllegalAccessException e) {
       return false;
     }
+  }
+
+  /**
+   * Returns whether the Lighting mod has its dynamic lights on.
+   */
+  public static boolean dynamicLights() {
+    try {
+      return LIGHTS != null && LIGHTS.getBoolean(null);
+    } catch (IllegalAccessException e) {
+      return false;
+    }
+  }
+
+  /**
+   * Switch the dynamic lights of the Lighting mod. Nothing shows of them while it draws everything at full light, so that
+   * goes off with them on.
+   *
+   * @return What to give back.
+   */
+  public static boolean[] lendLights(boolean on) {
+    boolean lights = flip(LIGHTS, on);
+    return new boolean[] {lights, on && bright(false)};
+  }
+
+  public static void returnLights(boolean[] saved) {
+    if (saved == null) return;
+    flip(LIGHTS, saved[0]);
+    if (saved[1]) bright(true);
+  }
+
+  private static boolean bright(boolean on) {
+    boolean before = flip(BRIGHT, on);
+    if (before != on) flip(RELIGHT, true);
+    return before;
   }
 
   /**

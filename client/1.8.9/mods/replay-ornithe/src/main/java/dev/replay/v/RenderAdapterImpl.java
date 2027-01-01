@@ -41,6 +41,7 @@ public final class RenderAdapterImpl implements RenderAdapter {
     float partial, fov;
     boolean bobbing, blur, scene, manyChunks;
     float[] shaderClock;
+    boolean[] lights;
     ViewOptions view;
     CameraPose pose;
   }
@@ -93,6 +94,7 @@ public final class RenderAdapterImpl implements RenderAdapter {
 
     old.blur = Foreign.motionBlur(false);
     old.shaderClock = Foreign.lendShaderClock();
+    if (view.lights != null) old.lights = Foreign.lendLights(view.lights);
     game.replay$setFramebuffer(target);
     mc.displayWidth = target.framebufferWidth;
     mc.displayHeight = target.framebufferHeight;
@@ -211,6 +213,7 @@ public final class RenderAdapterImpl implements RenderAdapter {
     options.viewBobbing = old.bobbing;
     Foreign.motionBlur(old.blur);
     Foreign.returnShaderClock(old.shaderClock);
+    Foreign.returnLights(old.lights);
 
     GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, old.framebuffer);
     GlStateManager.viewport(old.viewportX, old.viewportY, old.viewportWidth, old.viewportHeight);

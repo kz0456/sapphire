@@ -81,6 +81,7 @@ final class ProjectCodec {
     boolean[] parts = parts(style.view);
     for (int i = 0; i < PARTS.length; i++) o.addProperty(PARTS[i], parts[i]);
     o.addProperty("ownFov", style.view.fov == ViewOptions.Fov.VIEWER);
+    if (style.view.lights != null) o.addProperty("lights", style.view.lights);
     o.add("hiddenMods", names(style.view.hiddenMods));
     o.add("addedMods", names(style.view.addedMods));
     JsonObject spots = new JsonObject();
@@ -122,7 +123,8 @@ final class ProjectCodec {
       spots.put(one.getKey(), new Spot(Json.whole(spot, "anchor", 0), Json.real(spot, "x", 0), Json.real(spot, "y", 0), Json.real(spot, "scale", 1)));
     }
     return new Style(grade, new ViewOptions(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13], v[14],
-        Json.flag(o, "ownFov", false) ? ViewOptions.Fov.VIEWER : ViewOptions.Fov.RECORDED, 0, strings(o.get("hiddenMods")), strings(o.get("addedMods")), spots));
+        Json.flag(o, "ownFov", false) ? ViewOptions.Fov.VIEWER : ViewOptions.Fov.RECORDED, 0, strings(o.get("hiddenMods")), strings(o.get("addedMods")), spots,
+        o.has("lights") ? Json.flag(o, "lights", false) : null));
   }
 
   private static List<String> strings(JsonElement array) {

@@ -18,6 +18,7 @@ import dev.replay.api.SourceDetails;
 import dev.replay.api.Spot;
 import dev.replay.api.Style;
 import dev.replay.api.ViewOptions;
+import dev.replay.render.Foreign;
 import dev.replay.ui.kit.ClipsScreen;
 import dev.replay.ui.kit.Look;
 import dev.replay.ui.kit.Menu;
@@ -592,6 +593,9 @@ final class ExportPanel {
     form.head("Picture");
     form.toggle("own fov", "My field of view", view.fov == ViewOptions.Fov.VIEWER, "Instead of the recorded one",
         () -> view(look().view.withFov(view.fov == ViewOptions.Fov.VIEWER ? ViewOptions.Fov.RECORDED : ViewOptions.Fov.VIEWER)));
+    boolean lit = view.lights == null ? Foreign.dynamicLights() : view.lights;
+    form.toggle("lights", "Dynamic lights", lit, "Held and dropped torches, lava buckets and anything on fire light up what is near them",
+        () -> view(look().view.withLights(!lit)));
     part(14, null);
     form.toggle("scale gui", "Scale the HUD with the size", e.scaleGui, "Off: as small as it was on the recorded screen", () -> {
       e.scaleGui = !e.scaleGui;

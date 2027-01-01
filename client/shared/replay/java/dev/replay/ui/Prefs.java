@@ -63,6 +63,11 @@ public final class Prefs {
     Boolean resampling;
 
     /**
+     * Whether torches light up what is near them, or null to go by the Lighting mod.
+     */
+    Boolean lights;
+
+    /**
      * What decides the size of the file, which is QUALITY, SIZE or CUSTOM, or null for an older file.
      */
     String mode;
@@ -223,7 +228,7 @@ public final class Prefs {
       spots.put(one.getKey(), new Spot((int) at[0], at[1], at[2], at[3]));
     }
     return with(new ViewOptions(true, true, true, true, true, true, true, true, true, true, true, true, true, true, false,
-        e.ownFov ? ViewOptions.Fov.VIEWER : ViewOptions.Fov.RECORDED, 0, e.hiddenMods, e.addedMods, spots), e.view);
+        e.ownFov ? ViewOptions.Fov.VIEWER : ViewOptions.Fov.RECORDED, 0, e.hiddenMods, e.addedMods, spots, e.lights), e.view);
   }
 
   /**
@@ -236,7 +241,7 @@ public final class Prefs {
 
   static ViewOptions with(ViewOptions from, boolean[] v) {
     return new ViewOptions(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], v[13], v[14], from.fov, from.guiScale,
-        from.hiddenMods, from.addedMods, from.spots);
+        from.hiddenMods, from.addedMods, from.spots, from.lights);
   }
 
   /**
@@ -248,6 +253,7 @@ public final class Prefs {
     if (!before.view.equals(now.view)) {
       e.view = parts(now.view);
       e.ownFov = now.view.fov == ViewOptions.Fov.VIEWER;
+      e.lights = now.view.lights;
       e.hiddenMods = new java.util.TreeSet<>(now.view.hiddenMods);
       e.addedMods = new java.util.TreeSet<>(now.view.addedMods);
       e.spots = new java.util.TreeMap<>();
