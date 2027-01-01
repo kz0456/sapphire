@@ -365,6 +365,15 @@ public final class SapphireSheet {
   }
 
   /**
+   * Returns how far an outline reaches beyond its box, in canvas units.
+   *
+   * <p>This is half a GUI unit, plus the fringe from its antialiasing. A list of outlined boxes is clipped this much wider.
+   */
+  private float fringe() {
+    return (scale + 1) * px / 2;
+  }
+
+  /**
    * Returns the size of one device pixel in GUI units.
    */
   private float devicePx() {
@@ -1269,8 +1278,7 @@ public final class SapphireSheet {
     moduleScroll = Math.max(0, Math.min(moduleMax, moduleScroll));
     int first = (int) (moduleScroll / pitch) * COLUMNS;
     float entered = (now - gridAt) / 1.0e9F;
-    // Soft.line extends half a GUI unit beyond the tile, plus the fringe from its antialiasing
-    float fringe = (scale + 1) * px / 2;
+    float fringe = fringe();
     clip(contentX - fringe, moduleTop - fringe, fullW + 2 * fringe, moduleHeight + 2 * fringe);
     try {
       float keep = fade;
@@ -3300,7 +3308,8 @@ public final class SapphireSheet {
     dev.sui.skinchanger.SkinLibrary.Saved skinOn = pickedSkin(), skinWorn = dev.sui.skinchanger.SkinLibrary.equipped();
     SapphireCosmetics.Item capeOn = pickedCape(), capeWorn = SapphireCosmetics.worn();
     int count = shelfCount();
-    clip(roomX() - 1, top, roomW() + 2, height);
+    float fringe = fringe();
+    clip(roomX() - fringe, top - fringe, roomW() + 2 * fringe, height + 2 * fringe);
     try {
       for (int i = 0; i < count; i++) {
         float[] a = shelfItem(i);
