@@ -19,6 +19,11 @@ public final class MediaSession {
     public final boolean canPrevious, canNext, canSeek;
 
     /**
+     * The volume of the player from 0 to 1, or -1 if it cannot be changed.
+     */
+    public final float volume;
+
+    /**
      * The artwork for a recording, or null while nothing is recorded.
      */
     public final String cover;
@@ -29,6 +34,7 @@ public final class MediaSession {
 
     private Song(WindowsMedia.Track track, String cover) {
       this.cover = cover;
+      volume = track.volume;
       canPrevious = track.previous;
       canNext = track.next;
       canSeek = track.seek && track.durationMs > 0;
@@ -56,9 +62,11 @@ public final class MediaSession {
       cover = null;
       sampled = 0;
       canPrevious = canNext = canSeek = false;
+      volume = -1;
     }
 
-    private Song(Song song, boolean playing, long position) {
+    private Song(Song song, boolean playing, long position, float volume) {
+      this.volume = volume;
       title = song.title;
       artist = song.artist;
       duration = song.duration;
@@ -97,11 +105,11 @@ public final class MediaSession {
 
   private static final class Order {
     final MediaReader.Control control;
-    final long position;
+    final long value;
 
-    Order(MediaReader.Control control, long position) {
+    Order(MediaReader.Control control, long value) {
       this.control = control;
-      this.position = position;
+      this.value = value;
     }
   }
 
@@ -115,18 +123,40 @@ public final class MediaSession {
     if (song == null) return;
     order(MediaReader.Control.TOGGLE, 0);
     // shown at once, as the player takes a moment
-    current = new Song(song, !song.playing, song.elapsed(System.nanoTime()));
+    current = new Song(song, !song.playing, song.elapsed(System.nanoTime()), song.volume);
   }
 
   public synchronized void seek(long position) {
     Song song = current();
     if (song == null || !song.canSeek) return;
     order(MediaReader.Control.SEEK, position);
-    current = new Song(song, song.playing, position);
+    current = new Song(song, song.playing, position, song.volume);
   }
 
-  private void order(MediaReader.Control control, long position) {
-    if (worker != null && orders.size() < 8) orders.add(new Order(control, position));
+  /**
+   * Sets whether the volume of the player is read. Without it, a song has none and it cannot be changed.
+   */
+  public void readsVolume(boolean reads) { MediaReader.Volume.read = reads; }
+
+  /**
+   * Changes the volume of the player, which is not the one of the whole system.
+   */
+  public synchronized void volume(float volume) {
+    Song song = current();
+    if (song == null || song.volume < 0) return;
+    // only the last one counts while it is dragged
+    orders.removeIf(order -> order.control == MediaReader.Control.VOLUME);
+    order(MediaReader.Control.VOLUME, Math.round(volume * 1000));
+    current = new Song(song, song.playing, song.elapsed(System.nanoTime()), volume);
+  }
+
+  private boolean changesVolume() {
+    for (Order order : orders) if (order.control == MediaReader.Control.VOLUME) return true;
+    return false;
+  }
+
+  private void order(MediaReader.Control control, long value) {
+    if (worker != null && orders.size() < 8) orders.add(new Order(control, value));
   }
 
   public Song current() {
@@ -165,6 +195,8 @@ public final class MediaSession {
         Song next = track == null ? null : new Song(track, cover);
         synchronized (this) {
           if (worker != owner) return;
+          // this was read before the player heard of its new volume
+          if (next != null && current != null && changesVolume()) next = new Song(next, next.playing, next.position, current.volume);
           current = next == null || next.title.isEmpty() ? null : next;
         }
         Order order = orders.poll(soon > 0 ? SOON_MS : POLL_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
@@ -172,7 +204,7 @@ public final class MediaSession {
         while (order != null) {
           soon = SOON;
           try {
-            reader.control(order.control, order.position);
+            reader.control(order.control, order.value);
           } catch (RuntimeException refused) {
             // the player may just have closed, which the next read finds out
           }

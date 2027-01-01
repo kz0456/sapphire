@@ -15,8 +15,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Reads the media players of a Linux desktop over D-Bus (MPRIS) and controls the one that is shown.
@@ -35,6 +38,18 @@ final class LinuxMedia implements MediaReader {
    * The name that the shown player has for its track, and the one of the track read last.
    */
   private String shownTrack, readTrack;
+
+  /**
+   * The players that have a volume but ignore a new one, as browsers do.
+   */
+  private final Set<String> stubborn = new HashSet<>();
+
+  /**
+   * The volume last asked for, until it was seen whether the player took it.
+   */
+  private double asked = -1;
+  private String askedPlayer;
+  private long askedAt;
   private String coverUrl;
   private BufferedImage cover;
   private long retryCover;
@@ -101,7 +116,7 @@ final class LinuxMedia implements MediaReader {
       try (Value title = song.get("xesam:title"); Value artists = song.get("xesam:artist"); Value length = song.get("mpris:length");
            Value art = song.get("mpris:artUrl"); Value position = all.get("Position"); Value rate = all.get("Rate");
            Value id = song.get("mpris:trackid"); Value previous = all.get("CanGoPrevious"); Value next = all.get("CanGoNext");
-           Value seek = all.get("CanSeek")) {
+           Value seek = all.get("CanSeek"); Value volume = all.get("Volume")) {
         if (title == null || title.text().isEmpty()) return null;
         long duration = length == null ? 0 : Math.max(0, (long) length.number() / 1000);
         long at = position == null ? 0 : Math.max(0, (long) position.number() / 1000);
@@ -109,20 +124,39 @@ final class LinuxMedia implements MediaReader {
         readTrack = id == null ? "" : id.text();
         BufferedImage picture = includeArtwork && art != null ? artwork(art.text()) : null;
         return new WindowsMedia.Track(title.text(), artists == null ? "" : artists.joined(), duration > 0 ? Math.min(at, duration) : at, duration,
-            playing, picture, speed, yes(previous), yes(next), yes(seek) && readTrack.matches("(/[A-Za-z0-9_]+)+"));
+            playing, picture, speed, yes(previous), yes(next), yes(seek) && readTrack.matches("(/[A-Za-z0-9_]+)+"),
+            volume == null || !Volume.read ? -1 : volume(player, volume.number()));
       }
     }
   }
 
   private static boolean yes(Value value) { return value != null && value.number() != 0; }
 
+  private float volume(String player, double now) {
+    if (asked >= 0 && player.equals(askedPlayer) && System.nanoTime() - askedAt > 1_000_000_000L) {
+      if (Math.abs(now - asked) > 0.02) stubborn.add(player);
+      asked = -1;
+    }
+    return stubborn.contains(player) ? -1 : (float) Math.max(0, Math.min(1, now));
+  }
+
   @Override
-  public void control(Control control, long positionMs) {
+  public void control(Control control, long value) {
     if (bus == null || player.shown == null) return;
     player.hold();
+    if (control == Control.VOLUME) {
+      asked = value / 1000.0;
+      askedPlayer = player.shown;
+      askedAt = System.nanoTime();
+      Value reply = call(player.shown, PATH, "org.freedesktop.DBus.Properties", "Set",
+          "('" + PLAYER + "', 'Volume', <" + String.format(Locale.ROOT, "%.3f", asked) + ">)");
+      if (reply == null) stubborn.add(player.shown);
+      else reply.close();
+      return;
+    }
     String method = control == Control.NEXT ? "Next" : control == Control.PREVIOUS ? "Previous" : control == Control.TOGGLE ? "PlayPause" : "SetPosition";
     Value reply = call(player.shown, PATH, PLAYER, method,
-        control == Control.SEEK ? "(objectpath '" + shownTrack + "', int64 " + positionMs * 1000 + ")" : null);
+        control == Control.SEEK ? "(objectpath '" + shownTrack + "', int64 " + value * 1000 + ")" : null);
     if (reply != null) reply.close();
   }
 

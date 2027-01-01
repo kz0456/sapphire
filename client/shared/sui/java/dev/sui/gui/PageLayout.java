@@ -174,6 +174,7 @@ public final class PageLayout {
   }
 
   static {
+    page("Media player").dims("Song buttons", "Volume");
     page("Toggle sprint").view("Sprint", "Always sprint", "Toggle sneak", "Fly boost", "Fly boost amount", "Show label")
         .fold("Status text", "{Status text}").dims("Fly boost", "Fly boost amount").dims("!Always sprint", "Sprint")
         .dims("Toggle sneak", "Sneak in containers");

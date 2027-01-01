@@ -25,6 +25,12 @@ public abstract class GuiChatMixin {
     if (button == 0 && dev.sui.Sui.hud() != null && dev.sui.Sui.hud().chatClick() || sui$copy(button - 100)) ci.cancel();
   }
 
+  @Inject(method = "handleMouseInput", at = @At("HEAD"), cancellable = true, require = 0)
+  private void sui$wheel(CallbackInfo ci) {
+    int wheel = Mouse.getEventDWheel();
+    if (wheel != 0 && dev.sui.Sui.hud() != null && dev.sui.Sui.hud().chatWheel(Integer.signum(wheel))) ci.cancel();
+  }
+
   /**
    * Handles a press before it is typed, but only on a message, as the key may be a letter.
    */

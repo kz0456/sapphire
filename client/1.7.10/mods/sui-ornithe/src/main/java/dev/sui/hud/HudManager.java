@@ -80,6 +80,16 @@ public final class HudManager {
     catch (Throwable error) { Sui.reportOnce("media buttons", error); return false; }
   }
 
+  /**
+   * Invoked for the mouse wheel while chat is open.
+   *
+   * @return Whether a box used it.
+   */
+  public boolean chatWheel(int direction) {
+    try { return media.wheel(direction); }
+    catch (Throwable error) { Sui.reportOnce("media buttons", error); return false; }
+  }
+
   public void tick() {
     followReplay();
     if (ReplayState.active) GameClock.replayTick();

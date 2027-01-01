@@ -583,6 +583,7 @@ Colour of the numbers | Color de los números | Couleur des nombres | Kolor licz
 # Media player
 Use cover art from the media app | Usa la portada de la app de música | Utilise la pochette de l'application multimédia | Używa okładki z aplikacji z muzyką | メディアアプリのジャケット画像を使う | 미디어 앱의 앨범 표지 사용 | 使用媒体应用的封面
 Skip, pause and seek with the mouse while chat is open | Salta, pausa y avanza con el ratón con el chat abierto | Change de titre, met en pause et avance à la souris quand le tchat est ouvert | Przełączaj, wstrzymuj i przewijaj myszą przy otwartym czacie | チャットを開いている間、マウスで曲送り・一時停止・シークする | 채팅이 열려 있을 때 마우스로 곡을 넘기고, 멈추고, 이동합니다 | 打开聊天时可用鼠标切歌、暂停和调整进度
+Changes the volume of the music app with the mouse while chat is open | Cambia el volumen de la app de música con el ratón con el chat abierto | Règle le volume de l'application de musique à la souris quand le tchat est ouvert | Zmienia głośność aplikacji z muzyką myszą przy otwartym czacie | チャットを開いている間、マウスで音楽アプリの音量を変える | 채팅이 열려 있을 때 마우스로 음악 앱의 음량을 바꿉니다 | 打开聊天时可用鼠标调整音乐应用的音量
 Goes back to the previous song | Vuelve a la canción anterior | Revient au titre précédent | Wraca do poprzedniego utworu | 前の曲に戻る | 이전 곡으로 돌아갑니다 | 返回上一首歌
 Pauses or resumes the song | Pausa o reanuda la canción | Met le titre en pause ou le reprend | Wstrzymuje lub wznawia utwór | 曲を一時停止または再開する | 곡을 멈추거나 다시 재생합니다 | 暂停或继续播放歌曲
 Skips to the next song | Salta a la canción siguiente | Passe au titre suivant | Przechodzi do następnego utworu | 次の曲に進む | 다음 곡으로 넘어갑니다 | 跳到下一首歌

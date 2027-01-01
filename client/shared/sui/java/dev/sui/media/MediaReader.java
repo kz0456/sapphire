@@ -13,14 +13,24 @@ interface MediaReader extends AutoCloseable {
    */
   WindowsMedia.Track read(boolean includeArtwork);
 
-  enum Control { PREVIOUS, TOGGLE, NEXT, SEEK }
+  enum Control { PREVIOUS, TOGGLE, NEXT, SEEK, VOLUME }
+
+  final class Volume {
+    /**
+     * Whether the volume is read, which the player can turn off.
+     */
+    static volatile boolean read = true;
+
+    private Volume() {}
+  }
 
   /**
    * Asks the player of the last read track to do something, without waiting for it.
    *
-   * @param positionMs The new position for {@link Control#SEEK}.
+   * @param value The new position in milliseconds for {@link Control#SEEK}, or the volume in thousandths for
+   *     {@link Control#VOLUME}.
    */
-  void control(Control control, long positionMs);
+  void control(Control control, long value);
 
   @Override void close();
 

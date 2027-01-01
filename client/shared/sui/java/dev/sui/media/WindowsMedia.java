@@ -34,6 +34,11 @@ public final class WindowsMedia implements MediaReader {
      */
     public final boolean previous, next, seek;
 
+    /**
+     * The volume of the player from 0 to 1, or -1 if it cannot be changed.
+     */
+    public final float volume;
+
     public Track(String title, String artist, long positionMs, long durationMs, boolean playing) {
       this(title, artist, positionMs, durationMs, playing, null);
     }
@@ -49,6 +54,12 @@ public final class WindowsMedia implements MediaReader {
 
     Track(String title, String artist, long positionMs, long durationMs, boolean playing,
         BufferedImage artwork, double playbackRate, boolean previous, boolean next, boolean seek) {
+      this(title, artist, positionMs, durationMs, playing, artwork, playbackRate, previous, next, seek, -1);
+    }
+
+    Track(String title, String artist, long positionMs, long durationMs, boolean playing,
+        BufferedImage artwork, double playbackRate, boolean previous, boolean next, boolean seek, float volume) {
+      this.volume = volume;
       this.previous = previous;
       this.next = next;
       this.seek = seek;
@@ -80,6 +91,7 @@ public final class WindowsMedia implements MediaReader {
   private boolean initialized;
   private Com manager;
   private final ShownPlayer player = new ShownPlayer();
+  private final WindowsVolume mixer = new WindowsVolume();
   private String coverTitle, coverArtist;
   private BufferedImage cover;
   private long retryCover;
@@ -123,7 +135,7 @@ public final class WindowsMedia implements MediaReader {
           boolean playing = status == PLAYING;
           double rate = playing ? playback.rate() : 1.0;
           BufferedImage artwork = includeArtwork ? artwork(media, title, artist) : null;
-          if (timeline == null) return new Track(title, artist, 0, 0, playing, artwork, rate, previous, next, false);
+          if (timeline == null) return new Track(title, artist, 0, 0, playing, artwork, rate, previous, next, false, volume());
           long start = timeline.millis(START);
           long end = timeline.millis(END);
           if (end <= start) end = timeline.millis(MAX_SEEK);
@@ -138,13 +150,24 @@ public final class WindowsMedia implements MediaReader {
             }
           }
           if (duration > 0) position = Math.min(position, duration);
-          return new Track(title, artist, Math.max(0, position), duration, playing, artwork, rate, previous, next, seek);
+          return new Track(title, artist, Math.max(0, position), duration, playing, artwork, rate, previous, next, seek, volume());
         }
       }
     } catch (RuntimeException error) {
       // the media service may have restarted, so request the manager again on the next poll
       releaseManager();
       throw error;
+    }
+  }
+
+  private float volume() {
+    if (!Volume.read) return -1;
+    try {
+      return mixer.read(player.shown);
+    } catch (RuntimeException | LinkageError unavailable) {
+      // a device may have been unplugged, and the song is shown either way
+      mixer.close();
+      return -1;
     }
   }
 
@@ -190,8 +213,13 @@ public final class WindowsMedia implements MediaReader {
   }
 
   @Override
-  public void control(Control control, long positionMs) {
+  public void control(Control control, long value) {
     if (!initialized || manager == null) return;
+    if (control == Control.VOLUME) {
+      player.hold();
+      mixer.set(player.shown, value / 1000f);
+      return;
+    }
     try (Com session = find(player.shown)) {
       if (session == null) return;
       player.hold();
@@ -205,7 +233,7 @@ public final class WindowsMedia implements MediaReader {
         start = timeline == null ? 0 : timeline.millis(START);
       }
       PointerByReference started = new PointerByReference();
-      check(session.method(CHANGE_POSITION).invokeInt(new Object[] {session.pointer, (start + positionMs) * 10_000L, started}));
+      check(session.method(CHANGE_POSITION).invokeInt(new Object[] {session.pointer, (start + value) * 10_000L, started}));
       if (started.getValue() != null) new Com(started.getValue()).close();
     }
   }
@@ -217,6 +245,7 @@ public final class WindowsMedia implements MediaReader {
 
   private void releaseManager() {
     clearArtwork();
+    mixer.close();
     Com old = manager;
     manager = null;
     if (old != null) old.close();
@@ -256,11 +285,11 @@ public final class WindowsMedia implements MediaReader {
     private static final int LIMIT = 512 * 1024;
     private static final int THUMBNAIL = 15, OPEN_READ = 6, SIZE = 6, READ = 6, CREATE = 6, LENGTH = 7;
     private static final int READ_RESULTS = 10, OPEN_RESULTS = 8, BUFFER_BYTES = 3, CLOSE = 6;
-    private static final Memory STREAM = Api.guid("{905A0FE1-BC53-11DF-8C49-001E4FC686DA}"),
-        INPUT = Api.guid("{905A0FE2-BC53-11DF-8C49-001E4FC686DA}"),
-        CLOSABLE = Api.guid("{30D5A829-7FA4-4026-83BB-D75BAE4EA99E}"),
-        BUFFER_FACTORY = Api.guid("{71AF914D-C10F-484B-BC50-14BC623B3A27}"),
-        BYTE_ACCESS = Api.guid("{905A0FEF-BC53-11DF-8C49-001E4FC686DA}");
+    private static final Memory STREAM = guid("{905A0FE1-BC53-11DF-8C49-001E4FC686DA}"),
+        INPUT = guid("{905A0FE2-BC53-11DF-8C49-001E4FC686DA}"),
+        CLOSABLE = guid("{30D5A829-7FA4-4026-83BB-D75BAE4EA99E}"),
+        BUFFER_FACTORY = guid("{71AF914D-C10F-484B-BC50-14BC623B3A27}"),
+        BYTE_ACCESS = guid("{905A0FEF-BC53-11DF-8C49-001E4FC686DA}");
 
     static byte[] read(Com media) {
       try (Com reference = media.object(THUMBNAIL);
@@ -298,8 +327,15 @@ public final class WindowsMedia implements MediaReader {
     }
   }
 
-  private static void check(int hr) {
+  static void check(int hr) {
     if (hr < 0) throw new IllegalStateException("Windows media call failed (" + Integer.toHexString(hr) + ")");
+  }
+
+  static Memory guid(String value) {
+    Memory id = new Memory(16);
+    Function parse = NativeLibrary.getInstance("ole32").getFunction("CLSIDFromString", Function.ALT_CONVENTION);
+    check(parse.invokeInt(new Object[] {new WString(value), id}));
+    return id;
   }
 
   private static final class Api {
@@ -313,13 +349,6 @@ public final class WindowsMedia implements MediaReader {
 
     private static Function function(String name) {
       return COM.getFunction(name, Function.ALT_CONVENTION);
-    }
-
-    private static Memory guid(String value) {
-      Memory id = new Memory(16);
-      Function parse = NativeLibrary.getInstance("ole32").getFunction("CLSIDFromString", Function.ALT_CONVENTION);
-      check(parse.invokeInt(new Object[] {new WString(value), id}));
-      return id;
     }
 
     static Com factory(String name, Memory iid) {
@@ -340,19 +369,19 @@ public final class WindowsMedia implements MediaReader {
   /**
    * Owns one interface reference returned by a WinRT call.
    */
-  private static final class Com implements AutoCloseable {
+  static final class Com implements AutoCloseable {
     private static final int QUERY = 0, RELEASE = 2;
     private static final int ASYNC_STATUS = 7, CANCEL = 9, CLOSE = 10, GET_RESULTS = 8;
-    private final Pointer pointer;
+    final Pointer pointer;
 
     Com(Pointer pointer) { this.pointer = pointer; }
 
-    private Function method(int index) {
+    Function method(int index) {
       Pointer table = pointer.getPointer(0);
       return Function.getFunction(table.getPointer((long) index * Native.POINTER_SIZE), Function.ALT_CONVENTION);
     }
 
-    private void get(int index, Object result) {
+    void get(int index, Object result) {
       check(method(index).invokeInt(new Object[] {pointer, result}));
     }
 
@@ -363,9 +392,11 @@ public final class WindowsMedia implements MediaReader {
       return p == null ? null : new Com(p);
     }
 
-    Com item(int index) {
+    Com item(int index) { return item(ITEM, index); }
+
+    Com item(int method, int index) {
       PointerByReference result = new PointerByReference();
-      check(method(ITEM).invokeInt(new Object[] {pointer, index, result}));
+      check(method(method).invokeInt(new Object[] {pointer, index, result}));
       return result.getValue() == null ? null : new Com(result.getValue());
     }
 

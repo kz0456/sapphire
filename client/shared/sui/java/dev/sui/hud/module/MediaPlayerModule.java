@@ -44,6 +44,7 @@ public final class MediaPlayerModule extends AbstractHudModule {
   private final Setting.Color shadowColor = grouped("Shadow", adv(new Setting.Color("Shadow color", 0xA0000000, "Color and strength of the shadow")));
   private final Setting.Slider shadowSize = grouped("Shadow", adv(new Setting.Slider("Shadow size", 7, 2, 12, .5f, "How far the shadow reaches")));
   private final Setting.Toggle buttons = add(new Setting.Toggle("Song buttons", true, "Skip, pause and seek with the mouse while chat is open"));
+  private final Setting.Toggle volume = add(new Setting.Toggle("Volume", true, "Changes the volume of the music app with the mouse while chat is open"));
   private final Setting.Key previousKey = grouped("Keys", add(new Setting.Key("Previous song key", 0, "Goes back to the previous song")));
   private final Setting.Key toggleKey = grouped("Keys", add(new Setting.Key("Play or pause key", 0, "Pauses or resumes the song")));
   private final Setting.Key nextKey = grouped("Keys", add(new Setting.Key("Next song key", 0, "Skips to the next song")));
@@ -53,12 +54,12 @@ public final class MediaPlayerModule extends AbstractHudModule {
   private Song displayed;
   private String title, artist, time;
   private long lastSecond;
-  private boolean hadCover, blockFont, hadButtons;
+  private boolean hadCover, blockFont, hadButtons, hadVolume;
 
   /**
    * What the mouse can press, in the order the buttons are drawn.
    */
-  private static final int NONE = -1, PREVIOUS = 0, TOGGLE = 1, NEXT = 2, BAR = 3;
+  private static final int NONE = -1, PREVIOUS = 0, TOGGLE = 1, NEXT = 2, BAR = 3, SPEAKER = 4, SLIDER = 5;
 
   /**
    * The width of a button's area and the size of its icon.
@@ -66,6 +67,21 @@ public final class MediaPlayerModule extends AbstractHudModule {
   private static final float BUTTON = 12, ICON = 9;
   private int hovered = NONE;
   private boolean usable;
+
+  /**
+   * How much one step of the mouse wheel changes the volume.
+   */
+  private static final float STEP = .05f;
+
+  /**
+   * The volume while the slider is dragged, or -1.
+   */
+  private float dragged = -1;
+
+  /**
+   * The volume to go back to after muting.
+   */
+  private float loud = .5f;
 
   /**
    * The position of the mouse in the content of the box.
@@ -184,6 +200,7 @@ public final class MediaPlayerModule extends AbstractHudModule {
    * @return Whether the box looks different now.
    */
   public boolean pointerMoved(HudSpace space) {
+    session.readsVolume(volume.get() && buttons.get());
     boolean now = enabled() && buttons.get() && !ReplayState.active && mc.currentScreen instanceof GuiChat && shownOnHud() && session.current() != null;
     int at = NONE;
     if (now) {
@@ -191,7 +208,18 @@ public final class MediaPlayerModule extends AbstractHudModule {
       pointerX = (space.units(Mouse.getX()) - box.screenX(space)) / box.scale - pad();
       pointerY = (space.units(mc.displayHeight - 1 - Mouse.getY()) - box.screenY(space)) / box.scale - pad();
       at = at(session.current(), pointerX, pointerY);
-    }
+      if (dragged >= 0) {
+        if (!Mouse.isButtonDown(0)) dragged = -1;
+        else {
+          at = SLIDER;
+          float volume = pointed(session.current());
+          if (volume != dragged) {
+            session.volume(dragged = volume);
+            HudCache.dirty = true;
+          }
+        }
+      }
+    } else dragged = -1;
     boolean changed = now != usable || at != hovered;
     usable = now;
     hovered = at;
@@ -211,7 +239,27 @@ public final class MediaPlayerModule extends AbstractHudModule {
       int button = Math.min(NEXT, (int) ((x - first) / BUTTON));
       return can(song, button) ? button : NONE;
     }
+    if (song.volume >= 0 && y >= -pad() && y < 10 && x < first) {
+      if (x >= first - BUTTON) return SPEAKER;
+      // the slider stays open until the mouse leaves it
+      if (x >= barLeft(song) - 2 && (hovered == SPEAKER || hovered == SLIDER)) return SLIDER;
+    }
     return song.canSeek && y >= 20 && y < 27 + pad() && x >= barLeft(song) - 1 && x <= contentWidth() + 1 ? BAR : NONE;
+  }
+
+  /**
+   * Returns the right edge of the volume slider, which takes the place of the title.
+   */
+  private float sliderEnd() {
+    return firstButton() - BUTTON - 3;
+  }
+
+  /**
+   * Returns the volume the mouse is on.
+   */
+  private float pointed(Song song) {
+    float left = barLeft(song);
+    return Math.round(100 * Math.max(0, Math.min(1, (pointerX - left) / (sliderEnd() - left)))) / 100f;
   }
 
   private static boolean can(Song song, int button) {
@@ -231,7 +279,25 @@ public final class MediaPlayerModule extends AbstractHudModule {
     if (hovered == BAR) {
       float left = barLeft(song), part = (pointerX - left) / (contentWidth() - left);
       session.seek((long) (Math.max(0, Math.min(1, part)) * song.duration));
+    } else if (hovered == SLIDER) session.volume(dragged = pointed(song));
+    else if (hovered == SPEAKER) {
+      if (song.volume > 0) loud = song.volume;
+      session.volume(song.volume > 0 ? 0 : loud);
     } else press(hovered);
+    HudCache.dirty = true;
+    return true;
+  }
+
+  /**
+   * Changes the volume with the mouse wheel while the mouse is on the box.
+   *
+   * @return Whether it was, and the chat should stay where it is.
+   */
+  public boolean wheel(int direction) {
+    Song song = session.current();
+    if (!usable || song == null || song.volume < 0 || dragged >= 0 || pointerX < -pad() || pointerX > contentWidth() + pad()
+        || pointerY < -pad() || pointerY > contentHeight() + pad()) return false;
+    session.volume(Math.max(0, Math.min(1, Math.round((song.volume + direction * STEP) * 100) / 100f)));
     HudCache.dirty = true;
     return true;
   }
@@ -262,6 +328,17 @@ public final class MediaPlayerModule extends AbstractHudModule {
     }
   }
 
+  private void drawVolume(Song song, float left) {
+    float pixels = SapphireFontRenderer.hudPixels, x = firstButton() - BUTTON;
+    boolean open = hovered == SPEAKER || hovered == SLIDER;
+    if (hovered == SPEAKER) Draw.rounded(x, -2, x + BUTTON, 10, 3, 0x30FFFFFF);
+    Glyphs.draw(song.volume > 0 ? "volume-2" : "volume-x", x + (BUTTON - ICON) / 2, 4 - ICON / 2, ICON, open ? 0xFFFFFFFF : 0xFFDAE1ED, pixels);
+    if (!open) return;
+    float right = sliderEnd(), thick = hovered == SLIDER ? 1 : 0, end = left + Math.round(2 * (right - left) * song.volume) * .5f;
+    Draw.rounded(left, 3 - thick, right, 5 + thick, 1 + thick, 0xFF4E545D);
+    if (end > left) Draw.rounded(left, 3 - thick, end, 5 + thick, Math.min(1 + thick, (end - left) / 2), progress.get());
+  }
+
   @Override protected void draw(float partialTicks, boolean editor) {
     Song song = editor ? SAMPLE : song();
     if (song == null) return;
@@ -270,11 +347,13 @@ public final class MediaPlayerModule extends AbstractHudModule {
         : song == recorded ? song.after(HudValues.exactAge(HudValues.SONG) * 50) : song.elapsed(System.nanoTime());
     float left = cover ? 31 : 0, width = contentWidth();
     boolean pressable = usable && !editor && song != recorded;
+    boolean volume = pressable && song.volume >= 0;
     // the play button already tells that the song is paused
     boolean mark = !song.playing && !pressable;
     float titleX = left + (mark ? 8 : 0);
     boolean block = minecraftFont.get() || SapphireFontRenderer.minecraft;
-    if (song != displayed || position / 1000 != lastSecond || cover != hadCover || blockFont != block || pressable != hadButtons) {
+    if (song != displayed || position / 1000 != lastSecond || cover != hadCover || blockFont != block || pressable != hadButtons || volume != hadVolume) {
+      hadVolume = volume;
       hadButtons = pressable;
       displayed = song;
       lastSecond = position / 1000;
@@ -283,16 +362,17 @@ public final class MediaPlayerModule extends AbstractHudModule {
       time = song.duration > 0 ? clock(position) + " / " + clock(song.duration) : "";
       if (measure(TIME, time) > width - left) time = clock(position);
       if (measure(TIME, time) > width - left) time = "";
-      title = fit(TITLE, song == SAMPLE ? T.t(song.title) : song.title, (pressable ? firstButton() : width) - titleX);
+      title = fit(TITLE, song == SAMPLE ? T.t(song.title) : song.title, (volume ? firstButton() - BUTTON : pressable ? firstButton() : width) - titleX);
       artist = fit(ARTIST, song == SAMPLE ? T.t(song.artist) : song.artist, width - left - measure(TIME, time) - 4);
     }
     if (cover) drawCover(song.artwork);
     if (pressable) drawButtons(song);
+    if (volume) drawVolume(song, left);
     if (mark) {
       Draw.rounded(left, 1, left + 1.5f, 7, 0, 0xFF98C8FF);
       Draw.rounded(left + 3, 1, left + 4.5f, 7, 0, 0xFF98C8FF);
     }
-    line(TITLE, title, titleX, 0, textColor.get());
+    if (!volume || hovered != SPEAKER && hovered != SLIDER) line(TITLE, title, titleX, 0, textColor.get());
     line(ARTIST, artist, left, 11, 0xFFC8CED6);
     if (song.duration > 0) {
       line(TIME, time, width - measure(TIME, time), 11, 0xFFDAE1ED);
