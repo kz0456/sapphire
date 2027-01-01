@@ -2,6 +2,7 @@ package dev.sui.feature.saturation;
 
 import dev.sapphire.replay.ReplayState;
 import dev.sui.Sui;
+import dev.sui.hud.FontReloads;
 import dev.sui.render.Draw;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
@@ -227,33 +228,38 @@ public final class SaturationHud {
     bindIcons();
   }
 
-  private static ResourceLocation[] outlines;
-  private static DynamicTexture[] outlineTextures;
-  private static int outlinePacks = Integer.MIN_VALUE, outlineScale;
+  private static final ResourceLocation[] OUTLINES = new ResourceLocation[4];
+  private static final DynamicTexture[] outlineTextures = new DynamicTexture[4];
+  private static int outlineReloads = -1, outlineScale;
   private static boolean outlineFailed;
 
+  static {
+    for (int q = 0; q < 4; q++) OUTLINES[q] = new ResourceLocation("sapphire", "saturation_" + (q + 1));
+  }
+
+  /**
+   * Returns the outlines for the hunger icons that are loaded now, or null if they could not be built.
+   *
+   * <p>Clips load packs of their own without changing the player's options, so this follows the reloads and not the list
+   * of chosen packs.
+   */
   private static ResourceLocation[] outlineTextures(int scale) {
-    Minecraft mc = Minecraft.getMinecraft();
-    int packs = mc.gameSettings.resourcePacks.hashCode();
-    boolean same = packs == outlinePacks && scale == outlineScale;
-    if (outlines != null && same) return outlines;
-    if (outlineFailed && same) return null;
-    outlinePacks = packs;
+    int reloads = FontReloads.count();
+    if (reloads == outlineReloads && scale == outlineScale) return outlineFailed ? null : OUTLINES;
+    outlineReloads = reloads;
     outlineScale = scale;
+    outlineFailed = true;
+    Minecraft mc = Minecraft.getMinecraft();
     try (InputStream in = mc.getResourceManager().getResource(Gui.icons).getInputStream()) {
       BufferedImage[] rings = SaturationRing.build(ImageIO.read(in), scale);
-      if (outlineTextures != null) for (DynamicTexture d : outlineTextures) TextureUtil.deleteTexture(d.getGlTextureId());
-      outlines = new ResourceLocation[4];
-      outlineTextures = new DynamicTexture[4];
       for (int q = 0; q < 4; q++) {
+        if (outlineTextures[q] != null) TextureUtil.deleteTexture(outlineTextures[q].getGlTextureId());
         outlineTextures[q] = new DynamicTexture(rings[q]);
-        outlines[q] = mc.getTextureManager().getDynamicTextureLocation("sapphire_saturation_" + (q + 1), outlineTextures[q]);
+        mc.getTextureManager().loadTexture(OUTLINES[q], outlineTextures[q]);
       }
       outlineFailed = false;
-      return outlines;
+      return OUTLINES;
     } catch (Throwable error) {
-      outlineFailed = true;
-      outlines = null;
       Sui.reportOnce("saturation outline texture", error);
       return null;
     }
