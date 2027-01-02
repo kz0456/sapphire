@@ -62,6 +62,21 @@ public final class ServerSwitchScreen extends GuiMultiplayer {
 
     @Override public void onGuiClosed() {
         super.onGuiClosed();
+        leaveOld();
+    }
+
+    /**
+     * Direct Connect joins from a screen of its own, so the join does not close this one.
+     */
+    @Override public void confirmClicked(boolean result, int id) {
+        super.confirmClicked(result, id);
+        leaveOld();
+    }
+
+    /**
+     * Closes the connection of the server being left, once its world is gone.
+     */
+    private void leaveOld() {
         try {
             NetworkManager old = this.leaving;
             boolean worldGone = this.mc.theWorld == null;
