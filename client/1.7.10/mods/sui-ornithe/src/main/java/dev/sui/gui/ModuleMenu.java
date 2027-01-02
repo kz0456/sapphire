@@ -43,12 +43,6 @@ public class ModuleMenu extends GuiScreen {
   static final ResourceLocation COG_ICON = new ResourceLocation("sapphire", "ui/icons/settings.png");
 
   /**
-   * The icons of a HUD box's button: shown on the HUD, or hidden from it.
-   */
-  static final ResourceLocation EYE_ICON = new ResourceLocation("sui", "icons/eye-64.png"),
-      EYE_OFF_ICON = new ResourceLocation("sui", "icons/eye-off-64.png");
-
-  /**
    * The color of the X that switches a HUD box's module off.
    */
   static final int REMOVE_RED = 0xFF000000 | SapphireTheme.DANGER;
@@ -603,7 +597,7 @@ public class ModuleMenu extends GuiScreen {
       if (clipBottom <= clipTop) return true;
       UiWidgets.beginClipPx(x + 2, clipTop, w - 4, clipBottom - clipTop);
       try {
-        m.renderAt(px, py, scale, 0f, true);
+        m.renderPreview(px, py, scale);
       } finally {
         // the card grid's own clip again
         UiWidgets.beginClipPx(clipX, clipY, clipW, clipH);
@@ -1352,7 +1346,7 @@ public class ModuleMenu extends GuiScreen {
   /**
    * The sizes of a widget's controls, which follow the HUD density up to the size of a GUI unit.
    */
-  static final float CONTROL = 16, CONTROL_GAP = 2, CONTROL_ICON = 10;
+  static final float CONTROL = 22, CONTROL_GAP = 1, CONTROL_ICON = 16;
   float controlPixels = 1;
 
   /**
@@ -1392,8 +1386,8 @@ public class ModuleMenu extends GuiScreen {
   /**
    * Places every widget's control row once per frame.
    *
-   * <p>The row goes above the widget's right end when that is on screen and clear of the other widgets and rows, or else
-   * below it, at its left end, or beside it.
+   * <p>The row goes above the middle of the widget when that is on screen and clear of the other widgets and rows, or else
+   * below it, at one of its ends, or beside it.
    */
   void layoutHudControls(List<HudElement> elements) {
     controlRows.clear();
@@ -1425,14 +1419,16 @@ public class ModuleMenu extends GuiScreen {
       int n = controlCount(e);
       float rh = CONTROL * unit, rw = n * rh + (n - 1) * gap;
       float ex = body[0], ey = body[1], ew = body[2], eh = body[3];
+      float middle = ex + (ew - rw) / 2f;
       float[][] tries = {
+        {middle, ey - rh - gap}, {middle, ey + eh + gap},
         {ex + ew - rw, ey - rh - gap}, {ex + ew - rw, ey + eh + gap},
         {ex, ey - rh - gap}, {ex, ey + eh + gap},
         {ex - rw - gap, ey}, {ex + ew + gap, ey}
       };
       float[] chosen = null;
       for (float[] t : tries) {
-        float x = Math.max(2, Math.min(gw - rw - 2, t[0])), y = Math.max(2, Math.min(gh - rh - 2, t[1]));
+        float x = Math.max(0, Math.min(gw - rw, t[0])), y = Math.max(2, Math.min(gh - rh - 2, t[1]));
         if (clearControlRow(x, y, rw, rh, taken)) { chosen = new float[] {x, y, rw, rh}; break; }
       }
       if (chosen == null) chosen = nearestControlRow(tries[0], rw, rh, gw, gh, taken);
@@ -1456,7 +1452,7 @@ public class ModuleMenu extends GuiScreen {
   }
 
   /**
-   * Returns the nearest clear place for a control row when all six adjacent ones are taken.
+   * Returns the nearest clear place for a control row when all adjacent ones are taken.
    *
    * <p>Such a row touches the edge of the screen or of an obstacle on each displaced axis.
    */
@@ -1609,7 +1605,8 @@ public class ModuleMenu extends GuiScreen {
     }
     if (row == null) return null;
     int slot = e.module() != null ? index : index - 1;
-    return new float[] {row[0] * sf + slot * (CONTROL + CONTROL_GAP) * controlPixels, row[1] * sf, row[3] * sf, row[3] * sf};
+    // whole pixels keep the icons sharp
+    return new float[] {Math.round(row[0] * sf) + slot * (CONTROL + CONTROL_GAP) * controlPixels, Math.round(row[1] * sf), row[3] * sf, row[3] * sf};
   }
 
   /**
@@ -1626,11 +1623,10 @@ public class ModuleMenu extends GuiScreen {
     boolean hoverI = Draw.inside(mx, my, i[0], i[1], i[2], i[3]), hoverX = Draw.inside(mx, my, xb[0], xb[1], xb[2], xb[3]);
     GlStateManager.pushMatrix();
     GlStateManager.scale(controlPixels, controlPixels, 1f);
-    if (e.module() != null) controlButton(cog, hoverC, COG_ICON, 1f, false);
+    if (e.module() != null) controlButton(cog, hoverC, "settings", 0xD9FFFFFF, 0xFFFFFFFF);
     // an eye while shown, a crossed eye while hidden
-    controlButton(i, hoverI, visible ? EYE_ICON : EYE_OFF_ICON, visible ? 1f : .7f, false);
-    // a red X, white on red while hovered
-    controlButton(xb, hoverX, null, 1f, true);
+    controlButton(i, hoverI, visible ? "eye" : "eye-off", visible ? 0xD9FFFFFF : 0x99FFFFFF, 0xFFFFFFFF);
+    controlButton(xb, hoverX, "x", REMOVE_RED, 0xFFFFB3BA);
     GlStateManager.popMatrix();
   }
 
@@ -1639,12 +1635,12 @@ public class ModuleMenu extends GuiScreen {
    *
    * @param r The rectangle in framebuffer pixels.
    */
-  void controlButton(float[] r, boolean hover, ResourceLocation icon, float alpha, boolean remove) {
+  void controlButton(float[] r, boolean hover, String icon, int color, int hoverColor) {
     float x = r[0] / controlPixels, y = r[1] / controlPixels, s = r[2] / controlPixels;
-    if (hover) Draw.rounded(x, y, x + s, y + s, 4, remove ? 0x40F2848F : 0x30FFFFFF);
-    float c = (s - CONTROL_ICON) / 2f;
-    if (icon != null) Draw.texture(icon, x + c, y + c, CONTROL_ICON, CONTROL_ICON, hover ? 1f : alpha * .8f);
-    else Fonts.bold().drawLabel("X", x + s / 2f, y, s, hover ? 0xFFFFB3BA : REMOVE_RED);
+    if (hover) dev.sui.sapphire.Soft.rounded(x, y, s, s, 4, hoverColor & 0xFFFFFF | 0x38000000, 1 / controlPixels);
+    // the cross fills less of its picture than the other icons
+    float size = "x".equals(icon) ? CONTROL_ICON + 6 : CONTROL_ICON, c = (s - size) / 2f;
+    Glyphs.draw(icon, x + c, y + c, size, hover ? hoverColor : color, controlPixels);
   }
 
   /**
