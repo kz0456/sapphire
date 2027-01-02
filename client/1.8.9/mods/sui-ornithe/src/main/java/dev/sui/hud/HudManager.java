@@ -40,7 +40,7 @@ public final class HudManager {
 
   public HudManager() {
     cps = new CpsModule();
-    keystrokes = new KeystrokesModule(cps, KeyBinding::isKeyDown);
+    keystrokes = new KeystrokesModule(cps, HudManager::held);
     modules.add(keystrokes); modules.add(cps); modules.add(new FpsModule()); modules.add(new CoordinatesModule());
     modules.add(new ArmourModule()); modules.add(new PotionModule()); modules.add(direction); modules.add(new ToggleSprintModule()); modules.add(new PotionCounterModule()); modules.add(new PearlCooldownModule()); modules.add(new ResourcePacksModule()); modules.add(new PingModule()); modules.add(new ComboModule()); modules.add(new ReachModule()); modules.add(new CooldownsModule()); modules.add(new ScoreboardModule()); modules.add(new BossBarModule()); modules.add(new GuiBlurModule()); modules.add(new TeamHudModule()); modules.add(new dev.sui.feature.duelinfo.DuelInfoModule());
     modules.add(media);
@@ -318,6 +318,12 @@ public final class HudManager {
     } catch (Throwable notReady) {
       return false;
     }
+  }
+
+  //Whether a key is held in this frame, which the game's own state only follows at the next tick.
+  private static boolean held(KeyBinding binding) {
+    int code = binding.getKeyCode();
+    return ReplayState.active || code == 0 || code >= 256 ? binding.isKeyDown() : keyDown(code);
   }
 
   /**
