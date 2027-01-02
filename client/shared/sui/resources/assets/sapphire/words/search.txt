@@ -175,6 +175,7 @@ Marker color for teammates on Hypixel | Color de los compañeros en Hypixel | Co
 Marker color for party members on Hypixel | Color de la party en Hypixel | Couleur de la party sur Hypixel | Kolor party na Hypixel | Hypixelでのパーティーメンバーの印の色 | Hypixel 파티원 표시 색 | Hypixel上组队成员的标记颜色
 
 # Scoreboard
+Press this key in game to show or hide the scoreboard | Pulsa esta tecla en el juego para mostrar u ocultar el marcador | Appuyez sur cette touche en jeu pour afficher ou cacher le scoreboard | Ten klawisz pokazuje lub ukrywa scoreboard w grze | ゲーム中にこのキーでスコアボードの表示を切り替える | 게임 중 이 키로 스코어보드 표시/숨기기 | 游戏中按此键显示或隐藏计分板
 Remove the red numbers on the right of the scoreboard | Quita los números rojos de la derecha del marcador | Enlève les nombres rouges à droite du scoreboard | Usuwa czerwone liczby po prawej stronie scoreboardu | スコアボード右側の赤い数字を消す | 스코어보드 오른쪽의 빨간 숫자 제거 | 移除计分板右侧的红色数字
 A dark box behind the scoreboard | Una caja oscura detrás del marcador | Un cadre sombre derrière le scoreboard | Ciemne pole za scoreboardem | スコアボードの後ろの暗い枠 | 스코어보드 뒤의 어두운 상자 | 计分板后的深色框
 Background behind the scoreboard title | Fondo del título del marcador | Fond du titre du scoreboard | Tło tytułu scoreboardu | スコアボードのタイトルの背景 | 스코어보드 제목 배경 | 计分板标题的背景
@@ -592,6 +593,7 @@ Color and strength of the shadow | Color e intensidad de la sombra | Couleur et 
 How far the shadow reaches | Hasta dónde llega la sombra | Étendue de l'ombre | Jak daleko sięga cień | 影の広がり | 그림자가 퍼지는 정도 | 阴影的范围
 
 # Particle Multiplier
+All, Decreased and Minimal are the same as Minecraft's own particle setting. Custom uses your percentages. | Todas, Reducidas y Mínimas son como el ajuste de partículas de Minecraft. A medida usa tus porcentajes. | Toutes, Réduites et Minimales sont comme le réglage de Minecraft. Perso utilise vos pourcentages. | Wszystkie, Mniej i Minimum działają jak ustawienie cząstek w Minecrafcie. Własne używa twoich procentów. | 「すべて」「減らす」「最小」はMinecraftのパーティクル設定と同じ。「カスタム」は自分の割合を使う。 | 모두, 적게, 최소는 마인크래프트의 입자 설정과 같음. 직접 설정은 내 비율을 사용. | 全部、较少和最少与Minecraft自带的粒子设置相同。自定义使用你的百分比。
 Use one percentage for everything or set each group separately. | Usa un porcentaje para todo o ajusta cada grupo por separado. | Un seul pourcentage pour tout, ou un réglage par groupe. | Jeden procent dla wszystkiego lub osobno dla każdej grupy. | すべて同じ割合にするか、種類ごとに設定する。 | 모두 한 비율로 하거나 종류마다 따로 설정. | 全部使用同一百分比，或分别设置每组。
 In All particles mode, 0 hides particles, 100 keeps the usual amount and 200 doubles it. | En el modo Todas, 0 oculta las partículas, 100 deja las normales y 200 las duplica. | En mode Toutes, 0 cache les particules, 100 garde la quantité normale et 200 la double. | W trybie wszystkich cząsteczek 0 je ukrywa, 100 to zwykła ilość, a 200 podwaja. | 「すべて」では、0で非表示、100で通常、200で2倍。 | 모든 입자 모드에서 0은 숨김, 100은 기본, 200은 두 배. | 在“所有粒子”模式下，0隐藏粒子，100为正常数量，200为两倍。
 

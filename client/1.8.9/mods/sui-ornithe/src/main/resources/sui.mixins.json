@@ -71,6 +71,8 @@
     "StallLogProfilerMixin",
     "AnimationsGuiVideoSettingsMixin",
     "AnimationsParticleMixin",
+    "ParticlePresetMixin",
+    "RainPresetMixin",
     "FireworkParticlesMixin",
     "AnimationsTextureMixin",
     "AnimationsWeatherMixin",

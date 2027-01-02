@@ -96,6 +96,7 @@ Mentions | Menciones | Mentions | Wzmianki | メンション | 멘션 | 提及
 Messages | Mensajes | Messages | Wiadomości | メッセージ | 메시지 | 消息
 Miscellaneous | Varios | Divers | Różne | その他 | 기타 | 杂项
 Mode | Modo | Mode | Tryb | モード | 모드 | 模式
+Preset | Preajuste | Préréglage | Gotowy poziom | プリセット | 프리셋 | 预设
 Mouse buttons | Botones del ratón | Boutons de souris | Przyciski myszy | マウスボタン | 마우스 버튼 | 鼠标按键
 Mouse wheel | Rueda del ratón | Molette | Kółko myszy | マウスホイール | 마우스 휠 | 鼠标滚轮
 Music | Música | Musique | Muzyka | 音楽 | 음악 | 音乐
@@ -160,6 +161,10 @@ At{Hide when} | Igual | Égal | Równe | 同じ | 같을 때 | 等于
 Above{Hide when} | Mayor | Supérieur | Większe | より大きい | 클 때 | 大于
 Below{Hide when} | Menor | Inférieur | Mniejsze | より小さい | 작을 때 | 小于
 All particles | Todas | Toutes | Wszystkie | すべて | 모든 입자 | 所有粒子
+All{Preset} | Todas | Toutes | Wszystkie | すべて | 모두 | 全部
+Decreased{Preset} | Reducidas | Réduites | Mniej | 減らす | 적게 | 较少
+Minimal{Preset} | Mínimas | Minimales | Minimum | 最小 | 최소 | 最少
+Custom{Preset} | A medida | Perso | Własne | カスタム | 직접 설정 | 自定义
 Always | Siempre | Toujours | Zawsze | 常に | 항상 | 始终
 Arms | Brazos | Branches | Ramiona | 腕 | 팔 | 四臂
 Auto | Automático | Auto | Auto | 自動 | 자동 | 自动
@@ -777,6 +782,7 @@ Show my own name | Mostrar mi propio nombre | Afficher mon propre pseudo | Poka�
 Show name | Mostrar nombre | Afficher le nom | Pokaż nazwę | 名前を表示 | 이름 표시 | 显示名称
 Show names | Mostrar nombres | Afficher les noms | Pokaż nazwy | 名前を表示 | 이름 표시 | 显示名称
 Show or hide chat | Mostrar u ocultar el chat | Afficher ou masquer le tchat | Pokaż lub ukryj czat | チャットの表示切り替え | 채팅 표시/숨기기 | 显示或隐藏聊天
+Show or hide scoreboard | Mostrar u ocultar el marcador | Afficher ou masquer le scoreboard | Pokaż lub ukryj scoreboard | スコアボードの表示切り替え | 스코어보드 표시/숨기기 | 显示或隐藏计分板
 Show recording message | Mostrar aviso de grabación | Afficher le message d'enregistrement | Pokaż komunikat o nagrywaniu | 計測中のメッセージを表示 | 분석 중 메시지 표시 | 显示分析提示
 Show saturation value | Mostrar el valor de saturación | Afficher la valeur de saturation | Pokaż wartość nasycenia | 隠し満腹度の数値を表示 | 포만감 수치 표시 | 显示饱和度数值
 Show server | Mostrar servidor | Afficher le serveur | Pokaż serwer | サーバーを表示 | 서버 표시 | 显示服务器

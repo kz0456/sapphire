@@ -12,6 +12,10 @@ import java.util.List;
  */
 public final class ParticleMultiplierModule extends FeatureModule {
   private static final String BY_TYPE = "By type";
+  private static final String CUSTOM = "Custom";
+  private static final List<String> PRESETS = Arrays.asList("All", "Decreased", "Minimal");
+  private final Setting.Choice preset = add(Setting.tip(new Setting.Choice("Preset", CUSTOM, CUSTOM, "All", "Decreased", "Minimal"),
+      "All, Decreased and Minimal are the same as Minecraft's own particle setting. Custom uses your percentages."));
   private final Setting.Choice mode = add(Setting.tip(new Setting.Choice("Mode", "All particles", "All particles", BY_TYPE),
       "Use one percentage for everything or set each group separately."));
   private final Setting.Slider all = add(new Setting.Slider("All particles (%)", 100, 0, 400, 5,
@@ -39,7 +43,16 @@ public final class ParticleMultiplierModule extends FeatureModule {
   @Override public String searchWords() { return "crit magic enchanted hits potion effects smoke mining density"; }
 
   @Override public List<Setting<?>> basicSettings() {
-    return BY_TYPE.equals(mode.get()) ? Arrays.asList(mode, critical, magic, potions, debris, other) : Arrays.asList(mode, all);
+    if (!CUSTOM.equals(preset.get())) return Arrays.asList(preset);
+    return BY_TYPE.equals(mode.get()) ? Arrays.asList(preset, mode, critical, magic, potions, debris, other) : Arrays.asList(preset, mode, all);
+  }
+
+  /**
+   * Returns the particle level the game should use, where 0 is All, 1 is Decreased and 2 is Minimal.
+   */
+  public static int level(int original) {
+    ParticleMultiplierModule module = Features.get(ParticleMultiplierModule.class);
+    return module == null || !module.enabled() ? original : Math.max(original, PRESETS.indexOf(module.preset.get()));
   }
 
   public static int count(String name) {
@@ -48,7 +61,7 @@ public final class ParticleMultiplierModule extends FeatureModule {
   }
 
   int copies(String name) {
-    if (!enabled() || name == null || "hugeexplosion".equals(name)) return 1;
+    if (!enabled() || !CUSTOM.equals(preset.get()) || name == null || "hugeexplosion".equals(name)) return 1;
     switch (name) {
       case "crit": return take(0, critical);
       case "magicCrit": return take(1, magic);
