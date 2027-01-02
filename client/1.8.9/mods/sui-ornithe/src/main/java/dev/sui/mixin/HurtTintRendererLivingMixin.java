@@ -2,6 +2,7 @@ package dev.sui.mixin;
 
 import dev.sui.Sui;
 import dev.sui.feature.hurttint.HurtTintModule;
+import dev.sui.feature.hurttint.LegacyHitColor;
 import java.nio.Buffer;
 import java.nio.FloatBuffer;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
@@ -32,7 +33,7 @@ public abstract class HurtTintRendererLivingMixin {
   @Unique
   private void sui$tint(EntityLivingBase entity, float partialTicks) {
     try {
-      if (entity.hurtTime <= 0 && entity.deathTime <= 0) return;
+      if (entity.hurtTime <= 0 && entity.deathTime <= 0 || LegacyHitColor.active()) return;
       HurtTintModule module = HurtTintModule.active();
       if (module == null || module.looksLikeGame(entity)) return;
       int argb = module.overlay(entity, partialTicks);

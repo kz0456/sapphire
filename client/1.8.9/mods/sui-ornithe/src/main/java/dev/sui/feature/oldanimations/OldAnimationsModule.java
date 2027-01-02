@@ -4,8 +4,8 @@ import dev.sui.feature.FeatureModule;
 import dev.sui.hud.Setting;
 
 /**
- * Brings back the animations of 1.7: the enchantment glint, smooth sneaking, block hitting, the item angles in first
- * and third person and "always swing".
+ * Brings back the animations of 1.7: the enchantment glint, the hit color, smooth sneaking, block hitting, the
+ * item angles in first and third person and "always swing".
  *
  * <p>Ported from the Old Animations mod, whose options each have their own switch. The mixins call
  * {@link OldAnimationsHooks}.
@@ -13,6 +13,8 @@ import dev.sui.hud.Setting;
 public final class OldAnimationsModule extends FeatureModule {
   public final Setting.Toggle glintRendering = grouped("Animations",
       add(new Setting.Toggle("Glint Rendering", true, "Enchanted items use the 1.7 glint.")));
+  public final Setting.Toggle hitColor = grouped("Animations",
+      add(new Setting.Toggle("Hit Color", true, "Hits use the stronger red of 1.7, which colors armor too.")));
   public final Setting.Toggle hurtCameraShake = grouped("Animations",
       add(new Setting.Toggle("Hurt camera shake", true, "Use the 1.7 timing for camera tilt after damage.")));
   public final Setting.Toggle smoothSneaking = grouped("Animations",

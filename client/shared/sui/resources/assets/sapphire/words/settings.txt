@@ -542,6 +542,7 @@ Hotbar side | Lado de la barra rápida | Côté de la barre d'accès | Strona pa
 Hour of day | Hora del día | Heure du jour | Godzina | 時刻 | 시각 | 时刻
 Hue (degrees) | Matiz (grados) | Teinte (degrés) | Odcień (stopnie) | 色相（度） | 색조 (도) | 色相（度）
 Hunger | Hambre | Faim | Głód | 空腹 | 허기 | 饥饿
+Hit Color | Color de golpe | Couleur de coup | Kolor trafienia | 被弾色 | 피격 색 | 受击颜色
 Hurt camera shake | Sacudida por daño de la 1.7 | Secousse de dégâts de la 1.7 | Drżenie od obrażeń z 1.7 | 1.7の被ダメージの揺れ | 1.7 피격 흔들림 | 1.7受伤抖动
 Hurt overlay color | Color del tinte de daño | Couleur de la teinte de dégâts | Kolor po trafieniu | ダメージ時の色 | 피격 색 | 受伤颜色
 Keep hurt color | Mantener el color de daño | Garder la couleur de dégâts | Zachowaj kolor trafienia | ダメージ時の色は元のまま | 피격 색 유지 | 保留受伤颜色

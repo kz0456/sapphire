@@ -73,7 +73,14 @@ public final class HurtTintModule extends FeatureModule {
    * Whether the settings match the game's own flash, which the hooks can then leave alone.
    */
   public boolean looksLikeGame(EntityLivingBase entity) {
-    return !fade.get() && wanted(entity) == GAME_FLASH;
+    return !fade.get() && gameColor(entity);
+  }
+
+  /**
+   * Whether the entity flashes in the game's own color, which may still fade.
+   */
+  public boolean gameColor(EntityLivingBase entity) {
+    return wanted(entity) == GAME_FLASH;
   }
 
   /**
