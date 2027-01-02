@@ -155,7 +155,7 @@ public final class PageLayout {
     Spec hides(String parent, String... rows) { for (String row : rows) rules.add(new Rule(row, parent, true)); return this; }
 
     /**
-     * Move the scale, text and background of the HUD box to Advanced, as the box is a side matter here.
+     * Move the text and background of the HUD box to Advanced, as the box is a side matter here.
      */
     Spec boxInAdvanced() { boxInAdvanced = true; return this; }
   }

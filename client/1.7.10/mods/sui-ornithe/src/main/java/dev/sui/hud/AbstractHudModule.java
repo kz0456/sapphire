@@ -229,6 +229,19 @@ public abstract class AbstractHudModule {
   }
 
   /**
+   * Draws the box for a menu, with its top left corner at (x, y) in framebuffer pixels.
+   */
+  public final void renderPreview(float x, float y, float scale) {
+    float fontPixels = SapphireFontRenderer.hudPixels;
+    SapphireFontRenderer.hudPixels = scale;
+    try {
+      renderAt(x, y, scale, 0, true);
+    } finally {
+      SapphireFontRenderer.hudPixels = fontPixels;
+    }
+  }
+
+  /**
    * Draws the background, border and content with the box's top left corner at the current origin.
    */
   public final void renderBox(float partialTicks, boolean editor) {
@@ -897,6 +910,16 @@ public abstract class AbstractHudModule {
    */
   protected final float textMiddle(String text) {
     return useVanilla() ? textWidth(text) / 2f : Fonts.hud().inkMiddle(text);
+  }
+
+  /**
+   * Returns how far a row moves right and down to put its letters in the middle of a box.
+   *
+   * <p>Minecraft's font leaves a column free after each letter and a row below it. The result is in whole device pixels.
+   */
+  protected final float inkShift() {
+    float pixels = SapphireFontRenderer.hudPixels;
+    return useVanilla() && padded() && pixels > 0 ? (float) Math.floor(pixels / 2) / pixels : 0;
   }
 
   /**

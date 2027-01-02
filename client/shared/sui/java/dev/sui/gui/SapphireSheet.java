@@ -2266,7 +2266,7 @@ public final class SapphireSheet {
         return out;
       }
       PageLayout.Page page = page(m);
-      if (m.hasHud() && !page.boxInAdvanced) out.add(scaleRow(m));
+      if (m.hasHud()) out.add(scaleRow(m));
       // a search also looks through folded options, listed under the names of their folds
       boolean searching = !query().isEmpty();
       if (page.flat) settingRows(out, page.view, true);
@@ -2288,7 +2288,6 @@ public final class SapphireSheet {
       }
       List<Row> rest = new ArrayList<>();
       if (m.hasHud()) {
-        if (page.boxInAdvanced) rest.add(scaleRow(m));
         rest.add(new Value("Anchor", "The screen corner or edge the module sticks to, so it keeps its place when the window is resized",
             () -> words(m.anchor().name()), null, (r, y) -> {
               Anchor[] values = Anchor.values();
@@ -2503,7 +2502,7 @@ public final class SapphireSheet {
       float x = (box[0] + box[2] / 2) * k - bw * size / 2, y = (box[1] + box[3] / 2) * k - bh * size / 2;
       clip(box[0] + 1, box[1] + 1, box[2] - 2, box[3] - 2);
       try {
-        m.renderAt(x, y, size, 0f, true);
+        m.renderPreview(x, y, size);
       } finally {
         unclip();
       }

@@ -45,9 +45,10 @@ public final class Shapes {
       float left, float top, float right, float bottom, float radius, float thickness, int color) {
     if (right - left <= 0 || bottom - top <= 0 || thickness <= 0) return;
     float r = Math.max(0, Math.min(radius, Math.min((right - left) / 2, (bottom - top) / 2)));
-    float ri = Math.max(0, r - thickness);
-    int n = ring(OUTER, left, top, right, bottom, r);
-    ring(INNER, left + thickness, top + thickness, right - thickness, bottom - thickness, ri);
+    float pixels = dev.sui.font.SapphireFontRenderer.hudPixels;
+    // square corners are on whole pixels already
+    boolean smooth = pixels > 0 && r >= .75f;
+    float half = smooth ? Math.min(.5f / pixels, thickness / 2) : 0;
     if (overlayStale) {
       overlayStale = false;
       overlayCull = GL11.glIsEnabled(GL11.GL_CULL_FACE);
@@ -57,21 +58,39 @@ public final class Shapes {
     GlStateManager.disableTexture2D();
     GlStateManager.enableBlend();
     dev.sui.sapphire.Gfx.blendOver();
-    GlStateManager.color(
-        (color >>> 16 & 255) / 255f, (color >>> 8 & 255) / 255f, (color & 255) / 255f, (color >>> 24 & 255) / 255f);
+    GlStateManager.disableAlpha();
+    GlStateManager.shadeModel(7425);
     WorldRenderer wr = Tessellator.getInstance().getWorldRenderer();
-    wr.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION);
-    for (int i = 0; i < n; i += 2) {
-      int j = (i + 2) % n;
-      wr.pos(OUTER[i], OUTER[i + 1], 0).endVertex();
-      wr.pos(INNER[i], INNER[i + 1], 0).endVertex();
-      wr.pos(INNER[j], INNER[j + 1], 0).endVertex();
-      wr.pos(OUTER[j], OUTER[j + 1], 0).endVertex();
-    }
+    wr.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+    int clear = color & 0xFFFFFF;
+    if (smooth) band(wr, left, top, right, bottom, r, -half, clear, half, color);
+    band(wr, left, top, right, bottom, r, half, color, thickness - half, color);
+    if (smooth) band(wr, left, top, right, bottom, r, thickness - half, color, thickness + half, clear);
     Tessellator.getInstance().draw();
+    GlStateManager.shadeModel(7424);
+    GlStateManager.enableAlpha();
     GlStateManager.enableTexture2D();
     GlStateManager.color(1, 1, 1, 1);
     if (cull) GlStateManager.enableCull();
+  }
+
+  /**
+   * Adds the part of an outline between two distances inside the edge of a rounded box.
+   */
+  private static void band(WorldRenderer wr, float left, float top, float right, float bottom, float r, float from, int outer, float to, int inner) {
+    int n = ring(OUTER, left + from, top + from, right - from, bottom - from, Math.max(0, r - from));
+    ring(INNER, left + to, top + to, right - to, bottom - to, Math.max(0, r - to));
+    for (int i = 0; i < n; i += 2) {
+      int j = (i + 2) % n;
+      point(wr, OUTER, i, outer);
+      point(wr, INNER, i, inner);
+      point(wr, INNER, j, inner);
+      point(wr, OUTER, j, outer);
+    }
+  }
+
+  private static void point(WorldRenderer wr, float[] ring, int i, int color) {
+    wr.pos(ring[i], ring[i + 1], 0).color(color >>> 16 & 255, color >>> 8 & 255, color & 255, color >>> 24).endVertex();
   }
 
   /**

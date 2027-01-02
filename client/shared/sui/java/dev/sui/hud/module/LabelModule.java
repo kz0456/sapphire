@@ -224,9 +224,9 @@ public abstract class LabelModule extends AbstractHudModule {
     // the editor shows the sample, unless the box is sized to the live text
     boolean sampled = editor && !fitText || label == null;
     String text = sampled ? sampleShown : labelShown;
-    float x = (contentWidth() - (sampled ? sampleWidth : labelWidth)) / 2f;
+    float x = (contentWidth() - (sampled ? sampleWidth : labelWidth)) / 2f + inkShift();
     // the glyphs are one row shorter than the line and sit in the middle of a taller box
-    float y = Math.max(0, Math.round((contentHeight() - (lineHeight() - 1)) / 2f - 0.01f));
+    float y = Math.max(0, Math.round((contentHeight() - (lineHeight() - 1)) / 2f - 0.01f)) + inkShift();
     int color = labelColor();
     String raw = sampled ? sample : label;
     int[] tint = tintRange(sampled);

@@ -313,7 +313,7 @@ public final class PingModule extends ValueModule {
       }
     }
     if (icon.get()) drawBars(ping);
-    float x = layout.textX, y = layout.textY;
+    float x = layout.textX + inkShift(), y = layout.textY + inkShift();
     text(open, x, y, textColor.get());
     x += openWidth;
     text(head, x, y, prefixColor.get());

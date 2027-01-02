@@ -6,8 +6,8 @@ import dev.replay.api.RecorderStatus;
 import dev.replay.api.Replays;
 import dev.replay.ui.kit.Look;
 import dev.sui.feature.clips.ClipsModule;
+import dev.sui.font.SapphireFontRenderer;
 import dev.sui.gui.UiClock;
-import dev.sui.sapphire.Gfx;
 import dev.sui.sapphire.Soft;
 
 /**
@@ -198,7 +198,7 @@ final class Pill {
    */
   private void content(ClipsModule module, Content c, float alpha, float room) {
     if (alpha < 0.03F) return;
-    float dot = module.dotSize.get(), middle = module.rowHeight() / 2, px = 1F / Gfx.guiScale();
+    float dot = module.dotSize.get(), middle = module.rowHeight() / 2, px = 1F / SapphireFontRenderer.hudPixels;
     if (c.dot != 0) {
       float light = 1;
       if (c.clock && module.blink.get() && !c.paused) light = 0.55F + 0.45F * (float) Math.cos(UiClock.nanos() / 1.0e9 * Math.PI);

@@ -32,8 +32,9 @@ public final class Draw {
     public static void rounded(float left, float top, float right, float bottom, float radius, int color) {
         float r = Math.max(0, Math.min(radius, Math.min((right-left)/2, (bottom-top)/2)));
         if (r < .75f) { rect(left, top, right, bottom, color); return; }
+        float pixels = dev.sui.font.SapphireFontRenderer.hudPixels;
+        if (pixels > 0) { smooth(left, top, right, bottom, r, color, .5f / pixels); return; }
         // one convex triangle fan around the center of the box, in a single draw call
-        // corners get more steps the larger a scaled HUD box shows them
         int stride = stride(r);
         float cxl = left + r, cxr = right - r, cyt = top + r, cyb = bottom - r;
         GlStateManager.disableTexture2D();
@@ -76,11 +77,49 @@ public final class Draw {
     }
 
     /**
+     * Draws a rounded box of the HUD with antialiased edges.
+     *
+     * <p>The fade is centered on the edge, which keeps straight edges on whole pixels sharp.
+     *
+     * @param half Half a device pixel.
+     */
+    private static void smooth(float left, float top, float right, float bottom, float r, int color, float half) {
+        ring(left + half, top + half, right - half, bottom - half, Math.max(0, r - half), INNER);
+        ring(left - half, top - half, right + half, bottom + half, r + half, OUTER);
+        int red = color >>> 16 & 255, green = color >>> 8 & 255, blue = color & 255, alpha = color >>> 24;
+        float cx = (left + right) / 2, cy = (top + bottom) / 2;
+        GlStateManager.disableTexture2D();
+        GlStateManager.enableBlend();
+        GlStateManager.disableAlpha();
+        Gfx.blendOver();
+        GlStateManager.shadeModel(7425);
+        WorldRenderer wr = Tessellator.getInstance().getWorldRenderer();
+        wr.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+        int n = INNER.length;
+        for (int i = 0; i < n; i += 2) {
+            int j = (i + 2) % n;
+            wr.pos(cx, cy, 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(INNER[j], INNER[j+1], 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(INNER[i], INNER[i+1], 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(INNER[i], INNER[i+1], 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(INNER[i], INNER[i+1], 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(INNER[j], INNER[j+1], 0).color(red, green, blue, alpha).endVertex();
+            wr.pos(OUTER[j], OUTER[j+1], 0).color(red, green, blue, 0).endVertex();
+            wr.pos(OUTER[i], OUTER[i+1], 0).color(red, green, blue, 0).endVertex();
+        }
+        Tessellator.getInstance().draw();
+        GlStateManager.shadeModel(7424);
+        GlStateManager.enableAlpha();
+        GlStateManager.enableTexture2D();
+        GlStateManager.color(1,1,1,1);
+    }
+
+    /**
      * Returns how many of the steps of a corner {@link #rounded} skips at a time.
      */
     static int stride(float r) {
-        float shown = r * Math.max(1f, dev.sui.font.SapphireFontRenderer.hudPixels / 2f);
-        return shown <= 2.5f ? 3 : shown <= 5f ? 2 : 1;
+        if (dev.sui.font.SapphireFontRenderer.hudPixels > 0) return 1;
+        return r <= 2.5f ? 3 : r <= 5f ? 2 : 1;
     }
 
     private static boolean listsOk = true;
