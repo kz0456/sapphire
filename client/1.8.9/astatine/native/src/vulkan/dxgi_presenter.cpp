@@ -7,6 +7,7 @@
 #include "core/prof.h"
 #include "frame_delays.h"
 #include "frame_pacer.h"
+#include "refresh_clock.h"
 #include "vulkan/device.h"
 
 #include <windows.h>
@@ -18,6 +19,7 @@
 #include <array>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
@@ -187,7 +189,15 @@ namespace at {
         struct Shown {
             u32 index = 0;
             u64 copied = 0;
+            // when the game was done with it, or 0 once its copy is known to be made
+            u64 made = 0;
         } shown, shownBefore;
+        // how long a frame takes from there until it is copied, on average
+        double untilCopied = 1'000'000;
+        // the time between two frames, on average
+        double frameTime = 16'666'667;
+        u64 lastFrame = 0;
+        std::unique_ptr<RefreshClock> clock;
         // the render thread waits for all of them
         bool draining = false;
         bool busy = false;
@@ -539,6 +549,7 @@ namespace at {
         hr(s.swapchain->SetMaximumFrameLatency(MAX_LATENCY), "SetMaximumFrameLatency");
         s.waitable = s.swapchain->GetFrameLatencyWaitableObject();
 
+        s.clock = std::make_unique<RefreshClock>(s.window);
         create(desc.Width, desc.Height, true);
 
         const char *threadChoice = std::getenv("ASTATINE_DXGI_THREAD");
@@ -801,6 +812,23 @@ namespace at {
         }
     }
 
+    // when the next picture is due, so that the middle of the screen, where the player aims, shows one that is equally
+    // old in every refresh
+    // at a pace of their own, the pictures drift against the refreshes, and a turning camera then jumps ahead and falls
+    // back although the game drew it evenly
+    static u64 nextInStep(const DxgiPresenter::State &s, const RefreshClock::Beat &beat, u64 now) {
+        const double count = std::max(2.0, std::ceil(beat.period / 2'100'000)), step = beat.period / count;
+        // a game that has few frames to choose from would only show them late
+        // while Windows holds the images, its own pace decides
+        if (s.frameTime > step / 2 || now < s.heldUntil) return 0;
+        // the slowest copies take 1.3 ms longer than most, and have to be on the screen in time as well
+        // with only two or three pictures in a refresh, that would change them right above and below the middle
+        const double early = count > 3 ? 1'300'000 : step * 0.4;
+        const double first = beat.start + beat.period / 2 - early - s.untilCopied;
+        const double earliest = static_cast<double>(now) + step / 2;
+        return static_cast<u64>(first + std::ceil((earliest - first) / step) * step);
+    }
+
     // on the render thread, before a frame is given to the GPU, the last frame to be shown gets its turn first
     // only one frame may already be in line behind it, which keeps the GPU busy meanwhile
     // without hardware GPU scheduling, Windows leaves a GPU that always has the next frame waiting to the game alone
@@ -910,14 +938,23 @@ namespace at {
         s.buffers[index].renderedAt = job.rendered;
         if (!job.vsync && !s.direct && s.cpuWait) {
             const u64 now = prof::now();
+            s.frameTime += (std::min(static_cast<double>(now - s.lastFrame), 20'000'000.0) - s.frameTime) / 64;
+            s.lastFrame = now;
+            if (s.shown.made && s.copiedFence->GetCompletedValue() >= s.shown.copied) {
+                s.untilCopied += (std::min(static_cast<double>(now - s.shown.made), 20'000'000.0) - s.untilCopied) / 64;
+                s.shown.made = 0;
+            }
             if (now >= s.nextShow) {
                 // a recorder copies the pictures that are presented, which here is every frame, already evenly spaced
                 u64 every = pacer::active.load(std::memory_order_relaxed) ? 0 : std::min<u64>(s.refresh / 2, 2'083'333);
                 // while Windows holds the images, four in a refresh are the most it takes without making copies wait
                 if (now < s.heldUntil) every = std::max(every, s.refresh / 4);
                 s.nextShow = std::max(s.nextShow + every, now);
+                if (const auto beat = s.clock->beat(); every && beat.period) {
+                    if (const u64 next = nextInStep(s, beat, now)) s.nextShow = next;
+                }
                 s.shownBefore = s.shown;
-                s.shown = {index, job.copied};
+                s.shown = {index, job.copied, now};
             } else {
                 job.due = s.nextShow;
             }
