@@ -3,6 +3,7 @@ package dev.sui.feature.rawinput;
 import dev.sui.config.GlobalOptions;
 import dev.sui.config.Resolution;
 import dev.sui.feature.FeatureModule;
+import org.apache.logging.log4j.LogManager;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
 
@@ -55,6 +56,8 @@ public final class RawInputModule extends FeatureModule {
         if (!(Boolean) hints.getMethod("SDL_SetHint", CharSequence.class, CharSequence.class)
             .invoke(null, name, raw ? "0" : "1")) return;
         applied = raw;
+        // mouse reports cannot be judged without it
+        LogManager.getLogger("Sapphire").info("Raw Input is " + (raw ? "on" : "off"));
       } catch (ReflectiveOperationException | LinkageError notSdl) {
         unavailable = true;
         return;

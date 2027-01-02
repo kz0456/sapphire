@@ -26,7 +26,7 @@ public final class Defaults {
       "FPS", "Toggle sprint", "Zoom", "Potion status", "HitFix", "Scoreboard", "Boss bar",
       "Waypoints", "Team View", "Chat", "Auto Center Inventory",
       "Tab List", "Nametags", "Saturation", "Screenshot Message Enhancer", "Freelook", "Menu Blur",
-      "Fullbright", "Discord Status", "Sapphire Online")));
+      "Fullbright", "Raw Input", "Discord Status", "Sapphire Online")));
 
   /**
    * Whether resource pack features (Video Settings > Quality) are enabled in a fresh game folder.
