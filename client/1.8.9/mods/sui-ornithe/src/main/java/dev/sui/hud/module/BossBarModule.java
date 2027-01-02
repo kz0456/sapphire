@@ -82,6 +82,14 @@ public final class BossBarModule extends AbstractHudModule {
    */
   @Override protected double rowShift(float drawnScale) { return -(double) (1.0f / drawnScale) + (double) (1.0f / scale()); }
 
+  /**
+   * How far the name sticks out on each side of the bar.
+   */
+  @Override protected float reach() {
+    if (!live() || !showName.get()) return 0;
+    return Math.max(0, (mc.fontRendererObj.getStringWidth(BossStatus.bossName) - BAR) / 2f);
+  }
+
   @Override public float minScale() { return .5f; }
 
   @Override public float maxScale() { return 1.5f; }
