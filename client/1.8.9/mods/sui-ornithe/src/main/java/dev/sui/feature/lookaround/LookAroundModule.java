@@ -3,6 +3,7 @@ package dev.sui.feature.lookaround;
 import dev.sapphire.replay.ReplayState;
 import dev.sapphire.text.T;
 import dev.sui.Sui;
+import dev.sui.config.Defaults;
 import dev.sui.feature.FeatureModule;
 import dev.sui.feature.Features;
 import dev.sui.hud.Setting;
@@ -77,8 +78,8 @@ public final class LookAroundModule extends FeatureModule implements Features.Sy
    *
    * <p>Named without the card's name, which the key row on the card already shows.
    */
-  private final KeyBinding key = new KeyBinding("Look around without turning", dev.sui.config.Defaults.FREELOOK_KEY, "Sapphire");
-  private final Setting.Key keyRow = grouped("Key", add(new Setting.Key("Look-around key", 0,
+  private final KeyBinding key = new KeyBinding("Look around without turning", Defaults.FREELOOK_KEY, "Sapphire");
+  private final Setting.Key keyRow = grouped("Key", add(new Setting.Key("Look-around key", Defaults.FREELOOK_KEY,
       "Click, then press a key; Escape clears it")));
   private boolean keyListed;
 

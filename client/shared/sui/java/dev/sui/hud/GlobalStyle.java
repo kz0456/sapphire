@@ -106,5 +106,16 @@ public final class GlobalStyle {
           ((Setting<Object>) s).set(global.get());
   }
 
+  /**
+   * Gives every module its own default look back, which differs between modules.
+   */
+  public static void reset(List<AbstractHudModule> modules) {
+    for (Setting<?> global : build(modules))
+      for (AbstractHudModule m : modules)
+        for (Setting<?> s : m.settings())
+          if (s.name().equals(global.name()) && s.getClass() == global.getClass()) s.reset();
+    values.clear();
+  }
+
   private GlobalStyle() {}
 }
