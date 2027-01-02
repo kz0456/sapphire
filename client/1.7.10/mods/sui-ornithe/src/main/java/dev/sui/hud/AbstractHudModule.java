@@ -60,6 +60,8 @@ public abstract class AbstractHudModule {
    */
   private boolean held;
 
+  private boolean toggleDown;
+
   /**
    * The code of the hold key, or 0.
    *
@@ -752,6 +754,24 @@ public abstract class AbstractHudModule {
 
   public boolean held() {
     return held;
+  }
+
+  /**
+   * Returns the code of the key that shows or hides the box with a press, 0 for none.
+   */
+  public int toggleKeyCode() {
+    return 0;
+  }
+
+  /**
+   * Invoked by the HUD every frame with whether the toggle key is down.
+   *
+   * @return Whether it was just pressed.
+   */
+  public boolean togglePressed(boolean down) {
+    boolean pressed = down && !toggleDown;
+    toggleDown = down;
+    return pressed;
   }
 
   /**

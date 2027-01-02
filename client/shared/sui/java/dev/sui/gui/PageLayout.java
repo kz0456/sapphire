@@ -270,7 +270,8 @@ public final class PageLayout {
       for (String name : spec.view) take(name, left, page.view);
     } else
       for (Setting<?> s : basic)
-        if (!BOX.contains(s.name()) && !s.name().equals("Hold to show") && !s.name().equals("Brackets")) take(s.name(), left, page.view);
+        if (!BOX.contains(s.name()) && !s.name().equals("Hold to show") && !s.name().equals("Show or hide scoreboard")
+            && !s.name().equals("Brackets")) take(s.name(), left, page.view);
     if (hud && !page.boxInAdvanced) for (String name : BOX) take(name, left, page.view);
     if (spec != null) for (String[] fold : spec.folds) {
       Fold made = new Fold(fold[0].replace("?", ""));

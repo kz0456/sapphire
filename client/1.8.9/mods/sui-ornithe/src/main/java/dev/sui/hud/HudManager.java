@@ -287,9 +287,10 @@ public final class HudManager {
   }
 
   /**
-   * Flips the visibility of the boxes whose hold key is down while no screen is open.
+   * Flips the visibility of the boxes whose hold key is down while no screen is open, and switches it for those whose
+   * toggle key was pressed.
    *
-   * <p>Read every frame, so that the box follows the key at once. The flipped state is never saved.
+   * <p>Read every frame, so that the box follows the key at once. Only the toggle key's choice is saved.
    */
   private void updateHolds() {
     boolean free = mc.currentScreen == null && !ReplayState.active;
@@ -304,6 +305,13 @@ public final class HudManager {
       if (then != null) {
         if (m.hasHud() && m.held(flippedNames.contains(m.name()))) changed = true;
         continue;
+      }
+      int toggle = m.toggleKeyCode();
+      // a press while a screen is open is read too, so that it does not count once the screen closes
+      if (toggle != 0 && m.togglePressed(keyDown(toggle)) && free && m.enabled()) {
+        m.hudVisible(!m.hudVisible());
+        if (Sui.config() != null) Sui.config().save(this);
+        changed = true;
       }
       int code = m.holdKeyCode();
       if (code == 0 && !m.held()) continue;

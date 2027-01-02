@@ -3,6 +3,7 @@ package dev.sui.hud.module;
 import dev.sui.Sui;
 import dev.sui.hud.AbstractHudModule;
 import dev.sui.hud.Anchor;
+import dev.sui.hud.HoldKeys;
 import dev.sui.hud.HudSpace;
 import dev.sui.hud.LayoutMath;
 import dev.sui.hud.Setting;
@@ -32,6 +33,14 @@ public final class ScoreboardModule extends AbstractHudModule {
   private static final int TEXT = 0xFFFFFFFF;
   private static volatile ScoreboardModule instance;
 
+  /**
+   * The name that the toggle key is saved under, next to the hold keys.
+   */
+  private static final String TOGGLE = "Scoreboard toggle";
+
+  private final Setting.Key toggleKey =
+      add(new Setting.Key("Show or hide scoreboard", 0, "Press this key in game to show or hide the scoreboard"));
+  private int toggleCode = HoldKeys.get(TOGGLE);
   private final Setting.Toggle hideNumbers = grouped("Display", add(new Setting.Toggle("Hide red score numbers", false, "Remove the red numbers on the right of the scoreboard")));
   private final Setting.Toggle shadow = grouped("Text", adv(new Setting.Toggle("Text shadow", false, "A dark shadow behind the letters")));
   private final Setting.Toggle bg = grouped("Background", add(new Setting.Toggle("Background", true, "A dark box behind the scoreboard")));
@@ -56,6 +65,14 @@ public final class ScoreboardModule extends AbstractHudModule {
     super("Scoreboard", true, Anchor.CENTER_RIGHT, 0, 0, 60, 40);
     // the inherited text and background settings do not apply, as this module has its own
     background.set(false);
+    toggleKey.bind(new Setting.Key.Binding() {
+      @Override public int get() { return toggleCode; }
+      @Override public void set(int key) {
+        toggleCode = key;
+        HoldKeys.set(TOGGLE, key);
+      }
+    });
+    visible.add(toggleKey);
     visible.add(hideNumbers);
     visible.add(shadow);
     visible.add(bg);
@@ -72,6 +89,11 @@ public final class ScoreboardModule extends AbstractHudModule {
   @Override
   protected boolean nothingToShow() {
     return sample || count == 0;
+  }
+
+  @Override
+  public int toggleKeyCode() {
+    return toggleCode;
   }
 
   @Override
