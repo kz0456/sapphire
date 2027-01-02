@@ -1,5 +1,23 @@
 [
   {
+    "version": "2027.01.01.4-release",
+    "date": "2027-01-01",
+    "notes": [
+      "Fix an issue where Keystrokes lagged behind your key presses (thanks to @incognitolol)",
+      "Fix an issue where rounded HUD boxes had jagged edges",
+      "Add larger and sharper buttons to the HUD editor",
+      "Add improved mouse input, with Raw Input on by default"
+    ],
+    "full": [
+      "Fix an issue where Keystrokes lagged behind your key presses (thanks to @incognitolol)",
+      "Fix an issue where rounded HUD boxes had jagged edges",
+      "Fix an issue where text in HUD boxes was slightly off-center",
+      "Add larger and sharper buttons to the HUD editor",
+      "Add Scale to the main Clips options",
+      "Add improved mouse input, with Raw Input on by default"
+    ]
+  },
+  {
     "version": "2027.01.01.3-release",
     "date": "2027-01-01",
     "notes": [
