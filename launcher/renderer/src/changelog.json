@@ -1,5 +1,23 @@
 [
   {
+    "version": "2027.01.02.2-release",
+    "date": "2027-01-02",
+    "notes": [
+      "Fix an issue where zooming continued your last mouse movement on 1.7.10",
+      "Fix an issue where long boss bar names were cut off",
+      "Add the 1.7.10 hit color to 1.8.9, armor included",
+      "Add a key to show or hide the scoreboard"
+    ],
+    "full": [
+      "Fix an issue where zooming continued your last mouse movement on 1.7.10",
+      "Fix an issue where the 1.7.10 style of Heart flashing looked like the 1.8.9 style",
+      "Fix an issue where long boss bar names were cut off",
+      "Add the 1.7.10 hit color to 1.8.9, armor included",
+      "Add a key to show or hide the scoreboard",
+      "Add All, Decreased and Minimal presets to Particle Multiplier"
+    ]
+  },
+  {
     "version": "2027.01.02-release",
     "date": "2027-01-02",
     "notes": [
