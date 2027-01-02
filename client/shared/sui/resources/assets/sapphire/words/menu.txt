@@ -36,7 +36,7 @@ Boss bar | Barra del jefe | Barre de boss | Pasek bossa | ボスバー | 보스 
 Chat | Chat | Tchat | Czat | チャット | 채팅 | 聊天
 Chat Macros | Macros de chat | Macros de tchat | Makra czatu | チャットマクロ | 채팅 매크로 | 聊天宏
 Color Grading | Corrección de color | Étalonnage | Korekcja kolorów | 色調補正 | 색 보정 | 色彩调整
-Combat 1.7 Feel | Combate estilo 1.7 | Combat façon 1.7 | Walka jak w 1.7 | 1.7風の戦闘 | 1.7 전투 감각 | 1.7战斗手感
+1.7.10 Combat | Combate 1.7.10 | Combat 1.7.10 | Walka 1.7.10 | 1.7.10の戦闘 | 1.7.10 전투 | 1.7.10战斗
 Combo | Combo | Combo | Combo | コンボ | 콤보 | 连击
 Cooldowns | Cooldowns | Cooldowns | Cooldowny | クールダウン | 쿨타임 | 冷却
 Coordinates | Coordenadas | Coordonnées | Koordynaty | 座標 | 좌표 | 坐标

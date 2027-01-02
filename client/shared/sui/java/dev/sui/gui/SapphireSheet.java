@@ -1880,6 +1880,7 @@ public final class SapphireSheet {
         {"Plain - colour", "Color when not inverted"}, {"Plain - own size", "Ignore GUI scale"}, {"Plain - size", "Size"},
         {"Plain - third person", "Show in third person"}, {"Plain - always in spectator", "Always show in spectator"},
         {"Fullbright", "Lighting"}, {"Full bright", "Fullbright"}, {"Raw Input", "Raw mouse input"}, {"Scroll Tweaks", "Hotbar scrolling"},
+        {"Combat 1.7 Feel", "1.7.10 Combat"},
         {"Numerical Enchantments", "Show enchantment and potion levels as numbers"}};
     for (String[] name : names) SHOWN.put(name[0], name[1]);
   }
