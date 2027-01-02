@@ -43,7 +43,8 @@ public final class RawInputModule extends FeatureModule {
   public static void sync() {
     if (unavailable) return;
     RawInputModule m = instance;
-    boolean raw = m == null || m.enabled();
+    // no server has a say in how the mouse moves
+    boolean raw = m == null || m.userEnabled();
     if (applied == null || applied != raw) {
       if (!Display.isCreated()) return;
       if (!Resolution.supported()) {
@@ -57,7 +58,7 @@ public final class RawInputModule extends FeatureModule {
             .invoke(null, name, raw ? "0" : "1")) return;
         applied = raw;
         // mouse reports cannot be judged without it
-        LogManager.getLogger("Sapphire").info("Raw Input is " + (raw ? "on" : "off"));
+        LogManager.getLogger("Sapphire").info("Raw Input is " + (raw ? "on" : "off") + PointerSettings.describe());
       } catch (ReflectiveOperationException | LinkageError notSdl) {
         unavailable = true;
         return;
