@@ -40,7 +40,16 @@ public final class Defaults {
    */
   public static final String CUSTOM_ITEMS = "sapphire.customItems";
 
-  public static boolean packFeatureOn(String property) { return PACK_FEATURES_ON || CUSTOM_ITEMS.equals(property); }
+  /**
+   * The option for custom skies.
+   *
+   * <p>This is enabled by default in 1.7.10, where skies were always shown before the option existed.
+   */
+  public static final String CUSTOM_SKY = "sapphire.customSky";
+
+  public static boolean packFeatureOn(String property) {
+    return PACK_FEATURES_ON || CUSTOM_ITEMS.equals(property) || (!ON_189 && CUSTOM_SKY.equals(property));
+  }
 
   /**
    * Whether Sapphire's optimal video preset (fewer particles, no distance fog, Fast graphics...) is applied once for a

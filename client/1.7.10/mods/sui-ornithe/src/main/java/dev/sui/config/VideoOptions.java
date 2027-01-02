@@ -18,6 +18,7 @@ public final class VideoOptions {
   private static final String[][] PACK_FEATURES = {
       {"Connected textures", "sapphire.connectedTextures", "Glass, bookshelves and other blocks join up where the resource pack supports it"},
       {"Custom items", Defaults.CUSTOM_ITEMS, "Items and worn armour change their look where the resource pack supports it"},
+      {"Custom sky", Defaults.CUSTOM_SKY, "Skies from the resource pack"},
   };
   private static final String[] ANIMATION_KEYS = {"water_animation", "lava_animation", "fire_animation", "portal_animation",
       "redstone_dust", "void_particles", "item_block_break", "damage_numbers"};
