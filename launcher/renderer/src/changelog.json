@@ -1,5 +1,17 @@
 [
   {
+    "version": "2027.01.02-release",
+    "date": "2027-01-02",
+    "notes": [
+      "Add smoother camera movement at high FPS",
+      "Add a Custom sky switch to 1.7.10"
+    ],
+    "full": [
+      "Add smoother camera movement at high FPS",
+      "Add a Custom sky switch to 1.7.10"
+    ]
+  },
+  {
     "version": "2027.01.01.4-release",
     "date": "2027-01-01",
     "notes": [
