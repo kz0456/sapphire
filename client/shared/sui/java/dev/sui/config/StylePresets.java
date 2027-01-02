@@ -127,6 +127,18 @@ public final class StylePresets {
   }
 
   /**
+   * Gives every module its own default look and text shadow back. No preset is active afterwards.
+   */
+  public static void reset(List<AbstractHudModule> modules) {
+    GlobalStyle.reset(modules);
+    GlobalOptions.textShadow = true;
+    for (AbstractHudModule m : modules)
+      for (Setting<?> s : m.settings())
+        if (s instanceof Setting.Toggle && s.name().equals(TEXT_SHADOW)) s.reset();
+    active("");
+  }
+
+  /**
    * Sets the STYLE tab's text shadow, which is the client-wide switch plus every module's own shadow.
    */
   public static void textShadow(boolean on, List<AbstractHudModule> modules) {

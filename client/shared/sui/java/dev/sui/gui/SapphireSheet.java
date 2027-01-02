@@ -2,6 +2,7 @@ package dev.sui.gui;
 
 import dev.sapphire.text.T;
 import dev.sui.Sui;
+import dev.sui.config.StylePresets;
 import dev.sui.extra.Choices;
 import dev.sui.extra.InputExtra;
 import dev.sui.feature.colorgrading.ColorGradingModule;
@@ -13,6 +14,7 @@ import dev.sui.sapphire.Soft;
 import dev.sui.sapphire.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -1838,7 +1840,8 @@ public final class SapphireSheet {
     for (Setting<?> s : list) groups.computeIfAbsent(s.group(), name -> new ArrayList<>()).add(s);
     for (java.util.Map.Entry<String, List<Setting<?>>> group : groups.entrySet()) {
       if (!group.getKey().isEmpty()) out.add(new Heading(shown(group.getKey())));
-      for (Setting<?> s : group.getValue()) out.add(settingRow(s, label(s), resettable));
+      // the other rows of the Style tab stand for many modules, which have defaults of their own
+      for (Setting<?> s : group.getValue()) out.add(settingRow(s, label(s), resettable || s == menu.menuBackgroundChoice));
     }
   }
 
@@ -2609,15 +2612,6 @@ public final class SapphireSheet {
     return out;
   }
 
-  /**
-   * Whether the open Settings tab can be reset.
-   *
-   * <p>The Style tab cannot, as its rows stand for the looks of many modules, which have defaults of their own.
-   */
-  private boolean tabResets() {
-    return menu.settingsTab != 0;
-  }
-
   private void settingsPage(float mx, float my, int wheel) {
     float chipX = contentX;
     for (int tab : settingsTabs()) {
@@ -2628,7 +2622,7 @@ public final class SapphireSheet {
       label(label, box, mix(mix(0xFFAFB9CC, -1, t), 0xFFA9CEFF, on));
       chipX += box[2] + 3;
     }
-    if (tabResets()) drawReset(mx, my);
+    drawReset(mx, my);
     rows(settingsRows(), contentX, contentY + 43, fullW, contentY + 40, panelY + panelH - MARGIN, mx, my, wheel);
   }
 
@@ -3665,7 +3659,7 @@ public final class SapphireSheet {
         }
         chipX += chipWidth(label) + 3;
       }
-      if (tabResets() && over(resetButton(), mx, my)) {
+      if (over(resetButton(), mx, my)) {
         Gfx.click();
         if (confirm("reset")) resetTab();
         return true;
@@ -3738,6 +3732,13 @@ public final class SapphireSheet {
    * Resets every option of the open Settings tab, including the ones a search hides.
    */
   private void resetTab() {
+    if (menu.settingsTab == 0) {
+      StylePresets.reset(Sui.hud().modules());
+      reset(Collections.singletonList(menu.menuBackgroundChoice));
+      menu.saveCurrent();
+      menu.globalSettings = menu.buildGlobalSettings();
+      return;
+    }
     if (menu.settingsTab == 4) {
       for (Row row : controlRows()) if (row.reset != null && row.changed.get()) row.reset.run();
       return;
