@@ -1912,7 +1912,7 @@ public final class SapphireSheet {
     for (java.util.Map.Entry<String, List<Setting<?>>> group : groups.entrySet()) {
       List<Setting<?>> list = group.getValue();
       final Setting<?> on = list.get(0);
-      if (list.size() == 1) out.add(settingRow(on, on.name().equals("Enabled") ? shown(group.getKey()) : shown(on.name()), false));
+      if (list.size() == 1) out.add(settingRow(on, on.name().equals("Enabled") ? shown(group.getKey()) : shown(on.name()), true));
       else if (group.getKey().equals("Numerical Enchantments") && list.size() == 2 && on instanceof Setting.Toggle && list.get(1) instanceof Setting.Toggle) {
         // the module and its only option do nothing without each other, so they share a switch
         final Setting.Toggle module = (Setting.Toggle) on, digits = (Setting.Toggle) list.get(1);
@@ -1929,10 +1929,14 @@ public final class SapphireSheet {
           menu.saveCurrent();
         });
         row.id = module;
+        row.resets(() -> (module.get() && digits.get()) != (module.defaultValue() && digits.defaultValue()), () -> {
+          reset(java.util.Arrays.asList(module, digits));
+          menu.saveCurrent();
+        });
         out.add(row);
       } else rest.addAll(list);
     }
-    settingRows(out, rest, false);
+    settingRows(out, rest, true);
   }
 
   private Row settingRow(final Setting<?> s, String label, boolean resettable) {
@@ -2432,6 +2436,12 @@ public final class SapphireSheet {
     return new float[] {contentX + fullW - wide, contentY + 13, wide, 19};
   }
 
+  private void drawReset(float mx, float my) {
+    float[] box = resetButton();
+    boolean sure = armed("reset");
+    smallButton(sure ? "Confirm" : "Reset", box[0], box[1], box[2], box[3], sure, "page reset", mx, my);
+  }
+
   private float[] hudButton() {
     float wide = Math.max(68, (float) Math.ceil(width("Edit HUD")) + 18);
     return new float[] {resetButton()[0] - 6 - wide, contentY + 13, wide, 19};
@@ -2452,8 +2462,7 @@ public final class SapphireSheet {
     if (placeable(card)) {
       smallButton("Edit HUD", edit[0], edit[1], edit[2], edit[3], false, "page edit", mx, my);
     }
-    boolean sure = armed("reset");
-    smallButton(sure ? "Confirm" : "Reset", reset[0], reset[1], reset[2], reset[3], sure, "page reset", mx, my);
+    drawReset(mx, my);
     String about = card.serverBlocked() ? "Disabled by the server" : Glyphs.of(glyphName(card)).about;
     text(trim(about, titleRoom), contentX + 62, contentY + 26, card.serverBlocked() ? DANGER : 0xFFA8AEBB);
     rect(contentX, contentY + 45, fullW, 1, 0x14FFFFFF);
@@ -2567,7 +2576,7 @@ public final class SapphireSheet {
         if (!(s instanceof Setting.Key)) continue;
         if (!headed) out.add(new Heading(shown(m.name())));
         headed = true;
-        out.add(settingRow(s, shown(s.name()), false));
+        out.add(settingRow(s, shown(s.name()), true));
       }
     }
     for (ModuleMenu.Card card : menu.allCards) if (card.bridgeMod != null && card.bridgeMod.id.equals("keys:all")) bridgeRows(out, card.bridgeMod);
@@ -2599,6 +2608,15 @@ public final class SapphireSheet {
     return out;
   }
 
+  /**
+   * Whether the open Settings tab can be reset.
+   *
+   * <p>The Style tab cannot, as its rows stand for the looks of many modules, which have defaults of their own.
+   */
+  private boolean tabResets() {
+    return menu.settingsTab != 0;
+  }
+
   private void settingsPage(float mx, float my, int wheel) {
     float chipX = contentX;
     for (int tab : settingsTabs()) {
@@ -2609,6 +2627,7 @@ public final class SapphireSheet {
       label(label, box, mix(mix(0xFFAFB9CC, -1, t), 0xFFA9CEFF, on));
       chipX += box[2] + 3;
     }
+    if (tabResets()) drawReset(mx, my);
     rows(settingsRows(), contentX, contentY + 43, fullW, contentY + 40, panelY + panelH - MARGIN, mx, my, wheel);
   }
 
@@ -3645,6 +3664,11 @@ public final class SapphireSheet {
         }
         chipX += chipWidth(label) + 3;
       }
+      if (tabResets() && over(resetButton(), mx, my)) {
+        Gfx.click();
+        if (confirm("reset")) resetTab();
+        return true;
+      }
       return rowClick(mx, my);
     }
     if (menu.view == ModuleMenu.View.PROFILES) return rowClick(mx, my);
@@ -3707,6 +3731,29 @@ public final class SapphireSheet {
       for (ConfigSnapshot.Section section : card.bridgeMod.sections)
         for (ConfigSnapshot.Row row : ModuleMenu.supportedRows(section)) row.reset();
     menu.saveCurrent();
+  }
+
+  /**
+   * Resets every option of the open Settings tab, including the ones a search hides.
+   */
+  private void resetTab() {
+    if (menu.settingsTab == 4) {
+      for (Row row : controlRows()) if (row.reset != null && row.changed.get()) row.reset.run();
+      return;
+    }
+    reset(menu.globalSettings);
+    menu.saveCurrent();
+  }
+
+  /**
+   * Resets the settings that differ from their defaults. The caller must save.
+   */
+  private void reset(List<? extends Setting<?>> settings) {
+    for (Setting<?> s : new ArrayList<>(settings)) {
+      if (s instanceof Setting.Action || !ModuleMenu.changed(s)) continue;
+      s.reset();
+      menu.afterChange(s);
+    }
   }
 
   /**

@@ -734,7 +734,7 @@ public class ModuleMenu extends GuiScreen {
       for (AbstractHudModule m : Sui.hud().modules()) if (m.name().equals(home[0])) module = m;
       if (module == null) continue;
       if (!(module instanceof dev.sui.feature.online.SapphireOnlineModule)) {
-        Setting.Toggle on = new Setting.Toggle("Enabled", true, "Turn " + home[2] + " on or off");
+        Setting.Toggle on = new Setting.Toggle("Enabled", dev.sui.config.Defaults.moduleOn(module.name(), true), "Turn " + home[2] + " on or off");
         on.set(module.userEnabled());
         list.add(withGroup(home[2], on));
         homeSwitches.put(on, module);
@@ -975,7 +975,9 @@ public class ModuleMenu extends GuiScreen {
   static final int ROW_LIMIT = 7;
 
   static boolean changed(Setting<?> setting) {
-    return !java.util.Objects.equals(setting.get(), setting.defaultValue());
+    // a key can also be changed in the game's own Controls, which only its binding knows
+    Object now = setting instanceof Setting.Key ? (Object) ((Setting.Key) setting).code() : setting.get();
+    return !java.util.Objects.equals(now, setting.defaultValue());
   }
 
   static boolean changed(ConfigSnapshot.Row row) {

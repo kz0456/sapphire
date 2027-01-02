@@ -78,7 +78,7 @@ public final class LookAroundModule extends FeatureModule implements Features.Sy
    * <p>Named without the card's name, which the key row on the card already shows.
    */
   private final KeyBinding key = new KeyBinding("Look around without turning", dev.sui.config.Defaults.FREELOOK_KEY, "Sapphire");
-  private final Setting.Key keyRow = grouped("Key", add(new Setting.Key("Look-around key", 0,
+  private final Setting.Key keyRow = grouped("Key", add(new Setting.Key("Look-around key", dev.sui.config.Defaults.FREELOOK_KEY,
       "Click, then press a key; Escape clears it")));
   private boolean keyListed;
 

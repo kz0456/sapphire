@@ -99,8 +99,8 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
   public final Setting.Slider length = add(new Setting.Slider("Clip length", 30, 5, 120, 5, "Seconds a clip goes back"));
   public final Setting.Toggle highlights =
       add(new Setting.Toggle("Highlights", true, "After a fight, offer a clip of its combo or kill"));
-  public final Setting.Key clipKey = key("Save clip key", "Saves the last seconds. While a highlight is offered, saves that");
-  public final Setting.Key recordKey = key("Record key", "Starts and stops recording a whole match");
+  public final Setting.Key clipKey = key("Save clip key", Keyboard.KEY_F9, "Saves the last seconds. While a highlight is offered, saves that");
+  public final Setting.Key recordKey = key("Record key", Keyboard.KEY_F8, "Starts and stops recording a whole match");
 
   public final Setting.Folder folder = add(new Setting.Folder("Clips folder", "Where clips and recordings are saved",
       () -> host == null ? "" : host.folder(), () -> {
@@ -147,7 +147,7 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
    * The keys, in the order of {@link #settingKeys}.
    */
   private final KeyBinding[] keys = {
-      new KeyBinding("Save clip", Keyboard.KEY_F9, "Clips"), new KeyBinding("Start or stop recording", Keyboard.KEY_F8, "Clips"),
+      new KeyBinding("Save clip", clipKey.defaultValue(), "Clips"), new KeyBinding("Start or stop recording", recordKey.defaultValue(), "Clips"),
       new KeyBinding("Open Clips", Keyboard.KEY_NONE, "Clips"), new KeyBinding("Save last 15 seconds", Keyboard.KEY_NONE, "Clips"),
       new KeyBinding("Save last 30 seconds", Keyboard.KEY_NONE, "Clips"), new KeyBinding("Pause or resume recording", Keyboard.KEY_NONE, "Clips"),
       new KeyBinding("Add marker", Keyboard.KEY_NONE, "Clips"), new KeyBinding("Pause or resume keeping clips", Keyboard.KEY_NONE, "Clips"),
@@ -224,7 +224,7 @@ public final class ClipsModule extends AbstractHudModule implements Features.Syn
     }
   }
 
-  private Setting.Key key(String name, String tip) { return add(new Setting.Key(name, 0, tip)); }
+  private Setting.Key key(String name, int code, String tip) { return add(new Setting.Key(name, code, tip)); }
 
   private Setting.Key keyMore(String name, String tip) { return grouped("Keys", adv(new Setting.Key(name, 0, tip))); }
 
