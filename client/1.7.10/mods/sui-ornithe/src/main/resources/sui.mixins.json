@@ -167,6 +167,7 @@
     "ZoomMinecraftMixin",
     "LookAroundEntityMixin",
     "LookAroundEntityRendererMixin",
+    "SmoothCameraEntityRendererMixin",
     "LookAroundRenderInfoMixin",
     "LookAroundRenderManagerMixin",
     "LookAroundMinecraftMixin",
