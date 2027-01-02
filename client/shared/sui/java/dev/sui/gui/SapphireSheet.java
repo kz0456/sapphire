@@ -12,6 +12,7 @@ import dev.sui.sapphire.Gfx;
 import dev.sui.sapphire.Soft;
 import dev.sui.sapphire.Type;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -1930,7 +1931,7 @@ public final class SapphireSheet {
         });
         row.id = module;
         row.resets(() -> (module.get() && digits.get()) != (module.defaultValue() && digits.defaultValue()), () -> {
-          reset(java.util.Arrays.asList(module, digits));
+          reset(Arrays.asList(module, digits));
           menu.saveCurrent();
         });
         out.add(row);

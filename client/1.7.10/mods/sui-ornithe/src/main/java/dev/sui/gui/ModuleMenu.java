@@ -3,6 +3,7 @@ package dev.sui.gui;
 import dev.sapphire.text.T;
 import com.google.gson.JsonObject;
 import dev.sui.Sui;
+import dev.sui.config.Defaults;
 import dev.sui.config.ProfileFiles;
 import dev.sui.font.Fonts;
 import dev.sui.font.SapphireFontRenderer;
@@ -724,7 +725,7 @@ public class ModuleMenu extends GuiScreen {
       for (AbstractHudModule m : Sui.hud().modules()) if (m.name().equals(home[0])) module = m;
       if (module == null) continue;
       if (!(module instanceof dev.sui.feature.online.SapphireOnlineModule)) {
-        Setting.Toggle on = new Setting.Toggle("Enabled", dev.sui.config.Defaults.moduleOn(module.name(), true), "Turn " + home[2] + " on or off");
+        Setting.Toggle on = new Setting.Toggle("Enabled", Defaults.moduleOn(module.name(), true), "Turn " + home[2] + " on or off");
         on.set(module.userEnabled());
         list.add(withGroup(home[2], on));
         homeSwitches.put(on, module);
@@ -793,7 +794,7 @@ public class ModuleMenu extends GuiScreen {
         borderlessToggle = new Setting.Toggle("Borderless fullscreen", false, "Remove the window frame and cover the whole screen (keeps alt-tab and other windows working)");
         borderlessToggle.set(dev.sui.config.GlobalOptions.borderless);
         list.add(withGroup("Window", borderlessToggle));
-        achievementsToggle = new Setting.Toggle("Hide achievement popups", dev.sui.config.Defaults.HIDE_ACHIEVEMENTS, "Never show the achievement toast");
+        achievementsToggle = new Setting.Toggle("Hide achievement popups", Defaults.HIDE_ACHIEVEMENTS, "Never show the achievement toast");
         achievementsToggle.set(dev.sui.config.GlobalOptions.hideAchievements);
         list.add(withGroup("Popups", achievementsToggle));
         heartFlashingToggle = new Setting.Toggle("Heart flashing", true, "Hearts blink after you take damage");
