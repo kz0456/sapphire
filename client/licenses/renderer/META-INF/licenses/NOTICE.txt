@@ -26,5 +26,6 @@ Third-party code
 - JOML (https://github.com/JOML-CI/JOML), bundled, copyright (c) 2015-2024 JOML. MIT License, see MIT.txt.
 - glslang (https://github.com/KhronosGroup/glslang), linked into the native library, copyright (c) The Khronos Group Inc.
   and contributors. Several licences depending on the file, see the glslang folder.
+- SDL (https://github.com/libsdl-org/SDL), bundled, copyright (c) 1997-2026 Sam Lantinga. Zlib License, see Zlib.txt.
 - Vulkan headers (https://github.com/KhronosGroup/Vulkan-Headers), copyright (c) The Khronos Group Inc. Apache License
   2.0 or MIT License.

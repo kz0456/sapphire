@@ -11,6 +11,8 @@ import yt.ren.astatine.window.VulkanSurface
 
 class Astatine : PreLaunchEntrypoint {
     override fun onPreLaunch() {
+        NativeLoader.replaceSdl()
+
         // shader packs reach the renderer through this device, which is only created when Iris starts
         RenderSystem.setDeviceFactory { FrontendGpuDevice(AstatineDevice.get()) }
 

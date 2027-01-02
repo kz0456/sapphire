@@ -55,6 +55,8 @@ endif ()
 FetchContent_MakeAvailable(glslang)
 set(CMAKE_CXX_FLAGS_RELEASE "${ASTATINE_CXX_FLAGS_RELEASE}")
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/../../../shared/renderer/native/sdl.cmake")
+
 # This GCC's LTO pass ICEs (binds_to_current_def_p, symtab.cc) on glslang's templated/virtual-heavy headers under
 # whole-program IPO. Keep IPO for astatine's own sources but turn it off for every glslang target.
 if (ASTATINE_IPO)
@@ -232,8 +234,10 @@ else ()
 endif ()
 
 set(ASTATINE_PLATFORM "${ASTATINE_OS}-${ASTATINE_ARCH}")
+add_dependencies(astatine SDL3-shared)
 add_custom_command(TARGET astatine POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory "${ASTATINE_OUTPUT_DIR}/${ASTATINE_PLATFORM}"
     COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:astatine>" "${ASTATINE_OUTPUT_DIR}/${ASTATINE_PLATFORM}/"
+    COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:SDL3-shared>" "${ASTATINE_OUTPUT_DIR}/${ASTATINE_PLATFORM}/$<TARGET_FILE_PREFIX:SDL3-shared>SDL3$<TARGET_FILE_SUFFIX:SDL3-shared>"
     VERBATIM
 )
