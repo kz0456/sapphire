@@ -56,7 +56,6 @@ public final class KeystrokesModule extends AbstractHudModule {
 
   @Override protected boolean padded() { return false; }
 
-  //Draw every frame.
   @Override protected boolean everyFrame() { return true; }
 
   private float mouseTop(float key) {

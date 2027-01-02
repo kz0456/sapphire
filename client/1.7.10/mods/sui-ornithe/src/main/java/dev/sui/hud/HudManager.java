@@ -225,7 +225,7 @@ public final class HudManager {
     if (!editor && media.pointerMoved(space(resolution))) HudCache.dirty = true;
     if (!editor && HudCache.active()) {
       HudCache.draw(resolution, cachedPaint);
-      // the compass follows the camera every frame, even when the other widgets reuse a cached image
+      // the compass and the keystrokes change every frame, even when the other widgets reuse a cached image
       for (int i = 0, n = modules.size(); i < n; i++) {
         AbstractHudModule module = modules.get(i);
         if (module.everyFrame() && (module.drawn() || module.drawnWhileOff())) paintModule(module, resolution, partialTicks, false, false);
@@ -319,7 +319,9 @@ public final class HudManager {
     }
   }
 
-  //Whether a key is held in this frame, which the game's own state only follows at the next tick.
+  /**
+   * Whether a key is held in this frame, which the game's own state only follows at the next tick.
+   */
   private static boolean held(KeyBinding binding) {
     int code = binding.getKeyCode();
     return ReplayState.active || code == 0 ? binding.getIsKeyPressed() : keyDown(code);
