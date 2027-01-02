@@ -7,10 +7,8 @@ From this folder:
 ```powershell
 $env:JDK21 = '<jdk-21>'
 $env:JAVA_HOME = $env:JDK21
-foreach ($mod in Get-ChildItem mods/*-ornithe -Directory) {
-    .\mods\gradlew.bat -p $mod.FullName build
-    if ($LASTEXITCODE) { throw "Build failed for $($mod.Name)" }
-}
+.\mods\gradlew.bat -p mods build
+if ($LASTEXITCODE) { throw 'Mod build failed' }
 $env:JAVA_HOME = '<jdk-25>'
 $env:VULKAN_SDK = '<sdk-root>'
 .\astatine\build-native.bat
